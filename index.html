@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Tudo — WWE Campeões, PLEs, Lutas, Elenco, Duplas e Grupos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">WWE</div>
+        <div class="brand-title">
+          <h1>Painel de Tudo</h1>
+          <p>Campeões, PLEs, Lutas, Elenco, Duplas, Grupos e Rivalidades em uma página</p>
+        </div>
+      </div>
+
+      <nav class="main-tabs" id="main-tabs" aria-label="Abas do Painel de Tudo">
+        <button class="main-tab active" data-view="all">Tudo</button>
+        <button class="main-tab" data-view="campeoes">Campeões</button>
+        <button class="main-tab" data-view="ples">PLEs</button>
+        <button class="main-tab" data-view="lutas">Lutas</button>
+        <button class="main-tab" data-view="elenco">Elenco</button>
+        <button class="main-tab" data-view="duplas">Duplas</button>
+        <button class="main-tab" data-view="grupos">Grupos</button>
+        <button class="main-tab" data-view="rivalidades">Rivalidades</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Resumo -->
+    <section class="stats-strip" aria-label="Resumo geral">
+      <div class="stat-card gold">
+        <div class="stat-label">Campeões</div>
+        <div class="stat-value" id="stat-champions">0</div>
+      </div>
+      <div class="stat-card ple">
+        <div class="stat-label">PLEs</div>
+        <div class="stat-value" id="stat-ples">0</div>
+      </div>
+      <div class="stat-card future">
+        <div class="stat-label">Lutas Futuras</div>
+        <div class="stat-value" id="stat-upcoming">0</div>
+      </div>
+      <div class="stat-card raw">
+        <div class="stat-label">Elenco Raw</div>
+        <div class="stat-value" id="stat-raw">0</div>
+      </div>
+      <div class="stat-card sd">
+        <div class="stat-label">Elenco SmackDown</div>
+        <div class="stat-value" id="stat-sd">0</div>
+      </div>
+      <div class="stat-card tag">
+        <div class="stat-label">Duplas</div>
+        <div class="stat-value" id="stat-tags">0</div>
+      </div>
+      <div class="stat-card group">
+        <div class="stat-label">Grupos</div>
+        <div class="stat-value" id="stat-groups">0</div>
+      </div>
+    </section>
+
+    <!-- 1. Campeões -->
+    <section id="campeoes" class="section" data-section="campeoes">
+      <div class="section-banner theme-gold">
+        <div class="section-title-group">
+          <h2>Campeões Atuais da WWE</h2>
+          <p>Clique em <strong>Ver história</strong> para ler como o título foi conquistado e sua linhagem.</p>
+        </div>
+        <div class="controls">
+          <div class="tab-group" id="champ-tabs">
+            <button class="tab-btn active" data-value="all" data-brand="gold">Todos</button>
+            <button class="tab-btn" data-value="raw" data-brand="raw">Raw</button>
+            <button class="tab-btn" data-value="smackdown" data-brand="smackdown">SmackDown</button>
+            <button class="tab-btn" data-value="cross" data-brand="ple">Interbrand</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Campeão(ã)</th>
+              <th>Título &amp; Brand</th>
+              <th>Data da Conquista</th>
+              <th>História</th>
+            </tr>
+          </thead>
+          <tbody id="champions-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. PLEs -->
+    <section id="ples" class="section" data-section="ples">
+      <div class="section-banner theme-ple">
+        <div class="section-title-group">
+          <h2>PLEs — Próximos &amp; Passados</h2>
+          <p>Eventos especiais com o card confirmado dos próximos PLEs e os resultados dos que já aconteceram.</p>
+        </div>
+        <div class="controls">
+          <div class="tab-group" id="ple-tabs">
+            <button class="tab-btn active" data-value="all" data-brand="ple">Todos</button>
+            <button class="tab-btn" data-value="upcoming" data-brand="future">Próximos PLEs</button>
+            <button class="tab-btn" data-value="past">PLEs Realizados</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="ple-grid" id="ple-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Lutas Futuras & Lutas da Semana -->
+    <section id="lutas" class="section" data-section="lutas">
+      <div class="section-banner theme-matches">
+        <div class="section-title-group">
+          <h2>Lutas Futuras &amp; Resultados da Semana</h2>
+          <p>Agenda dos próximos combates anunciados e resultados recentes de Raw e SmackDown.</p>
+        </div>
+        <div class="controls">
+          <div class="tab-group" id="matches-tabs">
+            <button class="tab-btn active" data-value="all" data-brand="future">Todos</button>
+            <button class="tab-btn" data-value="raw" data-brand="raw">Raw</button>
+            <button class="tab-btn" data-value="smackdown" data-brand="smackdown">SmackDown</button>
+            <button class="tab-btn" data-value="ple" data-brand="ple">PLE</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <h3 class="subblock-title">📅 Próximas Lutas Anunciadas</h3>
+        <div class="matches-list" id="upcoming-matches-list"></div>
+
+        <hr class="subblock-divider" />
+
+        <h3 class="subblock-title">✅ Lutas da Semana (Resultados)</h3>
+        <div class="matches-list" id="weekly-matches-list"></div>
+
+        <hr class="subblock-divider" />
+
+        <h3 class="subblock-title">📜 Histórico de Lutas Anteriores</h3>
+        <div class="matches-list" id="history-matches-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. Elenco Raw e SmackDown -->
+    <section id="elenco" class="section" data-section="elenco">
+      <div class="section-banner theme-roster">
+        <div class="section-title-group">
+          <h2>Elenco por Brand — Raw &amp; SmackDown</h2>
+          <p id="roster-count">Carregando lutadores...</p>
+        </div>
+        <div class="controls">
+          <div class="tab-group" id="roster-brand-tabs">
+            <button class="tab-btn active" data-value="all">Todos</button>
+            <button class="tab-btn" data-value="raw" data-brand="raw">Raw</button>
+            <button class="tab-btn" data-value="smackdown" data-brand="smackdown">SmackDown</button>
+          </div>
+          <div class="tab-group" id="roster-division-tabs">
+            <button class="tab-btn active" data-value="all">Todas Divisões</button>
+            <button class="tab-btn" data-value="Masculino">Masculino</button>
+            <button class="tab-btn" data-value="Feminino">Feminino</button>
+          </div>
+          <input
+            type="search"
+            id="roster-search"
+            class="search-input"
+            placeholder="Buscar lutador..."
+            aria-label="Buscar lutador"
+          />
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="roster-grid" id="roster-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Duplas -->
+    <section id="duplas" class="section" data-section="duplas">
+      <div class="section-banner theme-tags">
+        <div class="section-title-group">
+          <h2>Duplas da WWE</h2>
+          <p>Todas as duplas ativas do Raw, SmackDown e campeãs interbrand.</p>
+        </div>
+        <div class="controls">
+          <div class="tab-group" id="tag-tabs">
+            <button class="tab-btn active" data-value="all" data-brand="tag">Todas</button>
+            <button class="tab-btn" data-value="raw" data-brand="raw">Raw</button>
+            <button class="tab-btn" data-value="smackdown" data-brand="smackdown">SmackDown</button>
+            <button class="tab-btn" data-value="cross" data-brand="ple">Interbrand</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="cards-grid" id="tags-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Grupos & Facções -->
+    <section id="grupos" class="section" data-section="grupos">
+      <div class="section-banner theme-groups">
+        <div class="section-title-group">
+          <h2>Grupos &amp; Facções</h2>
+          <p>Estáveis e grupos dominantes como The Bloodline, The 946, Judgment Day e mais.</p>
+        </div>
+        <div class="controls">
+          <div class="tab-group" id="group-tabs">
+            <button class="tab-btn active" data-value="all" data-brand="group">Todos</button>
+            <button class="tab-btn" data-value="raw" data-brand="raw">Raw</button>
+            <button class="tab-btn" data-value="smackdown" data-brand="smackdown">SmackDown</button>
+            <button class="tab-btn" data-value="cross" data-brand="ple">Interbrand</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="cards-grid" id="groups-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Rivalidades & Disputas -->
+    <section id="rivalidades" class="section" data-section="rivalidades">
+      <div class="section-banner theme-feuds">
+        <div class="section-title-group">
+          <h2>Rivalidades &amp; Disputas Atuais</h2>
+          <p>História completa de cada disputa: como começou, o momento atual e o próximo capítulo.</p>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="feuds-grid" id="feuds-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Painel de Tudo • WWE em página única</span>
+    <span id="footer-updated">Atualizado em 09/12/2026</span>
+  </footer>
+
+  <!-- Modal de Detalhes -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">✕</button>
+      <div class="modal-header" id="modal-header"></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

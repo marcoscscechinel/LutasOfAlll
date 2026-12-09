@@ -1,0 +1,35 @@
+# Arquivos pessoais, credenciais e ambiente local
+.env
+.env.*
+*.local
+*.secret
+secrets.*
+config.local.*
+*.pem
+*.key
+
+# Configurações de editores e assistentes
+.vscode/
+.idea/
+.gemini/
+.antigravity/
+*.swp
+*.swo
+
+# Sistema operacional (Windows / macOS / Linux)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+.DS_Store
+._*
+
+# Logs e temporários
+*.log
+*.tmp
+*.bak
+temp/
+tmp/
+
+# Dependências (caso use Node localmente)
+node_modules/
