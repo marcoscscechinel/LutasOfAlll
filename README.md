@@ -1,6 +1,6 @@
 # WWE Central
 
-Site em página única com todos os campeões atuais da WWE (títulos e data da conquista), elenco completo do Raw e SmackDown e lutas da semana, com foto dos lutadores ao lado.
+Site em página única com todos os campeões atuais da WWE (títulos e data da conquista), elenco completo do Raw e SmackDown, notícias da semana, lutas da semana e uma aba por lutador com história, rivalidades e alianças.
 
 ## Como publicar no GitHub Pages (com atualização automática)
 
@@ -8,5 +8,77 @@ Site em página única com todos os campeões atuais da WWE (títulos e data da 
 2. No GitHub, acesse **Settings → Pages**:
    - Em **Source**, escolha **Deploy from a branch**.
    - Selecione a branch `main` e a pasta `/ (root)`, depois clique em **Save**.
-3. Em **Settings → Actions → General → Workflow permissions**, marque **Read and write permissions** para permitir que o robô atualize o `data.json`.
+3. Em **Settings → Actions → General → Workflow permissions**, marque **Read and write permissions** para permitir que o robô atualize `data.json` e `news.json`.
 4. O workflow [update-wwe.yml](.github/workflows/update-wwe.yml) roda automaticamente **toda terça-feira (pós-Raw) e sábado (pós-SmackDown)** às 07:00 (horário de Brasília), ou manualmente na aba **Actions → Atualizar dados WWE semanalmente → Run workflow**.
+
+## Atualização semanal: como funciona
+
+```mermaid
+flowchart LR
+  A[GitHub Actions<br/>ter 10h e sáb 10h UTC] --> B[update-wwe.mjs]
+  A --> C[update-news.mjs]
+  B --> D[data.json<br/>lutas, PLEs, fotos]
+  C --> E[news.json<br/>manchetes da semana]
+  D --> F[commit no repositório]
+  E --> F
+  F --> G[GitHub Pages]
+```
+
+São dois coletores independentes. Se um falhar, o outro continua e o commit leva só o que mudou.
+
+| Script | O que atualiza | Fonte |
+| --- | --- | --- |
+| `.github/scripts/update-wwe.mjs` | `data.json`: resultados de Raw/SmackDown, arquivo de lutas antigas, PLEs que já aconteceram, fotos que faltavam | RSS de Wrestling Inc./Fightful + API de imagens da Wikipédia |
+| `.github/scripts/update-news.mjs` | `news.json`: até 30 manchetes da semana, classificadas em Resultados / Eventos / Títulos / Notícias | Feeds listados em [.github/news-sources.json](.github/news-sources.json) |
+
+### Fontes de notícias
+
+As fontes ficam em [.github/news-sources.json](.github/news-sources.json) — dá para adicionar, remover ou desligar (`"enabled": false`) sem mexer em código:
+
+| Fonte | Status verificado em 14/12/2026 |
+| --- | --- |
+| Google Notícias (busca `WWE when:7d`, pt-BR) | funciona |
+| Wrestling Inc. (`wrestlinginc.com/feed/`) | funciona |
+| POST Wrestling (`postwrestling.com/feed/`) | funciona |
+| Fightful, CageSideSeats, WWE.com, 411Mania, Reddit, F4W | não respondem (connection reset, 404, 403 ou redirect) |
+
+Para mudar o recorte, edite a URL do Google Notícias. Exemplos de busca:
+
+- Só eventos: `q=(WrestleMania OR "Royal Rumble" OR "Crown Jewel") when:8d`
+- Um lutador: `q="Roman Reigns" when:14d`
+- Só trocas de título: `q=WWE "novo campeão" when:7d`
+
+Ajustes possíveis no mesmo arquivo:
+
+- `windowDays`: janela em dias (padrão 8, cobre a semana com folga).
+- `maxItems`: quantas manchetes guardar (padrão 30).
+- `excludeTitlePattern`: regex aplicada ao título para descartar o que não é WWE. Hoje descarta AEW, NJPW, Stardom, CMLL e Impact.
+
+### Rodar manualmente
+
+Precisa de Node 20 ou superior (usa `fetch` nativo):
+
+```bash
+node .github/scripts/update-wwe.mjs
+node .github/scripts/update-news.mjs
+```
+
+O resultado aparece na aba **Notícias** do site: resumo da última Raw e do último SmackDown, próximo PLE, manchetes com fonte e data, e a agenda de lutas. A parte de resumo e agenda é calculada direto do `data.json`, então a aba continua útil mesmo antes da primeira coleta.
+
+## Opções de atualização (comparativo)
+
+| Abordagem | Custo | Precisa de chave | O que cobre | Quando vale |
+| --- | --- | --- | --- | --- |
+| **RSS + Google Notícias** (implementado) | zero | não | manchetes, resultados, eventos | padrão atual: sem manutenção e sem custo |
+| **API da Wikipédia/Wikidata** | zero | não | trocas de título, plantel, datas de reinado | complementar; é o caminho para automatizar a tabela de campeões |
+| **API paga de notícias** (NewsAPI, Bing News, GNews) | pago por volume | sim (secret no GitHub) | manchetes com metadados mais limpos (sem redirect do Google) | se precisar de busca mais precisa ou histórico |
+| **Resumo com IA** (OpenAI/Anthropic + secret) | por token | sim | transformar os RSS em 3–5 parágrafos em português | se quiser um texto corrido do "resumo da semana" em vez de manchetes |
+| **Curadoria manual** | tempo humano | não | o que você escolher | para conteúdo editorial em que a precisão importa mais que a frequência |
+
+### Limites conhecidos da coleta automática
+
+- Os links do Google Notícias são redirecionamentos (`news.google.com/rss/articles/...`), não a URL final do veículo. Para guardar a URL limpa seria necessário seguir cada redirect ou trocar por uma API paga.
+- Classificação por palavra-chave: uma matéria com "champion" no título cai em **Títulos** mesmo sendo opinião. Falsos positivos são esperados.
+- O feed do Wrestling Inc. mistura AEW e WWE; o `excludeTitlePattern` corta o que dá para detectar pelo título.
+- Títulos em inglês aparecem ao lado dos em português porque duas das três fontes são em inglês.
+- `data.json` só é regravado quando algo muda; `news.json` é reescrito a cada execução (a janela é móvel).

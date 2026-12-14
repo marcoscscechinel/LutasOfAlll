@@ -204,6 +204,7 @@ const CHAMPIONS = [
 const ROSTER = [
   // RAW - Masculino
   { name: "Roman Reigns", brand: "raw", division: "Masculino", title: "World Heavyweight Champion", story: "Líder da Bloodline e Campeão Mundial Peso-Pesado desde a WrestleMania 42. Mesmo vencendo o WarGames, foi atacado pela facção The 946." },
+  { name: "Solo Sikoa", brand: "raw", division: "Masculino", story: "Membro da Bloodline e sobrinho de Roman Reigns, decisivo na WarGames masculina de 2026 contra a The 946." },
   { name: "Ethan Page", brand: "raw", division: "Masculino", title: "Intercontinental Champion", story: "Atual Campeão Intercontinental no Raw. Provocou a família de Chad Gable na assinatura de contrato rumo ao Wrestlepalooza." },
   { name: "Penta", brand: "raw", division: "Masculino", title: "World Tag Team Champion", story: "Campeão Mundial de Duplas ao lado de Je'Von Evans e único sobrevivente pelo Team Mexico no Survivor Series 2026." },
   { name: "Je'Von Evans", brand: "raw", division: "Masculino", title: "World Tag Team Champion", story: "Jovem prodígio aéreo que conquistou o ouro de duplas no Crown Jewel ao lado de Penta." },
@@ -229,6 +230,8 @@ const ROSTER = [
 
   // RAW - Feminino
   { name: "Liv Morgan", brand: "raw", division: "Feminino", title: "Women's World Champion", story: "Campeã Mundial Feminina do Raw e peça central do Judgment Day." },
+  { name: "Jaida Parker", brand: "raw", division: "Feminino", story: "Integrante da The 946, facção que invadiu o Raw em 2026 e atacou Roman Reigns depois do Survivor Series." },
+  { name: "Sol Ruca", brand: "raw", division: "Feminino", story: "Atleta de alto voo do Raw, derrotada por Lyra Valkyria no Raw de 7 de dezembro de 2026." },
   { name: "Iyo Sky", brand: "raw", division: "Feminino", title: "Women's Intercontinental Champion", story: "Atual Campeã Intercontinental Feminina, conhecida por seu estilo aéreo impecável." },
   { name: "Rhea Ripley", brand: "raw", division: "Feminino", story: "Uma das maiores estrelas da WWE, sempre na rota pelo título mundial feminino." },
   { name: "Bianca Belair", brand: "raw", division: "Feminino", story: "Atleta de força e velocidade incomparáveis no topo da divisão feminina." },

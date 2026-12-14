@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "windowDays": 8,
+  "maxItems": 30,
+  "excludeTitlePattern": "\\bAEW\\b|\\bNJPW\\b|\\bStardom\\b|\\bCMLL\\b|\\bImpact Wrestling\\b",
+  "sources": [
+    {
+      "name": "Google Notícias",
+      "url": "https://news.google.com/rss/search?q=WWE%20when%3A7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "lang": "pt-BR",
+      "enabled": true
+    },
+    {
+      "name": "Wrestling Inc.",
+      "url": "https://www.wrestlinginc.com/feed/",
+      "lang": "en",
+      "enabled": true
+    },
+    {
+      "name": "POST Wrestling",
+      "url": "https://www.postwrestling.com/feed/",
+      "lang": "en",
+      "enabled": true
+    }
+  ]
+}

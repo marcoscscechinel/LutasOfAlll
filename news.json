@@ -1,0 +1,270 @@
+{
+  "generatedAt": "2026-12-14T10:21:52.336Z",
+  "windowDays": 8,
+  "counts": {
+    "total": 30,
+    "resultados": 1,
+    "noticias": 22,
+    "eventos": 3,
+    "titulos": 4
+  },
+  "sources": [
+    {
+      "name": "Google Notícias",
+      "status": "ok",
+      "items": 98
+    },
+    {
+      "name": "Wrestling Inc.",
+      "status": "ok",
+      "items": 17
+    },
+    {
+      "name": "POST Wrestling",
+      "status": "ok",
+      "items": 16
+    }
+  ],
+  "items": [
+    {
+      "title": "WWE Raw 12/14/26 Results W/ Live Updates",
+      "url": "https://www.wrestlinginc.com/2344722/wwe-raw-12-14-2026-results/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-14T09:10:29.000Z",
+      "category": "resultados",
+      "summary": "This is Wrestling Inc.'s live coverage of \"WWE Raw,\" emanating from the RAC Arena in Perth, Australia."
+    },
+    {
+      "title": "WWE revê os planos para seu programa",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNamM1d0lHbkZsNVVxU01QbXQtYThMY0tmMzFDLU5TeUhJOFFENkl0N1dnUjNQYWZOYVlHU3lrNHJiTFJOUk5mQUdjci1hblFzSXJDdTVYWXo4RHloV193Z2xLTXNVVFpEMnFUd25jZlBHRy1lSkpBSkNKY1Axc25zcUZYaE4ydkpxVTAzVE80RlJyN0NyMnBN?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-14T07:10:28.000Z",
+      "category": "noticias",
+      "summary": "WWE revê os planos para seu programa www.wrestling-world.com"
+    },
+    {
+      "title": "Michin reage ao casamento de Big E, estrela da WWE, com sua irmã",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY3g2NmlWTGRaajl2LXNXOGtqclYzWWlHeVN5bEFxUXk4ZDJfWGhhWDNzcExZMXl0SFlUMDVEZC1zRTAtQmxoZGVtVUE1NVQ5S2tmcHpnc2xaaUpVdTZjaUxuNnI0cWFmWjluemF3a3JZQzlFdFZ4NmtHVTlfTmgyTXdLczhnaVE3RU1zbjJfMXNYR0w4Nl9oRmRlNzBxVFo5YWFCemNfYXVJZHNPXzNIMGljakd0TjY3ZUE?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-14T05:10:28.000Z",
+      "category": "noticias",
+      "summary": "Michin reage ao casamento de Big E, estrela da WWE, com sua irmã www.wrestling-world.com"
+    },
+    {
+      "title": "Year-End Show for 2026, Jermaine Haley’s passing | POST Puroresu",
+      "url": "https://www.postwrestling.com/2026/12/13/year-end-show-for-2026-jermaine-haleys-passing-post-puroresu/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-14T03:00:53.000Z",
+      "category": "noticias",
+      "summary": "WH Park & Karen Peterson discuss their wrestler spotlights and favorite matches of 2026 as they close out another year in Japan. As 2026 ends, they look forward to ringing in 2027 with Japan’s annu…"
+    },
+    {
+      "title": "WWE pretende dar maior importância ao Main Event",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9FajNnR0Vsa0FUM1h0clVxRDJONlpfaVNWYXBEOExWS1Z4djk4VHNJaVpFcnpUdGtIMF82dWp4M2V1TUczTGFuRTlpTTVwbFlKLUJsZHNmMkNSaWpBYW9MOFItYVd2cnFteU5WTElOVVJLTTlkVXFxU3VB?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-13T23:01:45.000Z",
+      "category": "noticias",
+      "summary": "WWE pretende dar maior importância ao Main Event Wrestling PT"
+    },
+    {
+      "title": "O legado de Bronson Reed pode moldar o futuro de Roman Reigns na WWE",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQU2lWR2RQWWVHNmdLOHNmNzJUVVZTb0lnQU9veHNabUhQamlMU2UzUjR6NXJ4UU1ERjBxampvTUFUeGJGWF9TcHJhLWlRLTZSbjN5akFSb1FxT05IQ3VuS3djdG93OTcxVjRIcUc4Q3BSMHZyM0Z0Qmt1UWx0SXZUSnRkQTZGU2I1dVRpQkZKdEpmY3VLTGJOdzFtTW9RRG5lUnVDdVVKUUdETU0xNF9QSFBFZzlaZjU2UDdjR2xOVkJmdw?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-13T22:10:30.000Z",
+      "category": "noticias",
+      "summary": "O legado de Bronson Reed pode moldar o futuro de Roman Reigns na WWE www.wrestling-world.com"
+    },
+    {
+      "title": "Je'Von Evans Believes He Could Become Youngest-Ever WWE Hall Of Fame Inductee",
+      "url": "https://www.wrestlinginc.com/2344026/wwe-jevon-evans-believes-become-youngest-ever-hall-fame-inductee/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T21:35:45.000Z",
+      "category": "noticias",
+      "summary": "Proud of his \"Young OG\" moniker, Je'Von Evans wants to embrace it even more by becoming the youngest-ever Hall of Famer in company history."
+    },
+    {
+      "title": "WWE WrestlePalooza 2026: Biggest Winners & Losers",
+      "url": "https://www.wrestlinginc.com/2344592/wwe-wrestlepalooza-2026-biggest-winners-losers-opinion-review/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T21:29:09.000Z",
+      "category": "eventos",
+      "summary": "The Winners & Losers from WrestlePalooza, which are admittedly pretty heavy on Gunther and Finn Balor."
+    },
+    {
+      "title": "SONHO DE OURO DUPLO: Je'Von Evans revela o plano ambicioso para sair da WWE WrestleMania 43 com dois cinturões!",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9rNnluRmYxQTFpUWVzRlNvX0xLYTE1RTZZM3pUUmdqN2t4TWI0VjF3d0Z5TkEzelJ4NVAw?oc=5",
+      "source": "Howl.Link",
+      "publishedAt": "2026-12-13T20:31:06.000Z",
+      "category": "eventos",
+      "summary": "SONHO DE OURO DUPLO: Je'Von Evans revela o plano ambicioso para sair da WWE WrestleMania 43 com dois cinturões! Howl.Link"
+    },
+    {
+      "title": "Layla recorda a discussão mais mesquinha que teve nos bastidores durante a carreira na WWE",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMUhicXRteExUd0FUdEdQZGJiMEZfS0pUM0NtZDNMZkFQMGFqVGVVR09tcXZBQ0lHcDh0MzI1ZWpqcGZIZVh1aGZVOG1NWmxRd3VzRDlSbldQT3E3bUJfUl92TG9ZTjhoQ2g5VklmbXpFNEJUQW1DbUlTSkdHRHk3a3R6MGc4Ti0xcmFCdk9YYjdBZGNkbGFqMHkyWTBwZG40aHYzd2xnZ1FFdUpQZkprbG83eTVpS3R5VzJqUXItVllzSmZWUGdpRjV1YWZjaXFiSEFZTUNOaVoxRUJ5dFd3?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-13T20:00:32.000Z",
+      "category": "noticias",
+      "summary": "Layla recorda a discussão mais mesquinha que teve nos bastidores durante a carreira na WWE www.wrestling-world.com"
+    },
+    {
+      "title": "JBL Breaks Down Michael Cole's Success In WWE",
+      "url": "https://www.wrestlinginc.com/2343676/wwe-jbl-michael-cole-breaks-down-success/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T20:00:00.000Z",
+      "category": "noticias",
+      "summary": "Hall of Famer JBL reflects on Michael Cole's captivating career and whether he sees his colleague ever entering the WWE Hall of Fame."
+    },
+    {
+      "title": "LA Knight vs. JD McDonagh, Chad Gable segment added to WWE Raw in Perth",
+      "url": "https://www.postwrestling.com/2026/12/13/la-knight-vs-jd-mcdonagh-chad-gable-segment-added-to-wwe-raw-in-perth/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-13T19:35:01.000Z",
+      "category": "titulos",
+      "summary": "LA Knight will face JD McDonagh on Monday’s WWE Raw in Perth, while new Intercontinental Champion Chad Gable will address his title victory. Raw General Manager Adam Pearce announced the additions…"
+    },
+    {
+      "title": "TNA's Matt And Jeff Hardy Share Favorite WWE Memories Of The Rock",
+      "url": "https://www.wrestlinginc.com/2343970/tna-matt-jeff-hardy-favorite-wwe-memories-rock/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T19:30:00.000Z",
+      "category": "noticias",
+      "summary": "Following The Rock's latest WWE appearance, Matt and Jeff Hardy have shared their favorite memories of working with Dwayne Johnson."
+    },
+    {
+      "title": "WWE NXT Superfan Izzy Moreno Is Done With Wrestling",
+      "url": "https://www.wrestlinginc.com/2344573/wwe-nxt-izzy-moreno-retiring-final-match-kylie-rae/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T19:18:09.000Z",
+      "category": "noticias",
+      "summary": "Independent star and WWE hopeful Izzy Moreno has officially retired from pro wrestling."
+    },
+    {
+      "title": "John Cena relembra sua surpreendente virada para vilão na WWE",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdlhjOG1CX0dzd0J3aHlGVTBqLTcxUHp4bDdDRXh4dmRFc0lsZGQzcHY3VUZpR2NKNHN1azdROUx4MXRDVlZRT1F6bEczaFBwN0tSYUhJazV1Rk4yekxfUFZEZUQ5SGVWcEVoWTZRQ0NwQXc2U1BLNXEtcktHZVJORkVyRG5WbGdqSk9LckZGV05Hby1xaGUzbWhocW0ySDlacF81UFNPamxPb1MxNWlwR2w4amNYVWI0?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-13T18:30:34.000Z",
+      "category": "noticias",
+      "summary": "John Cena relembra sua surpreendente virada para vilão na WWE www.wrestling-world.com"
+    },
+    {
+      "title": "Chad Gable recebe grandes elogios após vitória no WWE Wrestlepalooza",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUDdKZXdRX0wzejRaMDcycXBfYUpzR3JlM2FiRElmSzZqQzRmbjFTYWhJeFQ1RUlXMC0tOHRTR1NqMl84c2ZDQXlCSWxEWG45a1BwWVNFaXhEeWRBdVp1WDhKYWxCem9oSnhlNEJvMnR3NlowNVNZZFFodUpHWUo3cmNFSG5LOXpVQ2JBczJWaUxRUVZIQV9ZNlEtZWhHcGppS3lxZ1Vrd3QyNUFmbEZJbEhYcnRLVkd3NmoxeEExb0x2UQ?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-13T18:10:33.000Z",
+      "category": "eventos",
+      "summary": "Chad Gable recebe grandes elogios após vitória no WWE Wrestlepalooza www.wrestling-world.com"
+    },
+    {
+      "title": "Rey Mysterio Comments On Daughter Aalyah's WWE Training, Sherilyn Guerrero's Debut",
+      "url": "https://www.wrestlinginc.com/2343665/wwe-rey-mysterio-aalyah-sherilyn-guerrero-daughter-training-debut/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T18:00:00.000Z",
+      "category": "noticias",
+      "summary": "Rey Mysterio hopes to one day see his daughter Aalyah share the ring with Sherilyn Guerrero in WWE."
+    },
+    {
+      "title": "Chad Gable, estrela da WWE, brilha apesar de fraturar o nariz",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQU0pHeHg0bVdVck9CZzZBQldFS3R4QVItX2xtd0R4Y2tfTENNdlk2M3M0OUxtczE0UVFxd19uRDZaakpmWTlMVGZ4bjBMYTJCRXQ1MHNnVUFqdzN2dFhCR2RJV2NMT2tNRUJqajZmN1FjYzlkaDY3WkVtdGR6LXU4QlZ0YXVRbW5zV1d2UGU3VXlEcjdPbi1abWFHbnhSaF80UFJrdVp5a3lpSTdZR2pBZzM3eExtZw?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-13T17:30:31.000Z",
+      "category": "noticias",
+      "summary": "Chad Gable, estrela da WWE, brilha apesar de fraturar o nariz www.wrestling-world.com"
+    },
+    {
+      "title": "WWE Hall Of Famer Triple H Says Everyone In Wrestling Suffers From This Condition",
+      "url": "https://www.wrestlinginc.com/2344546/wwe-triple-h-wrestling-condition-body-dysmorphia/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T17:30:04.000Z",
+      "category": "noticias",
+      "summary": "Wrestling veteran Triple H says that most in-ring performers, including himself during the height of his career, suffer from this psychological condition."
+    },
+    {
+      "title": "Regresso de Piper Niven à WWE continua sem data definida",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQLWZiV1JONU9zTHo1NWxEZHlEaEp6cHpzdHBUUHBhdl9qMU1OUzA4UG4xeUR0QVQ1ZnF2VFBVaklkLVBsX3VISVJTWk5IN19QVUtYYTZEclB1bnlfR25jbTBTeHNEXzZKUnVJRTEyRWk3Szlyb3hlMDFRRTlYZ09PWXdpcjdkVFhud3NRSkNHWHpMNG5jNTNPN0tVMkpzbXhoTGNMbG1ab1J6UzJpdWZ5akZn?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-13T17:10:28.000Z",
+      "category": "noticias",
+      "summary": "Regresso de Piper Niven à WWE continua sem data definida www.wrestling-world.com"
+    },
+    {
+      "title": "Former WWE NXT Star Adriana Rizzo Talks Injury, Release & What Comes Next",
+      "url": "https://www.wrestlinginc.com/2343933/wwe-nxt-adriana-rizzo-injury-releae-what-comes-next-dangelo-family/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T17:00:00.000Z",
+      "category": "noticias",
+      "summary": "Former D'Angelo Family member Adriana Rizzo chronicles her winding journey through injuries, recovery, and eventual release from WWE."
+    },
+    {
+      "title": "WWE NXT TLC 2026 Review | upNXT",
+      "url": "https://www.postwrestling.com/2026/12/13/wwe-nxt-tlc-2026-review-upnxt/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-13T16:45:04.000Z",
+      "category": "titulos",
+      "summary": "Braden Herrington and Davie Portman review NXT Tables, Ladders & Chairs 2026 from Orlando, Florida featuring Kelani Jordan vs Kendal Grey in a TLC Match for the NXT Women’s championship! The show i…"
+    },
+    {
+      "title": "Campeão da WWE deixa aviso a Charlotte Flair antes do John Cena Classic",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMG9ORTBfVFFMS3REVFZ1TEkxZy1JLXR2WVJSMTM3eWxNal9hYXcwOUNYZ0F5SDg4SzEwaXA5LWhEY3daZFFEWklzUFMxelVLUUItUDNmS2FqYVRlZFk5YkRRSVhOb1plMDllSENyQmhpNTdGckl5ck1WaHdGenZKc0FLSEo5OWlNS3lnY2pCUVFQU2RCaUpLREpreGs5ZGM2UnJISHI0VFcwcnBXTVF2eU5FajFncjhJLTdqRjhCdVpJS2NFQ2c?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-13T16:10:34.000Z",
+      "category": "titulos",
+      "summary": "Campeão da WWE deixa aviso a Charlotte Flair antes do John Cena Classic www.wrestling-world.com"
+    },
+    {
+      "title": "AJ Styles Details Role With WWE NXT",
+      "url": "https://www.wrestlinginc.com/2343537/aj-styles-details-role-wwe-nxt/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T16:00:00.000Z",
+      "category": "noticias",
+      "summary": "After his retirement, AJ Styles has been working with the next generation of WWE talent in the Performance Center, with a focus on helping former indie stars."
+    },
+    {
+      "title": "WWE's Triple H Talks Death Of Kayfabe, Says Even Kids Know Wrestling Isn't Real",
+      "url": "https://www.wrestlinginc.com/2343263/wwe-triple-h-death-kayfabe-kids-know-wrestling-isnt-real/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T15:30:00.000Z",
+      "category": "noticias",
+      "summary": "WWE boss Paul \"Triple H\" Levesque has shared his thoughts on the current state of kayfabe within the pro wrestling business."
+    },
+    {
+      "title": "Lenda da WWE traz novidades sobre Oba Femi",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxON0o3aDkzRlUta2RQa05XVjl4MS1LQ3ptOUdkbmZnaFd0SHh1c2c5bWVkV1hlMXFhdW9yY2JEOVFCc0lnZHdjYVAwLW0xT1FYVndPSVNXdHFTbjQ3WElXN01kZ0w5VHpmSW9YWkExWUI2S3Rmb2Qwb1cwV0VHNWFKeDFDX2RkTXBZeUVwQzRmR2ZLOEhnTkZEOE9Bd0NCQnc?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-13T15:00:35.000Z",
+      "category": "noticias",
+      "summary": "Lenda da WWE traz novidades sobre Oba Femi www.wrestling-world.com"
+    },
+    {
+      "title": "Puroresu charity event All Together returns in January for Kumamoto, Chiba disaster relief",
+      "url": "https://www.postwrestling.com/2026/12/13/puroresu-charity-event-all-together-returns-in-january-for-kumamoto-chiba-disaster-relief/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-13T14:34:12.000Z",
+      "category": "noticias",
+      "summary": "Japan’s ‘All Together’ series will return in January with a charity event supporting recovery efforts in Kumamoto and Chiba. The show, titled All Together: Kumamoto & Chiba Reconstruction Support C…"
+    },
+    {
+      "title": "Kiana James wins AAA debut, Guerra de Titanes title matches set, Omos requires surgery",
+      "url": "https://www.postwrestling.com/2026/12/13/kiana-james-wins-aaa-debut-guerra-de-titanes-title-matches-set-omos-requires-surgery/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-13T14:00:34.000Z",
+      "category": "titulos",
+      "summary": "Kiana James won her in-ring debut, while several matches were set for the two-week Guerra de Titanes event during Saturday’s episode of AAA. The episode was taped at Auditorio GNP Seguros in Puebla…"
+    },
+    {
+      "title": "WWE's Jade Cargill Explains Fight Against 'Double Standard' For Women In Wrestling",
+      "url": "https://www.wrestlinginc.com/2343012/wwe-jade-cargill-explains-fight-double-standard-women-wrestling/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-13T13:30:00.000Z",
+      "category": "noticias",
+      "summary": "Jade Cargill has joined the chorus of voices speaking out against the expectation that women should retire from pro wrestling at a younger age than men."
+    },
+    {
+      "title": "Futuro de Bron Breakker na WWE é incerto em meio à ausência do The Vision",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPYUhlMElhVmJGQU81VXUxTWI2WWFLc2ZGMUZfcEVWNlV4Nk9GNi1sRTVuWXpVYm9ya0dGSE8ycWxKTXFRVC1VNGtiVXAydENSRjU1STY2OVB0eWtoX3Z5WWVmdm5JOVJqNnJ6Ykwxa2hPSmhKbWpSdVN6U3NGV0lUQ2hOUGV4dmJHbDlGS18xMFVsMEpPdlUwc2hsamI5SHpfQy1fYXFHemFwMk9MaDBFUTBlRjhqZElEdFd4SEo2UnFvVGUyOERzag?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-13T13:10:30.000Z",
+      "category": "noticias",
+      "summary": "Futuro de Bron Breakker na WWE é incerto em meio à ausência do The Vision www.wrestling-world.com"
+    }
+  ]
+}

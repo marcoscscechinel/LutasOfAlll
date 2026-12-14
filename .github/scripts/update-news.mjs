@@ -1,0 +1,238 @@
+/**
+ * Coleta as manchetes da semana a partir das fontes em .github/news-sources.json
+ * e grava news.json na raiz do site.
+ *
+ * Roda no GitHub Actions (Node 20+) e também local: `node .github/scripts/update-news.mjs`.
+ * Sem dependências externas, sem chave de API. Uma fonte fora do ar não derruba as outras.
+ */
+
+import fs from "node:fs/promises";
+import path from "node:path";
+
+const CONFIG_PATH = path.resolve(".github/news-sources.json");
+const OUTPUT_PATH = path.resolve("news.json");
+const USER_AGENT = "PainelDeTudoBot/1.1 (+coleta semanal de noticias)";
+const FETCH_TIMEOUT_MS = 20000;
+
+/* Categorias na ordem de prioridade: troca de título vence evento, que vence resultado. */
+const CATEGORY_RULES = [
+  {
+    id: "titulos",
+    re: /(t[ií]tulo|cintur[ãa]o|championship|champion\b|campe[ãa]o|campe[ãa]s|title (?:change|win|match|defen)|defesa de t[ií]tulo|nov[oa]s? campe)/i
+  },
+  {
+    id: "eventos",
+    re: /(wrestlemania|royal rumble|summerslam|crown jewel|survivor series|money in the bank|elimination chamber|wrestlepalooza|premium live|pay-per-view|\bppv\b|\bple\b|payback|clash at the castle|bad blood|evento)/i
+  },
+  {
+    id: "resultados",
+    re: /(resultados?\b|results?\b|recap|highlights|resumo|melhores momentos|venceu|derrotou|vit[óo]ria)/i
+  }
+];
+
+function decodeOnce(str) {
+  return String(str || "")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCharCode(parseInt(code, 16)))
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;|&#39;/g, "'")
+    .replace(/&ndash;/g, "–")
+    .replace(/&mdash;/g, "—")
+    .replace(/&hellip;/g, "…");
+}
+
+/* Feeds do Google Notícias vêm com escape duplo (&amp;nbsp;), então decodifica em dois passes. */
+function decodeEntities(str) {
+  return decodeOnce(decodeOnce(str)).replace(/\u00a0/g, " ");
+}
+
+function cleanPublisher(name) {
+  return String(name || "").trim().replace(/^www\./i, "");
+}
+
+function stripCdata(str) {
+  return String(str || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
+}
+
+function toPlainText(str) {
+  return decodeEntities(stripCdata(str))
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function pickTag(block, ...names) {
+  for (const name of names) {
+    const match = block.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, "i"));
+    if (match) return match[1];
+  }
+  return "";
+}
+
+function pickAtomLink(block) {
+  const alternate = block.match(/<link[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)["']/i);
+  if (alternate) return decodeEntities(alternate[1]);
+  const plain = block.match(/<link[^>]*href=["']([^"']+)["'][^>]*\/?>/i);
+  return plain ? decodeEntities(plain[1]) : "";
+}
+
+/* Google Notícias devolve "<title> - <publisher>" no campo do título. */
+function titleWithoutPublisher(title, publisher) {
+  if (!publisher) return title;
+  const suffix = new RegExp(`\\s+[-–|]\\s+${publisher.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`, "i");
+  return title.replace(suffix, "").trim();
+}
+
+function normalizeKey(title) {
+  return title
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 90);
+}
+
+function classify(title) {
+  for (const rule of CATEGORY_RULES) {
+    if (rule.re.test(title)) return rule.id;
+  }
+  return "noticias";
+}
+
+function summarize(html) {
+  const text = toPlainText(html).replace(/\s+([.,;:!?])/g, "$1");
+  if (!text) return "";
+  const clean = text.replace(/^(foto|imagem|crédito|credit)[:\s].*/i, "").trim();
+  if (clean.length <= 200) return clean;
+  return `${clean.slice(0, 197).trimEnd()}…`;
+}
+
+function parseFeed(xml) {
+  const blocks = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
+  return blocks.map((block) => {
+    const rawTitle = toPlainText(pickTag(block, "title"));
+    const publisher = toPlainText(pickTag(block, "source"));
+    const link = pickAtomLink(block) || toPlainText(pickTag(block, "link", "guid"));
+    const dateRaw = toPlainText(pickTag(block, "pubDate", "published", "updated", "dc:date"));
+    const description =
+      pickTag(block, "content:encoded", "description", "summary", "content") || "";
+
+    return {
+      title: titleWithoutPublisher(rawTitle, publisher),
+      url: link,
+      publisher: cleanPublisher(publisher),
+      publishedAt: dateRaw ? new Date(dateRaw) : null,
+      summary: summarize(description)
+    };
+  });
+}
+
+async function fetchFeed(url) {
+  const res = await fetch(url, {
+    headers: { "User-Agent": USER_AGENT, Accept: "application/rss+xml, application/atom+xml, text/xml" },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
+async function main() {
+  const config = JSON.parse(await fs.readFile(CONFIG_PATH, "utf8"));
+  const windowDays = Number(config.windowDays) || 8;
+  const maxItems = Number(config.maxItems) || 30;
+  const cutoff = Date.now() - windowDays * 24 * 60 * 60 * 1000;
+  const excludeRe = config.excludeTitlePattern ? new RegExp(config.excludeTitlePattern, "i") : null;
+
+  const sourceStatus = [];
+  const collected = [];
+
+  for (const source of config.sources || []) {
+    if (source.enabled === false) continue;
+    try {
+      const xml = await fetchFeed(source.url);
+      const entries = parseFeed(xml);
+      let kept = 0;
+
+      for (const entry of entries) {
+        if (!entry.title || !entry.url) continue;
+        if (entry.title.length < 15) continue;
+        if (excludeRe && excludeRe.test(entry.title)) continue;
+        if (entry.publishedAt && !Number.isNaN(entry.publishedAt.getTime())) {
+          if (entry.publishedAt.getTime() < cutoff) continue;
+        }
+        collected.push({
+          title: entry.title,
+          url: entry.url,
+          source: entry.publisher || source.name,
+          publishedAt: entry.publishedAt && !Number.isNaN(entry.publishedAt.getTime())
+            ? entry.publishedAt.toISOString()
+            : null,
+          category: classify(`${entry.title} ${entry.summary}`),
+          summary: entry.summary,
+          feed: source.name
+        });
+        kept += 1;
+      }
+
+      sourceStatus.push({ name: source.name, status: "ok", items: kept });
+      console.log(`[ok] ${source.name}: ${kept} itens`);
+    } catch (error) {
+      sourceStatus.push({ name: source.name, status: "erro", items: 0, error: error.message });
+      console.warn(`[erro] ${source.name}: ${error.message}`);
+    }
+  }
+
+  const seen = new Set();
+  const items = collected
+    .filter((item) => {
+      const key = normalizeKey(item.title);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .sort((a, b) => {
+      const dateA = a.publishedAt ? Date.parse(a.publishedAt) : 0;
+      const dateB = b.publishedAt ? Date.parse(b.publishedAt) : 0;
+      return dateB - dateA;
+    })
+    .slice(0, maxItems)
+    .map(({ feed, ...rest }) => rest);
+
+  const counts = items.reduce(
+    (acc, item) => {
+      acc[item.category] = (acc[item.category] || 0) + 1;
+      return acc;
+    },
+    { total: items.length }
+  );
+
+  const output = {
+    generatedAt: new Date().toISOString(),
+    windowDays,
+    counts,
+    sources: sourceStatus,
+    items
+  };
+
+  const previous = await fs.readFile(OUTPUT_PATH, "utf8").catch(() => null);
+  const nextText = `${JSON.stringify(output, null, 2)}\n`;
+
+  if (previous === nextText) {
+    console.log("news.json sem alterações.");
+    return;
+  }
+
+  await fs.writeFile(OUTPUT_PATH, nextText, "utf8");
+  console.log(`news.json atualizado com ${items.length} manchetes.`);
+}
+
+main().catch((error) => {
+  console.error("Coleta de notícias falhou:", error);
+  process.exit(1);
+});
