@@ -148,7 +148,9 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
   const knownNames = data.roster.map((r) => r.name);
   const feeds = [
     "https://www.wrestlinginc.com/feed/",
-    "https://www.fightful.com/wrestling/rss.xml"
+    "https://www.fightful.com/wrestling/rss.xml",
+    "https://news.google.com/rss/search?q=WWE+Raw+results+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=WWE+SmackDown+results+when%3A7d&hl=en-US&gl=US&ceid=US:en"
   ];
 
   let foundRaw = null;
