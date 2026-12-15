@@ -155,6 +155,13 @@ function parseRssItems(xml) {
   return items;
 }
 
+function findKnownNames(label, knownNames) {
+  return knownNames.filter((name) => {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(?:^|[^\\p{L}\\p{N}])${escaped}(?:$|[^\\p{L}\\p{N}])`, "iu").test(label);
+  });
+}
+
 function extractMatchesFromHtml(html, show, showName, dateLabel, knownNames) {
   const matches = [];
   const blocks = [...html.matchAll(/<(li|p|tr|h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/gi)];
@@ -166,10 +173,15 @@ function extractMatchesFromHtml(html, show, showName, dateLabel, knownNames) {
     );
     if (!resultMatch) continue;
 
-    const winnerLabel = resultMatch[1].trim();
-    const loserLabel = resultMatch[3].trim();
-    const winners = knownNames.filter((n) => winnerLabel.toLowerCase().includes(n.toLowerCase()));
-    const losers = knownNames.filter((n) => loserLabel.toLowerCase().includes(n.toLowerCase()));
+    const rawWinnerLabel = resultMatch[1].trim();
+    const rawLoserLabel = resultMatch[3].trim();
+    const otherShow = show === "smackdown" ? /\bRaw\b/i : /\bSmackDown\b/i;
+    if (otherShow.test(text) || rawWinnerLabel.length > 80 || rawLoserLabel.length > 80) continue;
+
+    const winners = findKnownNames(rawWinnerLabel, knownNames);
+    const losers = findKnownNames(rawLoserLabel, knownNames);
+    const winnerLabel = winners.length ? winners.join(" & ") : rawWinnerLabel;
+    const loserLabel = losers.length ? losers.join(" & ") : rawLoserLabel;
     const key = `${winnerLabel.toLowerCase()}|${loserLabel.toLowerCase()}`;
     if (seen.has(key)) continue;
     seen.add(key);

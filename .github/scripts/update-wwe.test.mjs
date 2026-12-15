@@ -130,6 +130,22 @@ test("result parser extracts outcomes from article paragraphs and tables", () =>
   assert.deepEqual(matches[1].losers, ["Raquel Rodriguez", "Roxanne Perez"]);
 });
 
+test("result parser ignores unrelated recaps and deduplicates social embeds", () => {
+  const html = `<article>
+    <p>4 Next Steps For Kevin Owens After His WWE Wrestlepalooza Loss Kevin Owens keeps beating the men in his way. He cannot beat Sami Zayn and the help Zayn brings with […] Sportsnaut</p>
+    <p>WWE Raw Results December 14, 2026: Bayley defeated Stephanie Vaquer to become #1 contender.</p>
+    <li>Paige def. Blake Monroe</li>
+    <p>Paige defeats Blake Monroe #SmackDown pic.twitter.com/example</p>
+  </article>`;
+  const matches = extractMatchesFromHtml(html, "smackdown", "Friday Night SmackDown", "11/12/2026", [
+    "Kevin Owens", "Sami Zayn", "Bayley", "Stephanie Vaquer", "Paige", "Blake Monroe"
+  ]);
+
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].winnerLabel, "Paige");
+  assert.equal(matches[0].loserLabel, "Blake Monroe");
+});
+
 test("Google News RSS links resolve to the original publisher article", async () => {
   const articleUrl = "https://example.test/wwe-raw-results";
   const googleUrl = "https://news.google.com/rss/articles/test-article?oc=5";

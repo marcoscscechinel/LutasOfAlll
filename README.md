@@ -28,8 +28,10 @@ São dois coletores independentes. Se um falhar, o outro continua e o commit lev
 
 | Script | O que atualiza | Fonte |
 | --- | --- | --- |
-| `.github/scripts/update-wwe.mjs` | `data.json` e os dados de fallback correspondentes em `data.js`: resultados de Raw/SmackDown, arquivo de lutas antigas, datas ISO e transição de PLEs | RSS de Wrestling Inc./Fightful + API de imagens da Wikipédia |
+| `.github/scripts/update-wwe.mjs` | `data.json` e os dados de fallback correspondentes em `data.js`: resultados de Raw/SmackDown, arquivo de lutas antigas, datas ISO e transição de PLEs | RSS de Wrestling Inc./Fightful e Google Notícias; imagens via API da Wikipédia |
 | `.github/scripts/update-news.mjs` | `news.json`: até 30 manchetes da semana, classificadas em Resultados / Eventos / Títulos / Notícias | Feeds listados em [.github/news-sources.json](.github/news-sources.json) |
+
+O coletor de resultados resolve links do Google Notícias para a página original e mantém os dados existentes se não encontrar resultados atuais ou não conseguir extrair placares; nesses casos, o workflow sinaliza falha em vez de reportar uma atualização concluída.
 
 ### Fontes de notícias
 
