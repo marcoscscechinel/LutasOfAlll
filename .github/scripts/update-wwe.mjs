@@ -99,16 +99,22 @@ function parseRssItems(xml) {
 
 function extractMatchesFromHtml(html, show, showName, dateLabel, knownNames) {
   const matches = [];
-  const listItems = html.match(/<li[^>]*>([\s\S]*?)<\/li>/gi) || [];
-  for (const li of listItems) {
-    const text = decodeHtml(li);
-    const defMatch = text.match(/^(.+?)\s+def\.?\s+(.+?)(?:\s+via\s+|\s+to\s+|\.|$)/i);
-    if (!defMatch) continue;
+  const blocks = [...html.matchAll(/<(li|p|tr|h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/gi)];
+  const seen = new Set();
+  for (const [, , content] of blocks) {
+    const text = decodeHtml(content);
+    const resultMatch = text.match(
+      /^(.+?)\s+(def(?:eated)?\.?|defeats|beat|beats|pinned|pins|submitted|submits)\s+(.+?)(?:\s+(?:via|to|in|for|after)\s+|[.!?]|$)/i
+    );
+    if (!resultMatch) continue;
 
-    const winnerLabel = defMatch[1].trim();
-    const loserLabel = defMatch[2].trim();
+    const winnerLabel = resultMatch[1].trim();
+    const loserLabel = resultMatch[3].trim();
     const winners = knownNames.filter((n) => winnerLabel.toLowerCase().includes(n.toLowerCase()));
     const losers = knownNames.filter((n) => loserLabel.toLowerCase().includes(n.toLowerCase()));
+    const key = `${winnerLabel.toLowerCase()}|${loserLabel.toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
 
     matches.push({
       show,
@@ -193,7 +199,7 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
         if (parsed.length > 0) {
           console.log(`Parsed ${parsed.length} ${showName} results from "${item.title}".`);
         } else {
-          console.warn(`No match results extracted from "${item.title}".`);
+          console.warn(`No match results extracted from "${item.title}" (${item.link || feedUrl}).`);
         }
       }
     } catch (err) {
@@ -209,6 +215,9 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
   }
 
   if (!foundRaw && !foundSmackDown) {
+    if (resultArticlesSeen > 0) {
+      throw new Error("Result articles were found, but no match outcomes could be extracted; keeping existing data.");
+    }
     return false;
   }
 
@@ -353,6 +362,7 @@ async function main() {
 
 export {
   dateIsoFromPortugueseLabel,
+  extractMatchesFromHtml,
   fetchJson,
   fetchLatestWeeklyMatches,
   isResultsTitle,

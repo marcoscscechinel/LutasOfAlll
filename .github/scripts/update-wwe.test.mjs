@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   dateIsoFromPortugueseLabel,
+  extractMatchesFromHtml,
   fetchJson,
   fetchLatestWeeklyMatches,
   isResultsTitle,
@@ -107,6 +108,39 @@ test("weekly updater fetches the result article when the RSS body only has a sum
   assert.equal(data.weeklyMatches.length, 2);
   assert.equal(data.weeklyMatches[0].winnerLabel, "Sami Zayn");
   assert.equal(data.weeklyMatches[0].loserLabel, "Kevin Owens");
+});
+
+test("result parser extracts outcomes from article paragraphs and tables", () => {
+  const html = `<article>
+    <p>Sami Zayn defeated Kevin Owens to retain the WWE Championship.</p>
+    <table><tr><td>Bayley &amp; Stephanie Vaquer</td><td>def.</td><td>Raquel Rodriguez &amp; Roxanne Perez</td></tr></table>
+  </article>`;
+  const matches = extractMatchesFromHtml(html, "raw", "Monday Night Raw", "14/12/2026", [
+    "Sami Zayn", "Kevin Owens", "Bayley", "Stephanie Vaquer", "Raquel Rodriguez", "Roxanne Perez"
+  ]);
+
+  assert.equal(matches.length, 2);
+  assert.deepEqual(matches[0].winners, ["Sami Zayn"]);
+  assert.deepEqual(matches[0].losers, ["Kevin Owens"]);
+  assert.deepEqual(matches[1].winners, ["Bayley", "Stephanie Vaquer"]);
+  assert.deepEqual(matches[1].losers, ["Raquel Rodriguez", "Roxanne Perez"]);
+});
+
+test("updater fails visibly when result articles cannot be parsed", async () => {
+  const feed = `<rss><channel><item>
+    <title>WWE Raw Results 12/14/26</title>
+    <link>https://example.test/raw-results</link>
+  </item></channel></rss>`;
+
+  await assert.rejects(
+    fetchLatestWeeklyMatches({ roster: [], weeklyMatches: [], matchHistory: [] }, async (url) => {
+      if (url === "https://www.wrestlinginc.com/feed/") return feed;
+      if (url === "https://example.test/raw-results") return "<article>No result details</article>";
+      if (url.startsWith("https://news.google.com/rss/search?")) return "<rss><channel></channel></rss>";
+      throw new Error("HTTP 404");
+    }),
+    /Result articles were found, but no match outcomes could be extracted/
+  );
 });
 
 test("Portuguese match dates get ISO values and expired matches are removed", () => {
