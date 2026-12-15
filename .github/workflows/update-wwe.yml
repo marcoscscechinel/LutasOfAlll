@@ -24,26 +24,18 @@ jobs:
       - name: Atualizar data.json
         run: node .github/scripts/update-wwe.mjs
 
-      - name: Coletar notícias da semana
-        run: node .github/scripts/update-news.mjs
-
-      - name: Enviar atualização para o repositório
-        run: |
-          if [ -z "$(git status --porcelain -- data.json news.json)" ]; then
-            echo "Nenhuma alteração em data.json ou news.json."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data.json news.json
-            git commit -m "chore: atualizar dados e notícias da WWE ($(date +'%Y-%m-%d'))"
-            git push
-          fi
-
-      - name: Resumo da execução
-        if: always()
-        run: |
-          echo "Arquivos tocados:"
-          git status --porcelain
-          if [ -f news.json ]; then
-            node -e "const j=require('./news.json'); console.log('manchetes:', j.items.length, '| fontes:', j.sources.map(s=>s.name+'='+s.status).join(', '))"
-          fi
+      async function fetchJson(url) {
+  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+  
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} for ${url}`);
+  }
+  
+  try {
+    return await res.json();
+  } catch (error) {
+    const text = await res.text();
+    console.error(`Falha ao converter resposta para JSON. URL: ${url}. Início do texto recebido: "${text.substring(0, 80)}..."`);
+    throw error; 
+  }
+}
