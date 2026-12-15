@@ -172,6 +172,8 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
   const feeds = [
     "https://www.wrestlinginc.com/feed/",
     "https://www.fightful.com/wrestling/rss.xml",
+    "https://www.cagesideseats.com/rss/index.xml",
+    "https://www.postwrestling.com/feed/",
     "https://news.google.com/rss/search?q=WWE+Raw+results+when%3A7d&hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/search?q=WWE+SmackDown+results+when%3A7d&hl=en-US&gl=US&ceid=US:en"
   ];
