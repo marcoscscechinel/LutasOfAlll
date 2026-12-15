@@ -174,15 +174,17 @@ function extractMatchesFromHtml(html, show, showName, dateLabel, knownNames) {
     if (!resultMatch) continue;
 
     const rawWinnerLabel = resultMatch[1].trim();
-    const rawLoserLabel = resultMatch[3].trim();
+    const rawLoserLabel = resultMatch[3].trim().replace(/\s+#.*$/i, "").replace(/\s+pic(?:\.|$).*$/i, "");
     const otherShow = show === "smackdown" ? /\bRaw\b/i : /\bSmackDown\b/i;
     if (otherShow.test(text) || rawWinnerLabel.length > 80 || rawLoserLabel.length > 80) continue;
 
     const winners = findKnownNames(rawWinnerLabel, knownNames);
     const losers = findKnownNames(rawLoserLabel, knownNames);
-    const winnerLabel = winners.length ? winners.join(" & ") : rawWinnerLabel;
-    const loserLabel = losers.length ? losers.join(" & ") : rawLoserLabel;
-    const key = `${winnerLabel.toLowerCase()}|${loserLabel.toLowerCase()}`;
+    const winnerLabel = rawWinnerLabel;
+    const loserLabel = rawLoserLabel;
+    const winnerKey = winners.length ? winners.join("&").toLowerCase() : winnerLabel.toLowerCase();
+    const loserKey = losers.length ? losers.join("&").toLowerCase() : loserLabel.toLowerCase();
+    const key = `${winnerKey}|${loserKey}`;
     if (seen.has(key)) continue;
     seen.add(key);
 

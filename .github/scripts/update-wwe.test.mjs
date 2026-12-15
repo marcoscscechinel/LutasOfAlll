@@ -138,7 +138,7 @@ test("result parser ignores unrelated recaps and deduplicates social embeds", ()
     <p>Paige defeats Blake Monroe #SmackDown pic.twitter.com/example</p>
   </article>`;
   const matches = extractMatchesFromHtml(html, "smackdown", "Friday Night SmackDown", "11/12/2026", [
-    "Kevin Owens", "Sami Zayn", "Bayley", "Stephanie Vaquer", "Paige", "Blake Monroe"
+    "Kevin Owens", "Sami Zayn", "Bayley", "Stephanie Vaquer", "Paige"
   ]);
 
   assert.equal(matches.length, 1);
