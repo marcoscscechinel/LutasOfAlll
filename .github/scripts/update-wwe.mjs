@@ -49,8 +49,13 @@ async function fetchText(url) {
     const resultTerms = (text.match(/\b(?:def\.?|defeated|defeats|beat|beats|pinned|pins|submitted|submits)\b/gi) || []).length;
     const externalLinks = [...text.matchAll(/href=["'](https?:\/\/[^"']+)["']/gi)]
       .map((match) => decodeHtml(match[1]))
-      .filter((link) => !/google\.(?:com|[a-z.]+)\//i.test(link))
-      .slice(0, 5);
+      .filter((link) => {
+        const host = new URL(link).hostname;
+        return !/(^|\.)google(?:usercontent|apis|analytics|syndication)?\./i.test(host) &&
+          !/(^|\.)gstatic\.com$/i.test(host) &&
+          !/(^|\.)doubleclick\.net$/i.test(host);
+      })
+      .slice(0, 10);
     console.log(`Result link diagnostics: ${res.status} ${res.url}; ${text.length} bytes, ${blocks} result blocks, ${resultTerms} result terms; external links: ${externalLinks.join(" | ")}`);
   }
   return text;
