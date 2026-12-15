@@ -146,6 +146,15 @@ test("result parser ignores unrelated recaps and deduplicates social embeds", ()
   assert.equal(matches[0].loserLabel, "Blake Monroe");
 });
 
+test("result parser retains unlisted teammates beside known roster members", () => {
+  const html = "<li>Carmelo Hayes &amp; Cruz Montana def. Los Americanos</li>";
+  const matches = extractMatchesFromHtml(html, "raw", "Monday Night Raw", "14/12/2026", [
+    "Carmelo Hayes", "Los Americanos"
+  ]);
+
+  assert.deepEqual(matches[0].winners, ["Carmelo Hayes", "Cruz Montana"]);
+});
+
 test("Google News RSS links resolve to the original publisher article", async () => {
   const articleUrl = "https://example.test/wwe-raw-results";
   const googleUrl = "https://news.google.com/rss/articles/test-article?oc=5";

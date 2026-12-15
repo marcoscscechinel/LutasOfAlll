@@ -162,6 +162,20 @@ function findKnownNames(label, knownNames) {
   });
 }
 
+function findParticipants(label, knownNames) {
+  const found = findKnownNames(label, knownNames);
+  if (found.length !== 1 || !/[&,]|\band\b/i.test(label)) return found;
+
+  const fragments = label
+    .split(/&|,|\band\b/i)
+    .map((part) => part.replace(/[()[\]]/g, " ").trim())
+    .filter(Boolean);
+  for (const fragment of fragments) {
+    if (findKnownNames(fragment, knownNames).length === 0) found.push(fragment);
+  }
+  return found;
+}
+
 function extractMatchesFromHtml(html, show, showName, dateLabel, knownNames) {
   const matches = [];
   const blocks = [...html.matchAll(/<(li|p|tr|h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/gi)];
@@ -178,8 +192,8 @@ function extractMatchesFromHtml(html, show, showName, dateLabel, knownNames) {
     const otherShow = show === "smackdown" ? /\bRaw\b/i : /\bSmackDown\b/i;
     if (otherShow.test(text) || rawWinnerLabel.length > 80 || rawLoserLabel.length > 80) continue;
 
-    const winners = findKnownNames(rawWinnerLabel, knownNames);
-    const losers = findKnownNames(rawLoserLabel, knownNames);
+    const winners = findParticipants(rawWinnerLabel, knownNames);
+    const losers = findParticipants(rawLoserLabel, knownNames);
     const winnerLabel = rawWinnerLabel;
     const loserLabel = rawLoserLabel;
     const winnerKey = winners.length ? winners.join("&").toLowerCase() : winnerLabel.toLowerCase();
