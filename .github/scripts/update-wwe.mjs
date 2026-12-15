@@ -47,7 +47,11 @@ async function fetchText(url) {
     resultFetchDiagnostics++;
     const blocks = (text.match(/<(?:li|p|tr|h[1-6])\b/gi) || []).length;
     const resultTerms = (text.match(/\b(?:def\.?|defeated|defeats|beat|beats|pinned|pins|submitted|submits)\b/gi) || []).length;
-    console.log(`Result link diagnostics: ${res.status} ${res.url}; ${text.length} bytes, ${blocks} result blocks, ${resultTerms} result terms.`);
+    const externalLinks = [...text.matchAll(/href=["'](https?:\/\/[^"']+)["']/gi)]
+      .map((match) => decodeHtml(match[1]))
+      .filter((link) => !/google\.(?:com|[a-z.]+)\//i.test(link))
+      .slice(0, 5);
+    console.log(`Result link diagnostics: ${res.status} ${res.url}; ${text.length} bytes, ${blocks} result blocks, ${resultTerms} result terms; external links: ${externalLinks.join(" | ")}`);
   }
   return text;
 }
