@@ -326,7 +326,7 @@ const WEEKLY_MATCHES = [
     "losers": [
       "Los Americanos"
     ],
-    "winnerLabel": "Carmelo Hayes & Cruz Montana",
+    "winnerLabel": "Carmelo Hayes",
     "loserLabel": "Los Americanos",
     "summary": "Carmelo Hayes & Cruz Montana defeated Los Americanos"
   },
@@ -366,37 +366,7 @@ const WEEKLY_MATCHES = [
     "date": "11/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
-      "Kevin Owens"
-    ],
-    "losers": [
-      "Sami Zayn"
-    ],
-    "winnerLabel": "4 Next Steps For Kevin Owens After His WWE Wrestlepalooza Loss Kevin Owens keeps beating the men in his way. He cannot",
-    "loserLabel": "Sami Zayn and the help Zayn brings with […] Sportsnaut",
-    "summary": "4 Next Steps For Kevin Owens After His WWE Wrestlepalooza Loss Kevin Owens keeps beating the men in his way. He cannot beat Sami Zayn and the help Zayn brings with […] Sportsnaut"
-  },
-  {
-    "show": "smackdown",
-    "showName": "Friday Night SmackDown",
-    "date": "11/12/2026",
-    "stipulation": "Luta pelo Título",
-    "winners": [
-      "Bayley"
-    ],
-    "losers": [
-      "Stephanie Vaquer"
-    ],
-    "winnerLabel": "WWE Raw Results December 14, 2026: Bayley",
-    "loserLabel": "Stephanie Vaquer",
-    "summary": "WWE Raw Results December 14, 2026: Bayley Beats Stephanie Vaquer For No. 1 Contender Spot These latest WWE Raw results are the first since Wrestlepalooza on Saturday. The 946 continue to be a thorn in everybody’s side, and Bayley defeated “La Primera” Stephanie Vaquer to become the number one contender for the WWE Women’s World Championship. Here are the quick-hitting results and full show recap. WWE Raw Results: Quick-Hit The […] The post WWE Raw Results December 14, 2026: Bayley Beats Stephanie Vaquer For No. 1 Contender Spot appeared first on Stadium Rant. Stadium Rant"
-  },
-  {
-    "show": "smackdown",
-    "showName": "Friday Night SmackDown",
-    "date": "11/12/2026",
-    "stipulation": "Luta da Semana",
-    "winners": [
-      "Angel"
+      "The Street Profits (Montez Ford"
     ],
     "losers": [
       "The Miz",
