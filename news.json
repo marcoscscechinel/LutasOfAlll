@@ -1,270 +1,268 @@
 {
-  "generatedAt": "2026-12-14T10:21:52.336Z",
+  "generatedAt": "2026-12-15T21:38:22.022Z",
   "windowDays": 8,
   "counts": {
     "total": 30,
-    "resultados": 1,
-    "noticias": 22,
-    "eventos": 3,
-    "titulos": 4
+    "noticias": 20,
+    "eventos": 10
   },
   "sources": [
     {
       "name": "Google Notícias",
       "status": "ok",
-      "items": 98
+      "items": 100
     },
     {
       "name": "Wrestling Inc.",
       "status": "ok",
-      "items": 17
+      "items": 15
     },
     {
       "name": "POST Wrestling",
       "status": "ok",
-      "items": 16
+      "items": 13
     }
   ],
   "items": [
     {
-      "title": "WWE Raw 12/14/26 Results W/ Live Updates",
-      "url": "https://www.wrestlinginc.com/2344722/wwe-raw-12-14-2026-results/",
+      "title": "Dave Meltzer: Bayley Will Remain With WWE 'At Least For Now'",
+      "url": "https://www.wrestlinginc.com/2347306/wwe-dave-meltzer-bayley-remain-at-least-for-now/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-14T09:10:29.000Z",
-      "category": "resultados",
-      "summary": "This is Wrestling Inc.'s live coverage of \"WWE Raw,\" emanating from the RAC Arena in Perth, Australia."
-    },
-    {
-      "title": "WWE revê os planos para seu programa",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNamM1d0lHbkZsNVVxU01QbXQtYThMY0tmMzFDLU5TeUhJOFFENkl0N1dnUjNQYWZOYVlHU3lrNHJiTFJOUk5mQUdjci1hblFzSXJDdTVYWXo4RHloV193Z2xLTXNVVFpEMnFUd25jZlBHRy1lSkpBSkNKY1Axc25zcUZYaE4ydkpxVTAzVE80RlJyN0NyMnBN?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-14T07:10:28.000Z",
+      "publishedAt": "2026-12-15T21:27:48.000Z",
       "category": "noticias",
-      "summary": "WWE revê os planos para seu programa www.wrestling-world.com"
+      "summary": "Months after rumors of her contractual status emerged, Dave Meltzer reaffirms that Bayley will remain in WWE \"at least for now\" following her win on Raw"
     },
     {
-      "title": "Michin reage ao casamento de Big E, estrela da WWE, com sua irmã",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY3g2NmlWTGRaajl2LXNXOGtqclYzWWlHeVN5bEFxUXk4ZDJfWGhhWDNzcExZMXl0SFlUMDVEZC1zRTAtQmxoZGVtVUE1NVQ5S2tmcHpnc2xaaUpVdTZjaUxuNnI0cWFmWjluemF3a3JZQzlFdFZ4NmtHVTlfTmgyTXdLczhnaVE3RU1zbjJfMXNYR0w4Nl9oRmRlNzBxVFo5YWFCemNfYXVJZHNPXzNIMGljakd0TjY3ZUE?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-14T05:10:28.000Z",
-      "category": "noticias",
-      "summary": "Michin reage ao casamento de Big E, estrela da WWE, com sua irmã www.wrestling-world.com"
-    },
-    {
-      "title": "Year-End Show for 2026, Jermaine Haley’s passing | POST Puroresu",
-      "url": "https://www.postwrestling.com/2026/12/13/year-end-show-for-2026-jermaine-haleys-passing-post-puroresu/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-14T03:00:53.000Z",
-      "category": "noticias",
-      "summary": "WH Park & Karen Peterson discuss their wrestler spotlights and favorite matches of 2026 as they close out another year in Japan. As 2026 ends, they look forward to ringing in 2027 with Japan’s annu…"
-    },
-    {
-      "title": "WWE pretende dar maior importância ao Main Event",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9FajNnR0Vsa0FUM1h0clVxRDJONlpfaVNWYXBEOExWS1Z4djk4VHNJaVpFcnpUdGtIMF82dWp4M2V1TUczTGFuRTlpTTVwbFlKLUJsZHNmMkNSaWpBYW9MOFItYVd2cnFteU5WTElOVVJLTTlkVXFxU3VB?oc=5",
+      "title": "John Cena: \"LA Knight merece mais destaque na WWE\"",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9PWl9Eb0F0Mmw4bWlJb095U1N6Sms3WXBIY2ZEV1FoeWNZUHV2ZURLOEhHdFREVjhyY3JzaVZrdjB4TDF1WTB0clczMWl5OEhVelVHSnRCQzEzTUZqbWpNNWJwNWpjUDF3UEs0SF9VX3Zjd0xoLTk3bQ?oc=5",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-13T23:01:45.000Z",
+      "publishedAt": "2026-12-15T21:02:57.000Z",
       "category": "noticias",
-      "summary": "WWE pretende dar maior importância ao Main Event Wrestling PT"
+      "summary": "John Cena: \"LA Knight merece mais destaque na WWE\" Wrestling PT"
     },
     {
-      "title": "O legado de Bronson Reed pode moldar o futuro de Roman Reigns na WWE",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQU2lWR2RQWWVHNmdLOHNmNzJUVVZTb0lnQU9veHNabUhQamlMU2UzUjR6NXJ4UU1ERjBxampvTUFUeGJGWF9TcHJhLWlRLTZSbjN5akFSb1FxT05IQ3VuS3djdG93OTcxVjRIcUc4Q3BSMHZyM0Z0Qmt1UWx0SXZUSnRkQTZGU2I1dVRpQkZKdEpmY3VLTGJOdzFtTW9RRG5lUnVDdVVKUUdETU0xNF9QSFBFZzlaZjU2UDdjR2xOVkJmdw?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-13T22:10:30.000Z",
-      "category": "noticias",
-      "summary": "O legado de Bronson Reed pode moldar o futuro de Roman Reigns na WWE www.wrestling-world.com"
-    },
-    {
-      "title": "Je'Von Evans Believes He Could Become Youngest-Ever WWE Hall Of Fame Inductee",
-      "url": "https://www.wrestlinginc.com/2344026/wwe-jevon-evans-believes-become-youngest-ever-hall-fame-inductee/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T21:35:45.000Z",
-      "category": "noticias",
-      "summary": "Proud of his \"Young OG\" moniker, Je'Von Evans wants to embrace it even more by becoming the youngest-ever Hall of Famer in company history."
-    },
-    {
-      "title": "WWE WrestlePalooza 2026: Biggest Winners & Losers",
-      "url": "https://www.wrestlinginc.com/2344592/wwe-wrestlepalooza-2026-biggest-winners-losers-opinion-review/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T21:29:09.000Z",
+      "title": "Report: WrestleMania 43 to air live at 5 p.m. ET on April 10 and 11 in Riyadh, Saudi Arabia",
+      "url": "https://www.postwrestling.com/2026/12/15/report-wrestlemania-43-to-air-live-at-5-p-m-et-on-april-10-and-11-in-riyadh-saudi-arabia/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-15T19:58:33.000Z",
       "category": "eventos",
-      "summary": "The Winners & Losers from WrestlePalooza, which are admittedly pretty heavy on Gunther and Finn Balor."
+      "summary": "WWE officially announced the time and dates for WrestleMania 43, but it’s unclear, officially, if the event will air live or be taped to air at 5 p.m. ET on April 10 and 11. Sean Ross Sapp of Fight…"
     },
     {
-      "title": "SONHO DE OURO DUPLO: Je'Von Evans revela o plano ambicioso para sair da WWE WrestleMania 43 com dois cinturões!",
-      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9rNnluRmYxQTFpUWVzRlNvX0xLYTE1RTZZM3pUUmdqN2t4TWI0VjF3d0Z5TkEzelJ4NVAw?oc=5",
-      "source": "Howl.Link",
-      "publishedAt": "2026-12-13T20:31:06.000Z",
+      "title": "Report: WWE WrestleMania 43 To Stream Live At Midnight Local Time In Saudi Arabia",
+      "url": "https://www.wrestlinginc.com/2347154/wwe-wrestlemania-43-saudi-arabia-report-stream-live-midnight-local-time/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-15T19:54:46.000Z",
       "category": "eventos",
-      "summary": "SONHO DE OURO DUPLO: Je'Von Evans revela o plano ambicioso para sair da WWE WrestleMania 43 com dois cinturões! Howl.Link"
+      "summary": "On Monday, WWE announced that WrestleMania 43 will take place on April 10 & 11. On Tuesday, it was confirmed that the shows will be live at midnight in Riyadh."
     },
     {
-      "title": "Layla recorda a discussão mais mesquinha que teve nos bastidores durante a carreira na WWE",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMUhicXRteExUd0FUdEdQZGJiMEZfS0pUM0NtZDNMZkFQMGFqVGVVR09tcXZBQ0lHcDh0MzI1ZWpqcGZIZVh1aGZVOG1NWmxRd3VzRDlSbldQT3E3bUJfUl92TG9ZTjhoQ2g5VklmbXpFNEJUQW1DbUlTSkdHRHk3a3R6MGc4Ti0xcmFCdk9YYjdBZGNkbGFqMHkyWTBwZG40aHYzd2xnZ1FFdUpQZkprbG83eTVpS3R5VzJqUXItVllzSmZWUGdpRjV1YWZjaXFiSEFZTUNOaVoxRUJ5dFd3?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-13T20:00:32.000Z",
-      "category": "noticias",
-      "summary": "Layla recorda a discussão mais mesquinha que teve nos bastidores durante a carreira na WWE www.wrestling-world.com"
-    },
-    {
-      "title": "JBL Breaks Down Michael Cole's Success In WWE",
-      "url": "https://www.wrestlinginc.com/2343676/wwe-jbl-michael-cole-breaks-down-success/",
+      "title": "WWE NXT's Shiloh Hill Comments On Coming Up Short In John Cena Classic",
+      "url": "https://www.wrestlinginc.com/2347131/wwe-nxt-shiloh-hill-john-cena-classic-comments-coming-up-short/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T20:00:00.000Z",
+      "publishedAt": "2026-12-15T19:39:53.000Z",
       "category": "noticias",
-      "summary": "Hall of Famer JBL reflects on Michael Cole's captivating career and whether he sees his colleague ever entering the WWE Hall of Fame."
+      "summary": "WWE NXT's Shiloh Hill comments on coming up short in the John Cena Classic, thanking the fans for their support while praising his opponent Kevin Owens"
     },
     {
-      "title": "LA Knight vs. JD McDonagh, Chad Gable segment added to WWE Raw in Perth",
-      "url": "https://www.postwrestling.com/2026/12/13/la-knight-vs-jd-mcdonagh-chad-gable-segment-added-to-wwe-raw-in-perth/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-13T19:35:01.000Z",
-      "category": "titulos",
-      "summary": "LA Knight will face JD McDonagh on Monday’s WWE Raw in Perth, while new Intercontinental Champion Chad Gable will address his title victory. Raw General Manager Adam Pearce announced the additions…"
-    },
-    {
-      "title": "TNA's Matt And Jeff Hardy Share Favorite WWE Memories Of The Rock",
-      "url": "https://www.wrestlinginc.com/2343970/tna-matt-jeff-hardy-favorite-wwe-memories-rock/",
+      "title": "Backstage Report On WWE Not Announcing WrestleMania 43 Venue",
+      "url": "https://www.wrestlinginc.com/2347097/wwe-wrestlemania-43-backstage-report-not-announcing-venue/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T19:30:00.000Z",
-      "category": "noticias",
-      "summary": "Following The Rock's latest WWE appearance, Matt and Jeff Hardy have shared their favorite memories of working with Dwayne Johnson."
-    },
-    {
-      "title": "WWE NXT Superfan Izzy Moreno Is Done With Wrestling",
-      "url": "https://www.wrestlinginc.com/2344573/wwe-nxt-izzy-moreno-retiring-final-match-kylie-rae/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T19:18:09.000Z",
-      "category": "noticias",
-      "summary": "Independent star and WWE hopeful Izzy Moreno has officially retired from pro wrestling."
-    },
-    {
-      "title": "John Cena relembra sua surpreendente virada para vilão na WWE",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdlhjOG1CX0dzd0J3aHlGVTBqLTcxUHp4bDdDRXh4dmRFc0lsZGQzcHY3VUZpR2NKNHN1azdROUx4MXRDVlZRT1F6bEczaFBwN0tSYUhJazV1Rk4yekxfUFZEZUQ5SGVWcEVoWTZRQ0NwQXc2U1BLNXEtcktHZVJORkVyRG5WbGdqSk9LckZGV05Hby1xaGUzbWhocW0ySDlacF81UFNPamxPb1MxNWlwR2w4amNYVWI0?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-13T18:30:34.000Z",
-      "category": "noticias",
-      "summary": "John Cena relembra sua surpreendente virada para vilão na WWE www.wrestling-world.com"
-    },
-    {
-      "title": "Chad Gable recebe grandes elogios após vitória no WWE Wrestlepalooza",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUDdKZXdRX0wzejRaMDcycXBfYUpzR3JlM2FiRElmSzZqQzRmbjFTYWhJeFQ1RUlXMC0tOHRTR1NqMl84c2ZDQXlCSWxEWG45a1BwWVNFaXhEeWRBdVp1WDhKYWxCem9oSnhlNEJvMnR3NlowNVNZZFFodUpHWUo3cmNFSG5LOXpVQ2JBczJWaUxRUVZIQV9ZNlEtZWhHcGppS3lxZ1Vrd3QyNUFmbEZJbEhYcnRLVkd3NmoxeEExb0x2UQ?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-13T18:10:33.000Z",
+      "publishedAt": "2026-12-15T19:22:19.000Z",
       "category": "eventos",
-      "summary": "Chad Gable recebe grandes elogios após vitória no WWE Wrestlepalooza www.wrestling-world.com"
+      "summary": "During the announcement of WrestleMania 43 dates and start times, the location was left out. There is speculation on why WWE deliberately left it out."
     },
     {
-      "title": "Rey Mysterio Comments On Daughter Aalyah's WWE Training, Sherilyn Guerrero's Debut",
-      "url": "https://www.wrestlinginc.com/2343665/wwe-rey-mysterio-aalyah-sherilyn-guerrero-daughter-training-debut/",
+      "title": "WWE prepara eventos temáticos de \"Vingadores: Doutor Destino\" em acordo com a Marvel",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRlJjVDVTQ1k1LThZbldNam14eTBpMnRpcjJMalJJeW5TeFV0QktrcXZxbFBVck5MU0ZhNEMzcmJlWHJDX3NERUZpdHRYd0JQWi1vOThVdkE2TzVlRnI0U010ajZzd25YZlVZM1pZWFVhaVZIaFJBbUpkSGJRMDBMZWI3Wk03YmRhVzZlZzdCa2NGS21zNUttN2VLOXFYSEcxR3paRVA0YVZBVXlDVEVIdWUxQWRMSkxwclM0?oc=5",
+      "source": "MKT Esportivo",
+      "publishedAt": "2026-12-15T19:00:19.000Z",
+      "category": "eventos",
+      "summary": "WWE prepara eventos temáticos de \"Vingadores: Doutor Destino\" em acordo com a Marvel MKT Esportivo"
+    },
+    {
+      "title": "Oba Femi Confirms He Will Return To WWE In First Comments Since Bronson Reed's Death",
+      "url": "https://www.wrestlinginc.com/2346997/wwe-oba-femi-bronson-reed-confirms-return-first-comments-death/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T18:00:00.000Z",
+      "publishedAt": "2026-12-15T18:20:05.000Z",
       "category": "noticias",
-      "summary": "Rey Mysterio hopes to one day see his daughter Aalyah share the ring with Sherilyn Guerrero in WWE."
+      "summary": "Oba Femi makes his first public comments since Bronson Reed's death, sending his best wishes to Reed's family, and confirming that he will return to WWE"
     },
     {
-      "title": "Chad Gable, estrela da WWE, brilha apesar de fraturar o nariz",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQU0pHeHg0bVdVck9CZzZBQldFS3R4QVItX2xtd0R4Y2tfTENNdlk2M3M0OUxtczE0UVFxd19uRDZaakpmWTlMVGZ4bjBMYTJCRXQ1MHNnVUFqdzN2dFhCR2RJV2NMT2tNRUJqajZmN1FjYzlkaDY3WkVtdGR6LXU4QlZ0YXVRbW5zV1d2UGU3VXlEcjdPbi1abWFHbnhSaF80UFJrdVp5a3lpSTdZR2pBZzM3eExtZw?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-13T17:30:31.000Z",
+      "title": "Oba Femi quebra silêncio sobre o seu regresso à WWE",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1va2FpUXhmd2E2WHFiTVZrUllpNjBweW9SaUpaSHNBRHBpRlk4c2o0TElwRnB3c3E0YkpoUTQtLXpYU21Mb1YyZzhETTdTWWptVUI3Q1hIZGlBRGtCRjZILU5fb3pONjhjeTNDWjdOd2k2YmtBSWpQRUtHeWVuUQ?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-15T17:06:00.000Z",
       "category": "noticias",
-      "summary": "Chad Gable, estrela da WWE, brilha apesar de fraturar o nariz www.wrestling-world.com"
+      "summary": "Oba Femi quebra silêncio sobre o seu regresso à WWE Wrestling PT"
     },
     {
-      "title": "WWE Hall Of Famer Triple H Says Everyone In Wrestling Suffers From This Condition",
-      "url": "https://www.wrestlinginc.com/2344546/wwe-triple-h-wrestling-condition-body-dysmorphia/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T17:30:04.000Z",
-      "category": "noticias",
-      "summary": "Wrestling veteran Triple H says that most in-ring performers, including himself during the height of his career, suffer from this psychological condition."
-    },
-    {
-      "title": "Regresso de Piper Niven à WWE continua sem data definida",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQLWZiV1JONU9zTHo1NWxEZHlEaEp6cHpzdHBUUHBhdl9qMU1OUzA4UG4xeUR0QVQ1ZnF2VFBVaklkLVBsX3VISVJTWk5IN19QVUtYYTZEclB1bnlfR25jbTBTeHNEXzZKUnVJRTEyRWk3Szlyb3hlMDFRRTlYZ09PWXdpcjdkVFhud3NRSkNHWHpMNG5jNTNPN0tVMkpzbXhoTGNMbG1ab1J6UzJpdWZ5akZn?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-13T17:10:28.000Z",
-      "category": "noticias",
-      "summary": "Regresso de Piper Niven à WWE continua sem data definida www.wrestling-world.com"
-    },
-    {
-      "title": "Former WWE NXT Star Adriana Rizzo Talks Injury, Release & What Comes Next",
-      "url": "https://www.wrestlinginc.com/2343933/wwe-nxt-adriana-rizzo-injury-releae-what-comes-next-dangelo-family/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T17:00:00.000Z",
-      "category": "noticias",
-      "summary": "Former D'Angelo Family member Adriana Rizzo chronicles her winding journey through injuries, recovery, and eventual release from WWE."
-    },
-    {
-      "title": "WWE NXT TLC 2026 Review | upNXT",
-      "url": "https://www.postwrestling.com/2026/12/13/wwe-nxt-tlc-2026-review-upnxt/",
+      "title": "Oba Femi shares memories of Bronson Reed, says he’ll be back on TV “soon”",
+      "url": "https://www.postwrestling.com/2026/12/15/oba-femi-shares-memories-of-bronson-reed-says-hell-be-back-on-tv-soon/",
       "source": "POST Wrestling",
-      "publishedAt": "2026-12-13T16:45:04.000Z",
-      "category": "titulos",
-      "summary": "Braden Herrington and Davie Portman review NXT Tables, Ladders & Chairs 2026 from Orlando, Florida featuring Kelani Jordan vs Kendal Grey in a TLC Match for the NXT Women’s championship! The show i…"
+      "publishedAt": "2026-12-15T16:51:02.000Z",
+      "category": "eventos",
+      "summary": "Oba Femi recently spoke for the first time since Crown Jewel and the passing of Jermaine Haley, a.k.a. Bronson Reed. Chris Van Vliet sat down for a brief interview with Femi and asked how he’s been…"
     },
     {
-      "title": "Campeão da WWE deixa aviso a Charlotte Flair antes do John Cena Classic",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMG9ORTBfVFFMS3REVFZ1TEkxZy1JLXR2WVJSMTM3eWxNal9hYXcwOUNYZ0F5SDg4SzEwaXA5LWhEY3daZFFEWklzUFMxelVLUUItUDNmS2FqYVRlZFk5YkRRSVhOb1plMDllSENyQmhpNTdGckl5ck1WaHdGenZKc0FLSEo5OWlNS3lnY2pCUVFQU2RCaUpLREpreGs5ZGM2UnJISHI0VFcwcnBXTVF2eU5FajFncjhJLTdqRjhCdVpJS2NFQ2c?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-13T16:10:34.000Z",
-      "category": "titulos",
-      "summary": "Campeão da WWE deixa aviso a Charlotte Flair antes do John Cena Classic www.wrestling-world.com"
-    },
-    {
-      "title": "AJ Styles Details Role With WWE NXT",
-      "url": "https://www.wrestlinginc.com/2343537/aj-styles-details-role-wwe-nxt/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T16:00:00.000Z",
-      "category": "noticias",
-      "summary": "After his retirement, AJ Styles has been working with the next generation of WWE talent in the Performance Center, with a focus on helping former indie stars."
-    },
-    {
-      "title": "WWE's Triple H Talks Death Of Kayfabe, Says Even Kids Know Wrestling Isn't Real",
-      "url": "https://www.wrestlinginc.com/2343263/wwe-triple-h-death-kayfabe-kids-know-wrestling-isnt-real/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T15:30:00.000Z",
-      "category": "noticias",
-      "summary": "WWE boss Paul \"Triple H\" Levesque has shared his thoughts on the current state of kayfabe within the pro wrestling business."
-    },
-    {
-      "title": "Lenda da WWE traz novidades sobre Oba Femi",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxON0o3aDkzRlUta2RQa05XVjl4MS1LQ3ptOUdkbmZnaFd0SHh1c2c5bWVkV1hlMXFhdW9yY2JEOVFCc0lnZHdjYVAwLW0xT1FYVndPSVNXdHFTbjQ3WElXN01kZ0w5VHpmSW9YWkExWUI2S3Rmb2Qwb1cwV0VHNWFKeDFDX2RkTXBZeUVwQzRmR2ZLOEhnTkZEOE9Bd0NCQnc?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-13T15:00:35.000Z",
-      "category": "noticias",
-      "summary": "Lenda da WWE traz novidades sobre Oba Femi www.wrestling-world.com"
-    },
-    {
-      "title": "Puroresu charity event All Together returns in January for Kumamoto, Chiba disaster relief",
-      "url": "https://www.postwrestling.com/2026/12/13/puroresu-charity-event-all-together-returns-in-january-for-kumamoto-chiba-disaster-relief/",
+      "title": "Dwayne “The Rock” Johnson says he didn’t announce his retirement at WWE Survivor Series: War Games",
+      "url": "https://www.postwrestling.com/2026/12/15/dwayne-the-rock-johnson-says-he-didnt-announce-his-retirement-at-wwe-survivor-series-war-games/",
       "source": "POST Wrestling",
-      "publishedAt": "2026-12-13T14:34:12.000Z",
-      "category": "noticias",
-      "summary": "Japan’s ‘All Together’ series will return in January with a charity event supporting recovery efforts in Kumamoto and Chiba. The show, titled All Together: Kumamoto & Chiba Reconstruction Support C…"
+      "publishedAt": "2026-12-15T16:07:36.000Z",
+      "category": "eventos",
+      "summary": "WWE celebrated 30 years of The Rock at Survivor Series: War Games this year, but his promo still had fans stumped about what his next plans in pro wrestling were. Dwayne Johnson went out to greet t…"
     },
     {
-      "title": "Kiana James wins AAA debut, Guerra de Titanes title matches set, Omos requires surgery",
-      "url": "https://www.postwrestling.com/2026/12/13/kiana-james-wins-aaa-debut-guerra-de-titanes-title-matches-set-omos-requires-surgery/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-13T14:00:34.000Z",
-      "category": "titulos",
-      "summary": "Kiana James won her in-ring debut, while several matches were set for the two-week Guerra de Titanes event during Saturday’s episode of AAA. The episode was taped at Auditorio GNP Seguros in Puebla…"
-    },
-    {
-      "title": "WWE's Jade Cargill Explains Fight Against 'Double Standard' For Women In Wrestling",
-      "url": "https://www.wrestlinginc.com/2343012/wwe-jade-cargill-explains-fight-double-standard-women-wrestling/",
+      "title": "WWE NXT Viewership & Ratings Report: 12/8/2026",
+      "url": "https://www.wrestlinginc.com/2346230/wwe-nxt-viewership-ratings-december-8-2026/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-13T13:30:00.000Z",
+      "publishedAt": "2026-12-15T15:00:00.000Z",
       "category": "noticias",
-      "summary": "Jade Cargill has joined the chorus of voices speaking out against the expectation that women should retire from pro wrestling at a younger age than men."
+      "summary": "WWE NXT's average viewership increased for its December 8, 2026, episode, which aired just days before the inaugural John Cena Classic."
     },
     {
-      "title": "Futuro de Bron Breakker na WWE é incerto em meio à ausência do The Vision",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPYUhlMElhVmJGQU81VXUxTWI2WWFLc2ZGMUZfcEVWNlV4Nk9GNi1sRTVuWXpVYm9ya0dGSE8ycWxKTXFRVC1VNGtiVXAydENSRjU1STY2OVB0eWtoX3Z5WWVmdm5JOVJqNnJ6Ykwxa2hPSmhKbWpSdVN6U3NGV0lUQ2hOUGV4dmJHbDlGS18xMFVsMEpPdlUwc2hsamI5SHpfQy1fYXFHemFwMk9MaDBFUTBlRjhqZElEdFd4SEo2UnFvVGUyOERzag?oc=5",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-13T13:10:30.000Z",
+      "title": "Matt Hardy Reacts To Report Of TNA Departure: 'What Was His Source?'",
+      "url": "https://www.wrestlinginc.com/2346225/tna-matt-hardy-reacts-report-departure-source/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-15T14:30:00.000Z",
       "category": "noticias",
-      "summary": "Futuro de Bron Breakker na WWE é incerto em meio à ausência do The Vision www.wrestling-world.com"
+      "summary": "Matt Hardy has responded to rumors of him and his brother Jeff Hardy leaving TNA Wrestling, claiming that they're happy and will be there in 2027."
+    },
+    {
+      "title": "WWE Announces Date & Location For Next Edition Of Saturday Night's Main Event",
+      "url": "https://www.wrestlinginc.com/2346218/wwe-saturday-nights-main-event-date-location-march-6-orlando/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-15T14:00:00.000Z",
+      "category": "noticias",
+      "summary": "The first Saturday Night's Main Event of 2027 will be held in March, with WWE set to bring the show to a state with which it recently signed a deal."
+    },
+    {
+      "title": "Zilla Fatu presta homenagem emocionante a Umaga no WWE RAW",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOb1ZRSWR4eEVtY0lvRkRDUlpVVjNNRDMxZlVOQ1Q2b3VuMDQzN2VuQ1BmNkNPMGpkdXpfdVhoeDhCQy1NWkt1b3dPMnM4djJFeGE3cHBLR1JYeHhaVERUOGtkLU5MX0MtZl9HSm9kQ1o3QkZVMmEtQVhacEFUNUdtWmFNOVV6THlMWl9DOUdUUHB5Mzl5Ymc3bk8za1VnS1EwZTZPdGdxX3JkNGlheFdwYk50RWY?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-15T06:10:30.000Z",
+      "category": "noticias",
+      "summary": "Zilla Fatu presta homenagem emocionante a Umaga no WWE RAW www.wrestling-world.com"
+    },
+    {
+      "title": "WWE RAW John Cena Classic 12/14/2026: 3 Things We Hated & 3 Things We Loved",
+      "url": "https://www.wrestlinginc.com/2346223/wwe-raw-john-cena-classic-december-14-2026-hated-loved-opinion-review/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-15T05:58:10.000Z",
+      "category": "noticias",
+      "summary": "On the night of the inaugural John Cena Classic, here are three things we hated and three things we loved about the (second) 12/14/26 episode of \"WWE Raw!\""
+    },
+    {
+      "title": "Gable diz que a intervenção de Styles mudou a sua carreira na WWE",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQRG1xamNJdHY1ZW9neTducWx1WkhBX1NLMTNEWk93TUFRdHBleFhhU196RWtuX3h5S1QtTndfMHFrc1B3Wm8wT290YXd3LW5XNS1RR09hdHFNUUEwWEZxdXE0N0U0UjRlcGdkTjNkYmdsOF8tcTJUT092UFVBdWt0aTFNRS1sZUMwZXprRG5Vbk5QWm52djZ2MUg3azZ6ZVRZMnFFWkxtaXh3LWJEeWhnU2tpbTVSYllVYU9LV0ZR?oc=5",
+      "source": "wrestling-world.com",
+      "publishedAt": "2026-12-15T05:10:33.000Z",
+      "category": "noticias",
+      "summary": "Gable diz que a intervenção de Styles mudou a sua carreira na WWE www.wrestling-world.com"
+    },
+    {
+      "title": "WWE The John Cena Classic (14/12/2026)",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9VaEFFZmVRWC1hU1o4dVBjMXJYXzRHMVRLZHR1RGlqZGRsSGkyZHJGNjJHXzBwZERVTklDV2pnMmdZWXl4c1poWXF6LW9vU1U1dXpGZXBoUnRKV3FLeHFGbkpKMW9tUW5wSFE?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-15T04:47:46.000Z",
+      "category": "noticias",
+      "summary": "WWE The John Cena Classic (14/12/2026) Wrestling PT"
+    },
+    {
+      "title": "Zilla Fatu, Kelani Jordan Win John Cena Classic Title Belts Despite Losses On WWE Raw",
+      "url": "https://www.wrestlinginc.com/2346203/wwe-raw-john-cena-classic-zilla-fatu-kelani-jordan-title-belts-losses/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-15T04:08:25.000Z",
+      "category": "noticias",
+      "summary": "Zilla Fatu and Kelani Jordan were announced as the inaugural John Cena Classic winners to conclude the \"WWE Raw\" special."
+    },
+    {
+      "title": "WWE confirma datas e horário da WrestleMania 43",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9HLXRfb2ExdlVTMks3RFktTklQQjhGZ0xKeld5b1RWanFKN1JuSU1KV0hlaEVxYUpYMVNOdFMwV2syTHZJREw4UUdOZ2ozN0t0bFZicWJsY1p4eE5xR0Jqdy02b0stVXZOZjdKT3N1dUljS2pXeVdMWA?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-15T04:08:04.000Z",
+      "category": "eventos",
+      "summary": "WWE confirma datas e horário da WrestleMania 43 Wrestling PT"
+    },
+    {
+      "title": "John Cena Classic: WWE Raw Review 12/14/26",
+      "url": "https://www.postwrestling.com/2026/12/14/john-cena-classic-wwe-raw-review-12-14-26-live-1035pm-et/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-15T03:48:46.000Z",
+      "category": "noticias",
+      "summary": "John Pollock and Wai Ting review the inaugural John Cena Classic edition of WWE Raw, featuring WWE vs. NXT showcase matches headlined by Cody Rhodes vs. Zilla Fatu, plus a fan vote to crown the tou…"
+    },
+    {
+      "title": "Zilla Fatu, Kelani Jordan win inaugural WWE John Cena Classic",
+      "url": "https://www.postwrestling.com/2026/12/14/zilla-fatu-kelani-jordan-win-inaugural-wwe-john-cena-classic/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-15T03:47:40.000Z",
+      "category": "noticias",
+      "summary": "The first-ever John Cena Classic Champions have been crowned. Zilla Fatu and Kelani Jordan won the fan vote on Monday evening following a night of WWE action from the ESPN Wide World of Sports Comp…"
+    },
+    {
+      "title": "John Cena Announces WWE WrestleMania 43 Dates & Times, Doesn't Mention Saudi Arabia",
+      "url": "https://www.wrestlinginc.com/2346196/john-cena-wwe-wrestlemania-43-dates-times-saudi-arabia/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-15T03:33:08.000Z",
+      "category": "eventos",
+      "summary": "During the John Cena Classic, a video of Cena aired to confirm the rumored WWE WrestleMania dates. He also revealed the start times, but not the location."
+    },
+    {
+      "title": "WWE confirms Wrestlemania 43 for April 10 and 11",
+      "url": "https://www.postwrestling.com/2026/12/14/wwe-confirms-wrestlemania-43-for-april-10-and-11/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-15T02:53:39.000Z",
+      "category": "eventos",
+      "summary": "WWE has finally confirmed the date for next year’s Wrestlemania. The 43rd edition of Wrestlemania will take place on April 10 and 11, it was confirmed during this evening’s broadcast of Monday Nigh…"
+    },
+    {
+      "title": "WWE anuncia primeiro Saturday Night’s Main Event de 2027",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTnhOY0gtZ2RTX3hGaElfcFBpcXRxU2k2NFBCaFVLZ1Fqa205c09VUlRvZ1RPWFFWbl8tLVBfYUdjZ3FxNHFCaUNQSDJ0b3B0ckY0THNZRHJ1QTR6WmN1dlhBNmFjM0l4ZEczWXpRaDBVeFlsU3lXNFRmQnV6QzVJQy1qNA?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-15T02:23:21.000Z",
+      "category": "noticias",
+      "summary": "WWE anuncia primeiro Saturday Night’s Main Event de 2027 Wrestling PT"
+    },
+    {
+      "title": "Triple H Says This WWE PPV Match Turned Him Into A Main Eventer",
+      "url": "https://www.wrestlinginc.com/2344588/wwe-triple-h-main-eventer-royal-rumble-2000-mick-foley/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-15T02:00:00.000Z",
+      "category": "eventos",
+      "summary": "Out of all the timeless matches he's had in his 30-year career, Triple H pinpoints which one turned him into a main event star."
+    },
+    {
+      "title": "WWE Saturday Night’s Main Event heading to Orlando on March 6",
+      "url": "https://www.postwrestling.com/2026/12/14/wwe-saturday-nights-main-event-heading-to-orlando-on-march-6/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-15T01:32:02.000Z",
+      "category": "noticias",
+      "summary": "The first WWE Saturday Night’s Main Event card of 2027 has been made official. It was announced on Monday that the next Saturday Night’s Main Event show will take place on March 6 from the Kia Cent…"
+    },
+    {
+      "title": "Three former UFC fighters plead not guilty in alleged gambling scheme",
+      "url": "https://www.postwrestling.com/2026/12/14/three-former-ufc-fighters-plead-not-guilty-in-alleged-gambling-scheme/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-15T00:43:06.000Z",
+      "category": "noticias",
+      "summary": "A trio of UFC fighters tied to an ongoing conspiracy case entered not guilty pleas in a New York courtroom on Monday, per an on-site report from Courthouse News. James Krause, Darrick Minner and Je…"
+    },
+    {
+      "title": "12 Lutadoras de sucesso com curtas passagens na WWE – Top Ten #605",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZFgzcVRyWFoydjYxSWVzaTdsUEZ4YWNHbEJvSzc4ZnYwbzMzWGtyczN3TGtGTko3ekRvNU9rOUJOT2UtdFM0YlpqZm5OSzRieC1BVEtqdXF0Q2FNZHYtNzlodDBaV3BuYldRMGtvQXo1SGp5Wk5ZTzF5ZHhJM2dMZVVhdjc3VmRUNmdlazBBV00?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-15T00:17:46.000Z",
+      "category": "noticias",
+      "summary": "12 Lutadoras de sucesso com curtas passagens na WWE – Top Ten #605 Wrestling PT"
+    },
+    {
+      "title": "WWE Raw hoje tem John Cena Classic às 22h na Netflix. Veja o card completo",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQckpoQzRGRHprMkd2WEkweGJlNkV3bGxSOHcySHR2THhWbGxzbFA5Y1NjNEZ4VmdHOUZvWTl6cXN1WGdQWFZobFpHb1VMTEFCY01LYUEtaWtDVGIxN1BIVWVLZGRrdWZ1X2VWcjZPc2o1Zw?oc=5",
+      "source": "Sopa Cultural",
+      "publishedAt": "2026-12-15T00:02:49.000Z",
+      "category": "noticias",
+      "summary": "WWE Raw hoje tem John Cena Classic às 22h na Netflix. Veja o card completo Sopa Cultural"
     }
   ]
 }
