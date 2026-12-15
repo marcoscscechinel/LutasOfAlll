@@ -1,1508 +1,1504 @@
 {
-    "updatedAt":  "2026-12-09",
-    "wrestlerImages":  {
-                           "Angel":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Angel_Garza%2C_WrestleMania_XL.jpg/250px-Angel_Garza%2C_WrestleMania_XL.jpg",
-                           "Lash Legend":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Lash_Legend_at_San_Diego_Comic_Con_2026-2.jpg/960px-Lash_Legend_at_San_Diego_Comic_Con_2026-2.jpg",
-                           "Nia Jax":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Nia_Jax_RR25_%28cropped%29.jpg/960px-Nia_Jax_RR25_%28cropped%29.jpg",
-                           "Cody Rhodes":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Cody_Rhodes_Fort_Bragg_Army_250_Birthday_Celebration_%28headshot%29.jpg/960px-Cody_Rhodes_Fort_Bragg_Army_250_Birthday_Celebration_%28headshot%29.jpg",
-                           "Paige":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Saraya_Bevis%2C_September_2022_%28cropped%29.jpg/960px-Saraya_Bevis%2C_September_2022_%28cropped%29.jpg",
-                           "Maxxine Dupri":  "https://upload.wikimedia.org/wikipedia/commons/2/28/Maxxine_dupri_main_event_12_january_2026_%28cropped%29.jpg",
-                           "Berto":  "https://upload.wikimedia.org/wikipedia/commons/5/59/Berto%2C_WrestleMania_XL.jpg",
-                           "Tiffany Stratton":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Tiffany_Stratton_Las_Vegas_2026.jpg/960px-Tiffany_Stratton_Las_Vegas_2026.jpg",
-                           "Bronson Reed":  "https://upload.wikimedia.org/wikipedia/commons/2/24/Bronson_Reed_2022.jpg",
-                           "Austin Theory":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Austin_Theory_at_Alpha_1.jpg/960px-Austin_Theory_at_Alpha_1.jpg",
-                           "Rey Mysterio":  "https://upload.wikimedia.org/wikipedia/commons/1/19/Rey_Mysterio_at_San_Diego_Comic_Con_2026_%283x4_cropped%29.jpg",
-                           "JD McDonagh":  "https://upload.wikimedia.org/wikipedia/commons/8/81/JD_McDonagh%2C_2024.jpg",
-                           "Otis":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Otis_Dozovic_2018.jpg/960px-Otis_Dozovic_2018.jpg",
-                           "Axiom":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Ruiz_as_his_in_ring_character_%E2%80%9CAxiom%E2%80%9D.jpg/960px-Ruiz_as_his_in_ring_character_%E2%80%9CAxiom%E2%80%9D.jpg",
-                           "Charlotte Flair":  "https://upload.wikimedia.org/wikipedia/commons/b/bf/Charlotte_Flair_RR25_%28cropped2%29.jpg",
-                           "Oba Femi":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Oba_Femi_2024_%28cropped%29.jpg/960px-Oba_Femi_2024_%28cropped%29.jpg",
-                           "Logan Paul":  "https://upload.wikimedia.org/wikipedia/commons/6/6a/Logan_Paul_in_2026_%28crop%29.jpg",
-                           "Randy Orton":  "https://upload.wikimedia.org/wikipedia/commons/d/d5/Randy_Orton_RR24_%28cropped%29.jpg",
-                           "Bron Breakker":  "https://upload.wikimedia.org/wikipedia/commons/a/a4/Breakker_vs_Rollins_%28cropped-2%29.jpg",
-                           "Michin":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Michin_RR25_%28cropped%29.jpg/960px-Michin_RR25_%28cropped%29.jpg",
-                           "Erik":  "https://upload.wikimedia.org/wikipedia/commons/e/ec/Raymond_Rowe_in_Japan_%28cropped%29.jpg",
-                           "Finn Bálor":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Finn_Balor_2024_%28cropped%29.jpg/960px-Finn_Balor_2024_%28cropped%29.jpg",
-                           "Rhea Ripley":  "https://upload.wikimedia.org/wikipedia/commons/f/fc/Rhea_Ripley%2C_April_2024_%28cropped%29_%28cropped%29.jpg",
-                           "Jacy Jayne":  "https://upload.wikimedia.org/wikipedia/commons/5/5c/Jacy_Jayne_2023.jpg",
-                           "Drew McIntyre":  "https://upload.wikimedia.org/wikipedia/commons/c/c2/Drew_McIntyre%2C_WrestleMania_XL_%28cropped%29.jpg",
-                           "Joe Hendry":  "https://upload.wikimedia.org/wikipedia/commons/a/a5/Joe_Hendry_headshot_%28cropped%29.jpg",
-                           "Rey Fénix":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Rey_Fenix_%28cropped%29.jpg/960px-Rey_Fenix_%28cropped%29.jpg",
-                           "LA Knight":  "https://upload.wikimedia.org/wikipedia/commons/2/29/LA_Knight_RR24_%282%29_%28headshot%29.jpg",
-                           "Jimmy Uso":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Jimmy_Uso_2024_%28cropped%29.jpg/960px-Jimmy_Uso_2024_%28cropped%29.jpg",
-                           "Jey Uso":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Jey_Uso_RR25_%281%29_%28cropped%29.jpg/960px-Jey_Uso_RR25_%281%29_%28cropped%29.jpg",
-                           "R-Truth":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/R-Truth_2024_%28cropped%29.jpg/960px-R-Truth_2024_%28cropped%29.jpg",
-                           "Fallon Henley":  "https://upload.wikimedia.org/wikipedia/commons/4/45/SHIMMER_Volume_101_-_Tesha_Price_01_%28cropped%29.jpg",
-                           "Giulia":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Giulia_RR25_%28cropped%29.jpg/960px-Giulia_RR25_%28cropped%29.jpg",
-                           "Je\u0027Von Evans":  "https://upload.wikimedia.org/wikipedia/commons/f/f9/Je%27Von_Evans_%28cropped-2%29.jpg",
-                           "Nathan Frazer":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Benjamin_Carter%2C_July_2020_%28cropped_2%29.jpg/960px-Benjamin_Carter%2C_July_2020_%28cropped_2%29.jpg",
-                           "Alexa Bliss":  "https://upload.wikimedia.org/wikipedia/commons/f/f0/Alexa_Bliss_RR25_%281%29_%28cropped%29.jpg",
-                           "Trick Williams":  "https://upload.wikimedia.org/wikipedia/commons/2/25/Trick_Williams_FOS_2026_version_3_%28cropped%29.png",
-                           "The Miz":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Miz_Dec_2017.jpg/960px-The_Miz_Dec_2017.jpg",
-                           "Chad Gable":  "https://upload.wikimedia.org/wikipedia/commons/a/a9/WWE_Live_Road_To_WrestleMania%2C_Toronto%2C_2022_90_%28cropped%29.jpg",
-                           "B-Fab":  "https://upload.wikimedia.org/wikipedia/commons/b/bc/B-Fab%2C_WrestleMania_XL_2024_%28cropped%29.jpg",
-                           "Piper Niven":  "https://upload.wikimedia.org/wikipedia/commons/b/b8/Piper_Niven_Jan_2023.jpg",
-                           "Jordynne Grace":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Jordynne_Grace%2C_September_2024_%28cropped%29.jpg/960px-Jordynne_Grace%2C_September_2024_%28cropped%29.jpg",
-                           "Dragon Lee":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Dragon_Lee%2C_April_2019_%28cropped%29.jpg/960px-Dragon_Lee%2C_April_2019_%28cropped%29.jpg",
-                           "Jade Cargill":  "https://upload.wikimedia.org/wikipedia/commons/4/47/All_Elite_Wrestling_TBS_Champion_-_Jade_Cargill_%28cropped%29.jpg",
-                           "Kevin Owens":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Kevin_Owens_at_IGN_Live_2026.jpg/960px-Kevin_Owens_at_IGN_Live_2026.jpg",
-                           "Johnny Gargano":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Johnny_Gargano_at_Charity_Softball_Game_2025_%28cropped%29.jpg/960px-Johnny_Gargano_at_Charity_Softball_Game_2025_%28cropped%29.jpg",
-                           "Jacob Fatu":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Jacob_Fatu_RR25_%28cropped%29.jpg/960px-Jacob_Fatu_RR25_%28cropped%29.jpg",
-                           "Candice LeRae":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Candice_LeRae_RR25_%28cropped%29.jpg/960px-Candice_LeRae_RR25_%28cropped%29.jpg",
-                           "Natalya":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Natalya_WrestleMania_32_Axxess.jpg/960px-Natalya_WrestleMania_32_Axxess.jpg",
-                           "Ethan Page":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Ethan_Page_Josh_Alexander_celebrating_Impact_Tag_Team_Championship_win_%28cropped%29.jpg/960px-Ethan_Page_Josh_Alexander_celebrating_Impact_Tag_Team_Championship_win_%28cropped%29.jpg",
-                           "Stephanie Vaquer":  "https://upload.wikimedia.org/wikipedia/commons/6/66/Stephanie_Vaquer%2C_April_2024_2.jpg",
-                           "Gunther":  "https://upload.wikimedia.org/wikipedia/commons/d/db/Gunther_August_2024_%28headshot%29.jpg",
-                           "Roman Reigns":  "https://upload.wikimedia.org/wikipedia/commons/b/b5/Roman_Reigns_RR25_%281%29_%28headshot%29.jpg",
-                           "Ivar":  "https://upload.wikimedia.org/wikipedia/commons/e/e8/Hanson1_%28cropped%29.jpg",
-                           "Dominik Mysterio":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Dominik_Mysterio_2024.jpg/960px-Dominik_Mysterio_2024.jpg",
-                           "Penta":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Penta_RR25_%28cropped%29.jpg/960px-Penta_RR25_%28cropped%29.jpg",
-                           "Carmelo Hayes":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Carmelo_Hayes_RR25_%28cropped%29.jpg/960px-Carmelo_Hayes_RR25_%28cropped%29.jpg",
-                           "CM Punk":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/CM_Punk_at_San_Diego_Comic_Con_2026.jpg/960px-CM_Punk_at_San_Diego_Comic_Con_2026.jpg",
-                           "Roxanne Perez":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Roxanne_Perez_RR25.jpg/960px-Roxanne_Perez_RR25.jpg",
-                           "Asuka":  "https://upload.wikimedia.org/wikipedia/commons/8/85/Asuka%2C_WrestleMania_XL.jpg",
-                           "Tama Tonga":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/2023.11.04-tama_%28cropped%29.jpg/960px-2023.11.04-tama_%28cropped%29.jpg",
-                           "Lyra Valkyria":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Lyra_Valkyria_RR25_%28cropped%29.jpg/960px-Lyra_Valkyria_RR25_%28cropped%29.jpg",
-                           "Raquel Rodriguez":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Raquel_Rodriguez_RR25_%28cropped%29.jpg/960px-Raquel_Rodriguez_RR25_%28cropped%29.jpg",
-                           "Bayley":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Bayley%2C_WrestleMania_XL_in_2024_2.jpg/960px-Bayley%2C_WrestleMania_XL_in_2024_2.jpg",
-                           "Chelsea Green":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Chelsea_Green_Las_Vegas_2025_%28cropped%29.jpg/960px-Chelsea_Green_Las_Vegas_2025_%28cropped%29.jpg",
-                           "Rusev":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/WMC_AEWMIRO-CHAMP.jpg/960px-WMC_AEWMIRO-CHAMP.jpg",
-                           "Jaida Parker":  "https://upload.wikimedia.org/wikipedia/commons/2/2f/Jaida_Parker_RR25_%28cropped%29.jpg",
-                           "Solo Sikoa":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Solo_Sikoa_2024_%28cropped%29.jpg/960px-Solo_Sikoa_2024_%28cropped%29.jpg",
-                           "Damian Priest":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Damien_Priest_Las_Vegas_Fall_20925.jpg/960px-Damien_Priest_Las_Vegas_Fall_20925.jpg",
-                           "Iyo Sky":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Iyo_Sky_RR25.jpg/960px-Iyo_Sky_RR25.jpg",
-                           "Becky Lynch":  "https://upload.wikimedia.org/wikipedia/commons/1/1e/Becky_Lynch_at_Vulture_Festival_2024_03_%28cropped%29.jpg",
-                           "Baron Corbin":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Baron_Corbin_April_2018.jpg/960px-Baron_Corbin_April_2018.jpg",
-                           "Akira Tozawa":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Akira_Tozawa_2018.jpg/960px-Akira_Tozawa_2018.jpg",
-                           "AJ Lee":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/AJ_Lee_at_San_Diego_Comic_Con_2026-2.jpg/960px-AJ_Lee_at_San_Diego_Comic_Con_2026-2.jpg",
-                           "Shinsuke Nakamura":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Shinsuke_Nakamura_2024_%28cropped%29.jpg/960px-Shinsuke_Nakamura_2024_%28cropped%29.jpg",
-                           "Ivy Nile":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Ivy_Nile_RR25_%28cropped%29.jpg/960px-Ivy_Nile_RR25_%28cropped%29.jpg",
-                           "Sol Ruca":  "https://upload.wikimedia.org/wikipedia/commons/c/c2/Sol_Ruca_as_women%27s_IC_Champion_%28cropped%29.jpg",
-                           "Talla Tonga":  "https://upload.wikimedia.org/wikipedia/commons/b/b5/Hikuleo.png",
-                           "Liv Morgan":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Liv_Morgan_RR25_%281%29.jpg/960px-Liv_Morgan_RR25_%281%29.jpg",
-                           "Tatum Paxley":  "https://upload.wikimedia.org/wikipedia/commons/9/9f/Captura_de_ecr%C3%A3_2026-09-07_214711.png",
-                           "Sami Zayn":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Sami_Zayn%2C_April_2024.jpg/960px-Sami_Zayn%2C_April_2024.jpg",
-                           "Bianca Belair":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Bianca_Belair_RR25.jpg/960px-Bianca_Belair_RR25.jpg",
-                           "Naomi":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Naomi_RR25_%28cropped%29.jpg/960px-Naomi_RR25_%28cropped%29.jpg",
-                           "Lola Vice":  "https://upload.wikimedia.org/wikipedia/commons/c/c4/Lola_Vice_2026.jpg",
-                           "Seth Rollins":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Seth_Rollins_RR25_%28cropped%29.jpg/960px-Seth_Rollins_RR25_%28cropped%29.jpg",
-                           "Kiana James":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Kiana_james.jpg/960px-Kiana_james.jpg"
-                       },
-    "champions":  [
-                      {
-                          "title":  "Undisputed WWE Championship",
-                          "brand":  "smackdown",
-                          "holders":  [
-                                          "Sami Zayn"
-                                      ],
-                          "wonDate":  "2026-09-11",
-                          "wonDatePt":  "11 de setembro de 2026",
-                          "wonEvent":  "Friday Night SmackDown",
-                          "howWon":  "Sami Zayn conquistou o cinturão principal da WWE em uma batalha emocionante no SmackDown.",
-                          "titleHistory":  "O título mais prestigiado da WWE, unificando a linhagem clássica do WWE Championship (desde 1963) com o Universal Championship."
-                      },
-                      {
-                          "title":  "World Heavyweight Championship",
-                          "brand":  "raw",
-                          "holders":  [
-                                          "Roman Reigns"
-                                      ],
-                          "wonDate":  "2026-04-19",
-                          "wonDatePt":  "19 de abril de 2026",
-                          "wonEvent":  "WrestleMania 42",
-                          "howWon":  "Roman Reigns venceu no maior palco de todos, a WrestleMania 42, consolidando seu reinado no Raw.",
-                          "titleHistory":  "Cinturão mundial principal do Raw desde 2023, atualmente alvo da facção The 946."
-                      },
-                      {
-                          "title":  "WWE Women\u0027s Championship",
-                          "brand":  "smackdown",
-                          "holders":  [
-                                          "Tiffany Stratton"
-                                      ],
-                          "wonDate":  "2026-11-07",
-                          "wonDatePt":  "7 de novembro de 2026",
-                          "wonEvent":  "Crown Jewel",
-                          "howWon":  "Tiffany Stratton usou sua maleta do Money in the Bank logo após Chelsea Green vencer Liv Morgan.",
-                          "titleHistory":  "Cinturão feminino máximo do SmackDown, com revanche marcada contra Chelsea Green no Wrestlepalooza."
-                      },
-                      {
-                          "title":  "Women\u0027s World Championship",
-                          "brand":  "raw",
-                          "holders":  [
-                                          "Liv Morgan"
-                                      ],
-                          "wonDate":  "2026-10-10",
-                          "wonDatePt":  "10 de outubro de 2026",
-                          "wonEvent":  "Money in the Bank",
-                          "howWon":  "Liv Morgan recuperou o título máximo feminino do Raw no Money in the Bank e defendeu contra Becky Lynch no Survivor Series.",
-                          "titleHistory":  "Principal cinturão feminino do Monday Night Raw."
-                      },
-                      {
-                          "title":  "WWE Intercontinental Championship",
-                          "brand":  "raw",
-                          "holders":  [
-                                          "Ethan Page"
-                                      ],
-                          "wonDate":  "2026-11-02",
-                          "wonDatePt":  "2 de novembro de 2026",
-                          "wonEvent":  "Monday Night Raw",
-                          "howWon":  "Ethan Page conquistou o título no Raw de 2 de novembro de 2026.",
-                          "titleHistory":  "Título clássico desde 1979; será defendido contra Chad Gable no Wrestlepalooza."
-                      },
-                      {
-                          "title":  "WWE United States Championship",
-                          "brand":  "smackdown",
-                          "holders":  [
-                                          "Trick Williams"
-                                      ],
-                          "wonDate":  "2026-09-06",
-                          "wonDatePt":  "6 de setembro de 2026",
-                          "wonEvent":  "Sunday Night\u0027s Main Event",
-                          "howWon":  "Trick Williams capturou o título dos Estados Unidos no Sunday Night\u0027s Main Event.",
-                          "titleHistory":  "Com raízes históricas desde 1975, é o título secundário masculino do SmackDown."
-                      },
-                      {
-                          "title":  "WWE Women\u0027s Intercontinental Championship",
-                          "brand":  "raw",
-                          "holders":  [
-                                          "Iyo Sky"
-                                      ],
-                          "wonDate":  "2026-11-16",
-                          "wonDatePt":  "16 de novembro de 2026",
-                          "wonEvent":  "Monday Night Raw",
-                          "howWon":  "Iyo Sky venceu no Raw de 16 de novembro de 2026.",
-                          "titleHistory":  "Cinturão secundário feminino exclusivo do Monday Night Raw."
-                      },
-                      {
-                          "title":  "WWE Women\u0027s United States Championship",
-                          "brand":  "smackdown",
-                          "holders":  [
-                                          "Jacy Jayne"
-                                      ],
-                          "wonDate":  "2026-08-14",
-                          "wonDatePt":  "14 de agosto de 2026",
-                          "wonEvent":  "Friday Night SmackDown",
-                          "howWon":  "Jacy Jayne derrotou Tiffany Stratton em Boston no SmackDown de 14 de agosto.",
-                          "titleHistory":  "Título secundário feminino exclusivo do SmackDown."
-                      },
-                      {
-                          "title":  "World Tag Team Championship",
-                          "brand":  "raw",
-                          "holders":  [
-                                          "Penta",
-                                          "Je\u0027Von Evans"
-                                      ],
-                          "wonDate":  "2026-11-07",
-                          "wonDatePt":  "7 de novembro de 2026",
-                          "wonEvent":  "Crown Jewel",
-                          "howWon":  "Penta e Je\u0027Von Evans derrotaram The Vision (Bron Breakker \u0026 Austin Theory) no Crown Jewel.",
-                          "titleHistory":  "Principal título de duplas do Monday Night Raw."
-                      },
-                      {
-                          "title":  "WWE Tag Team Championship",
-                          "brand":  "smackdown",
-                          "holders":  [
-                                          "Tama Tonga",
-                                          "Talla Tonga"
-                                      ],
-                          "teamName":  "The MFTs",
-                          "wonDate":  "2026-08-14",
-                          "wonDatePt":  "14 de agosto de 2026",
-                          "wonEvent":  "Friday Night SmackDown",
-                          "howWon":  "Os MFTs dominaram a divisão de duplas do SmackDown em agosto de 2026.",
-                          "titleHistory":  "Cinturões de duplas do SmackDown."
-                      },
-                      {
-                          "title":  "WWE Women\u0027s Tag Team Championship",
-                          "brand":  "cross",
-                          "holders":  [
-                                          "Alexa Bliss",
-                                          "Tatum Paxley"
-                                      ],
-                          "wonDate":  "2026-11-23",
-                          "wonDatePt":  "23 de novembro de 2026",
-                          "wonEvent":  "SmackDown (exibido em 27/11/2026)",
-                          "howWon":  "Alexa Bliss e Tatum Paxley conquistaram os títulos em novembro de 2026.",
-                          "titleHistory":  "Cinturão interbrand defendido entre Raw, SmackDown e NXT desde 2019."
-                      }
-                  ],
-    "roster":  [
-                   {
-                       "name":  "Roman Reigns",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "title":  "World Heavyweight Champion",
-                       "story":  "Líder da Bloodline e Campeão Mundial Peso-Pesado desde a WrestleMania 42."
-                   },
-                   {
-                       "name":  "Ethan Page",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "title":  "Intercontinental Champion",
-                       "story":  "Atual Campeão Intercontinental no Raw, em rivalidade com Chad Gable."
-                   },
-                   {
-                       "name":  "Penta",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "title":  "World Tag Team Champion",
-                       "story":  "Campeão Mundial de Duplas ao lado de Je\u0027Von Evans."
-                   },
-                   {
-                       "name":  "Je\u0027Von Evans",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "title":  "World Tag Team Champion",
-                       "story":  "Jovem prodígio aéreo campeão de duplas ao lado de Penta."
-                   },
-                   {
-                       "name":  "Seth Rollins",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Em guerra aberta contra a facção The 946."
-                   },
-                   {
-                       "name":  "Jey Uso",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Integrante da Bloodline."
-                   },
-                   {
-                       "name":  "Jimmy Uso",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Veterano da Bloodline."
-                   },
-                   {
-                       "name":  "LA Knight",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Em rivalidade com Dominik Mysterio e JD McDonagh."
-                   },
-                   {
-                       "name":  "Bron Breakker",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Ex-campeão de duplas pelo grupo The Vision."
-                   },
-                   {
-                       "name":  "Oba Femi",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Gigante dominante do elenco principal do Raw."
-                   },
-                   {
-                       "name":  "Jacob Fatu",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Força destrutiva da Bloodline."
-                   },
-                   {
-                       "name":  "Logan Paul",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Atração de grandes eventos do Raw."
-                   },
-                   {
-                       "name":  "Rey Mysterio",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Lenda Hall of Famer e líder do Team Mexico."
-                   },
-                   {
-                       "name":  "Dominik Mysterio",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Membro-chave do Judgment Day."
-                   },
-                   {
-                       "name":  "Dragon Lee",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Integrante do Team Mexico e LWO."
-                   },
-                   {
-                       "name":  "Chad Gable",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Desafiante ao título Intercontinental no Wrestlepalooza."
-                   },
-                   {
-                       "name":  "Austin Theory",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Integrante do grupo The Vision."
-                   },
-                   {
-                       "name":  "Joe Hendry",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Fenômeno de popularidade no Raw."
-                   },
-                   {
-                       "name":  "Bronson Reed",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Peso-pesado destruidor do Raw."
-                   },
-                   {
-                       "name":  "Rusev",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Força bruta experiente no Raw."
-                   },
-                   {
-                       "name":  "Otis",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Integrante da Alpha Academy."
-                   },
-                   {
-                       "name":  "Akira Tozawa",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Lutador ágil da Alpha Academy."
-                   },
-                   {
-                       "name":  "JD McDonagh",
-                       "brand":  "raw",
-                       "division":  "Masculino",
-                       "story":  "Membro estratégico do Judgment Day."
-                   },
-                   {
-                       "name":  "Liv Morgan",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "title":  "Women\u0027s World Champion",
-                       "story":  "Campeã Mundial Feminina do Raw."
-                   },
-                   {
-                       "name":  "Iyo Sky",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "title":  "Women\u0027s Intercontinental Champion",
-                       "story":  "Atual Campeã Intercontinental Feminina."
-                   },
-                   {
-                       "name":  "Rhea Ripley",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Uma das maiores estrelas da WWE."
-                   },
-                   {
-                       "name":  "Bianca Belair",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Atleta de força e velocidade no topo da divisão."
-                   },
-                   {
-                       "name":  "Becky Lynch",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Ex-campeã mundial no Raw."
-                   },
-                   {
-                       "name":  "Bayley",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Aliada de Stephanie Vaquer contra o Judgment Day."
-                   },
-                   {
-                       "name":  "AJ Lee",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Ícone de retorno impactante ao Raw."
-                   },
-                   {
-                       "name":  "Stephanie Vaquer",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Estrela chilena em ascensão meteórica."
-                   },
-                   {
-                       "name":  "Raquel Rodriguez",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Força física do Judgment Day."
-                   },
-                   {
-                       "name":  "Roxanne Perez",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Jovem prodígio do Judgment Day."
-                   },
-                   {
-                       "name":  "Lyra Valkyria",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Vencedora por submissão no último Raw."
-                   },
-                   {
-                       "name":  "Asuka",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Veterana temida por sua trocação."
-                   },
-                   {
-                       "name":  "Naomi",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Atleta explosiva da divisão feminina."
-                   },
-                   {
-                       "name":  "Lola Vice",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Ex-lutadora de MMA no elenco do Raw."
-                   },
-                   {
-                       "name":  "Ivy Nile",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Especialista em força física."
-                   },
-                   {
-                       "name":  "Maxxine Dupri",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Membro da Alpha Academy."
-                   },
-                   {
-                       "name":  "Natalya",
-                       "brand":  "raw",
-                       "division":  "Feminino",
-                       "story":  "Recordista de lutas na WWE."
-                   },
-                   {
-                       "name":  "Sami Zayn",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "title":  "Undisputed WWE Champion",
-                       "story":  "Campeão Indiscutível da WWE desde setembro de 2026."
-                   },
-                   {
-                       "name":  "Trick Williams",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "title":  "United States Champion",
-                       "story":  "Campeão dos Estados Unidos no SmackDown."
-                   },
-                   {
-                       "name":  "Tama Tonga",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "title":  "WWE Tag Team Champion",
-                       "story":  "Campeão de Duplas pelos MFTs."
-                   },
-                   {
-                       "name":  "Talla Tonga",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "title":  "WWE Tag Team Champion",
-                       "story":  "Gigante da dupla The MFTs."
-                   },
-                   {
-                       "name":  "Cody Rhodes",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Em conflito com Baron Corbin e tensão com CM Punk."
-                   },
-                   {
-                       "name":  "CM Punk",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Em atrito com Cody Rhodes no SmackDown."
-                   },
-                   {
-                       "name":  "Randy Orton",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Lenda ativa do SmackDown."
-                   },
-                   {
-                       "name":  "Gunther",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Enfrenta Finn Bálor no Wrestlepalooza."
-                   },
-                   {
-                       "name":  "Kevin Owens",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Desafiante ao título mundial contra Sami Zayn."
-                   },
-                   {
-                       "name":  "Drew McIntyre",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Força escocesa do SmackDown."
-                   },
-                   {
-                       "name":  "Finn Bálor",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Traz \u0027The Demon\u0027 de volta contra Gunther."
-                   },
-                   {
-                       "name":  "Damian Priest",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Escalado para o SmackDown de Perth."
-                   },
-                   {
-                       "name":  "Carmelo Hayes",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Integrante da facção The 946."
-                   },
-                   {
-                       "name":  "Shinsuke Nakamura",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Veterano japonês do SmackDown."
-                   },
-                   {
-                       "name":  "The Miz",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Bicampeão Grand Slam."
-                   },
-                   {
-                       "name":  "Rey Fénix",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Membro do Team Mexico no SmackDown."
-                   },
-                   {
-                       "name":  "Axiom",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Metade da dupla Fraxiom."
-                   },
-                   {
-                       "name":  "Nathan Frazer",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Parceiro de Axiom no Fraxiom."
-                   },
-                   {
-                       "name":  "Erik",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Integrante dos War Raiders."
-                   },
-                   {
-                       "name":  "Ivar",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Integrante dos War Raiders."
-                   },
-                   {
-                       "name":  "Elton Prince",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Integrante do Pretty Deadly."
-                   },
-                   {
-                       "name":  "Kit Wilson",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Integrante do Pretty Deadly."
-                   },
-                   {
-                       "name":  "Johnny Gargano",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Veterano técnico do SmackDown."
-                   },
-                   {
-                       "name":  "R-Truth",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Veterano carismático do SmackDown."
-                   },
-                   {
-                       "name":  "Baron Corbin",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Em rivalidade com Cody Rhodes."
-                   },
-                   {
-                       "name":  "Angel",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Integrante dos Los Garza."
-                   },
-                   {
-                       "name":  "Berto",
-                       "brand":  "smackdown",
-                       "division":  "Masculino",
-                       "story":  "Integrante dos Los Garza."
-                   },
-                   {
-                       "name":  "Tiffany Stratton",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "title":  "WWE Women\u0027s Champion",
-                       "story":  "Atual Campeã Feminina da WWE."
-                   },
-                   {
-                       "name":  "Jacy Jayne",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "title":  "Women\u0027s US Champion",
-                       "story":  "Campeã Feminina dos Estados Unidos."
-                   },
-                   {
-                       "name":  "Alexa Bliss",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "title":  "Women\u0027s Tag Team Champion",
-                       "story":  "Campeã de Duplas Femininas."
-                   },
-                   {
-                       "name":  "Tatum Paxley",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "title":  "Women\u0027s Tag Team Champion",
-                       "story":  "Campeã de Duplas Femininas."
-                   },
-                   {
-                       "name":  "Charlotte Flair",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Líder do Team Charlotte no WarGames 2026."
-                   },
-                   {
-                       "name":  "Jade Cargill",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Força física impressionante no SmackDown."
-                   },
-                   {
-                       "name":  "Nia Jax",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Uma das lutadoras mais dominantes da divisão."
-                   },
-                   {
-                       "name":  "Chelsea Green",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Desafiante ao título feminino no Wrestlepalooza."
-                   },
-                   {
-                       "name":  "Giulia",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Estrela internacional do SmackDown."
-                   },
-                   {
-                       "name":  "Jordynne Grace",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Potência muscular da brand azul."
-                   },
-                   {
-                       "name":  "Lash Legend",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Atleta imponente em ascensão."
-                   },
-                   {
-                       "name":  "Candice LeRae",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Veterana técnica do SmackDown."
-                   },
-                   {
-                       "name":  "Michin",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Lutadora versátil da brand azul."
-                   },
-                   {
-                       "name":  "B-Fab",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Presença constante na divisão feminina."
-                   },
-                   {
-                       "name":  "Piper Niven",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Aliada fiel de Chelsea Green."
-                   },
-                   {
-                       "name":  "Fallon Henley",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Integrante da Fatal Influence."
-                   },
-                   {
-                       "name":  "Kiana James",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Estrategista competitiva do SmackDown."
-                   },
-                   {
-                       "name":  "Paige",
-                       "brand":  "smackdown",
-                       "division":  "Feminino",
-                       "story":  "Retornou aos ringues no SmackDown ao lado de Chelsea Green."
-                   }
-               ],
-    "weeklyMatches":  [
-                          {
-                              "show":  "raw",
-                              "showName":  "Monday Night Raw",
-                              "date":  "7 de dezembro de 2026 • Toledo, OH",
-                              "stipulation":  "Luta de Duplas Feminina",
-                              "winners":  [
-                                              "Bayley",
-                                              "Stephanie Vaquer"
-                                          ],
-                              "losers":  [
-                                             "Raquel Rodriguez",
-                                             "Roxanne Perez"
-                                         ],
-                              "winnerLabel":  "Bayley \u0026 Stephanie Vaquer",
-                              "loserLabel":  "The Judgment Day (Raquel Rodriguez \u0026 Roxanne Perez)",
-                              "summary":  "Bayley e Stephanie Vaquer venceram a dupla do Judgment Day (que contou com Liv Morgan ao lado do ringue)."
-                          },
-                          {
-                              "show":  "raw",
-                              "showName":  "Monday Night Raw",
-                              "date":  "7 de dezembro de 2026 • Toledo, OH",
-                              "stipulation":  "Luta Individual Feminina",
-                              "winners":  [
-                                              "Lyra Valkyria"
-                                          ],
-                              "losers":  [
-                                             "Sol Ruca"
-                                         ],
-                              "winnerLabel":  "Lyra Valkyria",
-                              "loserLabel":  "Sol Ruca",
-                              "summary":  "Lyra Valkyria venceu Sol Ruca por submissão com o golpe Last Breath."
-                          },
-                          {
-                              "show":  "raw",
-                              "showName":  "Monday Night Raw",
-                              "date":  "7 de dezembro de 2026 • Toledo, OH",
-                              "stipulation":  "Luta Individual Masculina",
-                              "winners":  [
-                                              "Dominik Mysterio"
-                                          ],
-                              "losers":  [
-                                             "LA Knight"
-                                         ],
-                              "winnerLabel":  "Dominik Mysterio",
-                              "loserLabel":  "LA Knight",
-                              "summary":  "Dominik Mysterio (acompanhado por JD McDonagh) venceu LA Knight com um roll-up."
-                          },
-                          {
-                              "show":  "raw",
-                              "showName":  "Monday Night Raw",
-                              "date":  "7 de dezembro de 2026 • Toledo, OH",
-                              "stipulation":  "Evento Principal — 10-Man Tag Team Match",
-                              "winners":  [
-                                              "Carmelo Hayes"
-                                          ],
-                              "losers":  [
-                                             "Rey Mysterio",
-                                             "Penta",
-                                             "Rey Fénix",
-                                             "Je\u0027Von Evans"
-                                         ],
-                              "winnerLabel":  "The 946 (Royce Keys, Carmelo Hayes, Lucien Price, Bronco Nima \u0026 Cruz Montana)",
-                              "loserLabel":  "Team Mexico \u0026 Je\u0027Von Evans",
-                              "summary":  "A equipe The 946 venceu o evento principal após Carmelo Hayes atacar Dragon Lee nos bastidores."
-                          },
-                          {
-                              "show":  "smackdown",
-                              "showName":  "Friday Night SmackDown",
-                              "date":  "4 de dezembro de 2026 • Grand Rapids, MI",
-                              "stipulation":  "Luta de Duplas Feminina",
-                              "winners":  [
-                                              "Paige",
-                                              "Chelsea Green"
-                                          ],
-                              "losers":  [
-                                             "Tiffany Stratton"
-                                         ],
-                              "winnerLabel":  "Paige \u0026 Chelsea Green",
-                              "loserLabel":  "Tiffany Stratton \u0026 Blake Monroe",
-                              "summary":  "Paige e Chelsea Green derrotaram a campeã feminina Tiffany Stratton e sua parceira Blake Monroe."
-                          },
-                          {
-                              "show":  "smackdown",
-                              "showName":  "Friday Night SmackDown",
-                              "date":  "4 de dezembro de 2026 • Grand Rapids, MI",
-                              "stipulation":  "WWE Women\u0027s United States Championship",
-                              "winners":  [
-                                              "Jacy Jayne"
-                                          ],
-                              "losers":  [
-                                             "Tatum Paxley"
-                                         ],
-                              "winnerLabel":  "Jacy Jayne (c)",
-                              "loserLabel":  "Tatum Paxley",
-                              "summary":  "Jacy Jayne derrotou Tatum Paxley e manteve o Women\u0027s United States Championship."
-                          },
-                          {
-                              "show":  "smackdown",
-                              "showName":  "Friday Night SmackDown",
-                              "date":  "4 de dezembro de 2026 • Grand Rapids, MI",
-                              "stipulation":  "Luta Individual Masculina",
-                              "winners":  [
-                                              "Rey Fénix"
-                                          ],
-                              "losers":  [
-                                             "Damian Priest"
-                                         ],
-                              "winnerLabel":  "Rey Fénix (via DQ)",
-                              "loserLabel":  "Damian Priest",
-                              "summary":  "A luta terminou em desqualificação após Damian Priest atacar Rey Fénix de forma irregular."
-                          }
-                      ],
-    "matchHistory":  [
-                         {
-                             "show":  "raw",
-                             "showName":  "Monday Night Raw",
-                             "date":  "16 de novembro de 2026",
-                             "stipulation":  "WWE Women\u0027s Intercontinental Championship",
-                             "winners":  [
-                                             "Iyo Sky"
-                                         ],
-                             "losers":  [
-                                            "Lyra Valkyria"
-                                        ],
-                             "winnerLabel":  "Iyo Sky",
-                             "loserLabel":  "Desafiante do Raw",
-                             "summary":  "Iyo Sky conquistou o WWE Women\u0027s Intercontinental Championship no Raw de 16 de novembro de 2026."
-                         },
-                         {
-                             "show":  "smackdown",
-                             "showName":  "Friday Night SmackDown",
-                             "date":  "27 de novembro de 2026",
-                             "stipulation":  "WWE Women\u0027s Tag Team Championship",
-                             "winners":  [
-                                             "Alexa Bliss",
-                                             "Tatum Paxley"
-                                         ],
-                             "losers":  [
-                                            "Michin",
-                                            "B-Fab"
-                                        ],
-                             "winnerLabel":  "Alexa Bliss \u0026 Tatum Paxley",
-                             "loserLabel":  "Michin \u0026 B-Fab",
-                             "summary":  "Alexa Bliss e Tatum Paxley conquistaram os cinturões de duplas femininas em edição gravada em 23/11 e exibida em 27/11."
-                         }
-                     ],
-    "upcomingMatches":  [
-                            {
-                                "show":  "smackdown",
-                                "showName":  "Friday Night SmackDown (Perth)",
-                                "date":  "11 de dezembro de 2026 • Perth, Austrália",
-                                "stipulation":  "Luta Especial Individual",
-                                "sideA":  [
-                                              "Damian Priest"
-                                          ],
-                                "sideB":  [
-                                              "R-Truth"
-                                          ],
-                                "labelA":  "Damian Priest",
-                                "labelB":  "Lil Yachty",
-                                "summary":  "Último SmackDown antes do Wrestlepalooza, ao vivo direto da Austrália."
-                            },
-                            {
-                                "show":  "smackdown",
-                                "showName":  "Friday Night SmackDown (Perth)",
-                                "date":  "11 de dezembro de 2026 • Perth, Austrália",
-                                "stipulation":  "Luta de Duplas",
-                                "sideA":  [
-                                              "The Miz",
-                                              "Kit Wilson"
-                                          ],
-                                "sideB":  [
-                                              "Axiom",
-                                              "Nathan Frazer"
-                                          ],
-                                "labelA":  "The Miz \u0026 Kit Wilson",
-                                "labelB":  "Dupla Misteriosa",
-                                "summary":  "The Miz e Kit Wilson enfrentam adversários surpresa escolhidos por Nick Aldis."
-                            },
-                            {
-                                "show":  "ple",
-                                "showName":  "WWE Wrestlepalooza: Perth",
-                                "date":  "12 de dezembro de 2026 • RAC Arena, Perth",
-                                "stipulation":  "Undisputed WWE Championship",
-                                "sideA":  [
-                                              "Sami Zayn"
-                                          ],
-                                "sideB":  [
-                                              "Kevin Owens"
-                                          ],
-                                "labelA":  "Sami Zayn (c)",
-                                "labelB":  "Kevin Owens",
-                                "summary":  "Amigos de longa data colidem pelo cinturão máximo da WWE na Austrália."
-                            },
-                            {
-                                "show":  "ple",
-                                "showName":  "WWE Wrestlepalooza: Perth",
-                                "date":  "12 de dezembro de 2026 • RAC Arena, Perth",
-                                "stipulation":  "WWE Women\u0027s Championship",
-                                "sideA":  [
-                                              "Tiffany Stratton"
-                                          ],
-                                "sideB":  [
-                                              "Chelsea Green"
-                                          ],
-                                "labelA":  "Tiffany Stratton (c)",
-                                "labelB":  "Chelsea Green",
-                                "summary":  "Revanche explosiva após o cash-in de Tiffany Stratton sobre Chelsea Green no Crown Jewel."
-                            },
-                            {
-                                "show":  "ple",
-                                "showName":  "WWE Wrestlepalooza: Perth",
-                                "date":  "12 de dezembro de 2026 • RAC Arena, Perth",
-                                "stipulation":  "WWE Intercontinental Championship",
-                                "sideA":  [
-                                              "Ethan Page"
-                                          ],
-                                "sideB":  [
-                                              "Chad Gable"
-                                          ],
-                                "labelA":  "Ethan Page (c)",
-                                "labelB":  "Chad Gable",
-                                "summary":  "Confronto pessoal pelo título Intercontinental após Ethan Page provocar a família de Gable."
-                            },
-                            {
-                                "show":  "ple",
-                                "showName":  "WWE Wrestlepalooza: Perth",
-                                "date":  "12 de dezembro de 2026 • RAC Arena, Perth",
-                                "stipulation":  "Luta Individual",
-                                "sideA":  [
-                                              "Finn Bálor"
-                                          ],
-                                "sideB":  [
-                                              "Gunther"
-                                          ],
-                                "labelA":  "\"The Demon\" Finn Bálor",
-                                "labelB":  "Gunther",
-                                "summary":  "Finn Bálor traz de volta sua persona demoníaca para encarar o Ring General."
-                            },
-                            {
-                                "show":  "ple",
-                                "showName":  "WWE Wrestlepalooza: Perth",
-                                "date":  "12 de dezembro de 2026 • RAC Arena, Perth",
-                                "stipulation":  "Luta de Duplas",
-                                "sideA":  [
-                                              "Seth Rollins"
-                                          ],
-                                "sideB":  [
-                                              "Carmelo Hayes"
-                                          ],
-                                "labelA":  "Seth Rollins \u0026 Parceiro Misterioso",
-                                "labelB":  "The 946 (Carmelo Hayes \u0026 Cruz Montana)",
-                                "summary":  "Seth Rollins busca vingança contra a facção The 946 com um aliado secreto."
-                            }
-                        ],
-    "ples":  [
-                 {
-                     "id":  "wrestlepalooza-2026",
-                     "name":  "WWE Wrestlepalooza: Perth",
-                     "status":  "upcoming",
-                     "date":  "12 de dezembro de 2026",
-                     "dateIso":  "2026-12-12",
-                     "location":  "RAC Arena • Perth, Austrália",
-                     "description":  "Próximo grande Premium Live Event da WWE, encerrando o ano com cinco lutas confirmadas e três cinturões em jogo.",
-                     "matches":  [
-                                     {
-                                         "stipulation":  "Undisputed WWE Championship",
-                                         "match":  "Sami Zayn (c) vs. Kevin Owens",
-                                         "participants":  [
-                                                              "Sami Zayn",
-                                                              "Kevin Owens"
-                                                          ],
-                                         "result":  "Em breve (12/12/2026)"
-                                     },
-                                     {
-                                         "stipulation":  "WWE Women\u0027s Championship",
-                                         "match":  "Tiffany Stratton (c) vs. Chelsea Green",
-                                         "participants":  [
-                                                              "Tiffany Stratton",
-                                                              "Chelsea Green"
-                                                          ],
-                                         "result":  "Em breve (12/12/2026)"
-                                     },
-                                     {
-                                         "stipulation":  "WWE Intercontinental Championship",
-                                         "match":  "Ethan Page (c) vs. Chad Gable",
-                                         "participants":  [
-                                                              "Ethan Page",
-                                                              "Chad Gable"
-                                                          ],
-                                         "result":  "Em breve (12/12/2026)"
-                                     },
-                                     {
-                                         "stipulation":  "Singles Match",
-                                         "match":  "\"The Demon\" Finn Bálor vs. Gunther",
-                                         "participants":  [
-                                                              "Finn Bálor",
-                                                              "Gunther"
-                                                          ],
-                                         "result":  "Em breve (12/12/2026)"
-                                     },
-                                     {
-                                         "stipulation":  "Tag Team Match",
-                                         "match":  "Seth Rollins \u0026 Parceiro Misterioso vs. The 946",
-                                         "participants":  [
-                                                              "Seth Rollins",
-                                                              "Carmelo Hayes"
-                                                          ],
-                                         "result":  "Em breve (12/12/2026)"
-                                     }
-                                 ]
-                 },
-                 {
-                     "id":  "royal-rumble-2027",
-                     "name":  "WWE Royal Rumble 2027",
-                     "status":  "upcoming",
-                     "date":  "6 de fevereiro de 2027",
-                     "dateIso":  "2027-02-06",
-                     "location":  "State Farm Stadium • Glendale, Arizona",
-                     "description":  "Pontapé oficial da Road to WrestleMania 43 com as batalhas de 30 lutadores.",
-                     "matches":  [
-                                     {
-                                         "stipulation":  "30-Man Royal Rumble Match",
-                                         "match":  "Vencedor garante luta mundial na WrestleMania 43",
-                                         "participants":  [
-                                                              "Roman Reigns",
-                                                              "Cody Rhodes",
-                                                              "CM Punk"
-                                                          ],
-                                         "result":  "A confirmar"
-                                     },
-                                     {
-                                         "stipulation":  "30-Woman Royal Rumble Match",
-                                         "match":  "Vencedora garante luta mundial na WrestleMania 43",
-                                         "participants":  [
-                                                              "Rhea Ripley",
-                                                              "Bianca Belair",
-                                                              "Charlotte Flair"
-                                                          ],
-                                         "result":  "A confirmar"
-                                     }
-                                 ]
-                 },
-                 {
-                     "id":  "elimination-chamber-2027",
-                     "name":  "WWE Elimination Chamber 2027",
-                     "status":  "upcoming",
-                     "date":  "27 de fevereiro de 2027",
-                     "dateIso":  "2027-02-27",
-                     "location":  "Prudential Center • Newark, Nova Jersey",
-                     "description":  "Última parada antes da WrestleMania 43 dentro da estrutura de aço.",
-                     "matches":  [
-
-                                 ]
-                 },
-                 {
-                     "id":  "wrestlemania-43",
-                     "name":  "WrestleMania 43",
-                     "status":  "upcoming",
-                     "date":  "Abril de 2027",
-                     "location":  "Riade, Arábia Saudita",
-                     "description":  "Primeira WrestleMania realizada fora da América do Norte.",
-                     "matches":  [
-
-                                 ]
-                 },
-                 {
-                     "id":  "survivor-series-2026",
-                     "name":  "Survivor Series: WarGames 2026",
-                     "status":  "past",
-                     "date":  "28 de novembro de 2026",
-                     "location":  "Daikin Park • Houston, Texas",
-                     "description":  "Noite marcada por duas WarGames brutais e o ataque pós-luta da The 946 sobre Roman Reigns.",
-                     "matches":  [
-                                     {
-                                         "stipulation":  "Men\u0027s WarGames Match",
-                                         "match":  "The Bloodline venceu The 946",
-                                         "participants":  [
-                                                              "Roman Reigns",
-                                                              "Jey Uso",
-                                                              "Jacob Fatu"
-                                                          ],
-                                         "result":  "Vitória da Bloodline"
-                                     },
-                                     {
-                                         "stipulation":  "Women\u0027s WarGames Match",
-                                         "match":  "Team Charlotte venceu Fatal Influence, Jade Cargill \u0026 Michin",
-                                         "participants":  [
-                                                              "Charlotte Flair",
-                                                              "Stephanie Vaquer",
-                                                              "Bayley"
-                                                          ],
-                                         "result":  "Stephanie Vaquer fez o pin em Jade Cargill"
-                                     },
-                                     {
-                                         "stipulation":  "Traditional 5-on-5 Elimination",
-                                         "match":  "Team Mexico venceu Team USA",
-                                         "participants":  [
-                                                              "Penta",
-                                                              "Rey Mysterio",
-                                                              "Cody Rhodes"
-                                                          ],
-                                         "result":  "Penta foi o único sobrevivente"
-                                     },
-                                     {
-                                         "stipulation":  "Women\u0027s World Championship",
-                                         "match":  "Liv Morgan (c) venceu Becky Lynch",
-                                         "participants":  [
-                                                              "Liv Morgan",
-                                                              "Becky Lynch"
-                                                          ],
-                                         "result":  "Liv Morgan manteve o título"
-                                     }
-                                 ]
-                 },
-                 {
-                     "id":  "crown-jewel-2026",
-                     "name":  "WWE Crown Jewel 2026",
-                     "status":  "past",
-                     "date":  "7 de novembro de 2026",
-                     "location":  "ANB Arena • Riade, Arábia Saudita",
-                     "description":  "Evento com batalha de campeões, novos campeões de duplas e o cash-in surpresa de Tiffany Stratton.",
-                     "matches":  [
-                                     {
-                                         "stipulation":  "Men\u0027s Crown Jewel Championship",
-                                         "match":  "Roman Reigns venceu Sami Zayn",
-                                         "participants":  [
-                                                              "Roman Reigns",
-                                                              "Sami Zayn"
-                                                          ],
-                                         "result":  "Roman Reigns campeão"
-                                     },
-                                     {
-                                         "stipulation":  "WWE Women\u0027s Championship (Cash-in)",
-                                         "match":  "Tiffany Stratton venceu Chelsea Green",
-                                         "participants":  [
-                                                              "Tiffany Stratton",
-                                                              "Chelsea Green"
-                                                          ],
-                                         "result":  "Tiffany Stratton nova campeã feminina"
-                                     },
-                                     {
-                                         "stipulation":  "Women\u0027s Crown Jewel Championship",
-                                         "match":  "Chelsea Green venceu Liv Morgan",
-                                         "participants":  [
-                                                              "Chelsea Green",
-                                                              "Liv Morgan"
-                                                          ],
-                                         "result":  "Chelsea Green venceu antes do cash-in"
-                                     },
-                                     {
-                                         "stipulation":  "World Tag Team Championship",
-                                         "match":  "Penta \u0026 Je\u0027Von Evans venceram The Vision",
-                                         "participants":  [
-                                                              "Penta",
-                                                              "Je\u0027Von Evans"
-                                                          ],
-                                         "result":  "Novos campeões de duplas do Raw"
-                                     },
-                                     {
-                                         "stipulation":  "Last Man Standing",
-                                         "match":  "Cody Rhodes venceu Randy Orton",
-                                         "participants":  [
-                                                              "Cody Rhodes",
-                                                              "Randy Orton"
-                                                          ],
-                                         "result":  "Vitória de Cody Rhodes"
-                                     }
-                                 ]
-                 }
-             ],
-    "feuds":  [
-                  {
-                      "title":  "The 946 vs. Seth Rollins \u0026 The Bloodline",
-                      "brand":  "raw",
-                      "intensity":  "Guerra Aberta",
-                      "sideA":  [
-                                    "Seth Rollins",
-                                    "Roman Reigns",
-                                    "Jey Uso"
-                                ],
-                      "sideB":  [
-                                    "Carmelo Hayes",
-                                    "Jaida Parker"
-                                ],
-                      "summary":  "A facção The 946 invadiu o Raw, roubou o cinturão de Roman Reigns e atacou Seth Rollins repetidamente.",
-                      "origin":  "Após perderem a WarGames Match para a Bloodline no Survivor Series (28/11), os integrantes da The 946 atacaram brutalmente Roman Reigns após o gongo.",
-                      "current":  "No Raw de 7 de dezembro, Royce Keys seguiu exibindo o cinturão roubado enquanto o grupo deixou Seth Rollins caído e Carmelo Hayes atacou Dragon Lee nos bastidores.",
-                      "nextChapter":  "Seth Rollins recrutou um parceiro misterioso para enfrentar Carmelo Hayes e Cruz Montana no Wrestlepalooza: Perth (12/12)."
-                  },
-                  {
-                      "title":  "Sami Zayn vs. Kevin Owens",
-                      "brand":  "smackdown",
-                      "intensity":  "Pelo Título Mundial",
-                      "sideA":  [
-                                    "Sami Zayn"
-                                ],
-                      "sideB":  [
-                                    "Kevin Owens"
-                                ],
-                      "summary":  "Irmãos de estrada e rivais eternos colidem pelo Undisputed WWE Championship em Perth.",
-                      "origin":  "Sami Zayn conquistou o Undisputed WWE Championship em 11 de setembro de 2026 no SmackDown, enquanto Kevin Owens voltou ao topo após ser anunciado por John Cena no John Cena Classic.",
-                      "current":  "No SmackDown de 4 de dezembro, Nick Aldis oficializou a defesa de título entre os dois amigos de longa data.",
-                      "nextChapter":  "Disputa pelo Undisputed WWE Championship no Wrestlepalooza: Perth (12/12/2026)."
-                  },
-                  {
-                      "title":  "Cody Rhodes vs. Baron Corbin \u0026 Tensão com CM Punk",
-                      "brand":  "smackdown",
-                      "intensity":  "Alta Tensão",
-                      "sideA":  [
-                                    "Cody Rhodes"
-                                ],
-                      "sideB":  [
-                                    "Baron Corbin",
-                                    "CM Punk"
-                                ],
-                      "summary":  "Baron Corbin sabotou Cody no Survivor Series, enquanto CM Punk questionou sua liderança.",
-                      "origin":  "No Survivor Series (28/11), Baron Corbin interferiu na luta de eliminação e causou a derrota do Team USA.",
-                      "current":  "No SmackDown de 4 de dezembro, CM Punk interrompeu Cody Rhodes e criticou sua liderança como capitão, gerando atrito também com Penta.",
-                      "nextChapter":  "Cody busca vingança contra Baron Corbin enquanto lida com a tensão crescente com CM Punk."
-                  },
-                  {
-                      "title":  "The Judgment Day vs. Stephanie Vaquer, Bayley \u0026 LA Knight",
-                      "brand":  "raw",
-                      "intensity":  "Rivalidade em Grupo",
-                      "sideA":  [
-                                    "Stephanie Vaquer",
-                                    "Bayley",
-                                    "LA Knight"
-                                ],
-                      "sideB":  [
-                                    "Liv Morgan",
-                                    "Dominik Mysterio",
-                                    "JD McDonagh"
-                                ],
-                      "summary":  "O Judgment Day tenta controlar o Raw por meio de interferências, mas encontrou resistência em Bayley, Vaquer e LA Knight.",
-                      "origin":  "Com Liv Morgan campeã mundial e Dominik Mysterio atuando ao lado de JD McDonagh, Raquel Rodriguez e Roxanne Perez, o grupo passou a dominar o Raw.",
-                      "current":  "No Raw de 7 de dezembro, Bayley e Stephanie Vaquer derrotaram Raquel e Roxanne; Dominik venceu LA Knight com ajuda de McDonagh, mas Knight respondeu com um BFT.",
-                      "nextChapter":  "A rivalidade segue intensa nas noites de segunda-feira."
-                  },
-                  {
-                      "title":  "Tiffany Stratton vs. Chelsea Green",
-                      "brand":  "smackdown",
-                      "intensity":  "Revanche pelo Cinturão",
-                      "sideA":  [
-                                    "Tiffany Stratton"
-                                ],
-                      "sideB":  [
-                                    "Chelsea Green",
-                                    "Paige"
-                                ],
-                      "summary":  "Após perder o cinturão no cash-in do Crown Jewel, Chelsea Green se uniu a Paige para derrotar Tiffany no SmackDown.",
-                      "origin":  "Em 7 de novembro no Crown Jewel, Tiffany Stratton descontou sua maleta do Money in the Bank sobre Chelsea Green segundos após ela vencer Liv Morgan.",
-                      "current":  "No SmackDown de 4 de dezembro, Chelsea Green e Paige derrotaram Tiffany Stratton e Blake Monroe.",
-                      "nextChapter":  "Revanche oficial pelo WWE Women\u0027s Championship no Wrestlepalooza: Perth (12/12/2026)."
-                  }
-              ],
-    "tagTeams":  [
-                     {
-                         "name":  "Penta \u0026 Je\u0027Von Evans",
-                         "brand":  "raw",
-                         "members":  [
-                                         "Penta",
-                                         "Je\u0027Von Evans"
-                                     ],
-                         "title":  "World Tag Team Champions",
-                         "notes":  "Campeões Mundiais de Duplas do Raw desde o Crown Jewel (07/11/2026)."
-                     },
-                     {
-                         "name":  "The MFTs",
-                         "brand":  "smackdown",
-                         "members":  [
-                                         "Tama Tonga",
-                                         "Talla Tonga"
-                                     ],
-                         "title":  "WWE Tag Team Champions",
-                         "notes":  "Campeões de Duplas do SmackDown desde 14 de agosto de 2026."
-                     },
-                     {
-                         "name":  "Alexa Bliss \u0026 Tatum Paxley",
-                         "brand":  "cross",
-                         "members":  [
-                                         "Alexa Bliss",
-                                         "Tatum Paxley"
-                                     ],
-                         "title":  "WWE Women\u0027s Tag Team Champions",
-                         "notes":  "Campeãs de Duplas Femininas desde 23/11/2026."
-                     },
-                     {
-                         "name":  "The Usos",
-                         "brand":  "raw",
-                         "members":  [
-                                         "Jey Uso",
-                                         "Jimmy Uso"
-                                     ],
-                         "notes":  "Dupla histórica reunida novamente na Bloodline."
-                     },
-                     {
-                         "name":  "The Judgment Day (Dupla Feminina)",
-                         "brand":  "raw",
-                         "members":  [
-                                         "Raquel Rodriguez",
-                                         "Roxanne Perez"
-                                     ],
-                         "notes":  "Representantes do Judgment Day nas duplas femininas do Raw."
-                     },
-                     {
-                         "name":  "The Vision",
-                         "brand":  "raw",
-                         "members":  [
-                                         "Bron Breakker",
-                                         "Austin Theory"
-                                     ],
-                         "notes":  "Ex-campeões mundiais de duplas do Raw."
-                     },
-                     {
-                         "name":  "Bayley \u0026 Stephanie Vaquer",
-                         "brand":  "raw",
-                         "members":  [
-                                         "Bayley",
-                                         "Stephanie Vaquer"
-                                     ],
-                         "notes":  "Parceria formada contra o Judgment Day."
-                     },
-                     {
-                         "name":  "Fraxiom",
-                         "brand":  "smackdown",
-                         "members":  [
-                                         "Axiom",
-                                         "Nathan Frazer"
-                                     ],
-                         "notes":  "Dupla de alta velocidade no SmackDown."
-                     },
-                     {
-                         "name":  "The War Raiders",
-                         "brand":  "smackdown",
-                         "members":  [
-                                         "Erik",
-                                         "Ivar"
-                                     ],
-                         "notes":  "Dupla viking veterana do SmackDown."
-                     },
-                     {
-                         "name":  "Pretty Deadly",
-                         "brand":  "smackdown",
-                         "members":  [
-                                         "Elton Prince",
-                                         "Kit Wilson"
-                                     ],
-                         "notes":  "Dupla britânica do SmackDown."
-                     },
-                     {
-                         "name":  "Los Garza",
-                         "brand":  "smackdown",
-                         "members":  [
-                                         "Angel",
-                                         "Berto"
-                                     ],
-                         "notes":  "Dupla mexicana da brand azul."
-                     },
-                     {
-                         "name":  "Paige \u0026 Chelsea Green",
-                         "brand":  "smackdown",
-                         "members":  [
-                                         "Paige",
-                                         "Chelsea Green"
-                                     ],
-                         "notes":  "Aliança que venceu Tiffany Stratton \u0026 Blake Monroe no SmackDown."
-                     }
-                 ],
-    "groups":  [
-                   {
-                       "name":  "The Bloodline",
-                       "brand":  "cross",
-                       "leader":  "Roman Reigns",
-                       "members":  [
-                                       "Roman Reigns",
-                                       "Jey Uso",
-                                       "Jimmy Uso",
-                                       "Solo Sikoa",
-                                       "Jacob Fatu"
-                                   ],
-                       "description":  "A dinastia samoana mais dominante da WWE. Venceram o WarGames 2026 contra a The 946."
-                   },
-                   {
-                       "name":  "The 946",
-                       "brand":  "raw",
-                       "leader":  "Royce Keys \u0026 Carmelo Hayes",
-                       "members":  [
-                                       "Carmelo Hayes",
-                                       "Jaida Parker"
-                                   ],
-                       "extraMembers":  "Royce Keys, Bronco Nima, Lucien Price \u0026 Cruz Montana",
-                       "description":  "Facção invasora que tomou o Raw de assalto e roubou o cinturão de Roman Reigns."
-                   },
-                   {
-                       "name":  "The Judgment Day",
-                       "brand":  "raw",
-                       "leader":  "Liv Morgan \u0026 Dominik Mysterio",
-                       "members":  [
-                                       "Liv Morgan",
-                                       "Dominik Mysterio",
-                                       "Raquel Rodriguez",
-                                       "Roxanne Perez",
-                                       "JD McDonagh"
-                                   ],
-                       "description":  "Grupo heel dominante do Raw."
-                   },
-                   {
-                       "name":  "The MFTs",
-                       "brand":  "smackdown",
-                       "leader":  "Tama Tonga",
-                       "members":  [
-                                       "Tama Tonga",
-                                       "Talla Tonga"
-                                   ],
-                       "description":  "Facção da família Tonga no SmackDown e campeões de duplas."
-                   },
-                   {
-                       "name":  "Fatal Influence",
-                       "brand":  "smackdown",
-                       "leader":  "Jacy Jayne",
-                       "members":  [
-                                       "Jacy Jayne",
-                                       "Fallon Henley"
-                                   ],
-                       "extraMembers":  "Lainey Reid",
-                       "description":  "Trio feminino liderado por Jacy Jayne."
-                   },
-                   {
-                       "name":  "Alpha Academy",
-                       "brand":  "raw",
-                       "leader":  "Chad Gable",
-                       "members":  [
-                                       "Chad Gable",
-                                       "Otis",
-                                       "Akira Tozawa",
-                                       "Maxxine Dupri"
-                                   ],
-                       "description":  "Equipe técnica do Raw liderada por Chad Gable."
-                   },
-                   {
-                       "name":  "Latino World Order (LWO)",
-                       "brand":  "raw",
-                       "leader":  "Rey Mysterio",
-                       "members":  [
-                                       "Rey Mysterio",
-                                       "Dragon Lee"
-                                   ],
-                       "description":  "Grupo tradicional liderado por Rey Mysterio."
-                   }
-               ]
+  "updatedAt": "2026-12-15",
+  "wrestlerImages": {
+    "Angel": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Angel_Garza%2C_WrestleMania_XL.jpg/250px-Angel_Garza%2C_WrestleMania_XL.jpg",
+    "Lash Legend": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Lash_Legend_at_San_Diego_Comic_Con_2026-2.jpg/960px-Lash_Legend_at_San_Diego_Comic_Con_2026-2.jpg",
+    "Nia Jax": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Nia_Jax_RR25_%28cropped%29.jpg/960px-Nia_Jax_RR25_%28cropped%29.jpg",
+    "Cody Rhodes": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Cody_Rhodes_Fort_Bragg_Army_250_Birthday_Celebration_%28headshot%29.jpg/960px-Cody_Rhodes_Fort_Bragg_Army_250_Birthday_Celebration_%28headshot%29.jpg",
+    "Paige": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Saraya_Bevis%2C_September_2022_%28cropped%29.jpg/960px-Saraya_Bevis%2C_September_2022_%28cropped%29.jpg",
+    "Maxxine Dupri": "https://upload.wikimedia.org/wikipedia/commons/2/28/Maxxine_dupri_main_event_12_january_2026_%28cropped%29.jpg",
+    "Berto": "https://upload.wikimedia.org/wikipedia/commons/5/59/Berto%2C_WrestleMania_XL.jpg",
+    "Tiffany Stratton": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Tiffany_Stratton_Las_Vegas_2026.jpg/960px-Tiffany_Stratton_Las_Vegas_2026.jpg",
+    "Bronson Reed": "https://upload.wikimedia.org/wikipedia/commons/2/24/Bronson_Reed_2022.jpg",
+    "Austin Theory": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Austin_Theory_at_Alpha_1.jpg/960px-Austin_Theory_at_Alpha_1.jpg",
+    "Rey Mysterio": "https://upload.wikimedia.org/wikipedia/commons/1/19/Rey_Mysterio_at_San_Diego_Comic_Con_2026_%283x4_cropped%29.jpg",
+    "JD McDonagh": "https://upload.wikimedia.org/wikipedia/commons/8/81/JD_McDonagh%2C_2024.jpg",
+    "Otis": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Otis_Dozovic_2018.jpg/960px-Otis_Dozovic_2018.jpg",
+    "Axiom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Ruiz_as_his_in_ring_character_%E2%80%9CAxiom%E2%80%9D.jpg/960px-Ruiz_as_his_in_ring_character_%E2%80%9CAxiom%E2%80%9D.jpg",
+    "Charlotte Flair": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Charlotte_Flair_RR25_%28cropped2%29.jpg",
+    "Oba Femi": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Oba_Femi_2024_%28cropped%29.jpg/960px-Oba_Femi_2024_%28cropped%29.jpg",
+    "Logan Paul": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Logan_Paul_in_2026_%28crop%29.jpg",
+    "Randy Orton": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Randy_Orton_RR24_%28cropped%29.jpg",
+    "Bron Breakker": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Breakker_vs_Rollins_%28cropped-2%29.jpg",
+    "Michin": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Michin_RR25_%28cropped%29.jpg/960px-Michin_RR25_%28cropped%29.jpg",
+    "Erik": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Raymond_Rowe_in_Japan_%28cropped%29.jpg",
+    "Finn Bálor": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Finn_Balor_2024_%28cropped%29.jpg/960px-Finn_Balor_2024_%28cropped%29.jpg",
+    "Rhea Ripley": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Rhea_Ripley%2C_April_2024_%28cropped%29_%28cropped%29.jpg",
+    "Jacy Jayne": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Jacy_Jayne_2023.jpg",
+    "Drew McIntyre": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Drew_McIntyre%2C_WrestleMania_XL_%28cropped%29.jpg",
+    "Joe Hendry": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Joe_Hendry_headshot_%28cropped%29.jpg",
+    "Rey Fénix": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Rey_Fenix_%28cropped%29.jpg/960px-Rey_Fenix_%28cropped%29.jpg",
+    "LA Knight": "https://upload.wikimedia.org/wikipedia/commons/2/29/LA_Knight_RR24_%282%29_%28headshot%29.jpg",
+    "Jimmy Uso": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Jimmy_Uso_2024_%28cropped%29.jpg/960px-Jimmy_Uso_2024_%28cropped%29.jpg",
+    "Jey Uso": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Jey_Uso_RR25_%281%29_%28cropped%29.jpg/960px-Jey_Uso_RR25_%281%29_%28cropped%29.jpg",
+    "R-Truth": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/R-Truth_2024_%28cropped%29.jpg/960px-R-Truth_2024_%28cropped%29.jpg",
+    "Fallon Henley": "https://upload.wikimedia.org/wikipedia/commons/4/45/SHIMMER_Volume_101_-_Tesha_Price_01_%28cropped%29.jpg",
+    "Giulia": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Giulia_RR25_%28cropped%29.jpg/960px-Giulia_RR25_%28cropped%29.jpg",
+    "Je'Von Evans": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Je%27Von_Evans_%28cropped-2%29.jpg",
+    "Nathan Frazer": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Benjamin_Carter%2C_July_2020_%28cropped_2%29.jpg/960px-Benjamin_Carter%2C_July_2020_%28cropped_2%29.jpg",
+    "Alexa Bliss": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Alexa_Bliss_RR25_%281%29_%28cropped%29.jpg",
+    "Trick Williams": "https://upload.wikimedia.org/wikipedia/commons/2/25/Trick_Williams_FOS_2026_version_3_%28cropped%29.png",
+    "The Miz": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Miz_Dec_2017.jpg/960px-The_Miz_Dec_2017.jpg",
+    "Chad Gable": "https://upload.wikimedia.org/wikipedia/commons/a/a9/WWE_Live_Road_To_WrestleMania%2C_Toronto%2C_2022_90_%28cropped%29.jpg",
+    "B-Fab": "https://upload.wikimedia.org/wikipedia/commons/b/bc/B-Fab%2C_WrestleMania_XL_2024_%28cropped%29.jpg",
+    "Piper Niven": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Piper_Niven_Jan_2023.jpg",
+    "Jordynne Grace": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Jordynne_Grace%2C_September_2024_%28cropped%29.jpg/960px-Jordynne_Grace%2C_September_2024_%28cropped%29.jpg",
+    "Dragon Lee": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Dragon_Lee%2C_April_2019_%28cropped%29.jpg/960px-Dragon_Lee%2C_April_2019_%28cropped%29.jpg",
+    "Jade Cargill": "https://upload.wikimedia.org/wikipedia/commons/4/47/All_Elite_Wrestling_TBS_Champion_-_Jade_Cargill_%28cropped%29.jpg",
+    "Kevin Owens": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Kevin_Owens_at_IGN_Live_2026.jpg/960px-Kevin_Owens_at_IGN_Live_2026.jpg",
+    "Johnny Gargano": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Johnny_Gargano_at_Charity_Softball_Game_2025_%28cropped%29.jpg/960px-Johnny_Gargano_at_Charity_Softball_Game_2025_%28cropped%29.jpg",
+    "Jacob Fatu": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Jacob_Fatu_RR25_%28cropped%29.jpg/960px-Jacob_Fatu_RR25_%28cropped%29.jpg",
+    "Candice LeRae": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Candice_LeRae_RR25_%28cropped%29.jpg/960px-Candice_LeRae_RR25_%28cropped%29.jpg",
+    "Natalya": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Natalya_WrestleMania_32_Axxess.jpg/960px-Natalya_WrestleMania_32_Axxess.jpg",
+    "Ethan Page": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Ethan_Page_Josh_Alexander_celebrating_Impact_Tag_Team_Championship_win_%28cropped%29.jpg/960px-Ethan_Page_Josh_Alexander_celebrating_Impact_Tag_Team_Championship_win_%28cropped%29.jpg",
+    "Stephanie Vaquer": "https://upload.wikimedia.org/wikipedia/commons/6/66/Stephanie_Vaquer%2C_April_2024_2.jpg",
+    "Gunther": "https://upload.wikimedia.org/wikipedia/commons/d/db/Gunther_August_2024_%28headshot%29.jpg",
+    "Roman Reigns": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Roman_Reigns_RR25_%281%29_%28headshot%29.jpg",
+    "Ivar": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Hanson1_%28cropped%29.jpg",
+    "Dominik Mysterio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Dominik_Mysterio_2024.jpg/960px-Dominik_Mysterio_2024.jpg",
+    "Penta": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Penta_RR25_%28cropped%29.jpg/960px-Penta_RR25_%28cropped%29.jpg",
+    "Carmelo Hayes": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Carmelo_Hayes_RR25_%28cropped%29.jpg/960px-Carmelo_Hayes_RR25_%28cropped%29.jpg",
+    "CM Punk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/CM_Punk_at_San_Diego_Comic_Con_2026.jpg/960px-CM_Punk_at_San_Diego_Comic_Con_2026.jpg",
+    "Roxanne Perez": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Roxanne_Perez_RR25.jpg/960px-Roxanne_Perez_RR25.jpg",
+    "Asuka": "https://upload.wikimedia.org/wikipedia/commons/8/85/Asuka%2C_WrestleMania_XL.jpg",
+    "Tama Tonga": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/2023.11.04-tama_%28cropped%29.jpg/960px-2023.11.04-tama_%28cropped%29.jpg",
+    "Lyra Valkyria": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Lyra_Valkyria_RR25_%28cropped%29.jpg/960px-Lyra_Valkyria_RR25_%28cropped%29.jpg",
+    "Raquel Rodriguez": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Raquel_Rodriguez_RR25_%28cropped%29.jpg/960px-Raquel_Rodriguez_RR25_%28cropped%29.jpg",
+    "Bayley": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Bayley%2C_WrestleMania_XL_in_2024_2.jpg/960px-Bayley%2C_WrestleMania_XL_in_2024_2.jpg",
+    "Chelsea Green": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Chelsea_Green_Las_Vegas_2025_%28cropped%29.jpg/960px-Chelsea_Green_Las_Vegas_2025_%28cropped%29.jpg",
+    "Rusev": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/WMC_AEWMIRO-CHAMP.jpg/960px-WMC_AEWMIRO-CHAMP.jpg",
+    "Jaida Parker": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Jaida_Parker_RR25_%28cropped%29.jpg",
+    "Solo Sikoa": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Solo_Sikoa_2024_%28cropped%29.jpg/960px-Solo_Sikoa_2024_%28cropped%29.jpg",
+    "Damian Priest": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Damien_Priest_Las_Vegas_Fall_20925.jpg/960px-Damien_Priest_Las_Vegas_Fall_20925.jpg",
+    "Iyo Sky": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Iyo_Sky_RR25.jpg/960px-Iyo_Sky_RR25.jpg",
+    "Becky Lynch": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Becky_Lynch_at_Vulture_Festival_2024_03_%28cropped%29.jpg",
+    "Baron Corbin": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Baron_Corbin_April_2018.jpg/960px-Baron_Corbin_April_2018.jpg",
+    "Akira Tozawa": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Akira_Tozawa_2018.jpg/960px-Akira_Tozawa_2018.jpg",
+    "AJ Lee": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/AJ_Lee_at_San_Diego_Comic_Con_2026-2.jpg/960px-AJ_Lee_at_San_Diego_Comic_Con_2026-2.jpg",
+    "Shinsuke Nakamura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Shinsuke_Nakamura_2024_%28cropped%29.jpg/960px-Shinsuke_Nakamura_2024_%28cropped%29.jpg",
+    "Ivy Nile": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Ivy_Nile_RR25_%28cropped%29.jpg/960px-Ivy_Nile_RR25_%28cropped%29.jpg",
+    "Sol Ruca": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Sol_Ruca_as_women%27s_IC_Champion_%28cropped%29.jpg",
+    "Talla Tonga": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Hikuleo.png",
+    "Liv Morgan": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Liv_Morgan_RR25_%281%29.jpg/960px-Liv_Morgan_RR25_%281%29.jpg",
+    "Tatum Paxley": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Captura_de_ecr%C3%A3_2026-09-07_214711.png",
+    "Sami Zayn": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Sami_Zayn%2C_April_2024.jpg/960px-Sami_Zayn%2C_April_2024.jpg",
+    "Bianca Belair": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Bianca_Belair_RR25.jpg/960px-Bianca_Belair_RR25.jpg",
+    "Naomi": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Naomi_RR25_%28cropped%29.jpg/960px-Naomi_RR25_%28cropped%29.jpg",
+    "Lola Vice": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Lola_Vice_2026.jpg",
+    "Seth Rollins": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Seth_Rollins_RR25_%28cropped%29.jpg/960px-Seth_Rollins_RR25_%28cropped%29.jpg",
+    "Kiana James": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Kiana_james.jpg/960px-Kiana_james.jpg"
+  },
+  "champions": [
+    {
+      "title": "Undisputed WWE Championship",
+      "brand": "smackdown",
+      "holders": [
+        "Sami Zayn"
+      ],
+      "wonDate": "2026-09-11",
+      "wonDatePt": "11 de setembro de 2026",
+      "wonEvent": "Friday Night SmackDown",
+      "howWon": "Sami Zayn conquistou o cinturão principal da WWE em uma batalha emocionante no SmackDown.",
+      "titleHistory": "O título mais prestigiado da WWE, unificando a linhagem clássica do WWE Championship (desde 1963) com o Universal Championship."
+    },
+    {
+      "title": "World Heavyweight Championship",
+      "brand": "raw",
+      "holders": [
+        "Roman Reigns"
+      ],
+      "wonDate": "2026-04-19",
+      "wonDatePt": "19 de abril de 2026",
+      "wonEvent": "WrestleMania 42",
+      "howWon": "Roman Reigns venceu no maior palco de todos, a WrestleMania 42, consolidando seu reinado no Raw.",
+      "titleHistory": "Cinturão mundial principal do Raw desde 2023, atualmente alvo da facção The 946."
+    },
+    {
+      "title": "WWE Women's Championship",
+      "brand": "smackdown",
+      "holders": [
+        "Tiffany Stratton"
+      ],
+      "wonDate": "2026-11-07",
+      "wonDatePt": "7 de novembro de 2026",
+      "wonEvent": "Crown Jewel",
+      "howWon": "Tiffany Stratton usou sua maleta do Money in the Bank logo após Chelsea Green vencer Liv Morgan.",
+      "titleHistory": "Cinturão feminino máximo do SmackDown, com revanche marcada contra Chelsea Green no Wrestlepalooza."
+    },
+    {
+      "title": "Women's World Championship",
+      "brand": "raw",
+      "holders": [
+        "Liv Morgan"
+      ],
+      "wonDate": "2026-10-10",
+      "wonDatePt": "10 de outubro de 2026",
+      "wonEvent": "Money in the Bank",
+      "howWon": "Liv Morgan recuperou o título máximo feminino do Raw no Money in the Bank e defendeu contra Becky Lynch no Survivor Series.",
+      "titleHistory": "Principal cinturão feminino do Monday Night Raw."
+    },
+    {
+      "title": "WWE Intercontinental Championship",
+      "brand": "raw",
+      "holders": [
+        "Ethan Page"
+      ],
+      "wonDate": "2026-11-02",
+      "wonDatePt": "2 de novembro de 2026",
+      "wonEvent": "Monday Night Raw",
+      "howWon": "Ethan Page conquistou o título no Raw de 2 de novembro de 2026.",
+      "titleHistory": "Título clássico desde 1979; será defendido contra Chad Gable no Wrestlepalooza."
+    },
+    {
+      "title": "WWE United States Championship",
+      "brand": "smackdown",
+      "holders": [
+        "Trick Williams"
+      ],
+      "wonDate": "2026-09-06",
+      "wonDatePt": "6 de setembro de 2026",
+      "wonEvent": "Sunday Night's Main Event",
+      "howWon": "Trick Williams capturou o título dos Estados Unidos no Sunday Night's Main Event.",
+      "titleHistory": "Com raízes históricas desde 1975, é o título secundário masculino do SmackDown."
+    },
+    {
+      "title": "WWE Women's Intercontinental Championship",
+      "brand": "raw",
+      "holders": [
+        "Iyo Sky"
+      ],
+      "wonDate": "2026-11-16",
+      "wonDatePt": "16 de novembro de 2026",
+      "wonEvent": "Monday Night Raw",
+      "howWon": "Iyo Sky venceu no Raw de 16 de novembro de 2026.",
+      "titleHistory": "Cinturão secundário feminino exclusivo do Monday Night Raw."
+    },
+    {
+      "title": "WWE Women's United States Championship",
+      "brand": "smackdown",
+      "holders": [
+        "Jacy Jayne"
+      ],
+      "wonDate": "2026-08-14",
+      "wonDatePt": "14 de agosto de 2026",
+      "wonEvent": "Friday Night SmackDown",
+      "howWon": "Jacy Jayne derrotou Tiffany Stratton em Boston no SmackDown de 14 de agosto.",
+      "titleHistory": "Título secundário feminino exclusivo do SmackDown."
+    },
+    {
+      "title": "World Tag Team Championship",
+      "brand": "raw",
+      "holders": [
+        "Penta",
+        "Je'Von Evans"
+      ],
+      "wonDate": "2026-11-07",
+      "wonDatePt": "7 de novembro de 2026",
+      "wonEvent": "Crown Jewel",
+      "howWon": "Penta e Je'Von Evans derrotaram The Vision (Bron Breakker & Austin Theory) no Crown Jewel.",
+      "titleHistory": "Principal título de duplas do Monday Night Raw."
+    },
+    {
+      "title": "WWE Tag Team Championship",
+      "brand": "smackdown",
+      "holders": [
+        "Tama Tonga",
+        "Talla Tonga"
+      ],
+      "teamName": "The MFTs",
+      "wonDate": "2026-08-14",
+      "wonDatePt": "14 de agosto de 2026",
+      "wonEvent": "Friday Night SmackDown",
+      "howWon": "Os MFTs dominaram a divisão de duplas do SmackDown em agosto de 2026.",
+      "titleHistory": "Cinturões de duplas do SmackDown."
+    },
+    {
+      "title": "WWE Women's Tag Team Championship",
+      "brand": "cross",
+      "holders": [
+        "Alexa Bliss",
+        "Tatum Paxley"
+      ],
+      "wonDate": "2026-11-23",
+      "wonDatePt": "23 de novembro de 2026",
+      "wonEvent": "SmackDown (exibido em 27/11/2026)",
+      "howWon": "Alexa Bliss e Tatum Paxley conquistaram os títulos em novembro de 2026.",
+      "titleHistory": "Cinturão interbrand defendido entre Raw, SmackDown e NXT desde 2019."
+    }
+  ],
+  "roster": [
+    {
+      "name": "Roman Reigns",
+      "brand": "raw",
+      "division": "Masculino",
+      "title": "World Heavyweight Champion",
+      "story": "Líder da Bloodline e Campeão Mundial Peso-Pesado desde a WrestleMania 42."
+    },
+    {
+      "name": "Ethan Page",
+      "brand": "raw",
+      "division": "Masculino",
+      "title": "Intercontinental Champion",
+      "story": "Atual Campeão Intercontinental no Raw, em rivalidade com Chad Gable."
+    },
+    {
+      "name": "Penta",
+      "brand": "raw",
+      "division": "Masculino",
+      "title": "World Tag Team Champion",
+      "story": "Campeão Mundial de Duplas ao lado de Je'Von Evans."
+    },
+    {
+      "name": "Je'Von Evans",
+      "brand": "raw",
+      "division": "Masculino",
+      "title": "World Tag Team Champion",
+      "story": "Jovem prodígio aéreo campeão de duplas ao lado de Penta."
+    },
+    {
+      "name": "Seth Rollins",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Em guerra aberta contra a facção The 946."
+    },
+    {
+      "name": "Jey Uso",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Integrante da Bloodline."
+    },
+    {
+      "name": "Jimmy Uso",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Veterano da Bloodline."
+    },
+    {
+      "name": "LA Knight",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Em rivalidade com Dominik Mysterio e JD McDonagh."
+    },
+    {
+      "name": "Bron Breakker",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Ex-campeão de duplas pelo grupo The Vision."
+    },
+    {
+      "name": "Oba Femi",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Gigante dominante do elenco principal do Raw."
+    },
+    {
+      "name": "Jacob Fatu",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Força destrutiva da Bloodline."
+    },
+    {
+      "name": "Logan Paul",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Atração de grandes eventos do Raw."
+    },
+    {
+      "name": "Rey Mysterio",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Lenda Hall of Famer e líder do Team Mexico."
+    },
+    {
+      "name": "Dominik Mysterio",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Membro-chave do Judgment Day."
+    },
+    {
+      "name": "Dragon Lee",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Integrante do Team Mexico e LWO."
+    },
+    {
+      "name": "Chad Gable",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Desafiante ao título Intercontinental no Wrestlepalooza."
+    },
+    {
+      "name": "Austin Theory",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Integrante do grupo The Vision."
+    },
+    {
+      "name": "Joe Hendry",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Fenômeno de popularidade no Raw."
+    },
+    {
+      "name": "Bronson Reed",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Peso-pesado destruidor do Raw."
+    },
+    {
+      "name": "Rusev",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Força bruta experiente no Raw."
+    },
+    {
+      "name": "Otis",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Integrante da Alpha Academy."
+    },
+    {
+      "name": "Akira Tozawa",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Lutador ágil da Alpha Academy."
+    },
+    {
+      "name": "JD McDonagh",
+      "brand": "raw",
+      "division": "Masculino",
+      "story": "Membro estratégico do Judgment Day."
+    },
+    {
+      "name": "Liv Morgan",
+      "brand": "raw",
+      "division": "Feminino",
+      "title": "Women's World Champion",
+      "story": "Campeã Mundial Feminina do Raw."
+    },
+    {
+      "name": "Iyo Sky",
+      "brand": "raw",
+      "division": "Feminino",
+      "title": "Women's Intercontinental Champion",
+      "story": "Atual Campeã Intercontinental Feminina."
+    },
+    {
+      "name": "Rhea Ripley",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Uma das maiores estrelas da WWE."
+    },
+    {
+      "name": "Bianca Belair",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Atleta de força e velocidade no topo da divisão."
+    },
+    {
+      "name": "Becky Lynch",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Ex-campeã mundial no Raw."
+    },
+    {
+      "name": "Bayley",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Aliada de Stephanie Vaquer contra o Judgment Day."
+    },
+    {
+      "name": "AJ Lee",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Ícone de retorno impactante ao Raw."
+    },
+    {
+      "name": "Stephanie Vaquer",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Estrela chilena em ascensão meteórica."
+    },
+    {
+      "name": "Raquel Rodriguez",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Força física do Judgment Day."
+    },
+    {
+      "name": "Roxanne Perez",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Jovem prodígio do Judgment Day."
+    },
+    {
+      "name": "Lyra Valkyria",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Vencedora por submissão no último Raw."
+    },
+    {
+      "name": "Asuka",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Veterana temida por sua trocação."
+    },
+    {
+      "name": "Naomi",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Atleta explosiva da divisão feminina."
+    },
+    {
+      "name": "Lola Vice",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Ex-lutadora de MMA no elenco do Raw."
+    },
+    {
+      "name": "Ivy Nile",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Especialista em força física."
+    },
+    {
+      "name": "Maxxine Dupri",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Membro da Alpha Academy."
+    },
+    {
+      "name": "Natalya",
+      "brand": "raw",
+      "division": "Feminino",
+      "story": "Recordista de lutas na WWE."
+    },
+    {
+      "name": "Sami Zayn",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "title": "Undisputed WWE Champion",
+      "story": "Campeão Indiscutível da WWE desde setembro de 2026."
+    },
+    {
+      "name": "Trick Williams",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "title": "United States Champion",
+      "story": "Campeão dos Estados Unidos no SmackDown."
+    },
+    {
+      "name": "Tama Tonga",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "title": "WWE Tag Team Champion",
+      "story": "Campeão de Duplas pelos MFTs."
+    },
+    {
+      "name": "Talla Tonga",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "title": "WWE Tag Team Champion",
+      "story": "Gigante da dupla The MFTs."
+    },
+    {
+      "name": "Cody Rhodes",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Em conflito com Baron Corbin e tensão com CM Punk."
+    },
+    {
+      "name": "CM Punk",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Em atrito com Cody Rhodes no SmackDown."
+    },
+    {
+      "name": "Randy Orton",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Lenda ativa do SmackDown."
+    },
+    {
+      "name": "Gunther",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Enfrenta Finn Bálor no Wrestlepalooza."
+    },
+    {
+      "name": "Kevin Owens",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Desafiante ao título mundial contra Sami Zayn."
+    },
+    {
+      "name": "Drew McIntyre",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Força escocesa do SmackDown."
+    },
+    {
+      "name": "Finn Bálor",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Traz 'The Demon' de volta contra Gunther."
+    },
+    {
+      "name": "Damian Priest",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Escalado para o SmackDown de Perth."
+    },
+    {
+      "name": "Carmelo Hayes",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Integrante da facção The 946."
+    },
+    {
+      "name": "Shinsuke Nakamura",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Veterano japonês do SmackDown."
+    },
+    {
+      "name": "The Miz",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Bicampeão Grand Slam."
+    },
+    {
+      "name": "Rey Fénix",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Membro do Team Mexico no SmackDown."
+    },
+    {
+      "name": "Axiom",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Metade da dupla Fraxiom."
+    },
+    {
+      "name": "Nathan Frazer",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Parceiro de Axiom no Fraxiom."
+    },
+    {
+      "name": "Erik",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Integrante dos War Raiders."
+    },
+    {
+      "name": "Ivar",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Integrante dos War Raiders."
+    },
+    {
+      "name": "Elton Prince",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Integrante do Pretty Deadly."
+    },
+    {
+      "name": "Kit Wilson",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Integrante do Pretty Deadly."
+    },
+    {
+      "name": "Johnny Gargano",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Veterano técnico do SmackDown."
+    },
+    {
+      "name": "R-Truth",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Veterano carismático do SmackDown."
+    },
+    {
+      "name": "Baron Corbin",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Em rivalidade com Cody Rhodes."
+    },
+    {
+      "name": "Angel",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Integrante dos Los Garza."
+    },
+    {
+      "name": "Berto",
+      "brand": "smackdown",
+      "division": "Masculino",
+      "story": "Integrante dos Los Garza."
+    },
+    {
+      "name": "Tiffany Stratton",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "title": "WWE Women's Champion",
+      "story": "Atual Campeã Feminina da WWE."
+    },
+    {
+      "name": "Jacy Jayne",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "title": "Women's US Champion",
+      "story": "Campeã Feminina dos Estados Unidos."
+    },
+    {
+      "name": "Alexa Bliss",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "title": "Women's Tag Team Champion",
+      "story": "Campeã de Duplas Femininas."
+    },
+    {
+      "name": "Tatum Paxley",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "title": "Women's Tag Team Champion",
+      "story": "Campeã de Duplas Femininas."
+    },
+    {
+      "name": "Charlotte Flair",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Líder do Team Charlotte no WarGames 2026."
+    },
+    {
+      "name": "Jade Cargill",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Força física impressionante no SmackDown."
+    },
+    {
+      "name": "Nia Jax",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Uma das lutadoras mais dominantes da divisão."
+    },
+    {
+      "name": "Chelsea Green",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Desafiante ao título feminino no Wrestlepalooza."
+    },
+    {
+      "name": "Giulia",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Estrela internacional do SmackDown."
+    },
+    {
+      "name": "Jordynne Grace",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Potência muscular da brand azul."
+    },
+    {
+      "name": "Lash Legend",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Atleta imponente em ascensão."
+    },
+    {
+      "name": "Candice LeRae",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Veterana técnica do SmackDown."
+    },
+    {
+      "name": "Michin",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Lutadora versátil da brand azul."
+    },
+    {
+      "name": "B-Fab",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Presença constante na divisão feminina."
+    },
+    {
+      "name": "Piper Niven",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Aliada fiel de Chelsea Green."
+    },
+    {
+      "name": "Fallon Henley",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Integrante da Fatal Influence."
+    },
+    {
+      "name": "Kiana James",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Estrategista competitiva do SmackDown."
+    },
+    {
+      "name": "Paige",
+      "brand": "smackdown",
+      "division": "Feminino",
+      "story": "Retornou aos ringues no SmackDown ao lado de Chelsea Green."
+    }
+  ],
+  "weeklyMatches": [
+    {
+      "show": "raw",
+      "showName": "Monday Night Raw",
+      "date": "7 de dezembro de 2026 • Toledo, OH",
+      "stipulation": "Luta de Duplas Feminina",
+      "winners": [
+        "Bayley",
+        "Stephanie Vaquer"
+      ],
+      "losers": [
+        "Raquel Rodriguez",
+        "Roxanne Perez"
+      ],
+      "winnerLabel": "Bayley & Stephanie Vaquer",
+      "loserLabel": "The Judgment Day (Raquel Rodriguez & Roxanne Perez)",
+      "summary": "Bayley e Stephanie Vaquer venceram a dupla do Judgment Day (que contou com Liv Morgan ao lado do ringue)."
+    },
+    {
+      "show": "raw",
+      "showName": "Monday Night Raw",
+      "date": "7 de dezembro de 2026 • Toledo, OH",
+      "stipulation": "Luta Individual Feminina",
+      "winners": [
+        "Lyra Valkyria"
+      ],
+      "losers": [
+        "Sol Ruca"
+      ],
+      "winnerLabel": "Lyra Valkyria",
+      "loserLabel": "Sol Ruca",
+      "summary": "Lyra Valkyria venceu Sol Ruca por submissão com o golpe Last Breath."
+    },
+    {
+      "show": "raw",
+      "showName": "Monday Night Raw",
+      "date": "7 de dezembro de 2026 • Toledo, OH",
+      "stipulation": "Luta Individual Masculina",
+      "winners": [
+        "Dominik Mysterio"
+      ],
+      "losers": [
+        "LA Knight"
+      ],
+      "winnerLabel": "Dominik Mysterio",
+      "loserLabel": "LA Knight",
+      "summary": "Dominik Mysterio (acompanhado por JD McDonagh) venceu LA Knight com um roll-up."
+    },
+    {
+      "show": "raw",
+      "showName": "Monday Night Raw",
+      "date": "7 de dezembro de 2026 • Toledo, OH",
+      "stipulation": "Evento Principal — 10-Man Tag Team Match",
+      "winners": [
+        "Carmelo Hayes"
+      ],
+      "losers": [
+        "Rey Mysterio",
+        "Penta",
+        "Rey Fénix",
+        "Je'Von Evans"
+      ],
+      "winnerLabel": "The 946 (Royce Keys, Carmelo Hayes, Lucien Price, Bronco Nima & Cruz Montana)",
+      "loserLabel": "Team Mexico & Je'Von Evans",
+      "summary": "A equipe The 946 venceu o evento principal após Carmelo Hayes atacar Dragon Lee nos bastidores."
+    },
+    {
+      "show": "smackdown",
+      "showName": "Friday Night SmackDown",
+      "date": "4 de dezembro de 2026 • Grand Rapids, MI",
+      "stipulation": "Luta de Duplas Feminina",
+      "winners": [
+        "Paige",
+        "Chelsea Green"
+      ],
+      "losers": [
+        "Tiffany Stratton"
+      ],
+      "winnerLabel": "Paige & Chelsea Green",
+      "loserLabel": "Tiffany Stratton & Blake Monroe",
+      "summary": "Paige e Chelsea Green derrotaram a campeã feminina Tiffany Stratton e sua parceira Blake Monroe."
+    },
+    {
+      "show": "smackdown",
+      "showName": "Friday Night SmackDown",
+      "date": "4 de dezembro de 2026 • Grand Rapids, MI",
+      "stipulation": "WWE Women's United States Championship",
+      "winners": [
+        "Jacy Jayne"
+      ],
+      "losers": [
+        "Tatum Paxley"
+      ],
+      "winnerLabel": "Jacy Jayne (c)",
+      "loserLabel": "Tatum Paxley",
+      "summary": "Jacy Jayne derrotou Tatum Paxley e manteve o Women's United States Championship."
+    },
+    {
+      "show": "smackdown",
+      "showName": "Friday Night SmackDown",
+      "date": "4 de dezembro de 2026 • Grand Rapids, MI",
+      "stipulation": "Luta Individual Masculina",
+      "winners": [
+        "Rey Fénix"
+      ],
+      "losers": [
+        "Damian Priest"
+      ],
+      "winnerLabel": "Rey Fénix (via DQ)",
+      "loserLabel": "Damian Priest",
+      "summary": "A luta terminou em desqualificação após Damian Priest atacar Rey Fénix de forma irregular."
+    }
+  ],
+  "matchHistory": [
+    {
+      "show": "raw",
+      "showName": "Monday Night Raw",
+      "date": "16 de novembro de 2026",
+      "stipulation": "WWE Women's Intercontinental Championship",
+      "winners": [
+        "Iyo Sky"
+      ],
+      "losers": [
+        "Lyra Valkyria"
+      ],
+      "winnerLabel": "Iyo Sky",
+      "loserLabel": "Desafiante do Raw",
+      "summary": "Iyo Sky conquistou o WWE Women's Intercontinental Championship no Raw de 16 de novembro de 2026."
+    },
+    {
+      "show": "smackdown",
+      "showName": "Friday Night SmackDown",
+      "date": "27 de novembro de 2026",
+      "stipulation": "WWE Women's Tag Team Championship",
+      "winners": [
+        "Alexa Bliss",
+        "Tatum Paxley"
+      ],
+      "losers": [
+        "Michin",
+        "B-Fab"
+      ],
+      "winnerLabel": "Alexa Bliss & Tatum Paxley",
+      "loserLabel": "Michin & B-Fab",
+      "summary": "Alexa Bliss e Tatum Paxley conquistaram os cinturões de duplas femininas em edição gravada em 23/11 e exibida em 27/11."
+    }
+  ],
+  "upcomingMatches": [
+    {
+      "show": "smackdown",
+      "showName": "Friday Night SmackDown (Perth)",
+      "date": "11 de dezembro de 2026 • Perth, Austrália",
+      "stipulation": "Luta Especial Individual",
+      "sideA": [
+        "Damian Priest"
+      ],
+      "sideB": [
+        "R-Truth"
+      ],
+      "labelA": "Damian Priest",
+      "labelB": "Lil Yachty",
+      "summary": "Último SmackDown antes do Wrestlepalooza, ao vivo direto da Austrália."
+    },
+    {
+      "show": "smackdown",
+      "showName": "Friday Night SmackDown (Perth)",
+      "date": "11 de dezembro de 2026 • Perth, Austrália",
+      "stipulation": "Luta de Duplas",
+      "sideA": [
+        "The Miz",
+        "Kit Wilson"
+      ],
+      "sideB": [
+        "Axiom",
+        "Nathan Frazer"
+      ],
+      "labelA": "The Miz & Kit Wilson",
+      "labelB": "Dupla Misteriosa",
+      "summary": "The Miz e Kit Wilson enfrentam adversários surpresa escolhidos por Nick Aldis."
+    },
+    {
+      "show": "ple",
+      "showName": "WWE Wrestlepalooza: Perth",
+      "date": "12 de dezembro de 2026 • RAC Arena, Perth",
+      "stipulation": "Undisputed WWE Championship",
+      "sideA": [
+        "Sami Zayn"
+      ],
+      "sideB": [
+        "Kevin Owens"
+      ],
+      "labelA": "Sami Zayn (c)",
+      "labelB": "Kevin Owens",
+      "summary": "Amigos de longa data colidem pelo cinturão máximo da WWE na Austrália."
+    },
+    {
+      "show": "ple",
+      "showName": "WWE Wrestlepalooza: Perth",
+      "date": "12 de dezembro de 2026 • RAC Arena, Perth",
+      "stipulation": "WWE Women's Championship",
+      "sideA": [
+        "Tiffany Stratton"
+      ],
+      "sideB": [
+        "Chelsea Green"
+      ],
+      "labelA": "Tiffany Stratton (c)",
+      "labelB": "Chelsea Green",
+      "summary": "Revanche explosiva após o cash-in de Tiffany Stratton sobre Chelsea Green no Crown Jewel."
+    },
+    {
+      "show": "ple",
+      "showName": "WWE Wrestlepalooza: Perth",
+      "date": "12 de dezembro de 2026 • RAC Arena, Perth",
+      "stipulation": "WWE Intercontinental Championship",
+      "sideA": [
+        "Ethan Page"
+      ],
+      "sideB": [
+        "Chad Gable"
+      ],
+      "labelA": "Ethan Page (c)",
+      "labelB": "Chad Gable",
+      "summary": "Confronto pessoal pelo título Intercontinental após Ethan Page provocar a família de Gable."
+    },
+    {
+      "show": "ple",
+      "showName": "WWE Wrestlepalooza: Perth",
+      "date": "12 de dezembro de 2026 • RAC Arena, Perth",
+      "stipulation": "Luta Individual",
+      "sideA": [
+        "Finn Bálor"
+      ],
+      "sideB": [
+        "Gunther"
+      ],
+      "labelA": "\"The Demon\" Finn Bálor",
+      "labelB": "Gunther",
+      "summary": "Finn Bálor traz de volta sua persona demoníaca para encarar o Ring General."
+    },
+    {
+      "show": "ple",
+      "showName": "WWE Wrestlepalooza: Perth",
+      "date": "12 de dezembro de 2026 • RAC Arena, Perth",
+      "stipulation": "Luta de Duplas",
+      "sideA": [
+        "Seth Rollins"
+      ],
+      "sideB": [
+        "Carmelo Hayes"
+      ],
+      "labelA": "Seth Rollins & Parceiro Misterioso",
+      "labelB": "The 946 (Carmelo Hayes & Cruz Montana)",
+      "summary": "Seth Rollins busca vingança contra a facção The 946 com um aliado secreto."
+    }
+  ],
+  "ples": [
+    {
+      "id": "wrestlepalooza-2026",
+      "name": "WWE Wrestlepalooza: Perth",
+      "status": "past",
+      "date": "12 de dezembro de 2026",
+      "dateIso": "2026-12-12",
+      "location": "RAC Arena • Perth, Austrália",
+      "description": "Próximo grande Premium Live Event da WWE, encerrando o ano com cinco lutas confirmadas e três cinturões em jogo.",
+      "matches": [
+        {
+          "stipulation": "Undisputed WWE Championship",
+          "match": "Sami Zayn (c) vs. Kevin Owens",
+          "participants": [
+            "Sami Zayn",
+            "Kevin Owens"
+          ],
+          "result": "Em breve (12/12/2026)"
+        },
+        {
+          "stipulation": "WWE Women's Championship",
+          "match": "Tiffany Stratton (c) vs. Chelsea Green",
+          "participants": [
+            "Tiffany Stratton",
+            "Chelsea Green"
+          ],
+          "result": "Em breve (12/12/2026)"
+        },
+        {
+          "stipulation": "WWE Intercontinental Championship",
+          "match": "Ethan Page (c) vs. Chad Gable",
+          "participants": [
+            "Ethan Page",
+            "Chad Gable"
+          ],
+          "result": "Em breve (12/12/2026)"
+        },
+        {
+          "stipulation": "Singles Match",
+          "match": "\"The Demon\" Finn Bálor vs. Gunther",
+          "participants": [
+            "Finn Bálor",
+            "Gunther"
+          ],
+          "result": "Em breve (12/12/2026)"
+        },
+        {
+          "stipulation": "Tag Team Match",
+          "match": "Seth Rollins & Parceiro Misterioso vs. The 946",
+          "participants": [
+            "Seth Rollins",
+            "Carmelo Hayes"
+          ],
+          "result": "Em breve (12/12/2026)"
+        }
+      ]
+    },
+    {
+      "id": "royal-rumble-2027",
+      "name": "WWE Royal Rumble 2027",
+      "status": "upcoming",
+      "date": "6 de fevereiro de 2027",
+      "dateIso": "2027-02-06",
+      "location": "State Farm Stadium • Glendale, Arizona",
+      "description": "Pontapé oficial da Road to WrestleMania 43 com as batalhas de 30 lutadores.",
+      "matches": [
+        {
+          "stipulation": "30-Man Royal Rumble Match",
+          "match": "Vencedor garante luta mundial na WrestleMania 43",
+          "participants": [
+            "Roman Reigns",
+            "Cody Rhodes",
+            "CM Punk"
+          ],
+          "result": "A confirmar"
+        },
+        {
+          "stipulation": "30-Woman Royal Rumble Match",
+          "match": "Vencedora garante luta mundial na WrestleMania 43",
+          "participants": [
+            "Rhea Ripley",
+            "Bianca Belair",
+            "Charlotte Flair"
+          ],
+          "result": "A confirmar"
+        }
+      ]
+    },
+    {
+      "id": "elimination-chamber-2027",
+      "name": "WWE Elimination Chamber 2027",
+      "status": "upcoming",
+      "date": "27 de fevereiro de 2027",
+      "dateIso": "2027-02-27",
+      "location": "Prudential Center • Newark, Nova Jersey",
+      "description": "Última parada antes da WrestleMania 43 dentro da estrutura de aço.",
+      "matches": []
+    },
+    {
+      "id": "wrestlemania-43",
+      "name": "WrestleMania 43",
+      "status": "upcoming",
+      "date": "Abril de 2027",
+      "location": "Riade, Arábia Saudita",
+      "description": "Primeira WrestleMania realizada fora da América do Norte.",
+      "matches": []
+    },
+    {
+      "id": "survivor-series-2026",
+      "name": "Survivor Series: WarGames 2026",
+      "status": "past",
+      "date": "28 de novembro de 2026",
+      "location": "Daikin Park • Houston, Texas",
+      "description": "Noite marcada por duas WarGames brutais e o ataque pós-luta da The 946 sobre Roman Reigns.",
+      "matches": [
+        {
+          "stipulation": "Men's WarGames Match",
+          "match": "The Bloodline venceu The 946",
+          "participants": [
+            "Roman Reigns",
+            "Jey Uso",
+            "Jacob Fatu"
+          ],
+          "result": "Vitória da Bloodline"
+        },
+        {
+          "stipulation": "Women's WarGames Match",
+          "match": "Team Charlotte venceu Fatal Influence, Jade Cargill & Michin",
+          "participants": [
+            "Charlotte Flair",
+            "Stephanie Vaquer",
+            "Bayley"
+          ],
+          "result": "Stephanie Vaquer fez o pin em Jade Cargill"
+        },
+        {
+          "stipulation": "Traditional 5-on-5 Elimination",
+          "match": "Team Mexico venceu Team USA",
+          "participants": [
+            "Penta",
+            "Rey Mysterio",
+            "Cody Rhodes"
+          ],
+          "result": "Penta foi o único sobrevivente"
+        },
+        {
+          "stipulation": "Women's World Championship",
+          "match": "Liv Morgan (c) venceu Becky Lynch",
+          "participants": [
+            "Liv Morgan",
+            "Becky Lynch"
+          ],
+          "result": "Liv Morgan manteve o título"
+        }
+      ]
+    },
+    {
+      "id": "crown-jewel-2026",
+      "name": "WWE Crown Jewel 2026",
+      "status": "past",
+      "date": "7 de novembro de 2026",
+      "location": "ANB Arena • Riade, Arábia Saudita",
+      "description": "Evento com batalha de campeões, novos campeões de duplas e o cash-in surpresa de Tiffany Stratton.",
+      "matches": [
+        {
+          "stipulation": "Men's Crown Jewel Championship",
+          "match": "Roman Reigns venceu Sami Zayn",
+          "participants": [
+            "Roman Reigns",
+            "Sami Zayn"
+          ],
+          "result": "Roman Reigns campeão"
+        },
+        {
+          "stipulation": "WWE Women's Championship (Cash-in)",
+          "match": "Tiffany Stratton venceu Chelsea Green",
+          "participants": [
+            "Tiffany Stratton",
+            "Chelsea Green"
+          ],
+          "result": "Tiffany Stratton nova campeã feminina"
+        },
+        {
+          "stipulation": "Women's Crown Jewel Championship",
+          "match": "Chelsea Green venceu Liv Morgan",
+          "participants": [
+            "Chelsea Green",
+            "Liv Morgan"
+          ],
+          "result": "Chelsea Green venceu antes do cash-in"
+        },
+        {
+          "stipulation": "World Tag Team Championship",
+          "match": "Penta & Je'Von Evans venceram The Vision",
+          "participants": [
+            "Penta",
+            "Je'Von Evans"
+          ],
+          "result": "Novos campeões de duplas do Raw"
+        },
+        {
+          "stipulation": "Last Man Standing",
+          "match": "Cody Rhodes venceu Randy Orton",
+          "participants": [
+            "Cody Rhodes",
+            "Randy Orton"
+          ],
+          "result": "Vitória de Cody Rhodes"
+        }
+      ]
+    }
+  ],
+  "feuds": [
+    {
+      "title": "The 946 vs. Seth Rollins & The Bloodline",
+      "brand": "raw",
+      "intensity": "Guerra Aberta",
+      "sideA": [
+        "Seth Rollins",
+        "Roman Reigns",
+        "Jey Uso"
+      ],
+      "sideB": [
+        "Carmelo Hayes",
+        "Jaida Parker"
+      ],
+      "summary": "A facção The 946 invadiu o Raw, roubou o cinturão de Roman Reigns e atacou Seth Rollins repetidamente.",
+      "origin": "Após perderem a WarGames Match para a Bloodline no Survivor Series (28/11), os integrantes da The 946 atacaram brutalmente Roman Reigns após o gongo.",
+      "current": "No Raw de 7 de dezembro, Royce Keys seguiu exibindo o cinturão roubado enquanto o grupo deixou Seth Rollins caído e Carmelo Hayes atacou Dragon Lee nos bastidores.",
+      "nextChapter": "Seth Rollins recrutou um parceiro misterioso para enfrentar Carmelo Hayes e Cruz Montana no Wrestlepalooza: Perth (12/12)."
+    },
+    {
+      "title": "Sami Zayn vs. Kevin Owens",
+      "brand": "smackdown",
+      "intensity": "Pelo Título Mundial",
+      "sideA": [
+        "Sami Zayn"
+      ],
+      "sideB": [
+        "Kevin Owens"
+      ],
+      "summary": "Irmãos de estrada e rivais eternos colidem pelo Undisputed WWE Championship em Perth.",
+      "origin": "Sami Zayn conquistou o Undisputed WWE Championship em 11 de setembro de 2026 no SmackDown, enquanto Kevin Owens voltou ao topo após ser anunciado por John Cena no John Cena Classic.",
+      "current": "No SmackDown de 4 de dezembro, Nick Aldis oficializou a defesa de título entre os dois amigos de longa data.",
+      "nextChapter": "Disputa pelo Undisputed WWE Championship no Wrestlepalooza: Perth (12/12/2026)."
+    },
+    {
+      "title": "Cody Rhodes vs. Baron Corbin & Tensão com CM Punk",
+      "brand": "smackdown",
+      "intensity": "Alta Tensão",
+      "sideA": [
+        "Cody Rhodes"
+      ],
+      "sideB": [
+        "Baron Corbin",
+        "CM Punk"
+      ],
+      "summary": "Baron Corbin sabotou Cody no Survivor Series, enquanto CM Punk questionou sua liderança.",
+      "origin": "No Survivor Series (28/11), Baron Corbin interferiu na luta de eliminação e causou a derrota do Team USA.",
+      "current": "No SmackDown de 4 de dezembro, CM Punk interrompeu Cody Rhodes e criticou sua liderança como capitão, gerando atrito também com Penta.",
+      "nextChapter": "Cody busca vingança contra Baron Corbin enquanto lida com a tensão crescente com CM Punk."
+    },
+    {
+      "title": "The Judgment Day vs. Stephanie Vaquer, Bayley & LA Knight",
+      "brand": "raw",
+      "intensity": "Rivalidade em Grupo",
+      "sideA": [
+        "Stephanie Vaquer",
+        "Bayley",
+        "LA Knight"
+      ],
+      "sideB": [
+        "Liv Morgan",
+        "Dominik Mysterio",
+        "JD McDonagh"
+      ],
+      "summary": "O Judgment Day tenta controlar o Raw por meio de interferências, mas encontrou resistência em Bayley, Vaquer e LA Knight.",
+      "origin": "Com Liv Morgan campeã mundial e Dominik Mysterio atuando ao lado de JD McDonagh, Raquel Rodriguez e Roxanne Perez, o grupo passou a dominar o Raw.",
+      "current": "No Raw de 7 de dezembro, Bayley e Stephanie Vaquer derrotaram Raquel e Roxanne; Dominik venceu LA Knight com ajuda de McDonagh, mas Knight respondeu com um BFT.",
+      "nextChapter": "A rivalidade segue intensa nas noites de segunda-feira."
+    },
+    {
+      "title": "Tiffany Stratton vs. Chelsea Green",
+      "brand": "smackdown",
+      "intensity": "Revanche pelo Cinturão",
+      "sideA": [
+        "Tiffany Stratton"
+      ],
+      "sideB": [
+        "Chelsea Green",
+        "Paige"
+      ],
+      "summary": "Após perder o cinturão no cash-in do Crown Jewel, Chelsea Green se uniu a Paige para derrotar Tiffany no SmackDown.",
+      "origin": "Em 7 de novembro no Crown Jewel, Tiffany Stratton descontou sua maleta do Money in the Bank sobre Chelsea Green segundos após ela vencer Liv Morgan.",
+      "current": "No SmackDown de 4 de dezembro, Chelsea Green e Paige derrotaram Tiffany Stratton e Blake Monroe.",
+      "nextChapter": "Revanche oficial pelo WWE Women's Championship no Wrestlepalooza: Perth (12/12/2026)."
+    }
+  ],
+  "tagTeams": [
+    {
+      "name": "Penta & Je'Von Evans",
+      "brand": "raw",
+      "members": [
+        "Penta",
+        "Je'Von Evans"
+      ],
+      "title": "World Tag Team Champions",
+      "notes": "Campeões Mundiais de Duplas do Raw desde o Crown Jewel (07/11/2026)."
+    },
+    {
+      "name": "The MFTs",
+      "brand": "smackdown",
+      "members": [
+        "Tama Tonga",
+        "Talla Tonga"
+      ],
+      "title": "WWE Tag Team Champions",
+      "notes": "Campeões de Duplas do SmackDown desde 14 de agosto de 2026."
+    },
+    {
+      "name": "Alexa Bliss & Tatum Paxley",
+      "brand": "cross",
+      "members": [
+        "Alexa Bliss",
+        "Tatum Paxley"
+      ],
+      "title": "WWE Women's Tag Team Champions",
+      "notes": "Campeãs de Duplas Femininas desde 23/11/2026."
+    },
+    {
+      "name": "The Usos",
+      "brand": "raw",
+      "members": [
+        "Jey Uso",
+        "Jimmy Uso"
+      ],
+      "notes": "Dupla histórica reunida novamente na Bloodline."
+    },
+    {
+      "name": "The Judgment Day (Dupla Feminina)",
+      "brand": "raw",
+      "members": [
+        "Raquel Rodriguez",
+        "Roxanne Perez"
+      ],
+      "notes": "Representantes do Judgment Day nas duplas femininas do Raw."
+    },
+    {
+      "name": "The Vision",
+      "brand": "raw",
+      "members": [
+        "Bron Breakker",
+        "Austin Theory"
+      ],
+      "notes": "Ex-campeões mundiais de duplas do Raw."
+    },
+    {
+      "name": "Bayley & Stephanie Vaquer",
+      "brand": "raw",
+      "members": [
+        "Bayley",
+        "Stephanie Vaquer"
+      ],
+      "notes": "Parceria formada contra o Judgment Day."
+    },
+    {
+      "name": "Fraxiom",
+      "brand": "smackdown",
+      "members": [
+        "Axiom",
+        "Nathan Frazer"
+      ],
+      "notes": "Dupla de alta velocidade no SmackDown."
+    },
+    {
+      "name": "The War Raiders",
+      "brand": "smackdown",
+      "members": [
+        "Erik",
+        "Ivar"
+      ],
+      "notes": "Dupla viking veterana do SmackDown."
+    },
+    {
+      "name": "Pretty Deadly",
+      "brand": "smackdown",
+      "members": [
+        "Elton Prince",
+        "Kit Wilson"
+      ],
+      "notes": "Dupla britânica do SmackDown."
+    },
+    {
+      "name": "Los Garza",
+      "brand": "smackdown",
+      "members": [
+        "Angel",
+        "Berto"
+      ],
+      "notes": "Dupla mexicana da brand azul."
+    },
+    {
+      "name": "Paige & Chelsea Green",
+      "brand": "smackdown",
+      "members": [
+        "Paige",
+        "Chelsea Green"
+      ],
+      "notes": "Aliança que venceu Tiffany Stratton & Blake Monroe no SmackDown."
+    }
+  ],
+  "groups": [
+    {
+      "name": "The Bloodline",
+      "brand": "cross",
+      "leader": "Roman Reigns",
+      "members": [
+        "Roman Reigns",
+        "Jey Uso",
+        "Jimmy Uso",
+        "Solo Sikoa",
+        "Jacob Fatu"
+      ],
+      "description": "A dinastia samoana mais dominante da WWE. Venceram o WarGames 2026 contra a The 946."
+    },
+    {
+      "name": "The 946",
+      "brand": "raw",
+      "leader": "Royce Keys & Carmelo Hayes",
+      "members": [
+        "Carmelo Hayes",
+        "Jaida Parker"
+      ],
+      "extraMembers": "Royce Keys, Bronco Nima, Lucien Price & Cruz Montana",
+      "description": "Facção invasora que tomou o Raw de assalto e roubou o cinturão de Roman Reigns."
+    },
+    {
+      "name": "The Judgment Day",
+      "brand": "raw",
+      "leader": "Liv Morgan & Dominik Mysterio",
+      "members": [
+        "Liv Morgan",
+        "Dominik Mysterio",
+        "Raquel Rodriguez",
+        "Roxanne Perez",
+        "JD McDonagh"
+      ],
+      "description": "Grupo heel dominante do Raw."
+    },
+    {
+      "name": "The MFTs",
+      "brand": "smackdown",
+      "leader": "Tama Tonga",
+      "members": [
+        "Tama Tonga",
+        "Talla Tonga"
+      ],
+      "description": "Facção da família Tonga no SmackDown e campeões de duplas."
+    },
+    {
+      "name": "Fatal Influence",
+      "brand": "smackdown",
+      "leader": "Jacy Jayne",
+      "members": [
+        "Jacy Jayne",
+        "Fallon Henley"
+      ],
+      "extraMembers": "Lainey Reid",
+      "description": "Trio feminino liderado por Jacy Jayne."
+    },
+    {
+      "name": "Alpha Academy",
+      "brand": "raw",
+      "leader": "Chad Gable",
+      "members": [
+        "Chad Gable",
+        "Otis",
+        "Akira Tozawa",
+        "Maxxine Dupri"
+      ],
+      "description": "Equipe técnica do Raw liderada por Chad Gable."
+    },
+    {
+      "name": "Latino World Order (LWO)",
+      "brand": "raw",
+      "leader": "Rey Mysterio",
+      "members": [
+        "Rey Mysterio",
+        "Dragon Lee"
+      ],
+      "description": "Grupo tradicional liderado por Rey Mysterio."
+    }
+  ]
 }
