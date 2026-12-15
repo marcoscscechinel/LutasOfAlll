@@ -86,11 +86,13 @@ function parseRssItems(xml) {
   for (const raw of itemMatches) {
     const title = decodeHtml((raw.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "");
     const pubDate = decodeHtml((raw.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || "");
+    const linkTag = (raw.match(/<link\b[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || "";
+    const link = decodeHtml(linkTag || (raw.match(/<link\b[^>]*href=["']([^"']+)["']/i) || [])[1] || "");
     const content =
       (raw.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/i) || [])[1] ||
       (raw.match(/<description>([\s\S]*?)<\/description>/i) || [])[1] ||
       "";
-    items.push({ title, pubDate, content });
+    items.push({ title, pubDate, link, content });
   }
   return items;
 }
@@ -152,6 +154,7 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
   let foundRaw = null;
   let foundSmackDown = null;
   let successfulFeeds = 0;
+  let resultArticlesSeen = 0;
 
   for (const feedUrl of feeds) {
     try {
@@ -160,25 +163,35 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
       const items = parseRssItems(xml);
 
       for (const item of items) {
-        if (!foundRaw && isResultsTitle(item.title, "raw")) {
-          const parsed = extractMatchesFromHtml(
-            item.content,
-            "raw",
-            "Monday Night Raw",
-            item.pubDate ? new Date(item.pubDate).toLocaleDateString("pt-BR") : "Último Raw",
-            knownNames
-          );
-          if (parsed.length > 0) foundRaw = parsed;
+        const show = isResultsTitle(item.title, "raw")
+          ? "raw"
+          : isResultsTitle(item.title, "smackdown")
+            ? "smackdown"
+            : null;
+        if (!show || (show === "raw" && foundRaw) || (show === "smackdown" && foundSmackDown)) continue;
+        resultArticlesSeen++;
+
+        const showName = show === "raw" ? "Monday Night Raw" : "Friday Night SmackDown";
+        const dateLabel = item.pubDate
+          ? new Date(item.pubDate).toLocaleDateString("pt-BR")
+          : show === "raw" ? "Último Raw" : "Último SmackDown";
+        let parsed = extractMatchesFromHtml(item.content, show, showName, dateLabel, knownNames);
+
+        if (parsed.length === 0 && item.link) {
+          try {
+            const article = await fetcher(item.link);
+            parsed = extractMatchesFromHtml(article, show, showName, dateLabel, knownNames);
+          } catch (err) {
+            console.warn(`Results article fetch skipped (${item.link}):`, err.message);
+          }
         }
-        if (!foundSmackDown && isResultsTitle(item.title, "smackdown")) {
-          const parsed = extractMatchesFromHtml(
-            item.content,
-            "smackdown",
-            "Friday Night SmackDown",
-            item.pubDate ? new Date(item.pubDate).toLocaleDateString("pt-BR") : "Último SmackDown",
-            knownNames
-          );
-          if (parsed.length > 0) foundSmackDown = parsed;
+
+        if (parsed.length > 0 && show === "raw") foundRaw = parsed;
+        if (parsed.length > 0 && show === "smackdown") foundSmackDown = parsed;
+        if (parsed.length > 0) {
+          console.log(`Parsed ${parsed.length} ${showName} results from "${item.title}".`);
+        } else {
+          console.warn(`No match results extracted from "${item.title}".`);
         }
       }
     } catch (err) {
@@ -188,6 +201,9 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
 
   if (successfulFeeds === 0) {
     throw new Error("All weekly match-result feeds are unavailable; keeping the existing data.");
+  }
+  if (resultArticlesSeen === 0) {
+    console.warn("No Raw or SmackDown result articles found in the available feeds.");
   }
 
   if (!foundRaw && !foundSmackDown) {

@@ -75,6 +75,39 @@ test("updater surfaces total feed outage and tolerates one available feed", asyn
   assert.equal(await fetchLatestWeeklyMatches(data, async () => "<rss><channel></channel></rss>"), false);
 });
 
+test("weekly updater fetches the result article when the RSS body only has a summary", async () => {
+  const feed = `<rss><channel><item>
+    <title>WWE Raw 12/14/26 Results W/ Live Updates</title>
+    <link>https://example.test/raw-results</link>
+    <pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate>
+    <description>Live results from WWE Raw.</description>
+  </item></channel></rss>`;
+  const article = `<article><ul>
+    <li>Sami Zayn def. Kevin Owens to retain the WWE Championship</li>
+    <li>Bayley &amp; Stephanie Vaquer def. Raquel Rodriguez &amp; Roxanne Perez</li>
+  </ul></article>`;
+  const data = {
+    roster: [{ name: "Sami Zayn" }, { name: "Kevin Owens" }, { name: "Bayley" }, { name: "Stephanie Vaquer" }],
+    weeklyMatches: [],
+    matchHistory: []
+  };
+  const fetched = [];
+
+  const updated = await fetchLatestWeeklyMatches(data, async (url) => {
+    fetched.push(url);
+    if (url === "https://www.wrestlinginc.com/feed/") return feed;
+    if (url === "https://www.fightful.com/wrestling/rss.xml") throw new Error("HTTP 404");
+    if (url === "https://example.test/raw-results") return article;
+    throw new Error(`Unexpected URL: ${url}`);
+  });
+
+  assert.equal(updated, true);
+  assert.ok(fetched.includes("https://example.test/raw-results"));
+  assert.equal(data.weeklyMatches.length, 2);
+  assert.equal(data.weeklyMatches[0].winnerLabel, "Sami Zayn");
+  assert.equal(data.weeklyMatches[0].loserLabel, "Kevin Owens");
+});
+
 test("Portuguese match dates get ISO values and expired matches are removed", () => {
   assert.equal(dateIsoFromPortugueseLabel("11 de dezembro de 2026 • Perth"), "2026-12-11");
   assert.equal(dateIsoFromPortugueseLabel("31 de fevereiro de 2026"), null);
