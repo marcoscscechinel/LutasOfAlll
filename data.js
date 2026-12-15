@@ -303,83 +303,171 @@ const WEEKLY_MATCHES = [
   {
     "show": "raw",
     "showName": "Monday Night Raw",
-    "date": "7 de dezembro de 2026 • Toledo, OH",
-    "stipulation": "Luta de Duplas Feminina",
+    "date": "14/12/2026",
+    "stipulation": "Luta pelo Título",
     "winners": [
-      "Bayley",
+      "Bayley"
+    ],
+    "losers": [
       "Stephanie Vaquer"
     ],
-    "losers": [
-      "Raquel Rodriguez",
-      "Roxanne Perez"
-    ],
-    "winnerLabel": "Bayley & Stephanie Vaquer",
-    "loserLabel": "The Judgment Day (Raquel Rodriguez & Roxanne Perez)",
-    "summary": "Bayley e Stephanie Vaquer venceram a dupla do Judgment Day (que contou com Liv Morgan ao lado do ringue)."
+    "winnerLabel": "Bayley",
+    "loserLabel": "Stephanie Vaquer",
+    "summary": "Bayley defeated Stephanie Vaquer to become #1 contender for the WWE Women's World Championship"
   },
   {
     "show": "raw",
     "showName": "Monday Night Raw",
-    "date": "7 de dezembro de 2026 • Toledo, OH",
-    "stipulation": "Luta Individual Feminina",
-    "winners": [
-      "Lyra Valkyria"
-    ],
-    "losers": [
-      "Sol Ruca"
-    ],
-    "winnerLabel": "Lyra Valkyria",
-    "loserLabel": "Sol Ruca",
-    "summary": "Lyra Valkyria venceu Sol Ruca por submissão com o golpe Last Breath."
-  },
-  {
-    "show": "raw",
-    "showName": "Monday Night Raw",
-    "date": "7 de dezembro de 2026 • Toledo, OH",
-    "stipulation": "Luta Individual Masculina",
-    "winners": [
-      "Dominik Mysterio"
-    ],
-    "losers": [
-      "LA Knight"
-    ],
-    "winnerLabel": "Dominik Mysterio",
-    "loserLabel": "LA Knight",
-    "summary": "Dominik Mysterio (acompanhado por JD McDonagh) venceu LA Knight com um roll-up."
-  },
-  {
-    "show": "raw",
-    "showName": "Monday Night Raw",
-    "date": "7 de dezembro de 2026 • Toledo, OH",
-    "stipulation": "Evento Principal — 10-Man Tag Team Match",
+    "date": "14/12/2026",
+    "stipulation": "Luta da Semana",
     "winners": [
       "Carmelo Hayes"
     ],
     "losers": [
-      "Rey Mysterio",
-      "Penta",
-      "Rey Fénix",
-      "Je'Von Evans"
+      "Los Americanos"
     ],
-    "winnerLabel": "The 946 (Royce Keys, Carmelo Hayes, Lucien Price, Bronco Nima & Cruz Montana)",
-    "loserLabel": "Team Mexico & Je'Von Evans",
-    "summary": "A equipe The 946 venceu o evento principal após Carmelo Hayes atacar Dragon Lee nos bastidores."
+    "winnerLabel": "Carmelo Hayes & Cruz Montana",
+    "loserLabel": "Los Americanos",
+    "summary": "Carmelo Hayes & Cruz Montana defeated Los Americanos"
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "14/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "LA Knight"
+    ],
+    "losers": [
+      "Chad Gable"
+    ],
+    "winnerLabel": "LA Knight",
+    "loserLabel": "Chad Gable",
+    "summary": "LA Knight defeated Chad Gable"
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "14/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Seth Rollins"
+    ],
+    "losers": [
+      "Royce Keys"
+    ],
+    "winnerLabel": "Seth Rollins",
+    "loserLabel": "Royce Keys",
+    "summary": "Seth Rollins defeated Royce Keys via DQ"
   },
   {
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
-    "date": "4 de dezembro de 2026 • Grand Rapids, MI",
-    "stipulation": "Luta de Duplas Feminina",
+    "date": "11/12/2026",
+    "stipulation": "Luta da Semana",
     "winners": [
-      "Paige",
-      "Chelsea Green"
+      "Kevin Owens"
     ],
     "losers": [
-      "Tiffany Stratton"
+      "Sami Zayn"
     ],
-    "winnerLabel": "Paige & Chelsea Green",
-    "loserLabel": "Tiffany Stratton & Blake Monroe",
-    "summary": "Paige e Chelsea Green derrotaram a campeã feminina Tiffany Stratton e sua parceira Blake Monroe."
+    "winnerLabel": "4 Next Steps For Kevin Owens After His WWE Wrestlepalooza Loss Kevin Owens keeps beating the men in his way. He cannot",
+    "loserLabel": "Sami Zayn and the help Zayn brings with […] Sportsnaut",
+    "summary": "4 Next Steps For Kevin Owens After His WWE Wrestlepalooza Loss Kevin Owens keeps beating the men in his way. He cannot beat Sami Zayn and the help Zayn brings with […] Sportsnaut"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "11/12/2026",
+    "stipulation": "Luta pelo Título",
+    "winners": [
+      "Bayley"
+    ],
+    "losers": [
+      "Stephanie Vaquer"
+    ],
+    "winnerLabel": "WWE Raw Results December 14, 2026: Bayley",
+    "loserLabel": "Stephanie Vaquer",
+    "summary": "WWE Raw Results December 14, 2026: Bayley Beats Stephanie Vaquer For No. 1 Contender Spot These latest WWE Raw results are the first since Wrestlepalooza on Saturday. The 946 continue to be a thorn in everybody’s side, and Bayley defeated “La Primera” Stephanie Vaquer to become the number one contender for the WWE Women’s World Championship. Here are the quick-hitting results and full show recap. WWE Raw Results: Quick-Hit The […] The post WWE Raw Results December 14, 2026: Bayley Beats Stephanie Vaquer For No. 1 Contender Spot appeared first on Stadium Rant. Stadium Rant"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "11/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Angel"
+    ],
+    "losers": [
+      "The Miz",
+      "Kit Wilson"
+    ],
+    "winnerLabel": "The Street Profits (Montez Ford & Angelo Dawkins)",
+    "loserLabel": "The Miz & Kit Wilson",
+    "summary": "The Street Profits (Montez Ford & Angelo Dawkins) def. The Miz & Kit Wilson"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "11/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Paige"
+    ],
+    "losers": [
+      "Blake Monroe"
+    ],
+    "winnerLabel": "Paige",
+    "loserLabel": "Blake Monroe",
+    "summary": "Paige def. Blake Monroe. Tiffany Stratton and Chelsea Green got involved in the match."
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "11/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Cody Rhodes"
+    ],
+    "losers": [
+      "Baron Corbin"
+    ],
+    "winnerLabel": "Cody Rhodes",
+    "loserLabel": "Baron Corbin",
+    "summary": "Cody Rhodes def. Baron Corbin"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "11/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Paige"
+    ],
+    "losers": [
+      "Blake Monroe #SmackDown pic"
+    ],
+    "winnerLabel": "Paige",
+    "loserLabel": "Blake Monroe #SmackDown pic",
+    "summary": "Paige defeats Blake Monroe #SmackDown pic.twitter.com/6T8rJjcxCK"
+  }
+];
+
+const MATCH_HISTORY = [
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "4 de dezembro de 2026 • Grand Rapids, MI",
+    "stipulation": "Luta Individual Masculina",
+    "winners": [
+      "Rey Fénix"
+    ],
+    "losers": [
+      "Damian Priest"
+    ],
+    "winnerLabel": "Rey Fénix (via DQ)",
+    "loserLabel": "Damian Priest",
+    "summary": "A luta terminou em desqualificação após Damian Priest atacar Rey Fénix de forma irregular."
   },
   {
     "show": "smackdown",
@@ -400,20 +488,83 @@ const WEEKLY_MATCHES = [
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
     "date": "4 de dezembro de 2026 • Grand Rapids, MI",
-    "stipulation": "Luta Individual Masculina",
+    "stipulation": "Luta de Duplas Feminina",
     "winners": [
-      "Rey Fénix"
+      "Paige",
+      "Chelsea Green"
     ],
     "losers": [
-      "Damian Priest"
+      "Tiffany Stratton"
     ],
-    "winnerLabel": "Rey Fénix (via DQ)",
-    "loserLabel": "Damian Priest",
-    "summary": "A luta terminou em desqualificação após Damian Priest atacar Rey Fénix de forma irregular."
-  }
-];
-
-const MATCH_HISTORY = [
+    "winnerLabel": "Paige & Chelsea Green",
+    "loserLabel": "Tiffany Stratton & Blake Monroe",
+    "summary": "Paige e Chelsea Green derrotaram a campeã feminina Tiffany Stratton e sua parceira Blake Monroe."
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "7 de dezembro de 2026 • Toledo, OH",
+    "stipulation": "Evento Principal — 10-Man Tag Team Match",
+    "winners": [
+      "Carmelo Hayes"
+    ],
+    "losers": [
+      "Rey Mysterio",
+      "Penta",
+      "Rey Fénix",
+      "Je'Von Evans"
+    ],
+    "winnerLabel": "The 946 (Royce Keys, Carmelo Hayes, Lucien Price, Bronco Nima & Cruz Montana)",
+    "loserLabel": "Team Mexico & Je'Von Evans",
+    "summary": "A equipe The 946 venceu o evento principal após Carmelo Hayes atacar Dragon Lee nos bastidores."
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "7 de dezembro de 2026 • Toledo, OH",
+    "stipulation": "Luta Individual Masculina",
+    "winners": [
+      "Dominik Mysterio"
+    ],
+    "losers": [
+      "LA Knight"
+    ],
+    "winnerLabel": "Dominik Mysterio",
+    "loserLabel": "LA Knight",
+    "summary": "Dominik Mysterio (acompanhado por JD McDonagh) venceu LA Knight com um roll-up."
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "7 de dezembro de 2026 • Toledo, OH",
+    "stipulation": "Luta Individual Feminina",
+    "winners": [
+      "Lyra Valkyria"
+    ],
+    "losers": [
+      "Sol Ruca"
+    ],
+    "winnerLabel": "Lyra Valkyria",
+    "loserLabel": "Sol Ruca",
+    "summary": "Lyra Valkyria venceu Sol Ruca por submissão com o golpe Last Breath."
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "7 de dezembro de 2026 • Toledo, OH",
+    "stipulation": "Luta de Duplas Feminina",
+    "winners": [
+      "Bayley",
+      "Stephanie Vaquer"
+    ],
+    "losers": [
+      "Raquel Rodriguez",
+      "Roxanne Perez"
+    ],
+    "winnerLabel": "Bayley & Stephanie Vaquer",
+    "loserLabel": "The Judgment Day (Raquel Rodriguez & Roxanne Perez)",
+    "summary": "Bayley e Stephanie Vaquer venceram a dupla do Judgment Day (que contou com Liv Morgan ao lado do ringue)."
+  },
   {
     "show": "raw",
     "showName": "Monday Night Raw",
