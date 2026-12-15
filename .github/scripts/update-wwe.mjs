@@ -282,7 +282,7 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
     throw new Error("All weekly match-result feeds are unavailable; keeping the existing data.");
   }
   if (resultArticlesSeen === 0) {
-    console.warn("No Raw or SmackDown result articles found in the available feeds.");
+    throw new Error("No current Raw or SmackDown result articles found; keeping the existing data.");
   }
 
   const unresolvedShows = [...resultShowsSeen].filter((show) =>

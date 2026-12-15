@@ -74,7 +74,10 @@ test("updater surfaces total feed outage and tolerates one available feed", asyn
   }), /All weekly match-result feeds are unavailable/);
   assert.equal(attempts, 4);
 
-  assert.equal(await fetchLatestWeeklyMatches(data, async () => "<rss><channel></channel></rss>"), false);
+  await assert.rejects(
+    fetchLatestWeeklyMatches(data, async () => "<rss><channel></channel></rss>"),
+    /No current Raw or SmackDown result articles found/
+  );
 });
 
 test("weekly updater fetches the result article when the RSS body only has a summary", async () => {
