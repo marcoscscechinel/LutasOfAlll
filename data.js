@@ -321,7 +321,8 @@ const WEEKLY_MATCHES = [
     "date": "14/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
-      "Carmelo Hayes"
+      "Carmelo Hayes",
+      "Cruz Montana"
     ],
     "losers": [
       "Los Americanos"

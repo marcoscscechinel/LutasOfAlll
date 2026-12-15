@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-12-15T22:06:50.409Z",
+  "generatedAt": "2026-12-15T22:08:03.829Z",
   "windowDays": 8,
   "counts": {
     "total": 30,
-    "noticias": 20,
+    "resultados": 1,
+    "noticias": 19,
     "eventos": 10
   },
   "sources": [
@@ -15,7 +16,7 @@
     {
       "name": "Wrestling Inc.",
       "status": "ok",
-      "items": 15
+      "items": 16
     },
     {
       "name": "POST Wrestling",
@@ -24,6 +25,22 @@
     }
   ],
   "items": [
+    {
+      "title": "WWE NXT Results 12/15/26 W/ Live Updates",
+      "url": "https://www.wrestlinginc.com/2346209/wwe-nxt-december-15-2026-results/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-15T22:00:00.000Z",
+      "category": "resultados",
+      "summary": "This is Wrestling Inc.'s live blog for \"WWE NXT\" on December 15, 2026, with a six man tag team match pitting Vanity Project against Zilla Fatu & Ultranueva!"
+    },
+    {
+      "title": "More TNA Stars Announce They Have Re-Signed With The Company",
+      "url": "https://www.wrestlinginc.com/2347368/tna-ryan-nemeth-cedric-alexander-alisha-edwards-more-stars-announce-re-signed-company/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-15T21:56:34.000Z",
+      "category": "noticias",
+      "summary": "The re-signing train continues to roll through TNA Wrestling, with three more talents confirming their decision to remain with the Anthem-owned company."
+    },
     {
       "title": "Dave Meltzer: Bayley Will Remain With WWE 'At Least For Now'",
       "url": "https://www.wrestlinginc.com/2347306/wwe-dave-meltzer-bayley-remain-at-least-for-now/",
@@ -247,22 +264,6 @@
       "publishedAt": "2026-12-15T00:43:06.000Z",
       "category": "noticias",
       "summary": "A trio of UFC fighters tied to an ongoing conspiracy case entered not guilty pleas in a New York courtroom on Monday, per an on-site report from Courthouse News. James Krause, Darrick Minner and Je…"
-    },
-    {
-      "title": "12 Lutadoras de sucesso com curtas passagens na WWE – Top Ten #605",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZFgzcVRyWFoydjYxSWVzaTdsUEZ4YWNHbEJvSzc4ZnYwbzMzWGtyczN3TGtGTko3ekRvNU9rOUJOT2UtdFM0YlpqZm5OSzRieC1BVEtqdXF0Q2FNZHYtNzlodDBaV3BuYldRMGtvQXo1SGp5Wk5ZTzF5ZHhJM2dMZVVhdjc3VmRUNmdlazBBV00?oc=5",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-15T00:17:46.000Z",
-      "category": "noticias",
-      "summary": "12 Lutadoras de sucesso com curtas passagens na WWE – Top Ten #605 Wrestling PT"
-    },
-    {
-      "title": "WWE Raw hoje tem John Cena Classic às 22h na Netflix. Veja o card completo",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQckpoQzRGRHprMkd2WEkweGJlNkV3bGxSOHcySHR2THhWbGxzbFA5Y1NjNEZ4VmdHOUZvWTl6cXN1WGdQWFZobFpHb1VMTEFCY01LYUEtaWtDVGIxN1BIVWVLZGRrdWZ1X2VWcjZPc2o1Zw?oc=5",
-      "source": "Sopa Cultural",
-      "publishedAt": "2026-12-15T00:02:49.000Z",
-      "category": "noticias",
-      "summary": "WWE Raw hoje tem John Cena Classic às 22h na Netflix. Veja o card completo Sopa Cultural"
     }
   ]
 }
