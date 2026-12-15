@@ -71,7 +71,7 @@ test("updater surfaces total feed outage and tolerates one available feed", asyn
     attempts++;
     throw new Error("network unavailable");
   }), /All weekly match-result feeds are unavailable/);
-  assert.equal(attempts, 6);
+  assert.equal(attempts, 4);
 
   assert.equal(await fetchLatestWeeklyMatches(data, async () => "<rss><channel></channel></rss>"), false);
 });
@@ -99,8 +99,6 @@ test("weekly updater fetches the result article when the RSS body only has a sum
     if (url === "https://www.wrestlinginc.com/feed/") return feed;
     if (url === "https://www.fightful.com/wrestling/rss.xml") throw new Error("HTTP 404");
     if (url === "https://example.test/raw-results") return article;
-    if (url === "https://www.cagesideseats.com/rss/index.xml") return "<rss><channel></channel></rss>";
-    if (url === "https://www.postwrestling.com/feed/") return "<rss><channel></channel></rss>";
     if (url.startsWith("https://news.google.com/rss/search?")) return "<rss><channel></channel></rss>";
     throw new Error(`Unexpected URL: ${url}`);
   });
