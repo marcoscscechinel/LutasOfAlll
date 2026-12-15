@@ -35,13 +35,71 @@ async function fetchJson(url) {
   }
 }
 
-async function fetchText(url) {
+async function fetchText(url, options = {}) {
   const res = await fetch(url, {
-    headers: { "User-Agent": USER_AGENT },
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+    ...options,
+    headers: { "User-Agent": USER_AGENT, ...options.headers },
+    signal: options.signal || AbortSignal.timeout(REQUEST_TIMEOUT_MS)
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.text();
+}
+
+async function resolveGoogleNewsUrl(googleUrl, fetcher = fetchText) {
+  const parsedUrl = new URL(googleUrl);
+  if (parsedUrl.hostname !== "news.google.com") return googleUrl;
+
+  const articleId = parsedUrl.pathname.split("/").filter(Boolean).at(-1);
+  if (!articleId) return null;
+
+  let signature;
+  let timestamp;
+  for (const pathname of [`/articles/${articleId}`, `/rss/articles/${articleId}`]) {
+    try {
+      const page = await fetcher(`https://news.google.com${pathname}`);
+      signature = (page.match(/data-n-a-sg="([^"]+)"/) || [])[1];
+      timestamp = (page.match(/data-n-a-ts="([^"]+)"/) || [])[1];
+      if (signature && timestamp) break;
+    } catch (err) {
+      console.warn(`Google News article page unavailable (${pathname}):`, err.message);
+    }
+  }
+  if (!signature || !timestamp || !Number.isFinite(Number(timestamp))) return null;
+
+  const request = [
+    "garturlreq",
+    [
+      ["X", "X", ["X", "X"], null, null, 1, 1, "US:en", null, 1, null, null, null, null, null, 0, 1],
+      "X", "X", 1, [1, 1, 1], 1, 1, null, 0, 0, null, 0
+    ],
+    articleId,
+    Number(timestamp),
+    signature
+  ];
+  const body = "f.req=" + encodeURIComponent(JSON.stringify([
+    [["Fbv4je", JSON.stringify(request), null, "generic"]]
+  ]));
+  const response = await fetcher("https://news.google.com/_/DotsSplashUi/data/batchexecute", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", Referer: "https://news.google.com/" },
+    body
+  });
+
+  for (const line of response.split("\n")) {
+    const start = line.indexOf('[["wrb.fr"');
+    if (start < 0) continue;
+    try {
+      const entries = JSON.parse(line.slice(start));
+      for (const entry of entries) {
+        if (entry[0] !== "wrb.fr" || typeof entry[2] !== "string") continue;
+        const payload = JSON.parse(entry[2]);
+        if (payload[0] === "garturlres" && /^https?:\/\//i.test(payload[1])) return payload[1];
+      }
+    } catch {
+      continue;
+    }
+  }
+  return null;
 }
 
 async function fillMissingImages(data) {
@@ -163,7 +221,8 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
   let foundSmackDown = null;
   let successfulFeeds = 0;
   let resultArticlesSeen = 0;
-  let rssSnippetsLogged = 0;
+  const resultShowsSeen = new Set();
+  const googleResolutionAttempts = { raw: 0, smackdown: 0 };
 
   for (const feedUrl of feeds) {
     try {
@@ -179,10 +238,7 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
             : null;
         if (!show || (show === "raw" && foundRaw) || (show === "smackdown" && foundSmackDown)) continue;
         resultArticlesSeen++;
-        if (feedUrl.startsWith("https://news.google.com/") && rssSnippetsLogged < 2) {
-          rssSnippetsLogged++;
-          console.log(`Results RSS excerpt for "${item.title}": ${decodeHtml(item.content).slice(0, 240)}`);
-        }
+        resultShowsSeen.add(show);
 
         const showName = show === "raw" ? "Monday Night Raw" : "Friday Night SmackDown";
         const dateLabel = item.pubDate
@@ -192,7 +248,17 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
 
         if (parsed.length === 0 && item.link) {
           try {
-            const article = await fetcher(item.link);
+            let articleUrl = item.link;
+            if (new URL(item.link).hostname === "news.google.com") {
+              if (googleResolutionAttempts[show] >= 4) continue;
+              googleResolutionAttempts[show]++;
+              articleUrl = await resolveGoogleNewsUrl(item.link, fetcher);
+              if (!articleUrl) {
+                console.warn(`Could not resolve Google News article URL: ${item.link}`);
+                continue;
+              }
+            }
+            const article = await fetcher(articleUrl);
             parsed = extractMatchesFromHtml(article, show, showName, dateLabel, knownNames);
           } catch (err) {
             console.warn(`Results article fetch skipped (${item.link}):`, err.message);
@@ -219,12 +285,14 @@ async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
     console.warn("No Raw or SmackDown result articles found in the available feeds.");
   }
 
-  if (!foundRaw && !foundSmackDown) {
-    if (resultArticlesSeen > 0) {
-      throw new Error("Result articles were found, but no match outcomes could be extracted; keeping existing data.");
-    }
-    return false;
+  const unresolvedShows = [...resultShowsSeen].filter((show) =>
+    show === "raw" ? !foundRaw : !foundSmackDown
+  );
+  if (unresolvedShows.length > 0) {
+    const showNames = unresolvedShows.map((show) => show === "raw" ? "Raw" : "SmackDown").join(" and ");
+    throw new Error(`Result articles were found for ${showNames}, but no match outcomes could be extracted; keeping existing data.`);
   }
+  if (!foundRaw && !foundSmackDown) return false;
 
   const existingRaw = data.weeklyMatches.filter((m) => m.show === "raw");
   const existingSd = data.weeklyMatches.filter((m) => m.show === "smackdown");
@@ -372,6 +440,7 @@ export {
   fetchLatestWeeklyMatches,
   isResultsTitle,
   replaceArrayConstant,
+  resolveGoogleNewsUrl,
   updatePastEvents
 };
 

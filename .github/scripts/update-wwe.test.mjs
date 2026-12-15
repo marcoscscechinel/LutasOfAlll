@@ -7,6 +7,7 @@ import {
   fetchLatestWeeklyMatches,
   isResultsTitle,
   replaceArrayConstant,
+  resolveGoogleNewsUrl,
   updatePastEvents
 } from "./update-wwe.mjs";
 
@@ -126,6 +127,27 @@ test("result parser extracts outcomes from article paragraphs and tables", () =>
   assert.deepEqual(matches[1].losers, ["Raquel Rodriguez", "Roxanne Perez"]);
 });
 
+test("Google News RSS links resolve to the original publisher article", async () => {
+  const articleUrl = "https://example.test/wwe-raw-results";
+  const googleUrl = "https://news.google.com/rss/articles/test-article?oc=5";
+  const calls = [];
+  const resolved = await resolveGoogleNewsUrl(googleUrl, async (url, options = {}) => {
+    calls.push({ url, options });
+    if (url === "https://news.google.com/articles/test-article") {
+      return '<div data-n-a-sg="signature" data-n-a-ts="12345"></div>';
+    }
+    if (url === "https://news.google.com/_/DotsSplashUi/data/batchexecute") {
+      assert.equal(options.method, "POST");
+      assert.match(options.body, /garturlreq/);
+      return `)]}'\n${JSON.stringify([["wrb.fr", "Fbv4je", JSON.stringify(["garturlres", articleUrl, 1])]])}`;
+    }
+    throw new Error(`Unexpected URL: ${url}`);
+  });
+
+  assert.equal(resolved, articleUrl);
+  assert.equal(calls.length, 2);
+});
+
 test("updater fails visibly when result articles cannot be parsed", async () => {
   const feed = `<rss><channel><item>
     <title>WWE Raw Results 12/14/26</title>
@@ -139,7 +161,7 @@ test("updater fails visibly when result articles cannot be parsed", async () => 
       if (url.startsWith("https://news.google.com/rss/search?")) return "<rss><channel></channel></rss>";
       throw new Error("HTTP 404");
     }),
-    /Result articles were found, but no match outcomes could be extracted/
+    /Result articles were found.*no match outcomes could be extracted/
   );
 });
 
