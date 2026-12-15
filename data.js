@@ -301,272 +301,364 @@ const ROSTER = [
 
 const WEEKLY_MATCHES = [
   {
-    show: "raw",
-    showName: "Monday Night Raw",
-    date: "7 de dezembro de 2026 • Toledo, OH",
-    stipulation: "Luta de Duplas Feminina",
-    winners: ["Bayley", "Stephanie Vaquer"],
-    losers: ["Raquel Rodriguez", "Roxanne Perez"],
-    winnerLabel: "Bayley & Stephanie Vaquer",
-    loserLabel: "The Judgment Day (Raquel Rodriguez & Roxanne Perez)",
-    summary: "Bayley e Stephanie Vaquer venceram a dupla do Judgment Day (que contou com Liv Morgan ao lado do ringue)."
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "7 de dezembro de 2026 • Toledo, OH",
+    "stipulation": "Luta de Duplas Feminina",
+    "winners": [
+      "Bayley",
+      "Stephanie Vaquer"
+    ],
+    "losers": [
+      "Raquel Rodriguez",
+      "Roxanne Perez"
+    ],
+    "winnerLabel": "Bayley & Stephanie Vaquer",
+    "loserLabel": "The Judgment Day (Raquel Rodriguez & Roxanne Perez)",
+    "summary": "Bayley e Stephanie Vaquer venceram a dupla do Judgment Day (que contou com Liv Morgan ao lado do ringue)."
   },
   {
-    show: "raw",
-    showName: "Monday Night Raw",
-    date: "7 de dezembro de 2026 • Toledo, OH",
-    stipulation: "Luta Individual Feminina",
-    winners: ["Lyra Valkyria"],
-    losers: ["Sol Ruca"],
-    winnerLabel: "Lyra Valkyria",
-    loserLabel: "Sol Ruca",
-    summary: "Lyra Valkyria venceu Sol Ruca por submissão com o golpe Last Breath."
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "7 de dezembro de 2026 • Toledo, OH",
+    "stipulation": "Luta Individual Feminina",
+    "winners": [
+      "Lyra Valkyria"
+    ],
+    "losers": [
+      "Sol Ruca"
+    ],
+    "winnerLabel": "Lyra Valkyria",
+    "loserLabel": "Sol Ruca",
+    "summary": "Lyra Valkyria venceu Sol Ruca por submissão com o golpe Last Breath."
   },
   {
-    show: "raw",
-    showName: "Monday Night Raw",
-    date: "7 de dezembro de 2026 • Toledo, OH",
-    stipulation: "Luta Individual Masculina",
-    winners: ["Dominik Mysterio"],
-    losers: ["LA Knight"],
-    winnerLabel: "Dominik Mysterio",
-    loserLabel: "LA Knight",
-    summary: "Dominik Mysterio (acompanhado por JD McDonagh) venceu LA Knight com um roll-up. Após a luta, LA Knight aplicou um BFT em McDonagh."
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "7 de dezembro de 2026 • Toledo, OH",
+    "stipulation": "Luta Individual Masculina",
+    "winners": [
+      "Dominik Mysterio"
+    ],
+    "losers": [
+      "LA Knight"
+    ],
+    "winnerLabel": "Dominik Mysterio",
+    "loserLabel": "LA Knight",
+    "summary": "Dominik Mysterio (acompanhado por JD McDonagh) venceu LA Knight com um roll-up."
   },
   {
-    show: "raw",
-    showName: "Monday Night Raw",
-    date: "7 de dezembro de 2026 • Toledo, OH",
-    stipulation: "Evento Principal — 10-Man Tag Team Match",
-    winners: ["Carmelo Hayes"],
-    losers: ["Rey Mysterio", "Penta", "Rey Fénix", "Je'Von Evans"],
-    winnerLabel: "The 946 (Royce Keys, Carmelo Hayes, Lucien Price, Bronco Nima & Cruz Montana)",
-    loserLabel: "Team Mexico & Je'Von Evans (Rey Mysterio, Penta, Rey Fénix, El Grande Americano & Je'Von Evans)",
-    summary: "A equipe The 946 venceu o evento principal após Carmelo Hayes atacar Dragon Lee nos bastidores antes da luta."
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "7 de dezembro de 2026 • Toledo, OH",
+    "stipulation": "Evento Principal — 10-Man Tag Team Match",
+    "winners": [
+      "Carmelo Hayes"
+    ],
+    "losers": [
+      "Rey Mysterio",
+      "Penta",
+      "Rey Fénix",
+      "Je'Von Evans"
+    ],
+    "winnerLabel": "The 946 (Royce Keys, Carmelo Hayes, Lucien Price, Bronco Nima & Cruz Montana)",
+    "loserLabel": "Team Mexico & Je'Von Evans",
+    "summary": "A equipe The 946 venceu o evento principal após Carmelo Hayes atacar Dragon Lee nos bastidores."
   },
   {
-    show: "smackdown",
-    showName: "Friday Night SmackDown",
-    date: "4 de dezembro de 2026 • Grand Rapids, MI",
-    stipulation: "Luta de Duplas Feminina",
-    winners: ["Paige", "Chelsea Green"],
-    losers: ["Tiffany Stratton"],
-    winnerLabel: "Paige & Chelsea Green",
-    loserLabel: "Tiffany Stratton & Blake Monroe",
-    summary: "Paige e Chelsea Green derrotaram a campeã feminina Tiffany Stratton e sua parceira Blake Monroe."
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "4 de dezembro de 2026 • Grand Rapids, MI",
+    "stipulation": "Luta de Duplas Feminina",
+    "winners": [
+      "Paige",
+      "Chelsea Green"
+    ],
+    "losers": [
+      "Tiffany Stratton"
+    ],
+    "winnerLabel": "Paige & Chelsea Green",
+    "loserLabel": "Tiffany Stratton & Blake Monroe",
+    "summary": "Paige e Chelsea Green derrotaram a campeã feminina Tiffany Stratton e sua parceira Blake Monroe."
   },
   {
-    show: "smackdown",
-    showName: "Friday Night SmackDown",
-    date: "4 de dezembro de 2026 • Grand Rapids, MI",
-    stipulation: "WWE Women's United States Championship",
-    winners: ["Jacy Jayne"],
-    losers: ["Tatum Paxley"],
-    winnerLabel: "Jacy Jayne (c)",
-    loserLabel: "Tatum Paxley",
-    summary: "Jacy Jayne derrotou Tatum Paxley e manteve o Women's United States Championship."
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "4 de dezembro de 2026 • Grand Rapids, MI",
+    "stipulation": "WWE Women's United States Championship",
+    "winners": [
+      "Jacy Jayne"
+    ],
+    "losers": [
+      "Tatum Paxley"
+    ],
+    "winnerLabel": "Jacy Jayne (c)",
+    "loserLabel": "Tatum Paxley",
+    "summary": "Jacy Jayne derrotou Tatum Paxley e manteve o Women's United States Championship."
   },
   {
-    show: "smackdown",
-    showName: "Friday Night SmackDown",
-    date: "4 de dezembro de 2026 • Grand Rapids, MI",
-    stipulation: "Luta Individual Masculina",
-    winners: ["Rey Fénix"],
-    losers: ["Damian Priest"],
-    winnerLabel: "Rey Fénix (via DQ)",
-    loserLabel: "Damian Priest",
-    summary: "A luta terminou em desqualificação (DQ) após Damian Priest atacar Rey Fénix de forma irregular."
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "4 de dezembro de 2026 • Grand Rapids, MI",
+    "stipulation": "Luta Individual Masculina",
+    "winners": [
+      "Rey Fénix"
+    ],
+    "losers": [
+      "Damian Priest"
+    ],
+    "winnerLabel": "Rey Fénix (via DQ)",
+    "loserLabel": "Damian Priest",
+    "summary": "A luta terminou em desqualificação após Damian Priest atacar Rey Fénix de forma irregular."
   }
 ];
 
 const MATCH_HISTORY = [
   {
-    show: "raw",
-    showName: "Monday Night Raw",
-    date: "16 de novembro de 2026",
-    stipulation: "WWE Women's Intercontinental Championship",
-    winners: ["Iyo Sky"],
-    losers: ["Lyra Valkyria"],
-    winnerLabel: "Iyo Sky",
-    loserLabel: "Desafiante do Raw",
-    summary: "Iyo Sky conquistou o WWE Women's Intercontinental Championship no Raw de 16 de novembro de 2026."
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "16 de novembro de 2026",
+    "stipulation": "WWE Women's Intercontinental Championship",
+    "winners": [
+      "Iyo Sky"
+    ],
+    "losers": [
+      "Lyra Valkyria"
+    ],
+    "winnerLabel": "Iyo Sky",
+    "loserLabel": "Desafiante do Raw",
+    "summary": "Iyo Sky conquistou o WWE Women's Intercontinental Championship no Raw de 16 de novembro de 2026."
   },
   {
-    show: "smackdown",
-    showName: "Friday Night SmackDown",
-    date: "27 de novembro de 2026",
-    stipulation: "WWE Women's Tag Team Championship",
-    winners: ["Alexa Bliss", "Tatum Paxley"],
-    losers: ["Michin", "B-Fab"],
-    winnerLabel: "Alexa Bliss & Tatum Paxley",
-    loserLabel: "Michin & B-Fab",
-    summary: "Alexa Bliss e Tatum Paxley conquistaram os cinturões de duplas femininas em edição gravada em 23/11 e exibida em 27/11."
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "27 de novembro de 2026",
+    "stipulation": "WWE Women's Tag Team Championship",
+    "winners": [
+      "Alexa Bliss",
+      "Tatum Paxley"
+    ],
+    "losers": [
+      "Michin",
+      "B-Fab"
+    ],
+    "winnerLabel": "Alexa Bliss & Tatum Paxley",
+    "loserLabel": "Michin & B-Fab",
+    "summary": "Alexa Bliss e Tatum Paxley conquistaram os cinturões de duplas femininas em edição gravada em 23/11 e exibida em 27/11."
   }
 ];
 
-const UPCOMING_MATCHES = [
-  {
-    show: "smackdown",
-    showName: "Friday Night SmackDown (Perth)",
-    date: "11 de dezembro de 2026 • Perth, Austrália",
-    dateIso: "2026-12-11",
-    stipulation: "Luta Especial Individual",
-    sideA: ["Damian Priest"],
-    sideB: ["R-Truth"],
-    labelA: "Damian Priest",
-    labelB: "Lil Yachty",
-    summary: "Último SmackDown antes do Wrestlepalooza, ao vivo direto da Austrália."
-  },
-  {
-    show: "smackdown",
-    showName: "Friday Night SmackDown (Perth)",
-    date: "11 de dezembro de 2026 • Perth, Austrália",
-    dateIso: "2026-12-11",
-    stipulation: "Luta de Duplas",
-    sideA: ["The Miz", "Kit Wilson"],
-    sideB: ["Axiom", "Nathan Frazer"],
-    labelA: "The Miz & Kit Wilson",
-    labelB: "Dupla Misteriosa",
-    summary: "The Miz e Kit Wilson enfrentam adversários surpresa escolhidos por Nick Aldis."
-  },
-  {
-    show: "ple",
-    showName: "WWE Wrestlepalooza: Perth",
-    date: "12 de dezembro de 2026 • RAC Arena, Perth",
-    dateIso: "2026-12-12",
-    stipulation: "Undisputed WWE Championship",
-    sideA: ["Sami Zayn"],
-    sideB: ["Kevin Owens"],
-    labelA: "Sami Zayn (c)",
-    labelB: "Kevin Owens",
-    summary: "Amigos de longa data colidem pelo cinturão máximo da WWE na Austrália."
-  },
-  {
-    show: "ple",
-    showName: "WWE Wrestlepalooza: Perth",
-    date: "12 de dezembro de 2026 • RAC Arena, Perth",
-    dateIso: "2026-12-12",
-    stipulation: "WWE Women's Championship",
-    sideA: ["Tiffany Stratton"],
-    sideB: ["Chelsea Green"],
-    labelA: "Tiffany Stratton (c)",
-    labelB: "Chelsea Green",
-    summary: "Revanche explosiva após o cash-in de Tiffany Stratton sobre Chelsea Green no Crown Jewel."
-  },
-  {
-    show: "ple",
-    showName: "WWE Wrestlepalooza: Perth",
-    date: "12 de dezembro de 2026 • RAC Arena, Perth",
-    dateIso: "2026-12-12",
-    stipulation: "WWE Intercontinental Championship",
-    sideA: ["Ethan Page"],
-    sideB: ["Chad Gable"],
-    labelA: "Ethan Page (c)",
-    labelB: "Chad Gable",
-    summary: "Confronto pessoal pelo título Intercontinental após Ethan Page provocar a família de Gable."
-  },
-  {
-    show: "ple",
-    showName: "WWE Wrestlepalooza: Perth",
-    date: "12 de dezembro de 2026 • RAC Arena, Perth",
-    dateIso: "2026-12-12",
-    stipulation: "Luta Individual",
-    sideA: ["Finn Bálor"],
-    sideB: ["Gunther"],
-    labelA: "\"The Demon\" Finn Bálor",
-    labelB: "Gunther",
-    summary: "Finn Bálor traz de volta sua persona demoníaca para encarar o Ring General."
-  },
-  {
-    show: "ple",
-    showName: "WWE Wrestlepalooza: Perth",
-    date: "12 de dezembro de 2026 • RAC Arena, Perth",
-    dateIso: "2026-12-12",
-    stipulation: "Luta de Duplas",
-    sideA: ["Seth Rollins"],
-    sideB: ["Carmelo Hayes"],
-    labelA: "Seth Rollins & Parceiro Misterioso",
-    labelB: "The 946 (Carmelo Hayes & Cruz Montana)",
-    summary: "Seth Rollins busca vingança contra a facção The 946 com um aliado secreto."
-  }
-];
+const UPCOMING_MATCHES = [];
 
 const PLES = [
   {
-    id: "wrestlepalooza-2026",
-    name: "WWE Wrestlepalooza: Perth",
-    status: "upcoming",
-    date: "12 de dezembro de 2026",
-    dateIso: "2026-12-12",
-    location: "RAC Arena • Perth, Austrália",
-    description: "Próximo grande Premium Live Event da WWE, encerrando o ano com cinco lutas confirmadas e três cinturões em jogo.",
-    matches: [
-      { stipulation: "Undisputed WWE Championship", match: "Sami Zayn (c) vs. Kevin Owens", participants: ["Sami Zayn", "Kevin Owens"], result: "Em breve (12/12/2026)" },
-      { stipulation: "WWE Women's Championship", match: "Tiffany Stratton (c) vs. Chelsea Green", participants: ["Tiffany Stratton", "Chelsea Green"], result: "Em breve (12/12/2026)" },
-      { stipulation: "WWE Intercontinental Championship", match: "Ethan Page (c) vs. Chad Gable", participants: ["Ethan Page", "Chad Gable"], result: "Em breve (12/12/2026)" },
-      { stipulation: "Singles Match", match: "\"The Demon\" Finn Bálor vs. Gunther", participants: ["Finn Bálor", "Gunther"], result: "Em breve (12/12/2026)" },
-      { stipulation: "Tag Team Match", match: "Seth Rollins & Parceiro Misterioso vs. The 946 (Carmelo Hayes & Cruz Montana)", participants: ["Seth Rollins", "Carmelo Hayes"], result: "Em breve (12/12/2026)" }
+    "id": "wrestlepalooza-2026",
+    "name": "WWE Wrestlepalooza: Perth",
+    "status": "past",
+    "date": "12 de dezembro de 2026",
+    "dateIso": "2026-12-12",
+    "location": "RAC Arena • Perth, Austrália",
+    "description": "Evento realizado em 12 de dezembro de 2026; resultados detalhados não informados.",
+    "matches": [
+      {
+        "stipulation": "Undisputed WWE Championship",
+        "match": "Sami Zayn (c) vs. Kevin Owens",
+        "participants": [
+          "Sami Zayn",
+          "Kevin Owens"
+        ],
+        "result": "Resultado não informado"
+      },
+      {
+        "stipulation": "WWE Women's Championship",
+        "match": "Tiffany Stratton (c) vs. Chelsea Green",
+        "participants": [
+          "Tiffany Stratton",
+          "Chelsea Green"
+        ],
+        "result": "Resultado não informado"
+      },
+      {
+        "stipulation": "WWE Intercontinental Championship",
+        "match": "Ethan Page (c) vs. Chad Gable",
+        "participants": [
+          "Ethan Page",
+          "Chad Gable"
+        ],
+        "result": "Resultado não informado"
+      },
+      {
+        "stipulation": "Singles Match",
+        "match": "\"The Demon\" Finn Bálor vs. Gunther",
+        "participants": [
+          "Finn Bálor",
+          "Gunther"
+        ],
+        "result": "Resultado não informado"
+      },
+      {
+        "stipulation": "Tag Team Match",
+        "match": "Seth Rollins & Parceiro Misterioso vs. The 946",
+        "participants": [
+          "Seth Rollins",
+          "Carmelo Hayes"
+        ],
+        "result": "Resultado não informado"
+      }
     ]
   },
   {
-    id: "royal-rumble-2027",
-    name: "WWE Royal Rumble 2027",
-    status: "upcoming",
-    date: "6 de fevereiro de 2027",
-    dateIso: "2027-02-06",
-    location: "State Farm Stadium • Glendale, Arizona",
-    description: "O pontapé oficial para a Road to WrestleMania 43, com as tradicionais batalhas Royal Rumble masculina e feminina de 30 lutadores.",
-    matches: [
-      { stipulation: "30-Man Royal Rumble Match", match: "Vencedor garante luta por título mundial na WrestleMania 43", participants: ["Roman Reigns", "Cody Rhodes", "CM Punk"], result: "A confirmar" },
-      { stipulation: "30-Woman Royal Rumble Match", match: "Vencedora garante luta por título mundial na WrestleMania 43", participants: ["Rhea Ripley", "Bianca Belair", "Charlotte Flair"], result: "A confirmar" }
+    "id": "royal-rumble-2027",
+    "name": "WWE Royal Rumble 2027",
+    "status": "upcoming",
+    "date": "6 de fevereiro de 2027",
+    "dateIso": "2027-02-06",
+    "location": "State Farm Stadium • Glendale, Arizona",
+    "description": "Pontapé oficial da Road to WrestleMania 43 com as batalhas de 30 lutadores.",
+    "matches": [
+      {
+        "stipulation": "30-Man Royal Rumble Match",
+        "match": "Vencedor garante luta mundial na WrestleMania 43",
+        "participants": [
+          "Roman Reigns",
+          "Cody Rhodes",
+          "CM Punk"
+        ],
+        "result": "A confirmar"
+      },
+      {
+        "stipulation": "30-Woman Royal Rumble Match",
+        "match": "Vencedora garante luta mundial na WrestleMania 43",
+        "participants": [
+          "Rhea Ripley",
+          "Bianca Belair",
+          "Charlotte Flair"
+        ],
+        "result": "A confirmar"
+      }
     ]
   },
   {
-    id: "elimination-chamber-2027",
-    name: "WWE Elimination Chamber 2027",
-    status: "upcoming",
-    date: "27 de fevereiro de 2027",
-    dateIso: "2027-02-27",
-    location: "Prudential Center • Newark, Nova Jersey",
-    description: "Última parada antes da WrestleMania 43 dentro da temida estrutura de aço.",
-    matches: []
+    "id": "elimination-chamber-2027",
+    "name": "WWE Elimination Chamber 2027",
+    "status": "upcoming",
+    "date": "27 de fevereiro de 2027",
+    "dateIso": "2027-02-27",
+    "location": "Prudential Center • Newark, Nova Jersey",
+    "description": "Última parada antes da WrestleMania 43 dentro da estrutura de aço.",
+    "matches": []
   },
   {
-    id: "wrestlemania-43",
-    name: "WrestleMania 43",
-    status: "upcoming",
-    date: "Abril de 2027",
-    location: "Riade, Arábia Saudita",
-    description: "Edição histórica: a primeira WrestleMania realizada fora da América do Norte.",
-    matches: []
+    "id": "wrestlemania-43",
+    "name": "WrestleMania 43",
+    "status": "upcoming",
+    "date": "Abril de 2027",
+    "location": "Riade, Arábia Saudita",
+    "description": "Primeira WrestleMania realizada fora da América do Norte.",
+    "matches": []
   },
   {
-    id: "survivor-series-2026",
-    name: "Survivor Series: WarGames 2026",
-    status: "past",
-    date: "28 de novembro de 2026",
-    location: "Daikin Park • Houston, Texas",
-    description: "Noite marcada por duas WarGames brutais, aparições de The Rock e John Cena, e o ataque pós-luta da The 946 sobre Roman Reigns.",
-    matches: [
-      { stipulation: "Men's WarGames Match", match: "The Bloodline (Roman Reigns, Jey Uso, Jimmy Uso, Solo Sikoa & Jacob Fatu) venceu The 946", participants: ["Roman Reigns", "Jey Uso", "Jacob Fatu"], result: "Vitória da Bloodline" },
-      { stipulation: "Women's WarGames Match", match: "Team Charlotte (Charlotte Flair, Stephanie Vaquer, Bayley, Alexa Bliss & Tatum Paxley) venceu Fatal Influence, Jade Cargill & Michin", participants: ["Charlotte Flair", "Stephanie Vaquer", "Bayley"], result: "Stephanie Vaquer fez o pin em Jade Cargill" },
-      { stipulation: "Traditional 5-on-5 Elimination", match: "Team Mexico (Penta, Rey Mysterio, Rey Fénix, Dragon Lee & El Grande Americano) venceu Team USA", participants: ["Penta", "Rey Mysterio", "Cody Rhodes"], result: "Penta foi o único sobrevivente" },
-      { stipulation: "Women's World Championship", match: "Liv Morgan (c) venceu Becky Lynch", participants: ["Liv Morgan", "Becky Lynch"], result: "Liv Morgan manteve o título" }
+    "id": "survivor-series-2026",
+    "name": "Survivor Series: WarGames 2026",
+    "status": "past",
+    "date": "28 de novembro de 2026",
+    "location": "Daikin Park • Houston, Texas",
+    "description": "Noite marcada por duas WarGames brutais e o ataque pós-luta da The 946 sobre Roman Reigns.",
+    "matches": [
+      {
+        "stipulation": "Men's WarGames Match",
+        "match": "The Bloodline venceu The 946",
+        "participants": [
+          "Roman Reigns",
+          "Jey Uso",
+          "Jacob Fatu"
+        ],
+        "result": "Vitória da Bloodline"
+      },
+      {
+        "stipulation": "Women's WarGames Match",
+        "match": "Team Charlotte venceu Fatal Influence, Jade Cargill & Michin",
+        "participants": [
+          "Charlotte Flair",
+          "Stephanie Vaquer",
+          "Bayley"
+        ],
+        "result": "Stephanie Vaquer fez o pin em Jade Cargill"
+      },
+      {
+        "stipulation": "Traditional 5-on-5 Elimination",
+        "match": "Team Mexico venceu Team USA",
+        "participants": [
+          "Penta",
+          "Rey Mysterio",
+          "Cody Rhodes"
+        ],
+        "result": "Penta foi o único sobrevivente"
+      },
+      {
+        "stipulation": "Women's World Championship",
+        "match": "Liv Morgan (c) venceu Becky Lynch",
+        "participants": [
+          "Liv Morgan",
+          "Becky Lynch"
+        ],
+        "result": "Liv Morgan manteve o título"
+      }
     ]
   },
   {
-    id: "crown-jewel-2026",
-    name: "WWE Crown Jewel 2026",
-    status: "past",
-    date: "7 de novembro de 2026",
-    location: "ANB Arena • Riade, Arábia Saudita",
-    description: "Evento com batalha de campeões, novos campeões de duplas e o cash-in surpresa de Tiffany Stratton.",
-    matches: [
-      { stipulation: "Men's Crown Jewel Championship", match: "Roman Reigns venceu Sami Zayn", participants: ["Roman Reigns", "Sami Zayn"], result: "Roman Reigns campeão do Crown Jewel" },
-      { stipulation: "WWE Women's Championship (Cash-in)", match: "Tiffany Stratton venceu Chelsea Green", participants: ["Tiffany Stratton", "Chelsea Green"], result: "Tiffany Stratton nova campeã feminina" },
-      { stipulation: "Women's Crown Jewel Championship", match: "Chelsea Green venceu Liv Morgan", participants: ["Chelsea Green", "Liv Morgan"], result: "Chelsea Green venceu antes de sofrer o cash-in" },
-      { stipulation: "World Tag Team Championship", match: "Penta & Je'Von Evans venceram The Vision (Bron Breakker & Austin Theory)", participants: ["Penta", "Je'Von Evans"], result: "Novos campeões de duplas do Raw" },
-      { stipulation: "Last Man Standing", match: "Cody Rhodes venceu Randy Orton", participants: ["Cody Rhodes", "Randy Orton"], result: "Vitória de Cody Rhodes" }
+    "id": "crown-jewel-2026",
+    "name": "WWE Crown Jewel 2026",
+    "status": "past",
+    "date": "7 de novembro de 2026",
+    "location": "ANB Arena • Riade, Arábia Saudita",
+    "description": "Evento com batalha de campeões, novos campeões de duplas e o cash-in surpresa de Tiffany Stratton.",
+    "matches": [
+      {
+        "stipulation": "Men's Crown Jewel Championship",
+        "match": "Roman Reigns venceu Sami Zayn",
+        "participants": [
+          "Roman Reigns",
+          "Sami Zayn"
+        ],
+        "result": "Roman Reigns campeão"
+      },
+      {
+        "stipulation": "WWE Women's Championship (Cash-in)",
+        "match": "Tiffany Stratton venceu Chelsea Green",
+        "participants": [
+          "Tiffany Stratton",
+          "Chelsea Green"
+        ],
+        "result": "Tiffany Stratton nova campeã feminina"
+      },
+      {
+        "stipulation": "Women's Crown Jewel Championship",
+        "match": "Chelsea Green venceu Liv Morgan",
+        "participants": [
+          "Chelsea Green",
+          "Liv Morgan"
+        ],
+        "result": "Chelsea Green venceu antes do cash-in"
+      },
+      {
+        "stipulation": "World Tag Team Championship",
+        "match": "Penta & Je'Von Evans venceram The Vision",
+        "participants": [
+          "Penta",
+          "Je'Von Evans"
+        ],
+        "result": "Novos campeões de duplas do Raw"
+      },
+      {
+        "stipulation": "Last Man Standing",
+        "match": "Cody Rhodes venceu Randy Orton",
+        "participants": [
+          "Cody Rhodes",
+          "Randy Orton"
+        ],
+        "result": "Vitória de Cody Rhodes"
+      }
     ]
   }
 ];

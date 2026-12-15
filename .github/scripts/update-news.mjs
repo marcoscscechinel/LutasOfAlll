@@ -8,6 +8,7 @@
 
 import fs from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const CONFIG_PATH = path.resolve(".github/news-sources.json");
 const OUTPUT_PATH = path.resolve("news.json");
@@ -142,21 +143,22 @@ async function fetchFeed(url) {
   return res.text();
 }
 
-async function main() {
-  const config = JSON.parse(await fs.readFile(CONFIG_PATH, "utf8"));
+async function collectNews(config, { now = new Date(), fetcher = fetchFeed } = {}) {
   const windowDays = Number(config.windowDays) || 8;
   const maxItems = Number(config.maxItems) || 30;
-  const cutoff = Date.now() - windowDays * 24 * 60 * 60 * 1000;
+  const cutoff = now.getTime() - windowDays * 24 * 60 * 60 * 1000;
   const excludeRe = config.excludeTitlePattern ? new RegExp(config.excludeTitlePattern, "i") : null;
 
   const sourceStatus = [];
   const collected = [];
+  const sources = (config.sources || []).filter((source) => source.enabled !== false);
+  if (sources.length === 0) throw new Error("No enabled news sources are configured.");
 
-  for (const source of config.sources || []) {
-    if (source.enabled === false) continue;
+  for (const source of sources) {
     try {
-      const xml = await fetchFeed(source.url);
+      const xml = await fetcher(source.url);
       const entries = parseFeed(xml);
+      if (!/<(?:item|entry)\b/i.test(xml)) throw new Error("Feed response contains no RSS/Atom entries.");
       let kept = 0;
 
       for (const entry of entries) {
@@ -188,6 +190,10 @@ async function main() {
     }
   }
 
+  if (!sourceStatus.some((source) => source.status === "ok")) {
+    throw new Error("All news feeds are unavailable; keeping the existing news.json.");
+  }
+
   const seen = new Set();
   const items = collected
     .filter((item) => {
@@ -204,6 +210,10 @@ async function main() {
     .slice(0, maxItems)
     .map(({ feed, ...rest }) => rest);
 
+  if (items.length === 0) {
+    throw new Error("No recent news items were collected; keeping the existing news.json.");
+  }
+
   const counts = items.reduce(
     (acc, item) => {
       acc[item.category] = (acc[item.category] || 0) + 1;
@@ -212,15 +222,24 @@ async function main() {
     { total: items.length }
   );
 
-  const output = {
-    generatedAt: new Date().toISOString(),
+  return {
+    generatedAt: now.toISOString(),
     windowDays,
     counts,
     sources: sourceStatus,
     items
   };
+}
 
-  const previous = await fs.readFile(OUTPUT_PATH, "utf8").catch(() => null);
+async function updateNews({
+  configPath = CONFIG_PATH,
+  outputPath = OUTPUT_PATH,
+  now = new Date(),
+  fetcher = fetchFeed
+} = {}) {
+  const config = JSON.parse(await fs.readFile(configPath, "utf8"));
+  const output = await collectNews(config, { now, fetcher });
+  const previous = await fs.readFile(outputPath, "utf8").catch(() => null);
   const nextText = `${JSON.stringify(output, null, 2)}\n`;
 
   if (previous === nextText) {
@@ -228,11 +247,15 @@ async function main() {
     return;
   }
 
-  await fs.writeFile(OUTPUT_PATH, nextText, "utf8");
-  console.log(`news.json atualizado com ${items.length} manchetes.`);
+  await fs.writeFile(outputPath, nextText, "utf8");
+  console.log(`news.json atualizado com ${output.items.length} manchetes.`);
 }
 
-main().catch((error) => {
-  console.error("Coleta de notícias falhou:", error);
-  process.exit(1);
-});
+export { collectNews, parseFeed, updateNews };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  updateNews().catch((error) => {
+    console.error("Coleta de notícias falhou:", error);
+    process.exit(1);
+  });
+}

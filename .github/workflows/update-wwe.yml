@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-wwe-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   update-wwe-data:
     runs-on: ubuntu-latest
@@ -21,21 +25,33 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Atualizar data.json
+      - name: Validar coletores
+        run: node --test .github/scripts/*.test.mjs
+
+      - name: Atualizar dados WWE
+        id: update-data
+        continue-on-error: true
         run: node .github/scripts/update-wwe.mjs
 
-      async function fetchJson(url) {
-  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
-  
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} for ${url}`);
-  }
-  
-  try {
-    return await res.json();
-  } catch (error) {
-    const text = await res.text();
-    console.error(`Falha ao converter resposta para JSON. URL: ${url}. Início do texto recebido: "${text.substring(0, 80)}..."`);
-    throw error; 
-  }
-}
+      - name: Atualizar notícias
+        id: update-news
+        continue-on-error: true
+        run: node .github/scripts/update-news.mjs
+
+      - name: Publicar alterações dos dados
+        run: |
+          if git diff --quiet -- data.json data.js news.json; then
+            echo "Nenhuma alteração nos dados ou notícias."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data.json data.js news.json
+            git commit -m "chore: atualizar dados WWE e notícias ($(date +'%Y-%m-%d'))"
+            git push
+          fi
+
+      - name: Informar falhas dos coletores
+        if: steps.update-data.outcome == 'failure' || steps.update-news.outcome == 'failure'
+        run: |
+          echo "Um ou mais coletores falharam; verifique os logs acima." >&2
+          exit 1

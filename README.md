@@ -8,7 +8,7 @@ Site em página única com todos os campeões atuais da WWE (títulos e data da 
 2. No GitHub, acesse **Settings → Pages**:
    - Em **Source**, escolha **Deploy from a branch**.
    - Selecione a branch `main` e a pasta `/ (root)`, depois clique em **Save**.
-3. Em **Settings → Actions → General → Workflow permissions**, marque **Read and write permissions** para permitir que o robô atualize `data.json` e `news.json`.
+3. Em **Settings → Actions → General → Workflow permissions**, marque **Read and write permissions** para permitir que o robô atualize `data.json`, `data.js` e `news.json`.
 4. O workflow [update-wwe.yml](.github/workflows/update-wwe.yml) roda automaticamente **toda terça-feira (pós-Raw) e sábado (pós-SmackDown)** às 07:00 (horário de Brasília), ou manualmente na aba **Actions → Atualizar dados WWE semanalmente → Run workflow**.
 
 ## Atualização semanal: como funciona
@@ -28,7 +28,7 @@ São dois coletores independentes. Se um falhar, o outro continua e o commit lev
 
 | Script | O que atualiza | Fonte |
 | --- | --- | --- |
-| `.github/scripts/update-wwe.mjs` | `data.json`: resultados de Raw/SmackDown, arquivo de lutas antigas, PLEs que já aconteceram, fotos que faltavam | RSS de Wrestling Inc./Fightful + API de imagens da Wikipédia |
+| `.github/scripts/update-wwe.mjs` | `data.json` e os dados de fallback correspondentes em `data.js`: resultados de Raw/SmackDown, arquivo de lutas antigas, datas ISO e transição de PLEs | RSS de Wrestling Inc./Fightful + API de imagens da Wikipédia |
 | `.github/scripts/update-news.mjs` | `news.json`: até 30 manchetes da semana, classificadas em Resultados / Eventos / Títulos / Notícias | Feeds listados em [.github/news-sources.json](.github/news-sources.json) |
 
 ### Fontes de notícias
@@ -74,6 +74,8 @@ O resultado aparece na aba **Notícias** do site: resumo da última Raw e do úl
 | **API paga de notícias** (NewsAPI, Bing News, GNews) | pago por volume | sim (secret no GitHub) | manchetes com metadados mais limpos (sem redirect do Google) | se precisar de busca mais precisa ou histórico |
 | **Resumo com IA** (OpenAI/Anthropic + secret) | por token | sim | transformar os RSS em 3–5 parágrafos em português | se quiser um texto corrido do "resumo da semana" em vez de manchetes |
 | **Curadoria manual** | tempo humano | não | o que você escolher | para conteúdo editorial em que a precisão importa mais que a frequência |
+
+Se um coletor falhar, o outro ainda roda e os arquivos que foram atualizados são publicados. A execução fica marcada como falha ao final para deixar o erro visível nos logs. Se todos os feeds de notícias estiverem indisponíveis (ou não houver manchetes válidas), `news.json` existente é preservado.
 
 ### Limites conhecidos da coleta automática
 

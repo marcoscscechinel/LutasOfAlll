@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { collectNews, updateNews } from "./update-news.mjs";
+
+const now = new Date("2026-12-15T12:00:00Z");
+const feedXml = `<rss><channel><item>
+  <title><![CDATA[WWE Raw 12/14/26 Results - Wrestling Inc.]]></title>
+  <link>https://example.test/raw-results</link>
+  <pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate>
+  <description>WWE Raw results and highlights.</description>
+</item></channel></rss>`;
+
+test("news collector includes recent results and tolerates a failed secondary source", async () => {
+  const output = await collectNews({
+    windowDays: 8,
+    maxItems: 10,
+    sources: [
+      { name: "Unavailable", url: "offline" },
+      { name: "Wrestling Inc.", url: "online" }
+    ]
+  }, {
+    now,
+    fetcher: async (url) => {
+      if (url === "offline") throw new Error("network unavailable");
+      return feedXml;
+    }
+  });
+
+  assert.equal(output.items.length, 1);
+  assert.equal(output.items[0].category, "resultados");
+  assert.equal(output.items[0].publishedAt, "2026-12-14T10:00:00.000Z");
+  assert.equal(output.sources[0].status, "erro");
+  assert.equal(output.sources[1].status, "ok");
+});
+
+test("news updater preserves news.json when every feed is unavailable", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "news-updater-test-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const configPath = path.join(dir, "sources.json");
+  const outputPath = path.join(dir, "news.json");
+  const previous = '{"generatedAt":"previous","items":[{"title":"keep me"}]}\n';
+  await fs.writeFile(configPath, JSON.stringify({
+    windowDays: 8,
+    maxItems: 10,
+    sources: [{ name: "Unavailable", url: "offline" }]
+  }));
+  await fs.writeFile(outputPath, previous);
+
+  await assert.rejects(
+    updateNews({
+      configPath,
+      outputPath,
+      now,
+      fetcher: async () => { throw new Error("network unavailable"); }
+    }),
+    /All news feeds are unavailable/
+  );
+  assert.equal(await fs.readFile(outputPath, "utf8"), previous);
+});
+
+test("news updater does not replace existing news with an empty result", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "news-updater-test-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const configPath = path.join(dir, "sources.json");
+  const outputPath = path.join(dir, "news.json");
+  const previous = '{"generatedAt":"previous","items":[{"title":"keep me"}]}\n';
+  await fs.writeFile(configPath, JSON.stringify({
+    windowDays: 8,
+    maxItems: 10,
+    sources: [{ name: "Empty", url: "empty" }]
+  }));
+  await fs.writeFile(outputPath, previous);
+
+  await assert.rejects(
+    updateNews({
+      configPath,
+      outputPath,
+      now,
+      fetcher: async () => "<rss><channel><item><title>WWE</title></item></channel></rss>"
+    }),
+    /No recent news items/
+  );
+  assert.equal(await fs.readFile(outputPath, "utf8"), previous);
+});

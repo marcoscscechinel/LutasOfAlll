@@ -1,0 +1,112 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  dateIsoFromPortugueseLabel,
+  fetchJson,
+  fetchLatestWeeklyMatches,
+  isResultsTitle,
+  replaceArrayConstant,
+  updatePastEvents
+} from "./update-wwe.mjs";
+
+test("fetchJson parses response text once and sets a timeout", async () => {
+  const originalFetch = globalThis.fetch;
+  let textReads = 0;
+  let signal;
+  globalThis.fetch = async (_url, options) => {
+    signal = options.signal;
+    return {
+      ok: true,
+      text: async () => {
+        textReads++;
+        return '{"ok":true}';
+      }
+    };
+  };
+
+  try {
+    assert.deepEqual(await fetchJson("https://example.test/data"), { ok: true });
+    assert.equal(textReads, 1);
+    assert.ok(signal instanceof AbortSignal);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("fetchJson reports malformed JSON without rereading the response", async () => {
+  const originalFetch = globalThis.fetch;
+  let textReads = 0;
+  globalThis.fetch = async () => ({
+    ok: true,
+    text: async () => {
+      textReads++;
+      return "{invalid";
+    }
+  });
+
+  try {
+    await assert.rejects(fetchJson("https://example.test/data"), /Invalid JSON/);
+    assert.equal(textReads, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("weekly result detection accepts a date between show and results", () => {
+  assert.equal(isResultsTitle("WWE Raw 12/14/26 Results W/ Live Updates", "raw"), true);
+  assert.equal(isResultsTitle("WWE SmackDown 12/11/26 Results", "smackdown"), true);
+  assert.equal(isResultsTitle("WWE Raw Preview 12/14/26", "raw"), false);
+});
+
+test("updater surfaces total feed outage and tolerates one available feed", async () => {
+  const data = {
+    roster: [],
+    weeklyMatches: [],
+    matchHistory: []
+  };
+  let attempts = 0;
+
+  await assert.rejects(fetchLatestWeeklyMatches(data, async () => {
+    attempts++;
+    throw new Error("network unavailable");
+  }), /All weekly match-result feeds are unavailable/);
+  assert.equal(attempts, 2);
+
+  assert.equal(await fetchLatestWeeklyMatches(data, async () => "<rss><channel></channel></rss>"), false);
+});
+
+test("Portuguese match dates get ISO values and expired matches are removed", () => {
+  assert.equal(dateIsoFromPortugueseLabel("11 de dezembro de 2026 • Perth"), "2026-12-11");
+  assert.equal(dateIsoFromPortugueseLabel("31 de fevereiro de 2026"), null);
+
+  const data = {
+    ples: [{
+      status: "upcoming",
+      dateIso: "2026-12-12",
+      date: "12 de dezembro de 2026",
+      description: "Próximo PLE da WWE.",
+      matches: [{ result: "Em breve (12/12/2026)" }]
+    }],
+    upcomingMatches: [
+      { date: "11 de dezembro de 2026" },
+      { date: "16 de dezembro de 2026" },
+      { date: "Abril de 2027" }
+    ]
+  };
+
+  assert.equal(updatePastEvents(data, "2026-12-15"), true);
+  assert.equal(data.ples[0].status, "past");
+  assert.equal(data.ples[0].description, "Evento realizado em 12 de dezembro de 2026; resultados detalhados não informados.");
+  assert.equal(data.ples[0].matches[0].result, "Resultado não informado");
+  assert.deepEqual(data.upcomingMatches, [
+    { date: "16 de dezembro de 2026", dateIso: "2026-12-16" },
+    { date: "Abril de 2027" }
+  ]);
+});
+
+test("data.js array sync keeps the rest of the fallback file intact", () => {
+  const source = "const UPCOMING_MATCHES = [{ old: true }];\nconst OTHER = true;\n";
+  const result = replaceArrayConstant(source, "UPCOMING_MATCHES", [{ dateIso: "2026-12-16" }]);
+  assert.match(result, /"dateIso": "2026-12-16"/);
+  assert.match(result, /const OTHER = true;/);
+});

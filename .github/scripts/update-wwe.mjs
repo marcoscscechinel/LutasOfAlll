@@ -1,8 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const DATA_PATH = path.resolve("data.json");
+const DATA_JS_PATH = path.resolve("data.js");
 const USER_AGENT = "PainelDeTudoBot/1.0 (GitHub Actions)";
+const REQUEST_TIMEOUT_MS = 15_000;
 
 function decodeHtml(str) {
   return str
@@ -19,13 +22,24 @@ function decodeHtml(str) {
 }
 
 async function fetchJson(url) {
-  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+  const res = await fetch(url, {
+    headers: { "User-Agent": USER_AGENT },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+  });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res.json();
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`Invalid JSON from ${url}: ${error.message}`, { cause: error });
+  }
 }
 
 async function fetchText(url) {
-  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+  const res = await fetch(url, {
+    headers: { "User-Agent": USER_AGENT },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+  });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.text();
 }
@@ -123,7 +137,12 @@ function archiveMatches(data, oldMatches) {
   }
 }
 
-async function fetchLatestWeeklyMatches(data) {
+function isResultsTitle(title, show) {
+  const showName = show === "smackdown" ? "SmackDown" : "Raw";
+  return new RegExp(`\\bWWE\\s+${showName}\\b.*\\bresults\\b`, "i").test(title);
+}
+
+async function fetchLatestWeeklyMatches(data, fetcher = fetchText) {
   const knownNames = data.roster.map((r) => r.name);
   const feeds = [
     "https://www.wrestlinginc.com/feed/",
@@ -132,15 +151,16 @@ async function fetchLatestWeeklyMatches(data) {
 
   let foundRaw = null;
   let foundSmackDown = null;
+  let successfulFeeds = 0;
 
   for (const feedUrl of feeds) {
     try {
-      const xml = await fetchText(feedUrl);
+      const xml = await fetcher(feedUrl);
+      successfulFeeds++;
       const items = parseRssItems(xml);
 
       for (const item of items) {
-        const t = item.title.toLowerCase();
-        if (!foundRaw && t.includes("wwe raw results")) {
+        if (!foundRaw && isResultsTitle(item.title, "raw")) {
           const parsed = extractMatchesFromHtml(
             item.content,
             "raw",
@@ -150,7 +170,7 @@ async function fetchLatestWeeklyMatches(data) {
           );
           if (parsed.length > 0) foundRaw = parsed;
         }
-        if (!foundSmackDown && t.includes("wwe smackdown results")) {
+        if (!foundSmackDown && isResultsTitle(item.title, "smackdown")) {
           const parsed = extractMatchesFromHtml(
             item.content,
             "smackdown",
@@ -164,6 +184,10 @@ async function fetchLatestWeeklyMatches(data) {
     } catch (err) {
       console.warn(`Feed fetch skipped (${feedUrl}):`, err.message);
     }
+  }
+
+  if (successfulFeeds === 0) {
+    throw new Error("All weekly match-result feeds are unavailable; keeping the existing data.");
   }
 
   if (!foundRaw && !foundSmackDown) {
@@ -184,8 +208,24 @@ async function fetchLatestWeeklyMatches(data) {
   return true;
 }
 
-function updatePastEvents(data) {
-  const todayIso = new Date().toISOString().slice(0, 10);
+function dateIsoFromPortugueseLabel(label) {
+  const match = String(label || "").match(/\b(\d{1,2})\s+de\s+([a-zçãõ]+)\s+de\s+(\d{4})\b/i);
+  if (!match) return null;
+
+  const months = {
+    janeiro: "01", fevereiro: "02", março: "03", abril: "04", maio: "05", junho: "06",
+    julho: "07", agosto: "08", setembro: "09", outubro: "10", novembro: "11", dezembro: "12"
+  };
+  const month = months[match[2].toLocaleLowerCase("pt-BR")];
+  if (!month) return null;
+
+  const day = match[1].padStart(2, "0");
+  const iso = `${match[3]}-${month}-${day}`;
+  const parsed = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== iso ? null : iso;
+}
+
+function updatePastEvents(data, todayIso = new Date().toISOString().slice(0, 10)) {
   let changed = false;
 
   if (Array.isArray(data.ples)) {
@@ -194,10 +234,31 @@ function updatePastEvents(data) {
         ple.status = "past";
         changed = true;
       }
+      if (ple.status === "past" && /pr[oó]ximo/i.test(ple.description || "")) {
+        ple.description = `Evento realizado em ${ple.date}; resultados detalhados não informados.`;
+        changed = true;
+      }
+      if (ple.status === "past" && Array.isArray(ple.matches)) {
+        for (const match of ple.matches) {
+          if (/^Em breve\b/i.test(match.result || "")) {
+            match.result = "Resultado não informado";
+            changed = true;
+          }
+        }
+      }
     }
   }
 
   if (Array.isArray(data.upcomingMatches)) {
+    for (const match of data.upcomingMatches) {
+      if (!match.dateIso) {
+        const dateIso = dateIsoFromPortugueseLabel(match.date);
+        if (dateIso) {
+          match.dateIso = dateIso;
+          changed = true;
+        }
+      }
+    }
     const remaining = data.upcomingMatches.filter((m) => !m.dateIso || m.dateIso >= todayIso);
     if (remaining.length !== data.upcomingMatches.length) {
       data.upcomingMatches = remaining;
@@ -206,6 +267,52 @@ function updatePastEvents(data) {
   }
 
   return changed;
+}
+
+function replaceArrayConstant(source, name, value) {
+  const declaration = new RegExp(`const\\s+${name}\\s*=\\s*\\[`, "m");
+  const match = declaration.exec(source);
+  if (!match) throw new Error(`Could not find ${name} in data.js`);
+
+  const start = source.indexOf("[", match.index);
+  let depth = 0;
+  let quote = null;
+  let escaped = false;
+  let end = -1;
+
+  for (let i = start; i < source.length; i++) {
+    const char = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+
+    if (char === '"' || char === "'" || char === "`") quote = char;
+    else if (char === "[") depth++;
+    else if (char === "]" && --depth === 0) {
+      end = i;
+      break;
+    }
+  }
+
+  if (end < 0) throw new Error(`Could not find the end of ${name} in data.js`);
+  return `${source.slice(0, start)}${JSON.stringify(value, null, 2)}${source.slice(end + 1)}`;
+}
+
+async function syncFallbackData(data) {
+  let source = await fs.readFile(DATA_JS_PATH, "utf8");
+  const arrays = [
+    ["WEEKLY_MATCHES", data.weeklyMatches],
+    ["MATCH_HISTORY", data.matchHistory || []],
+    ["UPCOMING_MATCHES", data.upcomingMatches],
+    ["PLES", data.ples]
+  ];
+  for (const [name, value] of arrays) {
+    source = replaceArrayConstant(source, name, value);
+  }
+  await fs.writeFile(DATA_JS_PATH, `${source.trimEnd()}\n`, "utf8");
 }
 
 async function main() {
@@ -219,13 +326,25 @@ async function main() {
   if (imgUpdated || matchesUpdated || eventsUpdated) {
     data.updatedAt = new Date().toISOString().slice(0, 10);
     await fs.writeFile(DATA_PATH, JSON.stringify(data, null, 2) + "\n", "utf8");
+    await syncFallbackData(data);
     console.log("data.json updated successfully.");
   } else {
     console.log("No changes detected; data.json kept intact.");
   }
 }
 
-main().catch((err) => {
-  console.error("Updater failed:", err);
-  process.exit(1);
-});
+export {
+  dateIsoFromPortugueseLabel,
+  fetchJson,
+  fetchLatestWeeklyMatches,
+  isResultsTitle,
+  replaceArrayConstant,
+  updatePastEvents
+};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((err) => {
+    console.error("Updater failed:", err);
+    process.exit(1);
+  });
+}
