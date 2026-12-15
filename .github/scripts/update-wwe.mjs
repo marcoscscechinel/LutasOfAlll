@@ -6,6 +6,7 @@ const DATA_PATH = path.resolve("data.json");
 const DATA_JS_PATH = path.resolve("data.js");
 const USER_AGENT = "PainelDeTudoBot/1.0 (GitHub Actions)";
 const REQUEST_TIMEOUT_MS = 15_000;
+let resultFetchDiagnostics = 0;
 
 function decodeHtml(str) {
   return str
@@ -41,7 +42,14 @@ async function fetchText(url) {
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res.text();
+  const text = await res.text();
+  if (url.startsWith("https://news.google.com/rss/articles/") && resultFetchDiagnostics < 2) {
+    resultFetchDiagnostics++;
+    const blocks = (text.match(/<(?:li|p|tr|h[1-6])\b/gi) || []).length;
+    const resultTerms = (text.match(/\b(?:def\.?|defeated|defeats|beat|beats|pinned|pins|submitted|submits)\b/gi) || []).length;
+    console.log(`Result link diagnostics: ${res.status} ${res.url}; ${text.length} bytes, ${blocks} result blocks, ${resultTerms} result terms.`);
+  }
+  return text;
 }
 
 async function fillMissingImages(data) {
