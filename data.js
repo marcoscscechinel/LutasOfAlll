@@ -326,7 +326,7 @@ const WEEKLY_MATCHES = [
     "losers": [
       "Los Americanos"
     ],
-    "winnerLabel": "Carmelo Hayes",
+    "winnerLabel": "Carmelo Hayes & Cruz Montana",
     "loserLabel": "Los Americanos",
     "summary": "Carmelo Hayes & Cruz Montana defeated Los Americanos"
   },
@@ -405,21 +405,6 @@ const WEEKLY_MATCHES = [
     "winnerLabel": "Cody Rhodes",
     "loserLabel": "Baron Corbin",
     "summary": "Cody Rhodes def. Baron Corbin"
-  },
-  {
-    "show": "smackdown",
-    "showName": "Friday Night SmackDown",
-    "date": "11/12/2026",
-    "stipulation": "Luta da Semana",
-    "winners": [
-      "Paige"
-    ],
-    "losers": [
-      "Blake Monroe #SmackDown pic"
-    ],
-    "winnerLabel": "Paige",
-    "loserLabel": "Blake Monroe #SmackDown pic",
-    "summary": "Paige defeats Blake Monroe #SmackDown pic.twitter.com/6T8rJjcxCK"
   }
 ];
 
