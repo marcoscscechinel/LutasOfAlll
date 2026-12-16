@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111317" />
+  <title>Grupos — Painel de Tudo WWE</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="grupos">
+<header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">WWE</div>
+        <div class="brand-title">
+          <h1>Painel de Tudo</h1>
+          <p>Campeões, PLEs, Lutas, Lutadores, Duplas, Grupos e Rivalidades em páginas independentes</p>
+        </div>
+      </div>
+
+      <nav class="main-tabs" id="main-tabs" aria-label="Navegação do Painel de Tudo">
+        <a class="main-tab" data-page="all" href="index.html">Tudo</a>
+        <a class="main-tab" data-page="noticias" href="noticias.html">Notícias</a>
+        <a class="main-tab" data-page="campeoes" href="campeoes.html">Campeões</a>
+        <a class="main-tab" data-page="ples" href="ples.html">PLEs</a>
+        <a class="main-tab" data-page="lutas" href="lutas.html">Lutas</a>
+        <a class="main-tab" data-page="lutadores" href="lutadores.html">Lutadores</a>
+        <a class="main-tab" data-page="duplas" href="duplas.html">Duplas</a>
+        <a class="main-tab" data-page="grupos" href="grupos.html">Grupos</a>
+        <a class="main-tab" data-page="rivalidades" href="rivalidades.html">Rivalidades</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+
+<section id="grupos" class="section" data-section="grupos">
+      <div class="section-banner theme-groups">
+        <div class="section-title-group">
+          <h2>Grupos &amp; Facções</h2>
+          <p>Estáveis e grupos dominantes como The Bloodline, The 946, Judgment Day e mais.</p>
+        </div>
+        <div class="controls">
+          <div class="tab-group" id="group-tabs">
+            <button class="tab-btn active" data-value="all" data-brand="group">Todos</button>
+            <button class="tab-btn" data-value="raw" data-brand="raw">Raw</button>
+            <button class="tab-btn" data-value="smackdown" data-brand="smackdown">SmackDown</button>
+            <button class="tab-btn" data-value="cross" data-brand="ple">Interbrand</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="cards-grid" id="groups-grid"></div>
+      </div>
+    </section>
+  </main>
+<footer>
+    <span>Painel de Tudo • WWE • páginas independentes</span>
+    <span id="footer-updated">Atualizado em 09/12/2026</span>
+  </footer>
+<!-- Modal de Detalhes -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">✕</button>
+      <div class="modal-header" id="modal-header"></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="profiles.js"></script>
+  <script src="app-core.js"></script>
+  <script src="app-shows.js"></script>
+  <script src="app-wrestlers.js"></script>
+  <script src="app-collections.js"></script>
+  <script src="app-news.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

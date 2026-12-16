@@ -1,0 +1,206 @@
+/* ============================================================
+   Notícias
+   ============================================================ */
+
+.news-week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.news-week-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.news-week-card.ple { border-color: var(--ple-border); }
+
+.news-week-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.news-date {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.news-week-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.32rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.news-week-loc {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.news-results {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+}
+
+.news-results li {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.news-winner { color: var(--ink); font-weight: 700; }
+.news-beat { color: var(--ink-muted); }
+.news-loser { color: var(--ink-muted); }
+
+.news-stip {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.news-match { color: var(--ink); font-weight: 600; }
+
+.news-week-foot {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: auto;
+}
+
+.news-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.news-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 15px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.news-item:hover {
+  border-color: var(--gold-border);
+  background: var(--surface-hover);
+}
+
+.news-item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.news-cat {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.news-cat.cat-titulos {
+  background: var(--gold-bg);
+  color: var(--gold);
+  border-color: var(--gold-border);
+}
+
+.news-cat.cat-eventos {
+  background: var(--ple-bg);
+  color: #d8b4fe;
+  border-color: var(--ple-border);
+}
+
+.news-cat.cat-resultados {
+  background: var(--win-bg);
+  color: #4ade80;
+  border-color: var(--win-border);
+}
+
+.news-item-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.news-item-summary {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.news-item-meta {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  margin-top: auto;
+}
+
+.news-agenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 12px;
+}
+
+.news-agenda-item {
+  display: flex;
+  gap: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.news-agenda-date {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+  width: 116px;
+  line-height: 1.2;
+}
+
+.news-agenda-body { min-width: 0; }
+
+.news-agenda-match {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.news-vs { color: var(--future); font-weight: 800; }
+
+.news-agenda-show {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}

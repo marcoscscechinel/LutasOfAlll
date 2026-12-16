@@ -1,6 +1,23 @@
 # WWE Central
 
-Site em página única com todos os campeões atuais da WWE (títulos e data da conquista), elenco completo do Raw e SmackDown, notícias da semana, lutas da semana e uma aba por lutador com história, rivalidades e alianças.
+Painel estático da WWE com campeões, elenco do Raw e SmackDown, notícias, lutas, PLEs, duplas, grupos e rivalidades. Cada área principal tem uma página própria; os dados são compartilhados entre as páginas e continuam sendo atualizados pelo GitHub Actions.
+
+## Páginas
+
+- `index.html`: visão geral.
+- `noticias.html`, `campeoes.html`, `ples.html`, `lutas.html`, `lutadores.html`, `duplas.html`, `grupos.html` e `rivalidades.html`: páginas das áreas do painel.
+- `lutador.html?id=<slug>`: perfil completo, por exemplo `lutador.html?id=sami-zayn`. A busca do elenco permanece disponível no perfil.
+
+Os perfis curados legados ficam em `profiles.js`; dossiês no formato `roster[].wiki` ficam em `data.json` e são renderizados nas mesmas sete áreas do perfil. Campos ainda sem confirmação de fonte são identificados como `[A CONFERIR]`/`revisaoPendente`, em vez de tratados como fatos.
+
+## Organização do frontend
+
+- `app-core.js` inicializa dados, estado compartilhado, avatares e modal.
+- `app-shows.js`, `app-wrestlers.js`, `app-collections.js` e `app-news.js` agrupam os renderizadores por área.
+- `app.js` conecta filtros e eventos da página; os scripts clássicos compartilham o escopo do navegador e devem ser carregados na ordem indicada.
+- Cada página carrega `data.js`, `profiles.js`, `app-core.js`, `app-shows.js`, `app-wrestlers.js`, `app-collections.js`, `app-news.js` e, por fim, `app.js`.
+- `styles.css` é o ponto de entrada dos estilos divididos em `styles/`; `styles/editorial.css` contém os ajustes visuais finais, tipografia local e regras responsivas.
+- Para testar localmente com o carregamento de `data.json` e `news.json`, sirva a pasta por HTTP: `python3 -m http.server 8000`.
 
 ## Como publicar no GitHub Pages (com atualização automática)
 

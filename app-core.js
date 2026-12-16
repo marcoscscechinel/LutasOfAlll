@@ -1,0 +1,176 @@
+const REFERENCE_DATE = new Date();
+
+let data = {
+    updatedAt: "2026-12-09",
+    wrestlerImages: WRESTLER_IMAGES,
+    champions: CHAMPIONS,
+    roster: ROSTER,
+    weeklyMatches: WEEKLY_MATCHES,
+    matchHistory: typeof MATCH_HISTORY !== "undefined" ? MATCH_HISTORY : [],
+    upcomingMatches: typeof UPCOMING_MATCHES !== "undefined" ? UPCOMING_MATCHES : [],
+    ples: typeof PLES !== "undefined" ? PLES : [],
+    feuds: typeof FEUDS !== "undefined" ? FEUDS : [],
+    tagTeams: typeof TAG_TEAMS !== "undefined" ? TAG_TEAMS : [],
+    groups: typeof GROUPS !== "undefined" ? GROUPS : []
+  };
+
+const store = {
+    news: { generatedAt: null, items: [], sources: [], counts: { total: 0 } }
+  };
+
+const state = {
+    view: "all",
+    champBrand: "all",
+    pleStatus: "all",
+    matchShow: "all",
+    tagBrand: "all",
+    groupBrand: "all",
+
+    lutView: "painel",
+    lutReturnView: "painel",
+    lutSelected: null,
+    lutDetailTab: "historia",
+    lutSearch: "",
+    lutBrand: "all",
+    lutDivision: "all",
+    lutChampOnly: false,
+    lutGroup: "all",
+
+    newsFilter: "all"
+  };
+
+function wrestlerSlug(name) {
+    return name
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+function wrestlerFromLocation() {
+    const id = new URLSearchParams(window.location.search).get("id");
+    if (!id) return null;
+    return data.roster.find((wrestler) =>
+      wrestlerSlug(wrestler.name) === id.toLowerCase() ||
+      wrestler.name.toLocaleLowerCase("pt-BR") === id.toLocaleLowerCase("pt-BR")
+    ) || null;
+  }
+
+function syncWrestlerLocation(name) {
+    if (document.body.dataset.page !== "lutador") return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("id", wrestlerSlug(name));
+    window.history.replaceState({}, "", url);
+  }
+
+  function getInitials(name) {
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join("");
+  }
+
+function createFallbackSvg(name) {
+    const initials = getInitials(name);
+    let hash = 0;
+    for (let i = 0; i < name.length; i++) {
+      hash = name.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const hue = Math.abs(hash) % 360;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="hsl(${hue}, 48%, 34%)"/>
+      <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="42">${initials}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+function createAvatarImg(name, sizeClass = "") {
+    const img = document.createElement("img");
+    img.className = `wrestler-avatar ${sizeClass}`.trim();
+    img.alt = name;
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    img.src = data.wrestlerImages[name] || createFallbackSvg(name);
+    img.onerror = function () {
+      this.onerror = null;
+      this.src = createFallbackSvg(name);
+    };
+    return img;
+  }
+
+function createAvatarStack(names, sizeClass = "") {
+    const wrap = document.createElement("div");
+    wrap.className = "avatar-stack";
+    names.forEach((name) => wrap.appendChild(createAvatarImg(name, sizeClass)));
+    return wrap;
+  }
+
+function getBrandBadge(brand) {
+    const span = document.createElement("span");
+    if (brand === "raw") {
+      span.className = "badge badge-raw";
+      span.textContent = "Raw";
+    } else if (brand === "smackdown") {
+      span.className = "badge badge-sd";
+      span.textContent = "SmackDown";
+    } else if (brand === "ple") {
+      span.className = "badge badge-cross";
+      span.textContent = "PLE";
+    } else {
+      span.className = "badge badge-cross";
+      span.textContent = "Interbrand";
+    }
+    return span;
+  }
+
+function daysSince(isoDate) {
+    const start = new Date(`${isoDate}T00:00:00`);
+    return Math.max(0, Math.floor((REFERENCE_DATE - start) / (1000 * 60 * 60 * 24)));
+  }
+
+  /* Modal */
+function openModal({ names, title, subtitle, sections }) {
+    const modal = document.getElementById("detail-modal");
+    const header = document.getElementById("modal-header");
+    const body = document.getElementById("modal-body");
+
+    header.innerHTML = "";
+    body.innerHTML = "";
+
+    header.appendChild(createAvatarStack(names, "lg"));
+    const titleWrap = document.createElement("div");
+    const h3 = document.createElement("h3");
+    h3.id = "modal-title";
+    h3.textContent = title;
+    titleWrap.appendChild(h3);
+
+    if (subtitle) {
+      const sub = document.createElement("div");
+      sub.className = "champ-sub";
+      sub.textContent = subtitle;
+      titleWrap.appendChild(sub);
+    }
+    header.appendChild(titleWrap);
+
+    sections.forEach((sec) => {
+      if (!sec.text) return;
+      const box = document.createElement("div");
+      box.className = "modal-section";
+      const h4 = document.createElement("h4");
+      h4.textContent = sec.label;
+      const p = document.createElement("p");
+      p.textContent = sec.text;
+      box.appendChild(h4);
+      box.appendChild(p);
+      body.appendChild(box);
+    });
+
+    modal.classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("detail-modal").classList.remove("open");
+  }
