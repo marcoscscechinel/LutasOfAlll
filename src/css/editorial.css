@@ -11,11 +11,13 @@
   --gold-border: rgba(223, 181, 93, 0.35);
   --radius: 4px;
   --radius-sm: 3px;
+  --focus-ring: 0 0 0 3px rgba(223, 181, 93, 0.3);
 }
 
 body {
   background: var(--bg);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -23,20 +25,22 @@ h1,
 h2,
 h3,
 .stat-value {
-  font-family: "Arial Narrow", "Liberation Sans Narrow", Impact, sans-serif;
+  font-family: "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", Impact, sans-serif;
   font-stretch: condensed;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.015em;
 }
 
 .topbar {
   background: rgba(17, 19, 23, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
-  box-shadow: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
 }
 
 .topbar-inner {
   max-width: 1440px;
-  padding: 12px 28px 0;
+  padding: 10px 28px 0;
   align-items: flex-end;
   gap: 18px 32px;
 }
@@ -66,7 +70,8 @@ h3,
 }
 
 .main-tab {
-  padding: 10px 0 11px;
+  position: relative;
+  padding: 10px 0 12px;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
@@ -74,7 +79,7 @@ h3,
   color: #b7b3ac;
   font-size: 0.8rem;
   letter-spacing: 0.015em;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .main-tab:hover,
@@ -86,6 +91,10 @@ h3,
 .main-tab.active {
   color: var(--gold);
   border-bottom-color: var(--gold);
+}
+
+.main-tab:hover {
+  border-bottom-color: rgba(223, 181, 93, 0.48);
 }
 
 .container {
@@ -106,18 +115,18 @@ h3,
   border-top: 1px solid var(--border);
   border-radius: 0;
   background: transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.18s ease, border-color 0.18s ease, padding 0.18s ease;
 }
 
 .overview-card:hover {
   background: transparent;
   border-top-color: var(--gold);
   color: var(--gold);
-  transform: none;
+  padding-left: 6px;
 }
 
 .overview-card span {
-  font-family: "Arial Narrow", "Liberation Sans Narrow", Impact, sans-serif;
+  font-family: "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", Impact, sans-serif;
   font-size: 1.2rem;
   letter-spacing: 0.035em;
   text-transform: uppercase;
@@ -125,6 +134,11 @@ h3,
 
 .overview-card b {
   right: 4px;
+  transition: transform 0.18s ease;
+}
+
+.overview-card:hover b {
+  transform: translate(4px, -50%);
 }
 
 .stats-strip {
@@ -230,7 +244,7 @@ h3,
 }
 
 .home-lead-aside strong {
-  font-family: "Arial Narrow", "Liberation Sans Narrow", Impact, sans-serif;
+  font-family: "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", Impact, sans-serif;
   font-size: 1.15rem;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -284,6 +298,14 @@ h3,
   max-width: 68ch;
   margin-top: 7px;
   font-size: 0.88rem;
+}
+
+.section-banner {
+  align-items: center;
+}
+
+.section-title-group h2 {
+  text-wrap: balance;
 }
 
 .section-body {
@@ -372,7 +394,7 @@ h3,
 
 .lut-chapter-head h5,
 .lut-rel-who h5 {
-  font-family: "Arial Narrow", "Liberation Sans Narrow", Impact, sans-serif;
+  font-family: "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", Impact, sans-serif;
   font-size: 1.25rem;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -400,6 +422,110 @@ h3,
 .lut-dtab.active {
   color: var(--gold);
   border-bottom-color: var(--gold);
+}
+
+/* Keyboard navigation and clear interactive feedback */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  padding: 10px 14px;
+  transform: translateY(-160%);
+  border: 1px solid var(--gold);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: var(--focus-ring);
+}
+
+:where(a, button, select, .lut-row, .lut-dtab, .lut-snav button, .lut-chapters button) {
+  -webkit-tap-highlight-color: rgba(223, 181, 93, 0.18);
+}
+
+.tab-btn,
+.toggle-btn,
+.btn-outline,
+.lut-snav button,
+.lut-chapters button,
+.lut-dtab {
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.tab-btn:hover,
+.toggle-btn:hover,
+.btn-outline:hover {
+  border-color: var(--gold-border);
+}
+
+.tab-btn.active {
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.22);
+}
+
+.search-input,
+.select-input {
+  min-height: 42px;
+  border-color: #4a4b4c;
+  background-color: #15171a;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.search-input::placeholder {
+  color: #85827b;
+}
+
+.search-input:focus,
+.select-input:focus {
+  border-color: var(--gold);
+  box-shadow: var(--focus-ring);
+}
+
+.overview-card:focus-visible,
+.news-item:focus-visible,
+.lut-row:focus-visible,
+.lut-card:focus-visible {
+  border-color: var(--gold);
+}
+
+.lut-card {
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.lut-card:hover {
+  border-color: rgba(223, 181, 93, 0.62);
+  transform: translateY(-2px);
+}
+
+.lut-row:hover,
+.news-item:hover {
+  border-color: rgba(223, 181, 93, 0.48);
+}
+
+.data-table tbody tr {
+  transition: background-color 0.14s ease;
+}
+
+.data-table tbody tr:focus-within {
+  background: var(--gold-bg);
+}
+
+footer {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
 }
 
 .badge {
@@ -463,16 +589,35 @@ footer {
     width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
-    gap: 18px;
-    scrollbar-width: none;
+    gap: 20px;
+    padding: 0 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+    scroll-padding-inline: 16px;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-inline: contain;
   }
 
   .main-tabs::-webkit-scrollbar {
-    display: none;
+    height: 3px;
+  }
+
+  .main-tabs::-webkit-scrollbar-thumb {
+    background: var(--gold);
   }
 
   .main-tab {
     flex: 0 0 auto;
+    min-height: 44px;
+    scroll-snap-align: start;
+  }
+
+  .brand-title p {
+    display: none;
+  }
+
+  .brand-title h1 {
+    font-size: 1.42rem;
   }
 
   .container {
@@ -507,6 +652,25 @@ footer {
     padding: 15px 0 4px;
   }
 
+  .home-lead-copy h2 {
+    font-size: clamp(2rem, 11vw, 2.8rem);
+  }
+
+  .home-lead-meta {
+    gap: 10px 16px;
+  }
+
+  .tab-btn {
+    min-height: 38px;
+    padding-inline: 10px;
+  }
+
+  .search-input,
+  .select-input {
+    width: 100%;
+    min-width: 0;
+  }
+
   .stat-card:nth-child(2n) {
     border-right: 0;
   }
@@ -537,6 +701,13 @@ footer {
 
   footer {
     padding: 18px 16px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overview-card:hover,
+  .lut-card:hover {
+    transform: none;
   }
 }
 
