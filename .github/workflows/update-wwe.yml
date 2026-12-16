@@ -18,42 +18,50 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Configurar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Validar coletores
-        run: node --test .github/scripts/*.test.mjs
+        run: node --test scripts/*.test.mjs
 
       - name: Verificar páginas geradas
-        run: node .github/scripts/build-pages.mjs --check
+        run: node scripts/build-pages.mjs --check
 
       - name: Atualizar dados WWE
         id: update-data
         continue-on-error: true
-        run: node .github/scripts/update-wwe.mjs
+        run: node scripts/update-wwe.mjs
 
       - name: Atualizar notícias
         id: update-news
         continue-on-error: true
-        run: node .github/scripts/update-news.mjs
+        run: node scripts/update-news.mjs
 
       - name: Validar dados coletados
-        run: node .github/scripts/validate-data.mjs
+        run: node scripts/validate-data.mjs
 
       - name: Publicar alterações dos dados
         run: |
-          if git diff --quiet -- data.json data.js news.json; then
+          if git diff --quiet -- data/data.json data/news.json src/js/data.js; then
             echo "Nenhuma alteração nos dados ou notícias."
           else
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data.json data.js news.json
+            git add data/data.json data/news.json src/js/data.js
             git commit -m "chore: atualizar dados WWE e notícias ($(date +'%Y-%m-%d'))"
-            git push
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "Falha ao atualizar main com rebase; nenhum push foi feito. Verifique conflito de dados e tente novamente." >&2
+              exit 1
+            fi
+            if ! git push origin HEAD:main; then
+              echo "Push recusado após rebase; nenhum force push foi feito. Execute a atualização novamente para sincronizar." >&2
+              exit 1
+            fi
           fi
 
       - name: Informar falhas dos coletores

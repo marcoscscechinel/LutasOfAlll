@@ -1,17 +1,18 @@
 /**
- * Coleta as manchetes da semana a partir das fontes em .github/news-sources.json
- * e grava news.json na raiz do site.
+ * Coleta manchetes das fontes configuradas e grava data/news.json.
  *
- * Roda no GitHub Actions (Node 20+) e também local: `node .github/scripts/update-news.mjs`.
+ * Roda no GitHub Actions e local: `node scripts/update-news.mjs`.
  * Sem dependências externas, sem chave de API. Uma fonte fora do ar não derruba as outras.
  */
 
 import fs from "node:fs/promises";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { atomicWriteJson, readJsonFile } from "./lib/atomic-json.mjs";
 
-const CONFIG_PATH = path.resolve(".github/news-sources.json");
-const OUTPUT_PATH = path.resolve("news.json");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const CONFIG_PATH = path.join(ROOT, ".github", "news-sources.json");
+const OUTPUT_PATH = path.join(ROOT, "data", "news.json");
 const USER_AGENT = "PainelDeTudoBot/1.1 (+coleta semanal de noticias)";
 const FETCH_TIMEOUT_MS = 20000;
 
@@ -106,6 +107,14 @@ function classify(title) {
   return "noticias";
 }
 
+function validIsoDateTime(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)) {
+    return false;
+  }
+  const date = new Date(value);
+  return !Number.isNaN(date.valueOf()) && date.toISOString() === value;
+}
+
 function summarize(html) {
   const text = toPlainText(html).replace(/\s+([.,;:!?])/g, "$1");
   if (!text) return "";
@@ -132,6 +141,55 @@ function parseFeed(xml) {
       summary: summarize(description)
     };
   });
+}
+
+export function validateNews(output) {
+  const errors = [];
+  if (!output || typeof output !== "object" || Array.isArray(output)) {
+    throw new Error("Notícias geradas têm que ser um objeto JSON.");
+  }
+  if (!validIsoDateTime(output.generatedAt)) {
+    errors.push("generatedAt ausente ou inválido");
+  }
+  if (!Array.isArray(output.sources)) {
+    errors.push("sources precisa ser uma lista");
+  } else {
+    for (const [index, source] of output.sources.entries()) {
+      if (!source || typeof source.name !== "string" || !source.name.trim()) {
+        errors.push(`sources[${index}].name ausente`);
+      }
+      if (!["ok", "erro"].includes(source.status)) errors.push(`sources[${index}].status inválido`);
+      if (!Number.isInteger(source.items) || source.items < 0) errors.push(`sources[${index}].items inválido`);
+    }
+  }
+  if (!output.counts || output.counts.total !== output.items?.length) {
+    errors.push("counts.total não corresponde ao total de manchetes");
+  }
+  if (!Array.isArray(output.items) || output.items.length === 0) {
+    errors.push("items precisa conter pelo menos uma notícia");
+  } else {
+    for (const [index, item] of output.items.entries()) {
+      if (!item || typeof item !== "object") {
+        errors.push(`items[${index}] inválido`);
+        continue;
+      }
+      if (typeof item.title !== "string" || !item.title.trim()) errors.push(`items[${index}].title ausente`);
+      if (typeof item.source !== "string" || !item.source.trim()) errors.push(`items[${index}].source ausente`);
+      if (!["resultados", "eventos", "titulos", "noticias"].includes(item.category)) {
+        errors.push(`items[${index}].category inválida`);
+      }
+      try {
+        const url = new URL(item.url);
+        if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+      } catch {
+        errors.push(`items[${index}].url inválida`);
+      }
+      if (item.publishedAt !== null && !validIsoDateTime(item.publishedAt)) {
+        errors.push(`items[${index}].publishedAt inválida`);
+      }
+    }
+  }
+  if (errors.length) throw new Error(`Notícias geradas inválidas:\n- ${errors.join("\n- ")}`);
 }
 
 async function fetchFeed(url) {
@@ -237,8 +295,9 @@ async function updateNews({
   now = new Date(),
   fetcher = fetchFeed
 } = {}) {
-  const config = JSON.parse(await fs.readFile(configPath, "utf8"));
+  const config = await readJsonFile(configPath);
   const output = await collectNews(config, { now, fetcher });
+  validateNews(output);
   const previous = await fs.readFile(outputPath, "utf8").catch(() => null);
   const nextText = `${JSON.stringify(output, null, 2)}\n`;
 
@@ -247,7 +306,7 @@ async function updateNews({
     return;
   }
 
-  await fs.writeFile(outputPath, nextText, "utf8");
+  await atomicWriteJson(outputPath, output, validateNews);
   console.log(`news.json atualizado com ${output.items.length} manchetes.`);
 }
 

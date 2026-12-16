@@ -208,7 +208,7 @@
   async function loadNews() {
     if (!window.location.protocol.startsWith("http")) return;
     try {
-      const res = await fetch(`./news.json?t=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch(`./data/news.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) return;
       const json = await res.json();
       if (json && Array.isArray(json.items)) {

@@ -85,3 +85,31 @@ test("news updater does not replace existing news with an empty result", async (
   );
   assert.equal(await fs.readFile(outputPath, "utf8"), previous);
 });
+
+test("news updater preserves existing JSON when generated entries fail validation", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "news-updater-test-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const configPath = path.join(dir, "sources.json");
+  const outputPath = path.join(dir, "news.json");
+  const previous = '{"generatedAt":"previous","items":[{"title":"keep me"}]}\n';
+  await fs.writeFile(configPath, JSON.stringify({
+    windowDays: 8,
+    maxItems: 10,
+    sources: [{ name: "Untrusted", url: "feed" }]
+  }));
+  await fs.writeFile(outputPath, previous);
+
+  await assert.rejects(
+    updateNews({
+      configPath,
+      outputPath,
+      now,
+      fetcher: async () => `<rss><channel><item>
+        <title>WWE Raw results with an invalid link</title>
+        <link>javascript:alert(1)</link>
+      </item></channel></rss>`
+    }),
+    /items\[0\]\.url inválida/
+  );
+  assert.equal(await fs.readFile(outputPath, "utf8"), previous);
+});

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../../", import.meta.url));
+const root = fileURLToPath(new URL("../", import.meta.url));
 const templateRoot = path.join(root, "_site-templates");
 const shell = fs.readFileSync(path.join(templateRoot, "shell.html"), "utf8");
 const checkOnly = process.argv.includes("--check");

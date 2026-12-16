@@ -1,9 +1,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { Script } from "node:vm";
+import { atomicWriteJson, atomicWriteText, readJsonFile } from "./lib/atomic-json.mjs";
+import { assertValidData, validateData } from "./validate-data.mjs";
 
-const DATA_PATH = path.resolve("data.json");
-const DATA_JS_PATH = path.resolve("data.js");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DATA_PATH = path.join(ROOT, "data", "data.json");
+const DATA_JS_PATH = path.join(ROOT, "src", "js", "data.js");
+const SCHEMA_PATH = path.join(ROOT, "data", "data.schema.json");
 const USER_AGENT = "PainelDeTudoBot/1.0 (GitHub Actions)";
 const REQUEST_TIMEOUT_MS = 15_000;
 
@@ -440,12 +445,13 @@ async function syncFallbackData(data) {
   for (const [name, value] of arrays) {
     source = replaceArrayConstant(source, name, value);
   }
-  await fs.writeFile(DATA_JS_PATH, `${source.trimEnd()}\n`, "utf8");
+  return `${source.trimEnd()}\n`;
 }
 
 async function main() {
-  const raw = await fs.readFile(DATA_PATH, "utf8");
-  const data = JSON.parse(raw);
+  const schema = await readJsonFile(SCHEMA_PATH);
+  const data = await readJsonFile(DATA_PATH);
+  await assertValidData(data, schema);
 
   const imgUpdated = await fillMissingImages(data);
   const matchesUpdated = await fetchLatestWeeklyMatches(data);
@@ -453,8 +459,20 @@ async function main() {
 
   if (imgUpdated || matchesUpdated || eventsUpdated) {
     data.updatedAt = new Date().toISOString().slice(0, 10);
-    await fs.writeFile(DATA_PATH, JSON.stringify(data, null, 2) + "\n", "utf8");
-    await syncFallbackData(data);
+    await assertValidData(data, schema);
+    const fallbackText = await syncFallbackData(data);
+    const fallbackArrays = ["WEEKLY_MATCHES", "MATCH_HISTORY", "UPCOMING_MATCHES", "PLES"];
+    for (const name of fallbackArrays) {
+      if (!new RegExp(`const\\s+${name}\\s*=\\s*\\[`).test(fallbackText)) {
+        throw new Error(`Generated fallback is missing ${name}; no files were written.`);
+      }
+    }
+    new Script(fallbackText, { filename: DATA_JS_PATH });
+    await atomicWriteJson(DATA_PATH, data, (candidate) => {
+      const errors = validateData(candidate, schema);
+      if (errors.length) throw new Error(errors.join("\n"));
+    });
+    await atomicWriteText(DATA_JS_PATH, fallbackText);
     console.log("data.json updated successfully.");
   } else {
     console.log("No changes detected; data.json kept intact.");

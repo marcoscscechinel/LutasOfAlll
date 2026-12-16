@@ -61,7 +61,7 @@
   async function loadLiveJson() {
     if (!window.location.protocol.startsWith("http")) return;
     try {
-      const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch(`./data/data.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) return;
       const json = await res.json();
       if (json && Array.isArray(json.champions) && Array.isArray(json.roster)) {
