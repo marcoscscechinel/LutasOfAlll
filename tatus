@@ -1,0 +1,10 @@
+[33mcommit bd997316feac17d790877f1358ca510a7ce5a201[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: marcoscscechinel <367157507+marcoscscechinel@users.noreply.github.com>
+Date:   Wed Dec 16 03:54:26 2026 +0000
+
+    style: refina hierarquia visual editorial
+    
+    Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>
+
+ src/css/editorial.css | 639 [32m++++++++++++++++++++++++++++[m[31m----------------------[m
+ 1 file changed, 356 insertions(+), 283 deletions(-)
