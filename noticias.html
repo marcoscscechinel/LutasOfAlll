@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="noticias">
-<header class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark">WWE</div>
@@ -18,7 +18,6 @@
           <p>Campeões, PLEs, Lutas, Lutadores, Duplas, Grupos e Rivalidades em páginas independentes</p>
         </div>
       </div>
-
       <nav class="main-tabs" id="main-tabs" aria-label="Navegação do Painel de Tudo">
         <a class="main-tab" data-page="all" href="index.html">Tudo</a>
         <a class="main-tab" data-page="noticias" href="noticias.html">Notícias</a>
@@ -33,42 +32,40 @@
     </div>
   </header>
   <main class="container">
-
-<section id="noticias" class="section" data-section="noticias">
-      <div class="section-banner theme-stories">
-        <div class="section-title-group">
-          <h2>Notícias</h2>
-          <p id="news-meta" aria-live="polite">Resumo da semana e agenda de lutas</p>
-        </div>
-        <div class="controls">
-          <div class="tab-group" id="news-tabs" role="group" aria-label="Filtrar notícias por categoria">
-            <button class="tab-btn active" data-value="all" data-brand="gold">Todas</button>
-            <button class="tab-btn" data-value="resultados">Resultados</button>
-            <button class="tab-btn" data-value="eventos">Eventos</button>
-            <button class="tab-btn" data-value="titulos">Títulos</button>
-            <button class="tab-btn" data-value="noticias">Notícias</button>
+    <section id="noticias" class="section" data-section="noticias">
+          <div class="section-banner theme-stories">
+            <div class="section-title-group">
+              <h2>Notícias</h2>
+              <p id="news-meta" aria-live="polite">Resumo da semana e agenda de lutas</p>
+            </div>
+            <div class="controls">
+              <div class="tab-group" id="news-tabs" role="group" aria-label="Filtrar notícias por categoria">
+                <button class="tab-btn active" data-value="all" data-brand="gold">Todas</button>
+                <button class="tab-btn" data-value="resultados">Resultados</button>
+                <button class="tab-btn" data-value="eventos">Eventos</button>
+                <button class="tab-btn" data-value="titulos">Títulos</button>
+                <button class="tab-btn" data-value="noticias">Notícias</button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="section-body">
-        <div class="news-week" id="news-week"></div>
+          <div class="section-body">
+            <div class="news-week" id="news-week"></div>
 
-        <h3 class="subblock-title">Manchetes da semana</h3>
-        <div class="news-list" id="news-list"></div>
+            <h3 class="subblock-title">Manchetes da semana</h3>
+            <div class="news-list" id="news-list"></div>
 
-        <hr class="subblock-divider" />
+            <hr class="subblock-divider" />
 
-        <h3 class="subblock-title">Agenda dos próximos dias</h3>
-        <div class="news-agenda" id="news-agenda"></div>
-      </div>
-    </section>
+            <h3 class="subblock-title">Agenda dos próximos dias</h3>
+            <div class="news-agenda" id="news-agenda"></div>
+          </div>
+        </section>
   </main>
-<footer>
+  <footer>
     <span>Painel de Tudo • WWE • páginas independentes</span>
-    <span id="footer-updated">Atualizado em 09/12/2026</span>
+    <span id="footer-updated">Carregando atualização…</span>
   </footer>
-<!-- Modal de Detalhes -->
   <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-box">
       <button class="modal-close" id="modal-close" aria-label="Fechar">✕</button>
@@ -76,7 +73,6 @@
       <div id="modal-body"></div>
     </div>
   </div>
-
   <script src="data.js"></script>
   <script src="profiles.js"></script>
   <script src="app-core.js"></script>

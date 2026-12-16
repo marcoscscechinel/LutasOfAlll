@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WWE dashboard data",
+  "type": "object",
+  "required": [
+    "updatedAt",
+    "wrestlerImages",
+    "champions",
+    "roster",
+    "weeklyMatches",
+    "matchHistory",
+    "upcomingMatches",
+    "ples",
+    "feuds",
+    "tagTeams",
+    "groups"
+  ],
+  "properties": {
+    "updatedAt": { "type": "string", "format": "date" },
+    "wrestlerImages": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "format": "uri" }
+    },
+    "champions": { "type": "array", "items": { "type": "object" } },
+    "roster": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "brand", "division", "story", "wiki"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "brand": { "type": "string", "minLength": 1 },
+          "division": { "type": "string", "minLength": 1 },
+          "story": { "type": "string" },
+          "wiki": {
+            "type": "object",
+            "required": [
+              "historia",
+              "rivalidades",
+              "aliancas",
+              "titulos",
+              "linhaDoTempo",
+              "fichaTecnica",
+              "lutas"
+            ],
+            "properties": {
+              "historia": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["era", "periodo", "paragrafos"],
+                  "properties": {
+                    "era": { "type": "string", "minLength": 1 },
+                    "periodo": { "type": "string", "minLength": 1 },
+                    "paragrafos": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": { "type": "string", "minLength": 1 }
+                    },
+                    "revisaoPendente": { "type": "boolean" }
+                  }
+                }
+              },
+              "rivalidades": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["oponente", "periodo", "resumo", "lutasMarcantes"],
+                  "properties": {
+                    "oponente": { "type": "string", "minLength": 1 },
+                    "periodo": { "type": "string", "minLength": 1 },
+                    "resumo": { "type": "string", "minLength": 1 },
+                    "lutasMarcantes": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "revisaoPendente": { "type": "boolean" }
+                  }
+                }
+              },
+              "aliancas": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["nome", "membros", "periodo", "status"],
+                  "properties": {
+                    "nome": { "type": "string", "minLength": 1 },
+                    "membros": { "type": "array", "items": { "type": "string" } },
+                    "periodo": { "type": "string", "minLength": 1 },
+                    "status": { "type": "string", "minLength": 1 },
+                    "revisaoPendente": { "type": "boolean" }
+                  }
+                }
+              },
+              "titulos": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["titulo", "reinados", "detalhes"],
+                  "properties": {
+                    "titulo": { "type": "string", "minLength": 1 },
+                    "reinados": { "type": ["integer", "null"], "minimum": 0 },
+                    "detalhes": { "type": "string", "minLength": 1 },
+                    "revisaoPendente": { "type": "boolean" }
+                  }
+                }
+              },
+              "linhaDoTempo": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["ano", "evento"],
+                  "properties": {
+                    "ano": { "type": "string", "minLength": 1 },
+                    "evento": { "type": "string", "minLength": 1 },
+                    "revisaoPendente": { "type": "boolean" }
+                  }
+                }
+              },
+              "fichaTecnica": {
+                "type": "object",
+                "required": [
+                  "nomeReal",
+                  "nomeDeRingue",
+                  "dataNascimento",
+                  "cidadeNatal",
+                  "altura",
+                  "peso",
+                  "estreiaWrestling",
+                  "estreiaWWE",
+                  "finishers",
+                  "musicaTema",
+                  "brandAtual"
+                ],
+                "properties": {
+                  "nomeReal": { "type": "string" },
+                  "nomeDeRingue": { "type": "string" },
+                  "dataNascimento": { "type": "string" },
+                  "cidadeNatal": { "type": "string" },
+                  "altura": { "type": "string" },
+                  "peso": { "type": "string" },
+                  "estreiaWrestling": { "type": "string" },
+                  "estreiaWWE": { "type": "string" },
+                  "finishers": { "type": "array", "items": { "type": "string" } },
+                  "musicaTema": { "type": "string" },
+                  "brandAtual": { "type": "string" },
+                  "revisaoPendente": { "type": "boolean" }
+                }
+              },
+              "lutas": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["evento", "data", "adversario", "resultado"],
+                  "properties": {
+                    "evento": { "type": "string", "minLength": 1 },
+                    "data": { "type": "string", "minLength": 1 },
+                    "adversario": { "type": "string", "minLength": 1 },
+                    "resultado": { "type": "string", "minLength": 1 },
+                    "revisaoPendente": { "type": "boolean" }
+                  }
+                }
+              },
+              "fontes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["nome", "url", "consultadoEm"],
+                  "properties": {
+                    "nome": { "type": "string", "minLength": 1 },
+                    "url": { "type": "string", "format": "uri" },
+                    "consultadoEm": { "type": "string", "format": "date" },
+                    "secao": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "weeklyMatches": { "type": "array", "items": { "type": "object" } },
+    "matchHistory": { "type": "array", "items": { "type": "object" } },
+    "upcomingMatches": { "type": "array", "items": { "type": "object" } },
+    "ples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dateIso": { "type": "string", "format": "date" },
+          "revisaoPendente": { "type": "boolean" }
+        }
+      }
+    },
+    "feuds": { "type": "array", "items": { "type": "object" } },
+    "tagTeams": { "type": "array", "items": { "type": "object" } },
+    "groups": { "type": "array", "items": { "type": "object" } }
+  }
+}

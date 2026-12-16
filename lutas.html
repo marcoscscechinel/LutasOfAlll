@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="lutas">
-<header class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark">WWE</div>
@@ -18,7 +18,6 @@
           <p>Campeões, PLEs, Lutas, Lutadores, Duplas, Grupos e Rivalidades em páginas independentes</p>
         </div>
       </div>
-
       <nav class="main-tabs" id="main-tabs" aria-label="Navegação do Painel de Tudo">
         <a class="main-tab" data-page="all" href="index.html">Tudo</a>
         <a class="main-tab" data-page="noticias" href="noticias.html">Notícias</a>
@@ -33,44 +32,42 @@
     </div>
   </header>
   <main class="container">
-
-<section id="lutas" class="section" data-section="lutas">
-      <div class="section-banner theme-matches">
-        <div class="section-title-group">
-          <h2>Lutas Futuras &amp; Resultados da Semana</h2>
-          <p>Agenda dos próximos combates anunciados e resultados recentes de Raw e SmackDown.</p>
-        </div>
-        <div class="controls">
-          <div class="tab-group" id="matches-tabs">
-            <button class="tab-btn active" data-value="all" data-brand="future">Todos</button>
-            <button class="tab-btn" data-value="raw" data-brand="raw">Raw</button>
-            <button class="tab-btn" data-value="smackdown" data-brand="smackdown">SmackDown</button>
-            <button class="tab-btn" data-value="ple" data-brand="ple">PLE</button>
+    <section id="lutas" class="section" data-section="lutas">
+          <div class="section-banner theme-matches">
+            <div class="section-title-group">
+              <h2>Lutas Futuras &amp; Resultados da Semana</h2>
+              <p>Agenda dos próximos combates anunciados e resultados recentes de Raw e SmackDown.</p>
+            </div>
+            <div class="controls">
+              <div class="tab-group" id="matches-tabs">
+                <button class="tab-btn active" data-value="all" data-brand="future">Todos</button>
+                <button class="tab-btn" data-value="raw" data-brand="raw">Raw</button>
+                <button class="tab-btn" data-value="smackdown" data-brand="smackdown">SmackDown</button>
+                <button class="tab-btn" data-value="ple" data-brand="ple">PLE</button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="section-body">
-        <h3 class="subblock-title">📅 Próximas Lutas Anunciadas</h3>
-        <div class="matches-list" id="upcoming-matches-list"></div>
+          <div class="section-body">
+            <h3 class="subblock-title">📅 Próximas Lutas Anunciadas</h3>
+            <div class="matches-list" id="upcoming-matches-list"></div>
 
-        <hr class="subblock-divider" />
+            <hr class="subblock-divider" />
 
-        <h3 class="subblock-title">✅ Lutas da Semana (Resultados)</h3>
-        <div class="matches-list" id="weekly-matches-list"></div>
+            <h3 class="subblock-title">✅ Lutas da Semana (Resultados)</h3>
+            <div class="matches-list" id="weekly-matches-list"></div>
 
-        <hr class="subblock-divider" />
+            <hr class="subblock-divider" />
 
-        <h3 class="subblock-title">📜 Histórico de Lutas Anteriores</h3>
-        <div class="matches-list" id="history-matches-list"></div>
-      </div>
-    </section>
+            <h3 class="subblock-title">📜 Histórico de Lutas Anteriores</h3>
+            <div class="matches-list" id="history-matches-list"></div>
+          </div>
+        </section>
   </main>
-<footer>
+  <footer>
     <span>Painel de Tudo • WWE • páginas independentes</span>
-    <span id="footer-updated">Atualizado em 09/12/2026</span>
+    <span id="footer-updated">Carregando atualização…</span>
   </footer>
-<!-- Modal de Detalhes -->
   <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-box">
       <button class="modal-close" id="modal-close" aria-label="Fechar">✕</button>
@@ -78,7 +75,6 @@
       <div id="modal-body"></div>
     </div>
   </div>
-
   <script src="data.js"></script>
   <script src="profiles.js"></script>
   <script src="app-core.js"></script>

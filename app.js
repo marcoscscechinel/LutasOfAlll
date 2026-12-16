@@ -1,3 +1,24 @@
+((app) => {
+  const {
+    closeModal,
+    data,
+    initLutadores,
+    loadNews,
+    renderChampions,
+    renderFeuds,
+    renderGroups,
+    renderLutadores,
+    renderMatches,
+    renderNews,
+    renderPles,
+    renderStats,
+    renderTagTeams,
+    setupTabs,
+    state,
+    store,
+    wrestlerFromLocation
+  } = app;
+
   /* Single-page view switcher */
   function applyView() {
     const page = document.body.dataset.page || "all";
@@ -16,18 +37,6 @@
       link.classList.toggle("active", active);
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
-    });
-  }
-
-  function setupTabs(containerId, onChange) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    container.addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      container.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      onChange(btn.dataset.value);
     });
   }
 
@@ -56,7 +65,7 @@
       if (!res.ok) return;
       const json = await res.json();
       if (json && Array.isArray(json.champions) && Array.isArray(json.roster)) {
-        data = {
+        Object.assign(data, {
           updatedAt: json.updatedAt || data.updatedAt,
           wrestlerImages: { ...data.wrestlerImages, ...(json.wrestlerImages || {}) },
           champions: json.champions,
@@ -68,7 +77,7 @@
           feuds: Array.isArray(json.feuds) ? json.feuds : data.feuds,
           tagTeams: Array.isArray(json.tagTeams) ? json.tagTeams : data.tagTeams,
           groups: Array.isArray(json.groups) ? json.groups : data.groups
-        };
+        });
       }
     } catch (_) {
       // Mantém fallback de data.js
@@ -143,4 +152,6 @@
     applyView();
   }
 
+  app.init = init;
   document.addEventListener("DOMContentLoaded", init);
+})(window.WWEApp);

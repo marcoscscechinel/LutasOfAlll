@@ -28,6 +28,9 @@ jobs:
       - name: Validar coletores
         run: node --test .github/scripts/*.test.mjs
 
+      - name: Verificar páginas geradas
+        run: node .github/scripts/build-pages.mjs --check
+
       - name: Atualizar dados WWE
         id: update-data
         continue-on-error: true
@@ -37,6 +40,9 @@ jobs:
         id: update-news
         continue-on-error: true
         run: node .github/scripts/update-news.mjs
+
+      - name: Validar dados coletados
+        run: node .github/scripts/validate-data.mjs
 
       - name: Publicar alterações dos dados
         run: |

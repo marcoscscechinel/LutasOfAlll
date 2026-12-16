@@ -1,3 +1,6 @@
+((app) => {
+  const { createAvatarStack, data, daysSince, getBrandBadge, openModal, state } = app;
+
   /* Stats */
   function renderStats() {
     const values = {
@@ -349,3 +352,5 @@
       }
     }
   }
+  Object.assign(app, { renderChampions, renderMatches, renderPles, renderStats });
+})(window.WWEApp);

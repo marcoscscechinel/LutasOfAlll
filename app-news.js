@@ -1,3 +1,7 @@
+((app) => {
+  const { REFERENCE_DATE, data, state, store } = app;
+  const { esc } = app;
+
   /* ============================================================
      Notícias
      ============================================================ */
@@ -126,15 +130,63 @@
       .join("");
   }
 
+  function renderHomeLead() {
+    const section = document.getElementById("home-lead");
+    if (!section) return;
+
+    const lead = (store.news.items || []).find((item) => item.title);
+    const nextPle = (data.ples || [])
+      .filter((ple) => ple.status === "upcoming")
+      .slice()
+      .sort((a, b) => String(a.dateIso || "9999-12-31").localeCompare(String(b.dateIso || "9999-12-31")))[0];
+    const category = document.getElementById("home-lead-category");
+    const title = document.getElementById("home-lead-title");
+    const summary = document.getElementById("home-lead-summary");
+    const meta = document.getElementById("home-lead-meta");
+    const link = document.getElementById("home-lead-link");
+    const published = formatNewsDate(lead?.publishedAt);
+
+    if (category) category.textContent = lead
+      ? NEWS_CATEGORY_LABELS[lead.category] || "Notícia"
+      : nextPle ? "Próximo evento" : "Arquivo da semana";
+    if (title) title.textContent = lead?.title || nextPle?.name || "WWE em foco";
+    if (summary) summary.textContent = lead?.summary
+      || (nextPle ? `${nextPle.date} • ${nextPle.location}` : "Notícias, resultados e agenda em um só lugar.");
+    if (meta) meta.textContent = lead
+      ? [lead.source, published].filter(Boolean).join(" • ")
+      : "Cobertura, resultados e agenda da semana";
+
+    let destination = "noticias.html";
+    if (lead?.url) {
+      try {
+        const url = new URL(lead.url, window.location.href);
+        if (url.protocol === "https:" || url.protocol === "http:") destination = url.href;
+      } catch {
+        destination = "noticias.html";
+      }
+    }
+    if (link) {
+      link.href = destination;
+      link.textContent = lead && destination !== "noticias.html" ? "Ler matéria" : "Ver cobertura";
+      if (destination !== "noticias.html") {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else {
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+      }
+    }
+  }
+
   function renderNews() {
     const weekEl = document.getElementById("news-week");
-    if (!weekEl) return;
-
-    weekEl.innerHTML = [
-      weekCardForShow("raw", "Monday Night Raw", "badge badge-raw"),
-      weekCardForShow("smackdown", "Friday Night SmackDown", "badge badge-sd"),
-      weekCardForNextPle()
-    ].filter(Boolean).join("");
+    if (weekEl) {
+      weekEl.innerHTML = [
+        weekCardForShow("raw", "Monday Night Raw", "badge badge-raw"),
+        weekCardForShow("smackdown", "Friday Night SmackDown", "badge badge-sd"),
+        weekCardForNextPle()
+      ].filter(Boolean).join("");
+    }
 
     const metaEl = document.getElementById("news-meta");
     if (metaEl) {
@@ -148,6 +200,7 @@
       }
     }
 
+    renderHomeLead();
     renderNewsList();
     renderNewsAgenda();
   }
@@ -166,7 +219,11 @@
           counts: json.counts || { total: json.items.length }
         };
       }
+
     } catch (_) {
       // Sem manchetes: a aba continua com o resumo da semana e a agenda.
     }
+
   }
+  Object.assign(app, { loadNews, renderNews });
+})(window.WWEApp);

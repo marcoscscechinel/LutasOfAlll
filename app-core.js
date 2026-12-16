@@ -1,6 +1,8 @@
+(() => {
+const app = window.WWEApp = {};
 const REFERENCE_DATE = new Date();
 
-let data = {
+const data = {
     updatedAt: "2026-12-09",
     wrestlerImages: WRESTLER_IMAGES,
     champions: CHAMPIONS,
@@ -174,3 +176,33 @@ function openModal({ names, title, subtitle, sections }) {
   function closeModal() {
     document.getElementById("detail-modal").classList.remove("open");
   }
+
+  function setupTabs(containerId, onChange) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.addEventListener("click", (event) => {
+      const btn = event.target.closest(".tab-btn");
+      if (!btn) return;
+      container.querySelectorAll(".tab-btn").forEach((button) => button.classList.remove("active"));
+      btn.classList.add("active");
+      onChange(btn.dataset.value);
+    });
+  }
+
+Object.assign(app, {
+  REFERENCE_DATE,
+  closeModal,
+  createAvatarStack,
+  createFallbackSvg,
+  data,
+  daysSince,
+  getBrandBadge,
+  openModal,
+  setupTabs,
+  state,
+  store,
+  syncWrestlerLocation,
+  wrestlerFromLocation,
+  wrestlerSlug
+});
+})();

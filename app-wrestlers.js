@@ -1,3 +1,14 @@
+((app) => {
+  const {
+    createFallbackSvg,
+    data,
+    daysSince,
+    setupTabs,
+    state,
+    syncWrestlerLocation,
+    wrestlerSlug
+  } = app;
+
   /* ============================================================
      Lutadores
      ============================================================ */
@@ -1123,6 +1134,10 @@
             });
           }
         }
+
       });
     }
+
   }
+  Object.assign(app, { esc, initLutadores, renderLutadores });
+})(window.WWEApp);

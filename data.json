@@ -12490,6 +12490,7 @@
       "name": "WrestleMania 43",
       "status": "upcoming",
       "date": "Abril de 2027",
+      "revisaoPendente": true,
       "location": "Riade, Arábia Saudita",
       "description": "Primeira WrestleMania realizada fora da América do Norte.",
       "matches": []

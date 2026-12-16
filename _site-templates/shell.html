@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111317" />
+  <title>{{title}}</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="{{page}}">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">WWE</div>
+        <div class="brand-title">
+          <h1>Painel de Tudo</h1>
+          <p>Campeões, PLEs, Lutas, Lutadores, Duplas, Grupos e Rivalidades em páginas independentes</p>
+        </div>
+      </div>
+      <nav class="main-tabs" id="main-tabs" aria-label="Navegação do Painel de Tudo">
+{{navigation}}
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+{{content}}
+  </main>
+  <footer>
+    <span>Painel de Tudo • WWE • páginas independentes</span>
+    <span id="footer-updated">Carregando atualização…</span>
+  </footer>
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">✕</button>
+      <div class="modal-header" id="modal-header"></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <script src="data.js"></script>
+  <script src="profiles.js"></script>
+  <script src="app-core.js"></script>
+  <script src="app-shows.js"></script>
+  <script src="app-wrestlers.js"></script>
+  <script src="app-collections.js"></script>
+  <script src="app-news.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

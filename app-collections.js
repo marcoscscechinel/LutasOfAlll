@@ -1,3 +1,6 @@
+((app) => {
+  const { createAvatarStack, data, getBrandBadge, state } = app;
+
   /* Tag Teams */
   function renderTagTeams() {
     const grid = document.getElementById("tags-grid");
@@ -145,3 +148,6 @@
       grid.appendChild(card);
     });
   }
+
+  Object.assign(app, { renderFeuds, renderGroups, renderTagTeams });
+})(window.WWEApp);

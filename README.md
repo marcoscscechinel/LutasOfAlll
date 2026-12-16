@@ -12,12 +12,19 @@ Os perfis curados legados ficam em `profiles.js`; dossiês no formato `roster[].
 
 ## Organização do frontend
 
-- `app-core.js` inicializa dados, estado compartilhado, avatares e modal.
+- `_site-templates/shell.html` guarda o cabeçalho, navegação, rodapé e dependências compartilhados; `_site-templates/pages/` guarda só o conteúdo de cada página. Gere os HTML estáticos com `node .github/scripts/build-pages.mjs`; use `--check` para detectar páginas desatualizadas.
+- `app-core.js` inicializa dados, estado compartilhado, avatares e modal dentro de `window.WWEApp`.
 - `app-shows.js`, `app-wrestlers.js`, `app-collections.js` e `app-news.js` agrupam os renderizadores por área.
-- `app.js` conecta filtros e eventos da página; os scripts clássicos compartilham o escopo do navegador e devem ser carregados na ordem indicada.
+- `app.js` conecta filtros e eventos da página. Cada arquivo encapsula suas funções e expõe somente a API necessária em `WWEApp`.
 - Cada página carrega `data.js`, `profiles.js`, `app-core.js`, `app-shows.js`, `app-wrestlers.js`, `app-collections.js`, `app-news.js` e, por fim, `app.js`.
 - `styles.css` é o ponto de entrada dos estilos divididos em `styles/`; `styles/editorial.css` contém os ajustes visuais finais, tipografia local e regras responsivas.
 - Para testar localmente com o carregamento de `data.json` e `news.json`, sirva a pasta por HTTP: `python3 -m http.server 8000`.
+
+## Validação dos dados
+
+`data.schema.json` define a estrutura do cadastro. `node .github/scripts/validate-data.mjs` valida os sete campos da wiki por lutador, formatos de data/URL e marca eventos futuros sem data exata com `revisaoPendente`. O workflow executa essa validação e também confere se os HTML gerados estão sincronizados.
+
+Para registrar procedência sem preencher fatos não verificados, adicione em `roster[].wiki.fontes` itens com `nome`, `url`, `consultadoEm` (data ISO) e, opcionalmente, `secao`. Registre apenas fontes realmente consultadas.
 
 ## Como publicar no GitHub Pages (com atualização automática)
 
