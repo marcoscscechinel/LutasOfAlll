@@ -8,7 +8,6 @@
     esc,
     hasActiveLutFilters,
     lutCurrentReign,
-    lutFighter,
     lutFiltered,
     lutGroupOptions,
     lutGroupsOf,
@@ -248,7 +247,7 @@
         const selected = wrestler.name === state.lutSelected;
         return `
           <li>
-            <button type="button" class="lut-row${selected ? " selected" : ""}" data-lut-select="${esc(wrestler.name)}" ${selected ? 'aria-current="true"' : ""}>
+            <button type="button" class="lut-row${selected ? " selected" : ""}" data-lut-select="${esc(wrestler.name)}" ${selected ? 'aria-current="page"' : ""}>
               <span class="lut-row-thumb"><img src="${lutImage(wrestler.name)}" ${lutImageFallbackAttr(wrestler.name)} alt="" loading="lazy" referrerpolicy="no-referrer"></span>
               <span class="lut-row-text">
                 <span class="lut-row-name">${esc(wrestler.name)}</span>
@@ -473,24 +472,22 @@
     const champCountEl = document.getElementById("lut-champ-count");
     if (champCountEl) champCountEl.textContent = champCount;
 
-    if (state.lutView !== "indice" && state.lutView !== "perfil") {
+    if (state.lutView !== "indice") {
       state.lutView = "painel";
     }
 
-    if (state.lutView !== "perfil") {
-      const stillListed = state.lutSelected && list.some((wrestler) => wrestler.name === state.lutSelected);
-      if (!stillListed) {
-        const untouched = !state.lutSearch.trim()
-          && state.lutBrand === "all"
-          && state.lutDivision === "all"
-          && !state.lutChampOnly
-          && state.lutGroup === "all";
-        const topTitle = (data.champions || []).find((champ) => champ.title === "Undisputed WWE Championship");
-        const featured = untouched && topTitle
-          ? list.find((wrestler) => (topTitle.holders || []).includes(wrestler.name))
-          : null;
-        state.lutSelected = featured ? featured.name : (list.length ? list[0].name : null);
-      }
+    const stillListed = state.lutSelected && list.some((wrestler) => wrestler.name === state.lutSelected);
+    if (!stillListed) {
+      const untouched = !state.lutSearch.trim()
+        && state.lutBrand === "all"
+        && state.lutDivision === "all"
+        && !state.lutChampOnly
+        && state.lutGroup === "all";
+      const topTitle = (data.champions || []).find((champ) => champ.title === "Undisputed WWE Championship");
+      const featured = untouched && topTitle
+        ? list.find((wrestler) => (topTitle.holders || []).includes(wrestler.name))
+        : null;
+      state.lutSelected = featured ? featured.name : (list.length ? list[0].name : null);
     }
 
     const heading = document.getElementById("lut-heading");
@@ -499,12 +496,6 @@
     if (profileRoute && !state.lutSelected) {
       if (heading) heading.textContent = "Perfil não encontrado";
       if (countEl) countEl.textContent = "";
-    } else if (state.lutView === "perfil" && state.lutSelected) {
-      const wrestler = lutFighter(state.lutSelected);
-      if (heading) heading.textContent = wrestler.name;
-      if (countEl) {
-        countEl.textContent = `${brandShort(wrestler.brand)} • ${wrestler.division}${wrestler.title ? " • " + wrestler.title : ""}`;
-      }
     } else {
       if (heading) heading.textContent = "Lutadores";
       if (countEl) {
@@ -557,13 +548,10 @@
 
     if (hub) hub.classList.toggle("hidden", state.lutView !== "painel");
     if (index) index.classList.toggle("hidden", state.lutView !== "indice");
-    if (profileEl) profileEl.classList.toggle("hidden", state.lutView !== "perfil");
-    if (controls) controls.hidden = state.lutView === "perfil";
-    if (back) back.hidden = state.lutView !== "perfil";
 
     const viewTabs = document.getElementById("lut-view-tabs");
     if (viewTabs) {
-      const effective = state.lutView === "perfil" ? "painel" : state.lutView;
+      const effective = state.lutView;
       viewTabs.querySelectorAll(".tab-btn").forEach((btn) => {
         const active = btn.dataset.value === effective;
         btn.classList.toggle("active", active);
@@ -576,8 +564,6 @@
       renderLutDetail();
     } else if (state.lutView === "indice") {
       renderLutCards(list);
-    } else {
-      renderLutProfile();
     }
   }
 
