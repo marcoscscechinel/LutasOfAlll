@@ -496,7 +496,10 @@
     const heading = document.getElementById("lut-heading");
     const countEl = document.getElementById("lut-count");
 
-    if (state.lutView === "perfil" && state.lutSelected) {
+    if (profileRoute && !state.lutSelected) {
+      if (heading) heading.textContent = "Perfil não encontrado";
+      if (countEl) countEl.textContent = "";
+    } else if (state.lutView === "perfil" && state.lutSelected) {
       const wrestler = lutFighter(state.lutSelected);
       if (heading) heading.textContent = wrestler.name;
       if (countEl) {
