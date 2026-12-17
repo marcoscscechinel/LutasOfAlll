@@ -13,11 +13,46 @@
     noticias: "Notícia"
   };
 
+  function classifyNewsCertainty(item) {
+    const source = String(item?.source || "").toLowerCase();
+    const text = `${item?.title || ""} ${item?.summary || ""}`.toLowerCase();
+    if (/\bwwe(?:\.com)?\b/.test(source) && !/wrestling|pt|news/.test(source)) {
+      return { key: "oficial", label: "Oficial" };
+    }
+    if (/\b(rumor|rumors|reportedly|speculation|backstage|expected to|could|might|possible|poss[íi]vel|especula|segundo relato|dave meltzer|fightful select)\b/i.test(text)) {
+      return { key: "rumor", label: "Rumor" };
+    }
+    return { key: "reportado", label: "Reportado" };
+  }
+
   function formatNewsDate(value) {
     if (!value) return "";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "";
-    return date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    return date.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric" });
+  }
+
+  function formatNewsDateTimeBrt(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return date.toLocaleString("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function daysUntilIso(dateIso) {
+    if (!dateIso) return null;
+    const todayIso = REFERENCE_DATE.toISOString().slice(0, 10);
+    const target = Date.parse(`${dateIso}T00:00:00Z`);
+    const today = Date.parse(`${todayIso}T00:00:00Z`);
+    if (Number.isNaN(target) || Number.isNaN(today)) return null;
+    return Math.round((target - today) / (1000 * 60 * 60 * 24));
   }
 
   function shortShowDate(label) {
@@ -89,13 +124,17 @@
     container.innerHTML = items
       .map((item) => {
         const label = NEWS_CATEGORY_LABELS[item.category] || "Notícia";
+        const certainty = classifyNewsCertainty(item);
         const date = formatNewsDate(item.publishedAt);
         return `
           <a class="news-item" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
-            <span class="news-cat cat-${esc(item.category)}">${esc(label)}</span>
+            <div class="news-item-badges">
+              <span class="news-cat cat-${esc(item.category)}">${esc(label)}</span>
+              <span class="news-cert cert-${esc(certainty.key)}">${esc(certainty.label)}</span>
+            </div>
             <h4 class="news-item-title">${esc(item.title)}</h4>
             ${item.summary ? `<p class="news-item-summary">${esc(item.summary)}</p>` : ""}
-            <span class="news-item-meta">${esc(item.source || "")}${date ? ` • ${date}` : ""}</span>
+            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • Título original ↗</span>
           </a>`;
       })
       .join("");
@@ -130,50 +169,130 @@
       .join("");
   }
 
-  function renderHomeLead() {
-    const section = document.getElementById("home-lead");
-    if (!section) return;
+  function renderHomeNow() {
+    const pleCard = document.getElementById("home-next-ple");
+    const showCard = document.getElementById("home-last-show");
+    const newsCard = document.getElementById("home-headlines");
+    if (!pleCard && !showCard && !newsCard) return;
 
-    const lead = (store.news.items || []).find((item) => item.title);
-    const nextPle = (data.ples || [])
-      .filter((ple) => ple.status === "upcoming")
-      .slice()
-      .sort((a, b) => String(a.dateIso || "9999-12-31").localeCompare(String(b.dateIso || "9999-12-31")))[0];
-    const category = document.getElementById("home-lead-category");
-    const title = document.getElementById("home-lead-title");
-    const summary = document.getElementById("home-lead-summary");
-    const meta = document.getElementById("home-lead-meta");
-    const link = document.getElementById("home-lead-link");
-    const published = formatNewsDate(lead?.publishedAt);
+    const todayIso = REFERENCE_DATE.toISOString().slice(0, 10);
 
-    if (category) category.textContent = lead
-      ? NEWS_CATEGORY_LABELS[lead.category] || "Notícia"
-      : nextPle ? "Próximo evento" : "Arquivo da semana";
-    if (title) title.textContent = lead?.title || nextPle?.name || "WWE em foco";
-    if (summary) summary.textContent = lead?.summary
-      || (nextPle ? `${nextPle.date} • ${nextPle.location}` : "Notícias, resultados e agenda em um só lugar.");
-    if (meta) meta.textContent = lead
-      ? [lead.source, published].filter(Boolean).join(" • ")
-      : "Cobertura, resultados e agenda da semana";
+    if (pleCard) {
+      const nextPle = (data.ples || [])
+        .filter((ple) => ple.status === "upcoming")
+        .filter((ple) => !ple.dateIso || ple.dateIso >= todayIso)
+        .slice()
+        .sort((a, b) => String(a.dateIso || "9999-12-31").localeCompare(String(b.dateIso || "9999-12-31")))[0];
 
-    let destination = "noticias.html";
-    if (lead?.url) {
-      try {
-        const url = new URL(lead.url, window.location.href);
-        if (url.protocol === "https:" || url.protocol === "http:") destination = url.href;
-      } catch {
-        destination = "noticias.html";
+      if (!nextPle) {
+        pleCard.innerHTML = `
+          <div class="home-now-head">
+            <span class="badge badge-future">Próximo evento</span>
+            <span class="home-now-date">Sem data confirmada</span>
+          </div>
+          <h3>Nenhum PLE futuro</h3>
+          <p class="home-now-sub">Consulte os eventos anteriores no calendário.</p>
+          <a class="home-now-link" href="ples.html">Ver calendário →</a>`;
+      } else {
+        const diff = daysUntilIso(nextPle.dateIso);
+        const countdown = diff === null
+          ? "Data a confirmar"
+          : diff === 0
+            ? "É hoje"
+            : diff === 1
+              ? "Falta 1 dia"
+              : `Faltam ${diff} dias`;
+        const matches = (nextPle.matches || []).slice(0, 3);
+        const matchesHtml = matches.length
+          ? `<ul class="home-now-list">${matches.map((m) => `<li><span class="home-now-stip">${esc(m.stipulation)}</span>${esc(m.match)}</li>`).join("")}</ul>`
+          : `<p class="home-now-empty">Card ainda não anunciado pela WWE.</p>`;
+        pleCard.innerHTML = `
+          <div class="home-now-head">
+            <span class="badge badge-future">Próximo PLE</span>
+            <span class="home-now-countdown">${esc(countdown)}</span>
+          </div>
+          <h3>${esc(nextPle.name)}</h3>
+          <p class="home-now-sub">${esc(nextPle.date)}${nextPle.location ? ` • ${esc(nextPle.location)}` : ""}</p>
+          ${matchesHtml}
+          <a class="home-now-link" href="ples.html">Ver card completo (${(nextPle.matches || []).length}) →</a>`;
       }
     }
-    if (link) {
-      link.href = destination;
-      link.textContent = lead && destination !== "noticias.html" ? "Ler matéria" : "Ver cobertura";
-      if (destination !== "noticias.html") {
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
+
+    if (showCard) {
+      const weekly = data.weeklyMatches || [];
+      if (!weekly.length) {
+        showCard.innerHTML = `
+          <div class="home-now-head">
+            <span class="badge badge-raw">Último programa</span>
+            <span class="home-now-date">Sem registros</span>
+          </div>
+          <h3>Resultados semanais</h3>
+          <p class="home-now-empty">Nenhum resultado semanal disponível no momento.</p>
+          <a class="home-now-link" href="lutas.html">Ver página de lutas →</a>`;
       } else {
-        link.removeAttribute("target");
-        link.removeAttribute("rel");
+        const latest = weekly[0];
+        const sameShow = weekly.filter((m) => m.show === latest.show && m.date === latest.date);
+        const badgeClass = latest.show === "raw"
+          ? "badge badge-raw"
+          : latest.show === "smackdown"
+            ? "badge badge-sd"
+            : "badge badge-cross";
+        const showLabel = latest.show === "raw"
+          ? "Raw"
+          : latest.show === "smackdown"
+            ? "SmackDown"
+            : latest.show === "nxt"
+              ? "NXT"
+              : latest.showName || "Programa";
+        const rowsHtml = sameShow
+          .slice(0, 3)
+          .map((m) => `<li><strong>${esc(m.winnerLabel)}</strong> <span class="news-beat">venceu</span> ${esc(m.loserLabel)}</li>`)
+          .join("");
+        showCard.innerHTML = `
+          <div class="home-now-head">
+            <span class="${badgeClass}">${esc(showLabel)}</span>
+            <span class="home-now-date">${esc(shortShowDate(latest.date))}</span>
+          </div>
+          <h3>${esc(latest.showName || showLabel)}</h3>
+          <ul class="home-now-list">${rowsHtml}</ul>
+          <a class="home-now-link" href="lutas.html">Ver resultados (${sameShow.length} luta${sameShow.length === 1 ? "" : "s"}) →</a>`;
+      }
+    }
+
+    if (newsCard) {
+      const headlines = (store.news.items || []).filter((item) => item.title).slice(0, 4);
+      const updatedBrt = formatNewsDateTimeBrt(store.news.generatedAt);
+      if (!headlines.length) {
+        newsCard.innerHTML = `
+          <div class="home-now-head">
+            <span class="badge badge-champ">Últimas notícias</span>
+            <span class="home-now-date">Sem coleta</span>
+          </div>
+          <h3>Manchetes recentes</h3>
+          <p class="home-now-empty">Nenhuma manchete disponível no momento.</p>
+          <a class="home-now-link" href="noticias.html">Ir para notícias →</a>`;
+      } else {
+        const itemsHtml = headlines.map((item) => {
+          const certainty = classifyNewsCertainty(item);
+          const pubDate = formatNewsDate(item.publishedAt);
+          return `
+            <li>
+              <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
+                <span class="home-news-title">${esc(item.title)}</span>
+                <span class="home-news-meta">
+                  <span class="news-cert cert-${esc(certainty.key)}">${esc(certainty.label)}</span>
+                  ${esc(item.source || "Fonte")}${pubDate ? ` • ${pubDate}` : ""}
+                </span>
+              </a>
+            </li>`;
+        }).join("");
+        newsCard.innerHTML = `
+          <div class="home-now-head">
+            <span class="badge badge-champ">Últimas notícias</span>
+            ${updatedBrt ? `<span class="home-now-date">${esc(updatedBrt)} (Brasília)</span>` : ""}
+          </div>
+          <ul class="home-news-list">${itemsHtml}</ul>
+          <a class="home-now-link" href="noticias.html">Ver todas as notícias →</a>`;
       }
     }
   }
@@ -191,16 +310,19 @@
     const metaEl = document.getElementById("news-meta");
     if (metaEl) {
       const total = (store.news.items || []).length;
-      const generated = formatNewsDate(store.news.generatedAt);
+      const generated = formatNewsDateTimeBrt(store.news.generatedAt);
       if (total && generated) {
-        const active = (store.news.sources || []).filter((source) => source.status === "ok").length;
-        metaEl.textContent = `${total} manchetes • ${active} fontes • atualizado em ${generated}`;
+        const sources = store.news.sources || [];
+        const active = sources.filter((source) => source.status === "ok").length;
+        const failed = sources.filter((source) => source.status === "erro").length;
+        const warn = failed > 0 ? ` • ${failed} fonte${failed === 1 ? "" : "s"} indisponível` : "";
+        metaEl.textContent = `${total} manchetes • ${active} fontes • coleta em ${generated} (Brasília)${warn}`;
       } else {
         metaEl.textContent = "Resumo da semana e agenda de lutas";
       }
     }
 
-    renderHomeLead();
+    renderHomeNow();
     renderNewsList();
     renderNewsAgenda();
   }

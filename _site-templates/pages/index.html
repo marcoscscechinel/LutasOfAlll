@@ -10,6 +10,7 @@
       <div class="stat-card future">
         <div class="stat-label">Lutas Futuras</div>
         <div class="stat-value" id="stat-upcoming">0</div>
+        <div class="stat-hint" id="stat-upcoming-hint"></div>
       </div>
       <div class="stat-card raw">
         <div class="stat-label">Elenco Raw</div>
@@ -28,32 +29,41 @@
         <div class="stat-value" id="stat-groups">0</div>
       </div>
     </section>
-<section class="home-lead" id="home-lead" aria-labelledby="home-lead-title">
-  <div class="home-lead-copy">
-    <p class="home-lead-kicker">Em destaque • cobertura WWE</p>
-    <p class="home-lead-category" id="home-lead-category">Arquivo da semana</p>
-    <h2 id="home-lead-title">WWE em foco</h2>
-    <p class="home-lead-summary" id="home-lead-summary">Notícias, resultados e agenda em um só lugar.</p>
-    <div class="home-lead-meta">
-      <span id="home-lead-meta">Atualizado pela última coleta</span>
-      <a id="home-lead-link" href="noticias.html">Ver cobertura</a>
+<section class="home-now" id="home-now" aria-label="Agora na WWE">
+  <article class="home-now-card home-now-ple" id="home-next-ple">
+    <div class="home-now-head">
+      <span class="badge badge-future">Próximo evento</span>
+      <span class="home-now-date">Carregando…</span>
     </div>
-  </div>
-  <aside class="home-lead-aside" aria-label="Navegue pelo arquivo">
-    <span class="home-lead-aside-label">No painel</span>
-    <a href="noticias.html"><strong>Últimas manchetes</strong><span>Resultados e notícias recentes</span></a>
-    <a href="ples.html"><strong>Calendário de PLEs</strong><span>Eventos anunciados e históricos</span></a>
-  </aside>
+    <h3>Calendário WWE</h3>
+    <p class="home-now-sub">Consultando próximo PLE…</p>
+  </article>
+  <article class="home-now-card home-now-show" id="home-last-show">
+    <div class="home-now-head">
+      <span class="badge badge-raw">Último programa</span>
+      <span class="home-now-date">Carregando…</span>
+    </div>
+    <h3>Resultados recentes</h3>
+    <p class="home-now-sub">Consultando último show semanal…</p>
+  </article>
+  <article class="home-now-card home-now-news" id="home-headlines">
+    <div class="home-now-head">
+      <span class="badge badge-champ">Últimas notícias</span>
+      <span class="home-now-date" id="home-news-updated"></span>
+    </div>
+    <h3>Manchetes recentes</h3>
+    <p class="home-now-sub">Carregando manchetes…</p>
+  </article>
 </section>
 <section class="section overview-section" aria-labelledby="overview-title">
       <div class="section-banner theme-gold">
-        <div class="section-title-group"><h2 id="overview-title">Visão geral</h2><p>Escolha uma área para consultar informações atualizadas da WWE.</p></div>
+        <div class="section-title-group"><h2 id="overview-title">Atalhos úteis</h2><p>Acesse as áreas mais consultadas da WWE.</p></div>
       </div>
-      <div class="section-body"><nav class="overview-grid" aria-label="Áreas do site"><a class="overview-card theme-stories" href="noticias.html"><span>Notícias</span><small>Manchetes, agenda e resultados recentes.</small><b aria-hidden="true">→</b></a>
+      <div class="section-body"><nav class="overview-grid" aria-label="Áreas do site"><a class="overview-card theme-ple" href="ples.html"><span>Calendário de PLEs</span><small>Eventos especiais próximos e passados.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-matches" href="lutas.html"><span>Resultados e Lutas</span><small>Agenda e resultados semanais.</small><b aria-hidden="true">→</b></a>
 <a class="overview-card theme-gold" href="campeoes.html"><span>Campeões</span><small>Cinturões atuais e reinados.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-ple" href="ples.html"><span>PLEs</span><small>Eventos especiais próximos e passados.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-matches" href="lutas.html"><span>Lutas</span><small>Agenda e resultados semanais.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-roster" href="lutadores.html"><span>Lutadores</span><small>Elenco, filtros e perfis completos.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-roster" href="lutadores.html"><span>Elenco</span><small>Lutadores, filtros e perfis completos.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-stories" href="noticias.html"><span>Notícias</span><small>Manchetes, fontes e cobertura da semana.</small><b aria-hidden="true">→</b></a>
 <a class="overview-card theme-tags" href="duplas.html"><span>Duplas</span><small>Duplas e equipes em atividade.</small><b aria-hidden="true">→</b></a>
 <a class="overview-card theme-groups" href="grupos.html"><span>Grupos</span><small>Facções e grupos da WWE.</small><b aria-hidden="true">→</b></a>
 <a class="overview-card theme-feuds" href="rivalidades.html"><span>Rivalidades</span><small>Disputas atuais e seus capítulos.</small><b aria-hidden="true">→</b></a></nav></div>

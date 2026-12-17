@@ -52,9 +52,29 @@
     renderFeuds();
 
     const footerEl = document.getElementById("footer-updated");
-    if (footerEl && data.updatedAt) {
-      const [y, m, d] = data.updatedAt.split("-");
-      footerEl.textContent = `Atualizado em ${d}/${m}/${y}`;
+    if (footerEl) {
+      const parts = [];
+      if (store.news?.generatedAt) {
+        const genDate = new Date(store.news.generatedAt);
+        if (!Number.isNaN(genDate.getTime())) {
+          const brt = genDate.toLocaleString("pt-BR", {
+            timeZone: "America/Sao_Paulo",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          parts.push(`Coleta em ${brt} (Brasília)`);
+        }
+      }
+      if (data.updatedAt) {
+        const [y, m, d] = data.updatedAt.split("-");
+        const baseLabel = `Base de dados ${d}/${m}/${y}`;
+        const ageDays = Math.floor((Date.now() - Date.parse(`${data.updatedAt}T00:00:00Z`)) / (1000 * 60 * 60 * 24));
+        parts.push(ageDays > 7 ? `${baseLabel} (pode estar defasada)` : baseLabel);
+      }
+      footerEl.textContent = parts.join(" • ") || "Atualização indisponível";
     }
   }
 

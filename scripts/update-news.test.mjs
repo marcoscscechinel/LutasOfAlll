@@ -113,3 +113,50 @@ test("news updater preserves existing JSON when generated entries fail validatio
   );
   assert.equal(await fs.readFile(outputPath, "utf8"), previous);
 });
+
+test("news updater preserves recent items from a failed source when another source succeeds", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "news-updater-test-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const configPath = path.join(dir, "sources.json");
+  const outputPath = path.join(dir, "news.json");
+  await fs.writeFile(configPath, JSON.stringify({
+    windowDays: 8,
+    maxItems: 10,
+    sources: [
+      { name: "POST Wrestling", url: "offline" },
+      { name: "Wrestling Inc.", url: "online" }
+    ]
+  }));
+  await fs.writeFile(outputPath, JSON.stringify({
+    generatedAt: "2026-12-14T10:00:00.000Z",
+    windowDays: 8,
+    counts: { total: 1, noticias: 1 },
+    sources: [],
+    items: [
+      {
+        title: "WWE SmackDown preview and backstage notes",
+        url: "https://example.test/post-smackdown",
+        source: "POST Wrestling",
+        publishedAt: "2026-12-14T09:00:00.000Z",
+        category: "noticias",
+        summary: "Preserved headline from failed source."
+      }
+    ]
+  }));
+
+  await updateNews({
+    configPath,
+    outputPath,
+    now,
+    fetcher: async (url) => {
+      if (url === "offline") throw new Error("timeout");
+      return feedXml;
+    }
+  });
+
+  const saved = JSON.parse(await fs.readFile(outputPath, "utf8"));
+  assert.equal(saved.items.length, 2);
+  assert.ok(saved.items.some((item) => item.source === "POST Wrestling"));
+  assert.ok(saved.items.some((item) => item.source === "Wrestling Inc."));
+  assert.equal(saved.sources.find((s) => s.name === "POST Wrestling")?.status, "erro");
+});

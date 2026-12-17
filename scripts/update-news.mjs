@@ -201,7 +201,7 @@ async function fetchFeed(url) {
   return res.text();
 }
 
-async function collectNews(config, { now = new Date(), fetcher = fetchFeed } = {}) {
+async function collectNews(config, { now = new Date(), fetcher = fetchFeed, previousItems = [] } = {}) {
   const windowDays = Number(config.windowDays) || 8;
   const maxItems = Number(config.maxItems) || 30;
   const cutoff = now.getTime() - windowDays * 24 * 60 * 60 * 1000;
@@ -252,6 +252,31 @@ async function collectNews(config, { now = new Date(), fetcher = fetchFeed } = {
     throw new Error("All news feeds are unavailable; keeping the existing news.json.");
   }
 
+  const hasFailedSource = sourceStatus.some((source) => source.status === "erro");
+  if (hasFailedSource && Array.isArray(previousItems) && previousItems.length > 0) {
+    const freshKeys = new Set(collected.map((item) => normalizeKey(item.title)).filter(Boolean));
+    for (const prev of previousItems) {
+      if (!prev || typeof prev.title !== "string" || !prev.url || !prev.source) continue;
+      if (prev.publishedAt) {
+        const ts = Date.parse(prev.publishedAt);
+        if (!Number.isNaN(ts) && ts < cutoff) continue;
+      }
+      const key = normalizeKey(prev.title);
+      if (!key || freshKeys.has(key)) continue;
+      freshKeys.add(key);
+      collected.push({
+        title: prev.title,
+        url: prev.url,
+        source: prev.source,
+        publishedAt: prev.publishedAt ?? null,
+        category: ["resultados", "eventos", "titulos", "noticias"].includes(prev.category)
+          ? prev.category
+          : classify(`${prev.title} ${prev.summary || ""}`),
+        summary: typeof prev.summary === "string" ? prev.summary : ""
+      });
+    }
+  }
+
   const seen = new Set();
   const items = collected
     .filter((item) => {
@@ -296,9 +321,18 @@ async function updateNews({
   fetcher = fetchFeed
 } = {}) {
   const config = await readJsonFile(configPath);
-  const output = await collectNews(config, { now, fetcher });
-  validateNews(output);
   const previous = await fs.readFile(outputPath, "utf8").catch(() => null);
+  let previousItems = [];
+  if (previous) {
+    try {
+      const parsed = JSON.parse(previous);
+      if (Array.isArray(parsed?.items)) previousItems = parsed.items;
+    } catch {
+      previousItems = [];
+    }
+  }
+  const output = await collectNews(config, { now, fetcher, previousItems });
+  validateNews(output);
   const nextText = `${JSON.stringify(output, null, 2)}\n`;
 
   if (previous === nextText) {
