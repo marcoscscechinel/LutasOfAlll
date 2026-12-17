@@ -534,7 +534,10 @@
       if (controls) controls.hidden = false;
       if (back) back.hidden = true;
       if (viewTabs) viewTabs.hidden = true;
+      const clearBtn = document.getElementById("lut-clear-filters");
+      if (clearBtn) clearBtn.hidden = !hasActiveLutFilters();
       renderLutList(list);
+      if (typeof app.renderBreadcrumb === "function") app.renderBreadcrumb();
       if (state.lutSelected) {
         renderLutProfile();
       } else {

@@ -167,6 +167,11 @@
         if (!haystack.includes(query)) return false;
       }
       return true;
+    }).slice().sort((a, b) => {
+      if (a.status !== b.status) return a.status === "upcoming" ? -1 : 1;
+      const isoA = String(a.dateIso || (a.status === "upcoming" ? "9999-12-31" : "0000-01-01"));
+      const isoB = String(b.dateIso || (b.status === "upcoming" ? "9999-12-31" : "0000-01-01"));
+      return a.status === "upcoming" ? isoA.localeCompare(isoB) : isoB.localeCompare(isoA);
     });
 
     if (filtered.length === 0) {

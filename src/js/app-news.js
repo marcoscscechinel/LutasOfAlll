@@ -46,6 +46,16 @@
     });
   }
 
+  function safeExternalUrl(raw) {
+    if (!raw) return "noticias.html";
+    try {
+      const parsed = new URL(raw, window.location.href);
+      return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "noticias.html";
+    } catch {
+      return "noticias.html";
+    }
+  }
+
   function daysUntilIso(dateIso) {
     if (!dateIso) return null;
     const todayIso = REFERENCE_DATE.toISOString().slice(0, 10);
@@ -153,6 +163,7 @@
           ...entities.wrestlers.map((name) => `<a class="news-entity-chip" href="lutador.html?id=${encodeURIComponent(wrestlerSlug(name))}">${esc(name)}</a>`),
           ...entities.ples.map((ple) => `<a class="news-entity-chip ple" href="ple.html?id=${encodeURIComponent(pleSlug(ple))}">${esc(ple.name)}</a>`)
         ].join("");
+        const safeUrl = safeExternalUrl(item.url);
         return `
           <article class="news-item">
             <div class="news-item-badges">
@@ -160,11 +171,11 @@
               <span class="news-cert cert-${esc(certainty.key)}">${esc(certainty.label)}</span>
             </div>
             <h4 class="news-item-title">
-              <a class="news-item-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
+              <a class="news-item-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
             </h4>
             ${item.summary ? `<p class="news-item-summary">${esc(item.summary)}</p>` : ""}
             ${entityChips ? `<div class="news-item-links">${entityChips}</div>` : ""}
-            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • <a class="inline-profile-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Ler original ↗</a></span>
+            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • <a class="inline-profile-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Ler original ↗</a></span>
           </article>`;
       })
       .join("");
@@ -312,9 +323,10 @@
         const itemsHtml = headlines.map((item) => {
           const certainty = classifyNewsCertainty(item);
           const pubDate = formatNewsDate(item.publishedAt);
+          const safeUrl = safeExternalUrl(item.url);
           return `
             <li>
-              <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
+              <a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">
                 <span class="home-news-title">${esc(item.title)}</span>
                 <span class="home-news-meta">
                   <span class="news-cert cert-${esc(certainty.key)}">${esc(certainty.label)}</span>

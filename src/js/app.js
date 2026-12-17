@@ -90,6 +90,7 @@
       current.setAttribute("aria-current", "page");
       current.textContent = state.lutSelected || "Perfil";
       nav.appendChild(current);
+      if (state.lutSelected) document.title = `${state.lutSelected} — Painel de Tudo WWE`;
     } else if (page === "ple") {
       const plesLink = document.createElement("a");
       plesLink.href = "ples.html";
@@ -106,6 +107,7 @@
       current.setAttribute("aria-current", "page");
       current.textContent = currentPle ? currentPle.name : "Evento";
       nav.appendChild(current);
+      if (currentPle) document.title = `${currentPle.name} — Painel de Tudo WWE`;
     } else {
       const current = document.createElement("span");
       current.setAttribute("aria-current", "page");
@@ -270,5 +272,6 @@
   }
 
   app.init = init;
+  app.renderBreadcrumb = renderBreadcrumb;
   document.addEventListener("DOMContentLoaded", init);
 })(window.WWEApp);
