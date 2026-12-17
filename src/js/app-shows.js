@@ -132,7 +132,10 @@
   }
 
   function pleBannerSrc(ple) {
-    return ple.image || createEventBannerSvg(ple.name, `${ple.date}${ple.location ? ` • ${ple.location}` : ""}`, "ple");
+    const src = safeExternalUrl(ple.image);
+    return src === "noticias.html"
+      ? createEventBannerSvg(ple.name, `${ple.date}${ple.location ? ` • ${ple.location}` : ""}`, "ple")
+      : src;
   }
 
   /* PLEs */

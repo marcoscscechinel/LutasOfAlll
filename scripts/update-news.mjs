@@ -5,10 +5,10 @@
  * Sem dependências externas, sem chave de API. Uma fonte fora do ar não derruba as outras.
  */
 
-import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { atomicWriteJson, readJsonFile } from "./lib/atomic-json.mjs";
+import { resolveGoogleNewsUrl } from "./update-wwe.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONFIG_PATH = path.join(ROOT, ".github", "news-sources.json");
@@ -207,6 +207,27 @@ async function fetchFeed(url) {
   return res.text();
 }
 
+async function resolveGoogleArticleUrls(items) {
+  const resolved = [];
+  for (const item of items) {
+    if (!item || typeof item.url !== "string" || !item.url.includes("news.google.com/rss/articles/")) {
+      resolved.push(item);
+      continue;
+    }
+    try {
+      const url = await resolveGoogleNewsUrl(item.url);
+      if (typeof url === "string" && /^https?:\/\//i.test(url)) {
+        resolved.push({ ...item, url });
+      } else {
+        resolved.push(item);
+      }
+    } catch {
+      resolved.push(item);
+    }
+  }
+  return resolved;
+}
+
 async function collectNews(config, { now = new Date(), fetcher = fetchFeed, previousItems = [] } = {}) {
   const windowDays = Number(config.windowDays) || 8;
   const maxItems = Number(config.maxItems) || 30;
@@ -327,21 +348,20 @@ async function updateNews({
   fetcher = fetchFeed
 } = {}) {
   const config = await readJsonFile(configPath);
-  const previous = await fs.readFile(outputPath, "utf8").catch(() => null);
-  let previousItems = [];
-  if (previous) {
-    try {
-      const parsed = JSON.parse(previous);
-      if (Array.isArray(parsed?.items)) previousItems = parsed.items;
-    } catch {
-      previousItems = [];
-    }
+  let previous = null;
+  try {
+    previous = await readJsonFile(outputPath);
+  } catch {
+    previous = null;
   }
+  let previousItems = [];
+  if (previous && Array.isArray(previous.items)) previousItems = previous.items;
   const output = await collectNews(config, { now, fetcher, previousItems });
+  output.items = await resolveGoogleArticleUrls(output.items);
   validateNews(output);
   const nextText = `${JSON.stringify(output, null, 2)}\n`;
 
-  if (previous === nextText) {
+  if (previous && `${JSON.stringify(previous, null, 2)}\n` === nextText) {
     console.log("news.json sem alterações.");
     return;
   }
