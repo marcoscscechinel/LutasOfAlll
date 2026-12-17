@@ -41,6 +41,17 @@
               <p>Eventos especiais com o card confirmado dos próximos PLEs e os resultados dos que já aconteceram.</p>
             </div>
             <div class="controls">
+              <input
+                type="search"
+                id="ple-search"
+                class="search-input"
+                placeholder="Buscar evento ou lutador"
+                aria-label="Buscar PLE por nome, local ou participante"
+                autocomplete="off"
+              />
+              <select id="ple-year-select" class="select-input" aria-label="Filtrar PLEs por ano">
+                <option value="all">Todos os anos</option>
+              </select>
               <div class="tab-group" id="ple-tabs">
                 <button class="tab-btn active" data-value="all" data-brand="ple">Todos</button>
                 <button class="tab-btn" data-value="upcoming" data-brand="future">Próximos PLEs</button>
