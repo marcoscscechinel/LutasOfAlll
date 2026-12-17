@@ -1,5 +1,5 @@
 ((app) => {
-  const { REFERENCE_DATE, data, state, store, wrestlerSlug } = app;
+  const { REFERENCE_DATE, createEventBannerSvg, data, pleSlug, state, store, wrestlerSlug } = app;
   const { esc } = app;
 
   /* ============================================================
@@ -124,7 +124,7 @@
       if (ples.length >= 1) break;
       const shortName = ple.name.replace(/^WWE\s+/i, "").replace(/\s+\d{4}$/, "").toLowerCase();
       if (shortName.length >= 5 && text.includes(shortName)) {
-        ples.push(ple.name);
+        ples.push(ple);
       }
     }
     return { wrestlers, ples };
@@ -151,7 +151,7 @@
         const entities = findNewsEntities(item);
         const entityChips = [
           ...entities.wrestlers.map((name) => `<a class="news-entity-chip" href="lutador.html?id=${encodeURIComponent(wrestlerSlug(name))}">${esc(name)}</a>`),
-          ...entities.ples.map((name) => `<a class="news-entity-chip ple" href="ples.html">${esc(name)}</a>`)
+          ...entities.ples.map((ple) => `<a class="news-entity-chip ple" href="ple.html?id=${encodeURIComponent(pleSlug(ple))}">${esc(ple.name)}</a>`)
         ].join("");
         return `
           <article class="news-item">
@@ -236,15 +236,19 @@
         const matchesHtml = matches.length
           ? `<ul class="home-now-list">${matches.map((m) => `<li><span class="home-now-stip">${esc(m.stipulation)}</span>${esc(m.match)}</li>`).join("")}</ul>`
           : `<p class="home-now-empty">Card ainda não anunciado pela WWE.</p>`;
+        const pleImg = nextPle.image || createEventBannerSvg(nextPle.name, nextPle.date, "ple");
         pleCard.innerHTML = `
+          <a class="home-now-banner-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">
+            <img class="home-now-banner" src="${esc(pleImg)}" alt="${esc(nextPle.name)}" loading="lazy" />
+          </a>
           <div class="home-now-head">
             <span class="badge badge-future">Próximo PLE</span>
             <span class="home-now-countdown">${esc(countdown)}</span>
           </div>
-          <h3>${esc(nextPle.name)}</h3>
-          <p class="home-now-sub">${esc(nextPle.date)}${nextPle.location ? ` • ${esc(nextPle.location)}` : ""}</p>
+          <h3><a class="inline-profile-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">${esc(nextPle.name)}</a></h3>
+          <p class="home-now-sub">${esc(nextPle.date)}${nextPle.timeBrt ? ` • ${esc(nextPle.timeBrt)}` : ""}${nextPle.location ? ` • ${esc(nextPle.location)}` : ""}</p>
           ${matchesHtml}
-          <a class="home-now-link" href="ples.html">Ver card completo (${(nextPle.matches || []).length}) →</a>`;
+          <a class="home-now-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">Ver card completo (${(nextPle.matches || []).length}) →</a>`;
       }
     }
 
@@ -276,7 +280,12 @@
           .slice(0, 3)
           .map((m) => `<li><strong>${esc(m.winnerLabel)}</strong> <span class="news-beat">venceu</span> ${esc(m.loserLabel)}</li>`)
           .join("");
+        const showImg = (data.showImages && data.showImages[latest.show])
+          || createEventBannerSvg(showLabel, shortShowDate(latest.date), latest.show);
         showCard.innerHTML = `
+          <a class="home-now-banner-link" href="lutas.html">
+            <img class="home-now-banner" src="${esc(showImg)}" alt="${esc(showLabel)}" loading="lazy" />
+          </a>
           <div class="home-now-head">
             <span class="${badgeClass}">${esc(showLabel)}</span>
             <span class="home-now-date">${esc(shortShowDate(latest.date))}</span>
