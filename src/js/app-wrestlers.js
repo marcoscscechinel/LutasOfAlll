@@ -107,6 +107,13 @@
     return members;
   }
 
+  function normalizeSearch(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
   function lutSearchText(wrestler) {
     const facts = LUT_FACTS[wrestler.name] || {};
     const parts = [
@@ -116,11 +123,85 @@
       brandShort(wrestler.brand),
       wrestler.title
     ].concat(lutGroupsOf(wrestler.name).map((item) => item.name));
-    return parts.filter(Boolean).join(" ").toLowerCase();
+    return normalizeSearch(parts.filter(Boolean).join(" "));
+  }
+
+  function hasActiveLutFilters() {
+    return Boolean(
+      state.lutSearch.trim()
+      || state.lutBrand !== "all"
+      || state.lutDivision !== "all"
+      || state.lutChampOnly
+      || state.lutGroup !== "all"
+    );
+  }
+
+  function syncLutFiltersToUrl() {
+    if (document.body.dataset.page !== "lutadores") return;
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    const setOrDelete = (key, value, defaultValue) => {
+      if (!value || value === defaultValue) params.delete(key);
+      else params.set(key, value);
+    };
+    setOrDelete("q", state.lutSearch.trim(), "");
+    setOrDelete("brand", state.lutBrand, "all");
+    setOrDelete("div", state.lutDivision, "all");
+    setOrDelete("champ", state.lutChampOnly ? "1" : "", "");
+    setOrDelete("group", state.lutGroup, "all");
+    setOrDelete("view", state.lutView === "indice" ? "indice" : "", "");
+    window.history.replaceState({}, "", url);
+  }
+
+  function restoreLutFiltersFromUrl() {
+    if (document.body.dataset.page !== "lutadores") return;
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    const brand = params.get("brand");
+    const div = params.get("div");
+    const champ = params.get("champ");
+    const group = params.get("group");
+    const view = params.get("view");
+
+    if (q) {
+      state.lutSearch = q;
+      const search = document.getElementById("lut-search");
+      if (search) search.value = q;
+    }
+    if (brand && ["raw", "smackdown"].includes(brand)) {
+      state.lutBrand = brand;
+      document.querySelectorAll("#lut-brand-tabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.value === brand);
+      });
+    }
+    if (div && ["Masculino", "Feminino"].includes(div)) {
+      state.lutDivision = div;
+      document.querySelectorAll("#lut-div-tabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.value === div);
+      });
+    }
+    if (champ === "1") {
+      state.lutChampOnly = true;
+      const champToggle = document.getElementById("lut-champ-toggle");
+      if (champToggle) {
+        champToggle.classList.add("on");
+        champToggle.setAttribute("aria-pressed", "true");
+      }
+    }
+    if (group) {
+      const groupSelect = document.getElementById("lut-group-select");
+      if (groupSelect && Array.from(groupSelect.options).some((opt) => opt.value === group)) {
+        state.lutGroup = group;
+        groupSelect.value = group;
+      }
+    }
+    if (view === "indice") {
+      state.lutView = "indice";
+    }
   }
 
   function lutFiltered() {
-    const query = state.lutSearch.trim().toLowerCase();
+    const query = normalizeSearch(state.lutSearch.trim());
     const groupMembers = state.lutGroup === "all" ? null : lutGroupMembers(state.lutGroup);
 
     return data.roster
@@ -907,11 +988,13 @@
     } else {
       if (heading) heading.textContent = "Lutadores";
       if (countEl) {
-        const searching = state.lutSearch.trim();
-        countEl.textContent = searching
+        countEl.textContent = hasActiveLutFilters()
           ? `${list.length} de ${total} lutadores`
           : `${total} lutadores • ${rawCount} no Raw • ${sdCount} no SmackDown`;
       }
+      const clearBtn = document.getElementById("lut-clear-filters");
+      if (clearBtn) clearBtn.hidden = !hasActiveLutFilters();
+      syncLutFiltersToUrl();
     }
 
     const hub = document.getElementById("lut-hub");
@@ -1138,6 +1221,12 @@
       });
     }
 
+    const clearBtn = document.getElementById("lut-clear-filters");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", clearLutFilters);
+    }
+
+    restoreLutFiltersFromUrl();
   }
   Object.assign(app, { esc, initLutadores, renderLutadores });
 })(window.WWEApp);

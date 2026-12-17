@@ -118,6 +118,9 @@ function getBrandBadge(brand) {
     } else if (brand === "smackdown") {
       span.className = "badge badge-sd";
       span.textContent = "SmackDown";
+    } else if (brand === "nxt") {
+      span.className = "badge badge-cross";
+      span.textContent = "NXT";
     } else if (brand === "ple") {
       span.className = "badge badge-cross";
       span.textContent = "PLE";

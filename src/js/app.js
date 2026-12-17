@@ -40,7 +40,63 @@
     });
   }
 
+  function renderBreadcrumb() {
+    const nav = document.getElementById("breadcrumb");
+    if (!nav) return;
+    const page = document.body.dataset.page || "all";
+    if (page === "all") {
+      nav.hidden = true;
+      nav.innerHTML = "";
+      return;
+    }
+    const labels = {
+      noticias: "Notícias",
+      campeoes: "Campeões",
+      ples: "PLEs",
+      lutas: "Lutas",
+      lutadores: "Lutadores",
+      duplas: "Duplas",
+      grupos: "Grupos",
+      rivalidades: "Rivalidades",
+      lutador: "Lutadores"
+    };
+    nav.hidden = false;
+    nav.innerHTML = "";
+    const homeLink = document.createElement("a");
+    homeLink.href = "index.html";
+    homeLink.textContent = "Início";
+    nav.appendChild(homeLink);
+
+    const sep1 = document.createElement("span");
+    sep1.setAttribute("aria-hidden", "true");
+    sep1.textContent = "→";
+    nav.appendChild(sep1);
+
+    if (page === "lutador") {
+      const rosterLink = document.createElement("a");
+      rosterLink.href = "lutadores.html";
+      rosterLink.textContent = "Lutadores";
+      nav.appendChild(rosterLink);
+
+      const sep2 = document.createElement("span");
+      sep2.setAttribute("aria-hidden", "true");
+      sep2.textContent = "→";
+      nav.appendChild(sep2);
+
+      const current = document.createElement("span");
+      current.setAttribute("aria-current", "page");
+      current.textContent = state.lutSelected || "Perfil";
+      nav.appendChild(current);
+    } else {
+      const current = document.createElement("span");
+      current.setAttribute("aria-current", "page");
+      current.textContent = labels[page] || page;
+      nav.appendChild(current);
+    }
+  }
+
   function renderAll() {
+    renderBreadcrumb();
     renderStats();
     renderNews();
     renderChampions();

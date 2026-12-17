@@ -1,5 +1,28 @@
 ((app) => {
-  const { createAvatarStack, data, daysSince, getBrandBadge, openModal, state } = app;
+  const { createAvatarStack, data, daysSince, getBrandBadge, openModal, state, wrestlerSlug } = app;
+
+  function appendWrestlerLinks(container, names, fallbackLabel) {
+    const list = Array.isArray(names) ? names.filter(Boolean) : [];
+    if (!list.length) {
+      container.textContent = fallbackLabel || "A anunciar";
+      return;
+    }
+    const rosterSet = new Set((data.roster || []).map((w) => w.name));
+    list.forEach((name, index) => {
+      if (index > 0) {
+        container.appendChild(document.createTextNode(index === list.length - 1 ? " & " : ", "));
+      }
+      if (rosterSet.has(name)) {
+        const link = document.createElement("a");
+        link.className = "inline-profile-link";
+        link.href = `lutador.html?id=${encodeURIComponent(wrestlerSlug(name))}`;
+        link.textContent = name;
+        container.appendChild(link);
+      } else {
+        container.appendChild(document.createTextNode(name));
+      }
+    });
+  }
 
   /* Stats */
   function renderStats() {
@@ -16,6 +39,12 @@
       const element = document.getElementById(id);
       if (element) element.textContent = value;
     });
+    const upHint = document.getElementById("stat-upcoming-hint");
+    if (upHint) {
+      upHint.textContent = data.upcomingMatches.length === 0
+        ? "Nenhuma anunciada"
+        : `${data.upcomingMatches.length} confirmada${data.upcomingMatches.length === 1 ? "" : "s"}`;
+    }
   }
 
   /* Champions */
@@ -37,9 +66,13 @@
       const info = document.createElement("div");
       const nameEl = document.createElement("div");
       nameEl.className = "champ-name";
-      nameEl.textContent = champ.teamName
-        ? `${champ.teamName} (${champ.holders.join(" & ")})`
-        : champ.holders.join(" & ");
+      if (champ.teamName) {
+        nameEl.appendChild(document.createTextNode(`${champ.teamName} (`));
+        appendWrestlerLinks(nameEl, champ.holders, "");
+        nameEl.appendChild(document.createTextNode(")"));
+      } else {
+        appendWrestlerLinks(nameEl, champ.holders, "");
+      }
       info.appendChild(nameEl);
 
       const subBrand = document.createElement("div");
@@ -150,7 +183,9 @@
       if (!ple.matches || ple.matches.length === 0) {
         const note = document.createElement("div");
         note.className = "ple-match-res";
-        note.textContent = "Card de lutas ainda será anunciado pela WWE.";
+        note.textContent = ple.status === "past"
+          ? "Resultados ainda não disponíveis no arquivo."
+          : "Card ainda não anunciado pela WWE.";
         matchesWrap.appendChild(note);
       } else {
         ple.matches.forEach((m) => {
@@ -172,6 +207,14 @@
       }
 
       card.appendChild(matchesWrap);
+      const pleFoot = document.createElement("div");
+      pleFoot.className = "ple-card-foot";
+      const pleLink = document.createElement("a");
+      pleLink.className = "inline-profile-link";
+      pleLink.href = "lutas.html";
+      pleLink.textContent = ple.status === "past" ? "Ver resultados no arquivo →" : "Ver agenda de lutas →";
+      pleFoot.appendChild(pleLink);
+      card.appendChild(pleFoot);
       grid.appendChild(card);
     });
   }
@@ -199,6 +242,10 @@
         const top = document.createElement("div");
         top.className = "match-top";
         top.appendChild(getBrandBadge(match.show));
+        const statusBadge = document.createElement("span");
+        statusBadge.className = "badge badge-future";
+        statusBadge.textContent = "Anunciada";
+        top.appendChild(statusBadge);
         const dateEl = document.createElement("span");
         dateEl.className = "match-date";
         dateEl.textContent = match.date;
@@ -215,7 +262,7 @@
         sideA.appendChild(createAvatarStack(match.sideA, "sm"));
         const nameA = document.createElement("div");
         nameA.className = "match-side-names";
-        nameA.textContent = match.labelA;
+        appendWrestlerLinks(nameA, match.sideA, match.labelA);
         sideA.appendChild(nameA);
 
         const vs = document.createElement("div");
@@ -227,7 +274,7 @@
         sideB.appendChild(createAvatarStack(match.sideB, "sm"));
         const nameB = document.createElement("div");
         nameB.className = "match-side-names";
-        nameB.textContent = match.labelB;
+        appendWrestlerLinks(nameB, match.sideB, match.labelB);
         sideB.appendChild(nameB);
 
         card.appendChild(sideA);
@@ -253,6 +300,10 @@
         const top = document.createElement("div");
         top.className = "match-top";
         top.appendChild(getBrandBadge(match.show));
+        const statusBadge = document.createElement("span");
+        statusBadge.className = "badge badge-past";
+        statusBadge.textContent = "Realizada";
+        top.appendChild(statusBadge);
         const dateEl = document.createElement("span");
         dateEl.className = "match-date";
         dateEl.textContent = match.date;
@@ -269,7 +320,7 @@
         winSide.appendChild(createAvatarStack(match.winners, "sm"));
         const winNames = document.createElement("div");
         winNames.className = "match-side-names";
-        winNames.textContent = match.winnerLabel;
+        appendWrestlerLinks(winNames, match.winners, match.winnerLabel);
         winSide.appendChild(winNames);
         const winBadge = document.createElement("span");
         winBadge.className = "badge badge-win";
@@ -281,7 +332,7 @@
         loseSide.appendChild(createAvatarStack(match.losers, "sm"));
         const loseNames = document.createElement("div");
         loseNames.className = "match-side-names";
-        loseNames.textContent = match.loserLabel;
+        appendWrestlerLinks(loseNames, match.losers, match.loserLabel);
         loseSide.appendChild(loseNames);
 
         card.appendChild(winSide);

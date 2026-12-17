@@ -33,19 +33,20 @@
     </div>
   </header>
   <main class="container" id="main-content">
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Trilha de navegação" hidden></nav>
     <section id="lutadores" class="section" data-section="lutadores">
           <div class="section-banner theme-roster">
             <div class="section-title-group">
               <h2 id="lut-heading">Lutadores</h2>
               <p id="lut-count" aria-live="polite">Carregando elenco...</p>
             </div>
-
+    
             <div class="controls" id="lut-controls">
               <div class="tab-group" id="lut-view-tabs" role="group" aria-label="Modo de visualização">
                 <button type="button" class="tab-btn active" data-value="painel" data-brand="gold" aria-pressed="true">Painel</button>
                 <button type="button" class="tab-btn" data-value="indice" aria-pressed="false">Índice</button>
               </div>
-
+    
               <input
                 type="search"
                 id="lut-search"
@@ -54,32 +55,32 @@
                 aria-label="Buscar lutador por nome, nome real, apelido ou grupo"
                 autocomplete="off"
               />
-
+    
               <div class="tab-group" id="lut-brand-tabs" role="group" aria-label="Filtrar por brand">
                 <button type="button" class="tab-btn active" data-value="all">Todos</button>
                 <button type="button" class="tab-btn" data-value="raw" data-brand="raw">Raw</button>
                 <button type="button" class="tab-btn" data-value="smackdown" data-brand="smackdown">SmackDown</button>
               </div>
-
+    
               <div class="tab-group" id="lut-div-tabs" role="group" aria-label="Filtrar por divisão">
                 <button type="button" class="tab-btn active" data-value="all">Todas</button>
                 <button type="button" class="tab-btn" data-value="Masculino">Masculino</button>
                 <button type="button" class="tab-btn" data-value="Feminino">Feminino</button>
               </div>
-
+    
               <button type="button" class="toggle-btn" id="lut-champ-toggle" aria-pressed="false">
                 <span class="toggle-dot" aria-hidden="true"></span>
                 Só campeões <span class="toggle-count" id="lut-champ-count">0</span>
               </button>
-
+    
               <select id="lut-group-select" class="select-input" aria-label="Filtrar por grupo, facção ou dupla">
                 <option value="all">Todos os grupos</option>
               </select>
             </div>
-
+    
             <button type="button" class="btn-outline lut-back" id="lut-back" hidden>Voltar aos resultados</button>
           </div>
-
+    
           <div class="section-body">
             <p class="profile-route-note"><a class="btn-outline" href="lutadores.html">← Voltar ao elenco</a></p>
             <div class="lut-hub" id="lut-hub">
@@ -89,7 +90,7 @@
               </div>
               <div class="lut-detail" id="lut-detail"></div>
             </div>
-
+    
             <div class="lut-index hidden" id="lut-index">
               <div class="lut-index-head">
                 <span id="lut-index-count">— lutadores</span>
@@ -97,7 +98,7 @@
               </div>
               <div class="lut-cards" id="lut-cards"></div>
             </div>
-
+    
             <div class="lut-profile hidden" id="lut-profile"></div>
           </div>
         </section>
