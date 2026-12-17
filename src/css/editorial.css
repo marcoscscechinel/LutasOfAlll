@@ -1,16 +1,19 @@
 :root {
-  --radius: 5px;
-  --radius-sm: 4px;
-  --focus-ring: 0 0 0 3px rgba(223, 181, 93, 0.24);
-  --display-font: "Liberation Sans Narrow", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --radius: 6px;
+  --radius-sm: 5px;
+  --focus-ring: 0 0 0 3px rgba(240, 180, 41, 0.28);
+  --card-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.32);
+  --display-font: "Barlow Condensed", "Liberation Sans Narrow", "Arial Narrow", "Roboto Condensed", sans-serif;
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -96,8 +99,8 @@ h3,
 
 .container {
   max-width: 1440px;
-  padding: 32px 28px 72px;
-  gap: 34px;
+  padding: 36px 28px 80px;
+  gap: 38px;
 }
 
 .stats-strip {
@@ -286,7 +289,7 @@ h3,
 }
 
 .section-body {
-  padding: 24px;
+  padding: 26px 28px;
 }
 
 .overview-section {
@@ -338,6 +341,11 @@ h3,
   transform: translateY(-3px);
   border-color: var(--gold-border);
   background: var(--surface-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.overview-card:active {
+  transform: translateY(-1px);
 }
 
 .overview-card span {
@@ -1183,6 +1191,71 @@ footer {
   .ple-detail-match {
     flex-wrap: wrap;
   }
+}
+
+/* Affordance, foco visível e feedback tátil */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+.btn-outline,
+.tab-btn,
+.toggle-btn,
+.main-tab,
+.search-input,
+.select-input {
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+
+.btn-outline:hover,
+.tab-btn:hover,
+.toggle-btn:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+}
+
+.btn-outline:active,
+.tab-btn:active,
+.toggle-btn:active {
+  transform: translateY(1px);
+}
+
+.search-input:hover,
+.select-input:hover {
+  border-color: var(--gold-border);
+}
+
+.home-now-card,
+.ple-card,
+.entity-card,
+.feud-card,
+.match-card,
+.lut-card {
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.ple-card:hover,
+.entity-card:hover,
+.feud-card:hover,
+.home-now-card:hover,
+.lut-card:hover {
+  border-color: var(--gold-border);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.ple-banner-img,
+.home-now-banner {
+  transition: transform 0.24s ease;
+}
+
+.ple-banner-link:hover .ple-banner-img,
+.home-now-banner-link:hover .home-now-banner {
+  transform: scale(1.02);
 }
 
 @media (max-width: 1020px) {
