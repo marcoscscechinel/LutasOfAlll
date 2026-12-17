@@ -249,7 +249,7 @@
     }
 
     if (showCard) {
-      const weekly = data.weeklyMatches || [];
+      const weekly = (data.weeklyMatches || []).filter((m) => m.show !== "nxt");
       if (!weekly.length) {
         showCard.innerHTML = `
           <div class="home-now-head">
@@ -271,9 +271,7 @@
           ? "Raw"
           : latest.show === "smackdown"
             ? "SmackDown"
-            : latest.show === "nxt"
-              ? "NXT"
-              : latest.showName || "Programa";
+            : latest.showName || "Programa";
         const rowsHtml = sameShow
           .slice(0, 3)
           .map((m) => `<li><strong>${esc(m.winnerLabel)}</strong> <span class="news-beat">venceu</span> ${esc(m.loserLabel)}</li>`)
