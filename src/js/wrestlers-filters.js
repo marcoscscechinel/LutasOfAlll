@@ -1,0 +1,207 @@
+((app) => {
+  const { createFallbackSvg, data, state } = app;
+  const LUT_FACTS = typeof WRESTLER_FACTS !== "undefined" ? WRESTLER_FACTS : {};
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function brandShort(brand) {
+    return brand === "raw" ? "Raw" : brand === "smackdown" ? "SmackDown" : "Interbrand";
+  }
+
+  function brandBadgeClass(brand) {
+    return brand === "raw" ? "badge badge-raw" : brand === "smackdown" ? "badge badge-sd" : "badge badge-cross";
+  }
+
+  function lutImage(name) {
+    return data.wrestlerImages[name] || createFallbackSvg(name);
+  }
+
+  function lutImageFallbackAttr(name) {
+    return `data-fallback-src="${esc(createFallbackSvg(name))}"`;
+  }
+
+  function lutGroupsOf(name) {
+    const memberships = [];
+    (data.groups || []).forEach((group) => {
+      const extras = typeof group.extraMembers === "string"
+        ? group.extraMembers.split(/,|&/).map((part) => part.trim()).filter(Boolean)
+        : [];
+      if ((group.members || []).includes(name) || extras.includes(name)) {
+        memberships.push({ name: group.name, type: "group", source: group });
+      }
+    });
+    (data.tagTeams || []).forEach((team) => {
+      if ((team.members || []).includes(name)) {
+        memberships.push({ name: team.name, type: "team", source: team });
+      }
+    });
+    return memberships;
+  }
+
+  function lutGroupOptions() {
+    const seen = new Set();
+    const names = [];
+    (data.groups || []).forEach((group) => {
+      if (!seen.has(group.name)) {
+        seen.add(group.name);
+        names.push(group.name);
+      }
+    });
+    (data.tagTeams || []).forEach((team) => {
+      if (!seen.has(team.name)) {
+        seen.add(team.name);
+        names.push(team.name);
+      }
+    });
+    return names.sort((a, b) => a.localeCompare(b, "pt-BR"));
+  }
+
+  function lutGroupMembers(groupName) {
+    const members = new Set();
+    (data.groups || []).forEach((group) => {
+      if (group.name !== groupName) return;
+      (group.members || []).forEach((name) => members.add(name));
+      if (typeof group.extraMembers === "string") {
+        group.extraMembers.split(/,|&/).forEach((part) => {
+          const clean = part.trim();
+          if (clean) members.add(clean);
+        });
+      }
+    });
+    (data.tagTeams || []).forEach((team) => {
+      if (team.name !== groupName) return;
+      (team.members || []).forEach((name) => members.add(name));
+    });
+    return members;
+  }
+
+  function normalizeSearch(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
+  function lutSearchText(wrestler) {
+    const facts = LUT_FACTS[wrestler.name] || {};
+    const parts = [
+      wrestler.name,
+      facts.realName,
+      wrestler.division,
+      brandShort(wrestler.brand),
+      wrestler.title
+    ].concat(lutGroupsOf(wrestler.name).map((item) => item.name));
+    return normalizeSearch(parts.filter(Boolean).join(" "));
+  }
+
+  function hasActiveLutFilters() {
+    return Boolean(
+      state.lutSearch.trim()
+      || state.lutBrand !== "all"
+      || state.lutDivision !== "all"
+      || state.lutChampOnly
+      || state.lutGroup !== "all"
+    );
+  }
+
+  function syncLutFiltersToUrl() {
+    if (document.body.dataset.page !== "lutadores") return;
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    const setOrDelete = (key, value, defaultValue) => {
+      if (!value || value === defaultValue) params.delete(key);
+      else params.set(key, value);
+    };
+    setOrDelete("q", state.lutSearch.trim(), "");
+    setOrDelete("brand", state.lutBrand, "all");
+    setOrDelete("div", state.lutDivision, "all");
+    setOrDelete("champ", state.lutChampOnly ? "1" : "", "");
+    setOrDelete("group", state.lutGroup, "all");
+    setOrDelete("view", state.lutView === "indice" ? "indice" : "", "");
+    window.history.replaceState({}, "", url);
+  }
+
+  function restoreLutFiltersFromUrl() {
+    if (document.body.dataset.page !== "lutadores") return;
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    const brand = params.get("brand");
+    const div = params.get("div");
+    const champ = params.get("champ");
+    const group = params.get("group");
+    const view = params.get("view");
+
+    if (q) {
+      state.lutSearch = q;
+      const search = document.getElementById("lut-search");
+      if (search) search.value = q;
+    }
+    if (brand && ["raw", "smackdown"].includes(brand)) {
+      state.lutBrand = brand;
+      document.querySelectorAll("#lut-brand-tabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.value === brand);
+      });
+    }
+    if (div && ["Masculino", "Feminino"].includes(div)) {
+      state.lutDivision = div;
+      document.querySelectorAll("#lut-div-tabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.value === div);
+      });
+    }
+    if (champ === "1") {
+      state.lutChampOnly = true;
+      const champToggle = document.getElementById("lut-champ-toggle");
+      if (champToggle) {
+        champToggle.classList.add("on");
+        champToggle.setAttribute("aria-pressed", "true");
+      }
+    }
+    if (group) {
+      const groupSelect = document.getElementById("lut-group-select");
+      if (groupSelect && Array.from(groupSelect.options).some((opt) => opt.value === group)) {
+        state.lutGroup = group;
+        groupSelect.value = group;
+      }
+    }
+    if (view === "indice") {
+      state.lutView = "indice";
+    }
+  }
+
+  function lutFiltered() {
+    const query = normalizeSearch(state.lutSearch.trim());
+    const groupMembers = state.lutGroup === "all" ? null : lutGroupMembers(state.lutGroup);
+
+    return data.roster
+      .filter((wrestler) => {
+        if (state.lutBrand !== "all" && wrestler.brand !== state.lutBrand) return false;
+        if (state.lutDivision !== "all" && wrestler.division !== state.lutDivision) return false;
+        if (state.lutChampOnly && !wrestler.title) return false;
+        if (groupMembers && !groupMembers.has(wrestler.name)) return false;
+        if (query && !lutSearchText(wrestler).includes(query)) return false;
+        return true;
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  }
+
+  Object.assign(app, {
+    esc,
+    brandShort,
+    brandBadgeClass,
+    lutImage,
+    lutImageFallbackAttr,
+    lutGroupsOf,
+    lutGroupOptions,
+    hasActiveLutFilters,
+    syncLutFiltersToUrl,
+    restoreLutFiltersFromUrl,
+    lutFiltered
+  });
+})(window.WWEApp);

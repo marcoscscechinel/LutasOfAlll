@@ -1,5 +1,5 @@
 ((app) => {
-  const { createAvatarStack, data, daysSince, getBrandBadge, openModal, state, wrestlerSlug } = app;
+  const { createAvatarStack, data, daysSince, getBrandBadge, openModal, state, store, wrestlerSlug } = app;
 
   function appendWrestlerLinks(container, names, fallbackLabel) {
     const list = Array.isArray(names) ? names.filter(Boolean) : [];
@@ -108,14 +108,21 @@
       btn.className = "btn-outline";
       btn.textContent = "Ver história";
       btn.addEventListener("click", () => {
+        const titleLower = champ.title.toLowerCase();
+        const relatedMatches = [...(data.weeklyMatches || []), ...(data.matchHistory || [])]
+          .filter((m) => String(m.stipulation || "").toLowerCase().includes(titleLower))
+          .slice(0, 4)
+          .map((m) => `${m.date}: ${m.winnerLabel} venceu ${m.loserLabel}`);
+        const sections = [];
+        if (champ.howWon) sections.push({ label: "Conquista", text: champ.howWon });
+        if (champ.titleHistory) sections.push({ label: "História do Título", text: champ.titleHistory });
+        if (relatedMatches.length) sections.push({ label: "Combates recentes pelo título no arquivo", text: relatedMatches.join(" • ") });
+        if (!sections.length) sections.push({ label: "Registro", text: `Reinado iniciado em ${champ.wonDatePt} (${champ.wonEvent}).` });
         openModal({
           names: champ.holders,
           title: champ.title,
           subtitle: `${champ.holders.join(" & ")} • Conquistado em ${champ.wonDatePt}`,
-          sections: [
-            { label: "Como foi conquistado", text: champ.howWon || "Conquista registrada no elenco principal da WWE." },
-            { label: "História do Título", text: champ.titleHistory || "Cinturão oficial da WWE." }
-          ]
+          sections
         });
       });
       tdAction.appendChild(btn);
@@ -209,6 +216,38 @@
       card.appendChild(matchesWrap);
       const pleFoot = document.createElement("div");
       pleFoot.className = "ple-card-foot";
+      const detailBtn = document.createElement("button");
+      detailBtn.type = "button";
+      detailBtn.className = "btn-outline";
+      detailBtn.textContent = "Ver detalhes do evento";
+      detailBtn.addEventListener("click", () => {
+        const pleKey = ple.name.toLowerCase().replace(/\s+\d{4}$/, "");
+        const relatedNews = (store.news?.items || [])
+          .filter((item) => item.title && item.title.toLowerCase().includes(pleKey))
+          .slice(0, 3)
+          .map((item) => `${item.title} (${item.source})`);
+        const cardLines = (ple.matches || []).map((m) =>
+          `${m.stipulation}: ${m.match}${m.result ? ` — ${m.result}` : ""}`
+        );
+        const sections = [
+          { label: "Data e local", text: `${ple.date}${ple.location ? ` • ${ple.location}` : ""}` }
+        ];
+        if (ple.description) sections.push({ label: "Resumo", text: ple.description });
+        sections.push({
+          label: "Card",
+          text: cardLines.length
+            ? cardLines.join(" | ")
+            : (ple.status === "past" ? "Resultados ainda não disponíveis no arquivo." : "Card ainda não anunciado pela WWE.")
+        });
+        if (relatedNews.length) sections.push({ label: "Notícias associadas", text: relatedNews.join(" • ") });
+        openModal({
+          names: (ple.matches || []).flatMap((m) => m.participants || []).slice(0, 4),
+          title: ple.name,
+          subtitle: ple.status === "upcoming" ? "Próximo PLE" : "PLE realizado",
+          sections
+        });
+      });
+      pleFoot.appendChild(detailBtn);
       const pleLink = document.createElement("a");
       pleLink.className = "inline-profile-link";
       pleLink.href = "lutas.html";
@@ -217,6 +256,61 @@
       card.appendChild(pleFoot);
       grid.appendChild(card);
     });
+  }
+
+  function createCompletedMatchCard(match) {
+    const card = document.createElement("article");
+    card.className = "match-card completed";
+
+    const top = document.createElement("div");
+    top.className = "match-top";
+    top.appendChild(getBrandBadge(match.show));
+    const statusBadge = document.createElement("span");
+    statusBadge.className = "badge badge-past";
+    statusBadge.textContent = "Realizada";
+    top.appendChild(statusBadge);
+    const dateEl = document.createElement("span");
+    dateEl.className = "match-date";
+    dateEl.textContent = match.date;
+    top.appendChild(dateEl);
+    card.appendChild(top);
+
+    const stip = document.createElement("div");
+    stip.className = "match-stipulation";
+    stip.textContent = match.stipulation;
+    card.appendChild(stip);
+
+    const winSide = document.createElement("div");
+    winSide.className = "match-side winner";
+    winSide.appendChild(createAvatarStack(match.winners, "sm"));
+    const winNames = document.createElement("div");
+    winNames.className = "match-side-names";
+    appendWrestlerLinks(winNames, match.winners, match.winnerLabel);
+    winSide.appendChild(winNames);
+    const winBadge = document.createElement("span");
+    winBadge.className = "badge badge-win";
+    winBadge.textContent = "Vencedor";
+    winSide.appendChild(winBadge);
+
+    const loseSide = document.createElement("div");
+    loseSide.className = "match-side";
+    loseSide.appendChild(createAvatarStack(match.losers, "sm"));
+    const loseNames = document.createElement("div");
+    loseNames.className = "match-side-names";
+    appendWrestlerLinks(loseNames, match.losers, match.loserLabel);
+    loseSide.appendChild(loseNames);
+
+    card.appendChild(winSide);
+    card.appendChild(loseSide);
+
+    if (match.summary) {
+      const summary = document.createElement("p");
+      summary.className = "match-note";
+      summary.textContent = match.summary;
+      card.appendChild(summary);
+    }
+
+    return card;
   }
 
   /* Upcoming & Weekly Matches */
@@ -293,58 +387,7 @@
     if (wkFiltered.length === 0) {
       wkList.innerHTML = `<div class="empty-state">Nenhum resultado semanal para esse filtro.</div>`;
     } else {
-      wkFiltered.forEach((match) => {
-        const card = document.createElement("article");
-        card.className = "match-card completed";
-
-        const top = document.createElement("div");
-        top.className = "match-top";
-        top.appendChild(getBrandBadge(match.show));
-        const statusBadge = document.createElement("span");
-        statusBadge.className = "badge badge-past";
-        statusBadge.textContent = "Realizada";
-        top.appendChild(statusBadge);
-        const dateEl = document.createElement("span");
-        dateEl.className = "match-date";
-        dateEl.textContent = match.date;
-        top.appendChild(dateEl);
-        card.appendChild(top);
-
-        const stip = document.createElement("div");
-        stip.className = "match-stipulation";
-        stip.textContent = match.stipulation;
-        card.appendChild(stip);
-
-        const winSide = document.createElement("div");
-        winSide.className = "match-side winner";
-        winSide.appendChild(createAvatarStack(match.winners, "sm"));
-        const winNames = document.createElement("div");
-        winNames.className = "match-side-names";
-        appendWrestlerLinks(winNames, match.winners, match.winnerLabel);
-        winSide.appendChild(winNames);
-        const winBadge = document.createElement("span");
-        winBadge.className = "badge badge-win";
-        winBadge.textContent = "Vencedor";
-        winSide.appendChild(winBadge);
-
-        const loseSide = document.createElement("div");
-        loseSide.className = "match-side";
-        loseSide.appendChild(createAvatarStack(match.losers, "sm"));
-        const loseNames = document.createElement("div");
-        loseNames.className = "match-side-names";
-        appendWrestlerLinks(loseNames, match.losers, match.loserLabel);
-        loseSide.appendChild(loseNames);
-
-        card.appendChild(winSide);
-        card.appendChild(loseSide);
-
-        const summary = document.createElement("p");
-        summary.className = "match-note";
-        summary.textContent = match.summary;
-        card.appendChild(summary);
-
-        wkList.appendChild(card);
-      });
+      wkFiltered.forEach((match) => wkList.appendChild(createCompletedMatchCard(match)));
     }
 
     if (histList) {
@@ -352,54 +395,7 @@
       if (histFiltered.length === 0) {
         histList.innerHTML = `<div class="empty-state">Nenhuma luta arquivada para esse filtro ainda.</div>`;
       } else {
-        histFiltered.forEach((match) => {
-          const card = document.createElement("article");
-          card.className = "match-card completed";
-
-          const top = document.createElement("div");
-          top.className = "match-top";
-          top.appendChild(getBrandBadge(match.show));
-          const dateEl = document.createElement("span");
-          dateEl.className = "match-date";
-          dateEl.textContent = match.date;
-          top.appendChild(dateEl);
-          card.appendChild(top);
-
-          const stip = document.createElement("div");
-          stip.className = "match-stipulation";
-          stip.textContent = match.stipulation;
-          card.appendChild(stip);
-
-          const winSide = document.createElement("div");
-          winSide.className = "match-side winner";
-          winSide.appendChild(createAvatarStack(match.winners, "sm"));
-          const winNames = document.createElement("div");
-          winNames.className = "match-side-names";
-          winNames.textContent = match.winnerLabel;
-          winSide.appendChild(winNames);
-          const winBadge = document.createElement("span");
-          winBadge.className = "badge badge-win";
-          winBadge.textContent = "Vencedor";
-          winSide.appendChild(winBadge);
-
-          const loseSide = document.createElement("div");
-          loseSide.className = "match-side";
-          loseSide.appendChild(createAvatarStack(match.losers, "sm"));
-          const loseNames = document.createElement("div");
-          loseNames.className = "match-side-names";
-          loseNames.textContent = match.loserLabel;
-          loseSide.appendChild(loseNames);
-
-          card.appendChild(winSide);
-          card.appendChild(loseSide);
-
-          const summary = document.createElement("p");
-          summary.className = "match-note";
-          summary.textContent = match.summary;
-          card.appendChild(summary);
-
-          histList.appendChild(card);
-        });
+        histFiltered.forEach((match) => histList.appendChild(createCompletedMatchCard(match)));
       }
     }
   }

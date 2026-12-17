@@ -971,6 +971,11 @@ footer {
 }
 
 .ple-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
   margin-top: auto;
   padding-top: 10px;
   border-top: 1px solid var(--border);
