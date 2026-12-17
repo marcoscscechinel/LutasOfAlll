@@ -1,28 +1,5 @@
 ((app) => {
-  const { createAvatarStack, data, daysSince, getBrandBadge, openModal, state, store, wrestlerSlug } = app;
-
-  function appendWrestlerLinks(container, names, fallbackLabel) {
-    const list = Array.isArray(names) ? names.filter(Boolean) : [];
-    if (!list.length) {
-      container.textContent = fallbackLabel || "A anunciar";
-      return;
-    }
-    const rosterSet = new Set((data.roster || []).map((w) => w.name));
-    list.forEach((name, index) => {
-      if (index > 0) {
-        container.appendChild(document.createTextNode(index === list.length - 1 ? " & " : ", "));
-      }
-      if (rosterSet.has(name)) {
-        const link = document.createElement("a");
-        link.className = "inline-profile-link";
-        link.href = `lutador.html?id=${encodeURIComponent(wrestlerSlug(name))}`;
-        link.textContent = name;
-        container.appendChild(link);
-      } else {
-        container.appendChild(document.createTextNode(name));
-      }
-    });
-  }
+  const { appendWrestlerLinks, createAvatarStack, data, daysSince, getBrandBadge, openModal, state, store } = app;
 
   /* Stats */
   function renderStats() {
@@ -203,11 +180,18 @@
           }
           const info = document.createElement("div");
           info.className = "ple-match-info";
-          info.innerHTML = `
-            <div class="ple-match-stip">${m.stipulation}</div>
-            <div class="ple-match-title">${m.match}</div>
-            <div class="ple-match-res">${m.result}</div>
-          `;
+          const stipEl = document.createElement("div");
+          stipEl.className = "ple-match-stip";
+          stipEl.textContent = m.stipulation || "";
+          const titleEl = document.createElement("div");
+          titleEl.className = "ple-match-title";
+          titleEl.textContent = m.match || "";
+          const resEl = document.createElement("div");
+          resEl.className = "ple-match-res";
+          resEl.textContent = m.result || "";
+          info.appendChild(stipEl);
+          info.appendChild(titleEl);
+          info.appendChild(resEl);
           item.appendChild(info);
           matchesWrap.appendChild(item);
         });

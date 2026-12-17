@@ -1,5 +1,5 @@
 ((app) => {
-  const { REFERENCE_DATE, data, state, store } = app;
+  const { REFERENCE_DATE, data, state, store, wrestlerSlug } = app;
   const { esc } = app;
 
   /* ============================================================
@@ -108,6 +108,28 @@
       </article>`;
   }
 
+  function findNewsEntities(item) {
+    const text = ` ${item?.title || ""} ${item?.summary || ""} `.toLowerCase();
+    const wrestlers = [];
+    for (const w of data.roster || []) {
+      if (wrestlers.length >= 3) break;
+      const needle = w.name.toLowerCase();
+      if (needle.length < 4) continue;
+      if (text.includes(` ${needle} `) || text.includes(` ${needle}'`) || text.includes(` ${needle},`) || text.includes(` ${needle}.`) || text.includes(`"${needle}"`)) {
+        wrestlers.push(w.name);
+      }
+    }
+    const ples = [];
+    for (const ple of data.ples || []) {
+      if (ples.length >= 1) break;
+      const shortName = ple.name.replace(/^WWE\s+/i, "").replace(/\s+\d{4}$/, "").toLowerCase();
+      if (shortName.length >= 5 && text.includes(shortName)) {
+        ples.push(ple.name);
+      }
+    }
+    return { wrestlers, ples };
+  }
+
   function renderNewsList() {
     const container = document.getElementById("news-list");
     if (!container) return;
@@ -126,16 +148,24 @@
         const label = NEWS_CATEGORY_LABELS[item.category] || "Notícia";
         const certainty = classifyNewsCertainty(item);
         const date = formatNewsDate(item.publishedAt);
+        const entities = findNewsEntities(item);
+        const entityChips = [
+          ...entities.wrestlers.map((name) => `<a class="news-entity-chip" href="lutador.html?id=${encodeURIComponent(wrestlerSlug(name))}">${esc(name)}</a>`),
+          ...entities.ples.map((name) => `<a class="news-entity-chip ple" href="ples.html">${esc(name)}</a>`)
+        ].join("");
         return `
-          <a class="news-item" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
+          <article class="news-item">
             <div class="news-item-badges">
               <span class="news-cat cat-${esc(item.category)}">${esc(label)}</span>
               <span class="news-cert cert-${esc(certainty.key)}">${esc(certainty.label)}</span>
             </div>
-            <h4 class="news-item-title">${esc(item.title)}</h4>
+            <h4 class="news-item-title">
+              <a class="news-item-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
+            </h4>
             ${item.summary ? `<p class="news-item-summary">${esc(item.summary)}</p>` : ""}
-            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • Título original ↗</span>
-          </a>`;
+            ${entityChips ? `<div class="news-item-links">${entityChips}</div>` : ""}
+            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • <a class="inline-profile-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Ler original ↗</a></span>
+          </article>`;
       })
       .join("");
   }

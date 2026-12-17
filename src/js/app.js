@@ -128,7 +128,8 @@
         const [y, m, d] = data.updatedAt.split("-");
         const baseLabel = `Base de dados ${d}/${m}/${y}`;
         const ageDays = Math.floor((Date.now() - Date.parse(`${data.updatedAt}T00:00:00Z`)) / (1000 * 60 * 60 * 24));
-        parts.push(ageDays > 7 ? `${baseLabel} (pode estar defasada)` : baseLabel);
+        const suffix = state.liveDataFallback ? " (cache local)" : ageDays > 7 ? " (pode estar defasada)" : "";
+        parts.push(`${baseLabel}${suffix}`);
       }
       footerEl.textContent = parts.join(" • ") || "Atualização indisponível";
     }
@@ -138,7 +139,10 @@
     if (!window.location.protocol.startsWith("http")) return;
     try {
       const res = await fetch(`./data/data.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) return;
+      if (!res.ok) {
+        state.liveDataFallback = true;
+        return;
+      }
       const json = await res.json();
       if (json && Array.isArray(json.champions) && Array.isArray(json.roster)) {
         Object.assign(data, {
@@ -156,7 +160,7 @@
         });
       }
     } catch (_) {
-      // Mantém fallback de data.js
+      state.liveDataFallback = true;
     }
   }
 

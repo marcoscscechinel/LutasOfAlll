@@ -1,5 +1,5 @@
 ((app) => {
-  const { createAvatarStack, data, getBrandBadge, state } = app;
+  const { appendWrestlerLinks, createAvatarStack, data, getBrandBadge, state } = app;
 
   /* Tag Teams */
   function renderTagTeams() {
@@ -38,7 +38,7 @@
       membersRow.appendChild(createAvatarStack(team.members, "sm"));
       const namesEl = document.createElement("div");
       namesEl.className = "entity-members-names";
-      namesEl.textContent = team.members.join(" & ");
+      appendWrestlerLinks(namesEl, team.members, "");
       membersRow.appendChild(namesEl);
       card.appendChild(membersRow);
 
@@ -86,9 +86,10 @@
       membersRow.appendChild(createAvatarStack(group.members, "sm"));
       const namesEl = document.createElement("div");
       namesEl.className = "entity-members-names";
-      namesEl.textContent = group.extraMembers
-        ? `${group.members.join(", ")}, ${group.extraMembers}`
-        : group.members.join(", ");
+      appendWrestlerLinks(namesEl, group.members, "");
+      if (group.extraMembers) {
+        namesEl.appendChild(document.createTextNode(`, ${group.extraMembers}`));
+      }
       membersRow.appendChild(namesEl);
       card.appendChild(membersRow);
 
@@ -136,13 +137,28 @@
       strip.appendChild(createAvatarStack(feud.sideB, "sm"));
       card.appendChild(strip);
 
+      const feudSides = document.createElement("div");
+      feudSides.className = "entity-members-names";
+      appendWrestlerLinks(feudSides, feud.sideA, "");
+      feudSides.appendChild(document.createTextNode(" vs. "));
+      appendWrestlerLinks(feudSides, feud.sideB, "");
+      card.appendChild(feudSides);
+
       const chapters = document.createElement("div");
       chapters.className = "feud-chapters";
-      chapters.innerHTML = `
-        <div class="feud-chapter"><strong>Como começou:</strong> ${feud.origin || feud.summary}</div>
-        ${feud.current ? `<div class="feud-chapter"><strong>Momento atual:</strong> ${feud.current}</div>` : ""}
-        ${feud.nextChapter ? `<div class="feud-chapter"><strong>Próximo capítulo:</strong> ${feud.nextChapter}</div>` : ""}
-      `;
+      const addChapter = (label, text) => {
+        if (!text) return;
+        const row = document.createElement("div");
+        row.className = "feud-chapter";
+        const strong = document.createElement("strong");
+        strong.textContent = `${label}: `;
+        row.appendChild(strong);
+        row.appendChild(document.createTextNode(text));
+        chapters.appendChild(row);
+      };
+      addChapter("Como começou", feud.origin || feud.summary);
+      addChapter("Momento atual", feud.current);
+      addChapter("Próximo capítulo", feud.nextChapter);
       card.appendChild(chapters);
 
       grid.appendChild(card);

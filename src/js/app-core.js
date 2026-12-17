@@ -192,8 +192,32 @@ function openModal({ names, title, subtitle, sections }) {
     });
   }
 
+  function appendWrestlerLinks(container, names, fallbackLabel) {
+    const list = Array.isArray(names) ? names.filter(Boolean) : [];
+    if (!list.length) {
+      container.textContent = fallbackLabel || "A anunciar";
+      return;
+    }
+    const rosterSet = new Set((data.roster || []).map((w) => w.name));
+    list.forEach((name, index) => {
+      if (index > 0) {
+        container.appendChild(document.createTextNode(index === list.length - 1 ? " & " : ", "));
+      }
+      if (rosterSet.has(name)) {
+        const link = document.createElement("a");
+        link.className = "inline-profile-link";
+        link.href = `lutador.html?id=${encodeURIComponent(wrestlerSlug(name))}`;
+        link.textContent = name;
+        container.appendChild(link);
+      } else {
+        container.appendChild(document.createTextNode(name));
+      }
+    });
+  }
+
 Object.assign(app, {
   REFERENCE_DATE,
+  appendWrestlerLinks,
   closeModal,
   createAvatarStack,
   createFallbackSvg,

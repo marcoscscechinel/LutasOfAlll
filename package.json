@@ -1,0 +1,11 @@
+{
+  "name": "painel-de-tudo-wwe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-pages.mjs",
+    "check": "node scripts/build-pages.mjs --check",
+    "validate": "node scripts/validate-data.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  }
+}
