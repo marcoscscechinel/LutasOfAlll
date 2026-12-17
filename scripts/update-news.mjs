@@ -32,10 +32,15 @@ const CATEGORY_RULES = [
   }
 ];
 
+function decodeNumericEntity(_, code, radix) {
+  const point = parseInt(code, radix);
+  return point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : "";
+}
+
 function decodeOnce(str) {
   return String(str || "")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCharCode(parseInt(code, 16)))
+    .replace(/&#(\d+);/g, (match, code) => decodeNumericEntity(match, code, 10))
+    .replace(/&#x([0-9a-f]+);/gi, (match, code) => decodeNumericEntity(match, code, 16))
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
@@ -181,6 +186,7 @@ export function validateNews(output) {
       try {
         const url = new URL(item.url);
         if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+        if (url.username || url.password) throw new Error();
       } catch {
         errors.push(`items[${index}].url inválida`);
       }

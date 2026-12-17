@@ -240,7 +240,7 @@
         const pleImg = nextPle.image || createEventBannerSvg(nextPle.name, nextPle.date, "ple");
         pleCard.innerHTML = `
           <a class="home-now-banner-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">
-            <img class="home-now-banner" src="${esc(pleImg)}" alt="${esc(nextPle.name)}" loading="lazy" />
+            <img class="home-now-banner" src="${esc(pleImg)}" data-fallback-src="${esc(createEventBannerSvg(nextPle.name, nextPle.date, "ple"))}" alt="${esc(nextPle.name)}" loading="lazy" />
           </a>
           <div class="home-now-head">
             <span class="badge badge-future">Próximo PLE</span>
@@ -281,11 +281,11 @@
           .slice(0, 3)
           .map((m) => `<li><strong>${esc(m.winnerLabel)}</strong> <span class="news-beat">venceu</span> ${esc(m.loserLabel)}</li>`)
           .join("");
-        const showImg = (data.showImages && data.showImages[latest.show])
-          || createEventBannerSvg(showLabel, shortShowDate(latest.date), latest.show);
+        const showFallback = createEventBannerSvg(showLabel, shortShowDate(latest.date), latest.show);
+        const showImg = (data.showImages && data.showImages[latest.show]) || showFallback;
         showCard.innerHTML = `
           <a class="home-now-banner-link" href="lutas.html">
-            <img class="home-now-banner" src="${esc(showImg)}" alt="${esc(showLabel)}" loading="lazy" />
+            <img class="home-now-banner" src="${esc(showImg)}" data-fallback-src="${esc(showFallback)}" alt="${esc(showLabel)}" loading="lazy" />
           </a>
           <div class="home-now-head">
             <span class="${badgeClass}">${esc(showLabel)}</span>

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   dateIsoFromPortugueseLabel,
+  decodeHtml,
   extractMatchesFromHtml,
   fetchJson,
   fetchLatestWeeklyMatches,
@@ -153,6 +154,25 @@ test("result parser retains unlisted teammates beside known roster members", () 
   ]);
 
   assert.deepEqual(matches[0].winners, ["Carmelo Hayes", "Cruz Montana"]);
+});
+
+test("HTML entity decoding handles numeric, hex and double-encoded punctuation", () => {
+  assert.equal(
+    decodeHtml("Cody&#8217;s &quot;title&quot; &#x2014; &amp;nbsp;ok"),
+    'Cody’s "title" — ok'
+  );
+  assert.equal(decodeHtml("Sami Zayn&amp;#8217;s win &ndash; Raw"), "Sami Zayn’s win – Raw");
+});
+
+test("result parser decodes numeric entities in match labels", () => {
+  const html = "<li>Bayley&#8217;s team def. Raquel Rodriguez &amp; Roxanne Perez</li>";
+  const matches = extractMatchesFromHtml(html, "raw", "Monday Night Raw", "14/12/2026", [
+    "Bayley", "Raquel Rodriguez", "Roxanne Perez"
+  ]);
+
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].winnerLabel, "Bayley’s team");
+  assert.match(matches[0].summary, /Bayley’s team/);
 });
 
 test("Google News RSS links resolve to the original publisher article", async () => {

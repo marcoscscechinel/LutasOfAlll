@@ -189,11 +189,15 @@ function openModal({ names, title, subtitle, sections }) {
       body.appendChild(box);
     });
 
+    modal.setAttribute("aria-labelledby", "modal-title");
     modal.classList.add("open");
   }
 
   function closeModal() {
-    document.getElementById("detail-modal").classList.remove("open");
+    const modal = document.getElementById("detail-modal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.removeAttribute("aria-labelledby");
   }
 
   function setupTabs(containerId, onChange) {

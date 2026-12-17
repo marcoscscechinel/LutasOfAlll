@@ -11,6 +11,8 @@
   align-items: start;
 }
 
+.lut-hub > * { min-width: 0; }
+
 .lut-hub.profile-route .lut-detail { display: none; }
 .lut-hub.profile-route .lut-profile { min-width: 0; }
 
@@ -787,7 +789,7 @@
 .lut-side-block .lut-sub { margin-top: 14px; }
 
 @media (max-width: 1100px) {
-  .lut-hub { grid-template-columns: 1fr; }
+  .lut-hub { grid-template-columns: minmax(0, 1fr); }
   .lut-list { max-height: 300px; }
   .lut-layout { grid-template-columns: 1fr; }
   .lut-chapters { display: none; }

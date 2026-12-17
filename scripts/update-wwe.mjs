@@ -12,18 +12,28 @@ const SCHEMA_PATH = path.join(ROOT, "data", "data.schema.json");
 const USER_AGENT = "PainelDeTudoBot/1.0 (GitHub Actions)";
 const REQUEST_TIMEOUT_MS = 15_000;
 
-function decodeHtml(str) {
+const HTML_ENTITIES = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+  ndash: "–", mdash: "—", hellip: "…", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”"
+};
+
+function decodeHtmlOnce(str) {
   return str
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#8211;|&ndash;/g, "–")
-    .replace(/&#8212;|&mdash;/g, "—")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => {
+      const point = parseInt(code, 16);
+      return point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : "";
+    })
+    .replace(/&#(\d+);/g, (_, code) => {
+      const point = Number(code);
+      return point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : "";
+    })
+    .replace(/&([a-z]+);/gi, (match, name) => HTML_ENTITIES[name.toLowerCase()] ?? match);
+}
+
+function decodeHtml(str) {
+  let text = String(str || "");
+  for (let pass = 0; pass < 2; pass++) text = decodeHtmlOnce(text);
+  return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
 
 async function fetchJson(url) {
@@ -470,6 +480,7 @@ async function main() {
 
 export {
   dateIsoFromPortugueseLabel,
+  decodeHtml,
   extractMatchesFromHtml,
   fetchJson,
   fetchLatestWeeklyMatches,

@@ -282,7 +282,10 @@
     (data.ples || []).forEach((ple) => {
       if (ple.status !== "past") return;
       (ple.matches || []).forEach((match) => {
-        if (results.some((item) => item.date === ple.date && item.stip === match.stipulation)) return;
+        const alreadyListed = results.some((item) =>
+          item.date === ple.date && item.stip === match.stipulation && item.label === match.match
+        );
+        if (alreadyListed) return;
         if (upcoming.some((item) => item.date === ple.date && item.stip === match.stipulation)) return;
         const participants = (match.participants || []).slice();
         const sides = String(match.match || "").split(/vs\.?/i).map((part) => part.trim());

@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { collectNews, updateNews } from "./update-news.mjs";
+import { collectNews, parseFeed, updateNews, validateNews } from "./update-news.mjs";
 
 const now = new Date("2026-12-15T12:00:00Z");
 const feedXml = `<rss><channel><item>
@@ -84,6 +84,35 @@ test("news updater does not replace existing news with an empty result", async (
     /No recent news items/
   );
   assert.equal(await fs.readFile(outputPath, "utf8"), previous);
+});
+
+test("feed parser decodes astral numeric entities without breaking characters", () => {
+  const [entry] = parseFeed(`<rss><channel><item>
+    <title>WWE &#128293; results &amp; highlights - Wrestling Inc.</title>
+    <link>https://example.test/raw-results</link>
+    <source>Wrestling Inc.</source>
+  </item></channel></rss>`);
+
+  assert.equal(entry.title, "WWE 🔥 results & highlights");
+});
+
+test("news validation rejects URLs with embedded credentials", () => {
+  const output = {
+    generatedAt: "2026-12-15T12:00:00.000Z",
+    windowDays: 8,
+    counts: { total: 1, noticias: 1 },
+    sources: [{ name: "Wrestling Inc.", status: "ok", items: 1 }],
+    items: [{
+      title: "WWE Raw results and highlights",
+      url: "https://user:secret@example.test/raw-results",
+      source: "Wrestling Inc.",
+      publishedAt: "2026-12-14T10:00:00.000Z",
+      category: "resultados",
+      summary: "Resumo."
+    }]
+  };
+
+  assert.throws(() => validateNews(output), /items\[0\]\.url inválida/);
 });
 
 test("news updater preserves existing JSON when generated entries fail validation", async (t) => {
