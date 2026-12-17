@@ -11,6 +11,7 @@ const pages = [
   { file: "noticias.html", page: "noticias", title: "Notícias — Painel de Tudo WWE", nav: "noticias" },
   { file: "campeoes.html", page: "campeoes", title: "Campeões — Painel de Tudo WWE", nav: "campeoes" },
   { file: "ples.html", page: "ples", title: "PLEs — Painel de Tudo WWE", nav: "ples" },
+  { file: "ple.html", page: "ple", title: "Evento PLE — Painel de Tudo WWE", nav: "ples" },
   { file: "lutas.html", page: "lutas", title: "Lutas — Painel de Tudo WWE", nav: "lutas" },
   { file: "lutadores.html", page: "lutadores", title: "Lutadores — Painel de Tudo WWE", nav: "lutadores" },
   { file: "duplas.html", page: "duplas", title: "Duplas — Painel de Tudo WWE", nav: "duplas" },

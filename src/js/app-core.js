@@ -5,6 +5,10 @@ const REFERENCE_DATE = new Date();
 const data = {
     updatedAt: "2026-12-09",
     wrestlerImages: WRESTLER_IMAGES,
+    showImages: {
+      raw: "src/img/events/raw.svg",
+      smackdown: "src/img/events/smackdown.svg"
+    },
     champions: CHAMPIONS,
     roster: ROSTER,
     weeklyMatches: WEEKLY_MATCHES,
@@ -24,6 +28,8 @@ const state = {
     view: "all",
     champBrand: "all",
     pleStatus: "all",
+    pleYear: "all",
+    pleSearch: "",
     matchShow: "all",
     tagBrand: "all",
     groupBrand: "all",
@@ -212,16 +218,50 @@ function openModal({ names, title, subtitle, sections }) {
     });
   }
 
+  function pleSlug(pleOrName) {
+    if (pleOrName && typeof pleOrName === "object" && pleOrName.id) return pleOrName.id;
+    return wrestlerSlug(String(pleOrName || ""));
+  }
+
+  function pleFromLocation() {
+    const id = new URLSearchParams(window.location.search).get("id");
+    if (!id) return null;
+    const needle = id.toLowerCase();
+    return (data.ples || []).find((ple) =>
+      String(ple.id || "").toLowerCase() === needle || pleSlug(ple.name) === needle
+    ) || null;
+  }
+
+  function createEventBannerSvg(title, subtitle = "", theme = "ple") {
+    const colors = theme === "raw"
+      ? { accent: "#d9383a", bg1: "#181115", bg2: "#101216" }
+      : theme === "smackdown"
+        ? { accent: "#2d7ff9", bg1: "#101622", bg2: "#101216" }
+        : { accent: "#dfb55d", bg1: "#181512", bg2: "#101216" };
+    const safe = (v) => String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${colors.bg1}"/><stop offset="100%" stop-color="${colors.bg2}"/></linearGradient></defs>
+      <rect width="800" height="450" fill="url(#g)"/>
+      <rect x="44" y="42" width="6" height="366" fill="${colors.accent}"/>
+      <text x="72" y="220" fill="#f3f1ec" font-family="Arial Narrow, sans-serif" font-size="48" font-weight="800">${safe(title)}</text>
+      <text x="72" y="275" fill="#c4bfb6" font-family="Inter, Arial, sans-serif" font-size="22">${safe(subtitle)}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
 Object.assign(app, {
   REFERENCE_DATE,
   appendWrestlerLinks,
   closeModal,
   createAvatarStack,
+  createEventBannerSvg,
   createFallbackSvg,
   data,
   daysSince,
   getBrandBadge,
   openModal,
+  pleFromLocation,
+  pleSlug,
   setupTabs,
   state,
   store,
