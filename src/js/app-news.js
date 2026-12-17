@@ -1,5 +1,5 @@
 ((app) => {
-  const { REFERENCE_DATE, createEventBannerSvg, data, pleSlug, state, store, wrestlerSlug } = app;
+  const { REFERENCE_DATE, createEventBannerSvg, data, pleSlug, safeExternalUrl, state, store, wrestlerSlug } = app;
   const { esc } = app;
 
   /* ============================================================
@@ -44,16 +44,6 @@
       hour: "2-digit",
       minute: "2-digit"
     });
-  }
-
-  function safeExternalUrl(raw) {
-    if (!raw) return "noticias.html";
-    try {
-      const parsed = new URL(raw, window.location.href);
-      return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "noticias.html";
-    } catch {
-      return "noticias.html";
-    }
   }
 
   function daysUntilIso(dateIso) {

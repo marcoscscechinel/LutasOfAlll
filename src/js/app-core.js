@@ -47,6 +47,19 @@ const state = {
     newsFilter: "all"
   };
 
+function safeExternalUrl(raw) {
+  const value = String(raw ?? "").trim();
+  if (!/^https?:\/\//i.test(value)) return "noticias.html";
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "noticias.html";
+    if (parsed.username || parsed.password) return "noticias.html";
+    return parsed.href;
+  } catch {
+    return "noticias.html";
+  }
+}
+
 function wrestlerSlug(name) {
     return name
       .normalize("NFD")
@@ -262,6 +275,7 @@ Object.assign(app, {
   openModal,
   pleFromLocation,
   pleSlug,
+  safeExternalUrl,
   setupTabs,
   state,
   store,

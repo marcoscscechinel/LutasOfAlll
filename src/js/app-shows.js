@@ -9,6 +9,7 @@
     openModal,
     pleFromLocation,
     pleSlug,
+    safeExternalUrl,
     state,
     store
   } = app;
@@ -451,7 +452,7 @@
       related.forEach((item) => {
         const a = document.createElement("a");
         a.className = "news-item";
-        a.href = item.url;
+        a.href = safeExternalUrl(item.url);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         const h4 = document.createElement("h4");

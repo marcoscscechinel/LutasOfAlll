@@ -537,12 +537,14 @@
       const clearBtn = document.getElementById("lut-clear-filters");
       if (clearBtn) clearBtn.hidden = !hasActiveLutFilters();
       renderLutList(list);
+      if (!state.lutSelected) {
+        if (heading) heading.textContent = "Perfil não encontrado";
+        if (countEl) countEl.textContent = "";
+      }
       if (typeof app.renderBreadcrumb === "function") app.renderBreadcrumb();
       if (state.lutSelected) {
         renderLutProfile();
       } else {
-        if (heading) heading.textContent = "Perfil não encontrado";
-        if (countEl) countEl.textContent = "";
         if (profileEl) {
           profileEl.innerHTML = '<p class="empty-state">Não encontramos esse lutador. <a href="lutadores.html">Voltar ao elenco</a>.</p>';
         }

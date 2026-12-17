@@ -87,10 +87,13 @@
       nav.appendChild(sep2);
 
       const current = document.createElement("span");
+      const label = state.lutSelected || "Perfil não encontrado";
       current.setAttribute("aria-current", "page");
-      current.textContent = state.lutSelected || "Perfil";
+      current.textContent = label;
       nav.appendChild(current);
-      if (state.lutSelected) document.title = `${state.lutSelected} — Painel de Tudo WWE`;
+      document.title = `${label} — Painel de Tudo WWE`;
+      const heading = document.getElementById("lut-heading");
+      if (heading && !state.lutSelected) heading.textContent = label;
     } else if (page === "ple") {
       const plesLink = document.createElement("a");
       plesLink.href = "ples.html";
@@ -104,10 +107,11 @@
 
       const currentPle = pleFromLocation();
       const current = document.createElement("span");
+      const label = currentPle ? currentPle.name : "Evento não encontrado";
       current.setAttribute("aria-current", "page");
-      current.textContent = currentPle ? currentPle.name : "Evento";
+      current.textContent = label;
       nav.appendChild(current);
-      if (currentPle) document.title = `${currentPle.name} — Painel de Tudo WWE`;
+      document.title = `${label} — Painel de Tudo WWE`;
     } else {
       const current = document.createElement("span");
       current.setAttribute("aria-current", "page");
