@@ -612,7 +612,11 @@ const PLES = [
         ],
         "result": "Resultado não informado"
       }
-    ]
+    ],
+    "image": "src/img/events/wrestlepalooza-2026.svg",
+    "year": 2026,
+    "timeBrt": "Evento realizado",
+    "brand": "main"
   },
   {
     "id": "royal-rumble-2027",
@@ -643,7 +647,11 @@ const PLES = [
         ],
         "result": "A confirmar"
       }
-    ]
+    ],
+    "image": "src/img/events/royal-rumble-2027.svg",
+    "year": 2027,
+    "timeBrt": "20:00 (Brasília)",
+    "brand": "main"
   },
   {
     "id": "elimination-chamber-2027",
@@ -653,16 +661,25 @@ const PLES = [
     "dateIso": "2027-02-27",
     "location": "Prudential Center • Newark, Nova Jersey",
     "description": "Última parada antes da WrestleMania 43 dentro da estrutura de aço.",
-    "matches": []
+    "matches": [],
+    "image": "src/img/events/elimination-chamber-2027.svg",
+    "year": 2027,
+    "timeBrt": "21:00 (Brasília)",
+    "brand": "main"
   },
   {
     "id": "wrestlemania-43",
     "name": "WrestleMania 43",
     "status": "upcoming",
     "date": "Abril de 2027",
+    "revisaoPendente": true,
     "location": "Riade, Arábia Saudita",
     "description": "Primeira WrestleMania realizada fora da América do Norte.",
-    "matches": []
+    "matches": [],
+    "image": "src/img/events/wrestlemania-43.svg",
+    "year": 2027,
+    "timeBrt": "Horário a confirmar",
+    "brand": "main"
   },
   {
     "id": "survivor-series-2026",
@@ -711,7 +728,11 @@ const PLES = [
         ],
         "result": "Liv Morgan manteve o título"
       }
-    ]
+    ],
+    "image": "src/img/events/survivor-series-2026.svg",
+    "year": 2026,
+    "timeBrt": "Evento realizado",
+    "brand": "main"
   },
   {
     "id": "crown-jewel-2026",
@@ -766,7 +787,11 @@ const PLES = [
         ],
         "result": "Vitória de Cody Rhodes"
       }
-    ]
+    ],
+    "image": "src/img/events/crown-jewel-2026.svg",
+    "year": 2026,
+    "timeBrt": "Evento realizado",
+    "brand": "main"
   }
 ];
 

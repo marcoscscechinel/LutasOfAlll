@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-17",
   "wrestlerImages": {
     "Angel": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Angel_Garza%2C_WrestleMania_XL.jpg/250px-Angel_Garza%2C_WrestleMania_XL.jpg",
     "Lash Legend": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Lash_Legend_at_San_Diego_Comic_Con_2026-2.jpg/960px-Lash_Legend_at_San_Diego_Comic_Con_2026-2.jpg",
@@ -88,7 +88,8 @@
     "Seth Rollins": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Seth_Rollins_RR25_%28cropped%29.jpg/960px-Seth_Rollins_RR25_%28cropped%29.jpg",
     "Kiana James": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Kiana_james.jpg/960px-Kiana_james.jpg",
     "Powerhouse Hobbs": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Will_%22Powerhouse%22_Hobbs%2C_2022_%28cropped%29.jpg/960px-Will_%22Powerhouse%22_Hobbs%2C_2022_%28cropped%29.jpg",
-    "Mariah May": "https://upload.wikimedia.org/wikipedia/commons/2/28/Mariah_May_in_April_2024_%28cropped%29.jpg"
+    "Mariah May": "https://upload.wikimedia.org/wikipedia/commons/2/28/Mariah_May_in_April_2024_%28cropped%29.jpg",
+    "Mike Santana": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Mike_Santana_2026.png/960px-Mike_Santana_2026.png"
   },
   "champions": [
     {
@@ -12562,7 +12563,8 @@
       "image": "src/img/events/survivor-series-2026.svg",
       "year": 2026,
       "timeBrt": "Evento realizado",
-      "brand": "main"
+      "brand": "main",
+      "dateIso": "2026-11-28"
     },
     {
       "id": "crown-jewel-2026",
@@ -12621,7 +12623,8 @@
       "image": "src/img/events/crown-jewel-2026.svg",
       "year": 2026,
       "timeBrt": "Evento realizado",
-      "brand": "main"
+      "brand": "main",
+      "dateIso": "2026-11-07"
     }
   ],
   "feuds": [

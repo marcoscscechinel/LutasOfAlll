@@ -1,269 +1,270 @@
 {
-  "generatedAt": "2026-12-15T22:08:03.829Z",
+  "generatedAt": "2026-12-17T01:20:06.357Z",
   "windowDays": 8,
   "counts": {
     "total": 30,
-    "resultados": 1,
-    "noticias": 19,
-    "eventos": 10
+    "noticias": 22,
+    "eventos": 3,
+    "resultados": 2,
+    "titulos": 3
   },
   "sources": [
     {
       "name": "Google Notícias",
       "status": "ok",
-      "items": 100
+      "items": 96
     },
     {
       "name": "Wrestling Inc.",
       "status": "ok",
-      "items": 16
+      "items": 17
     },
     {
       "name": "POST Wrestling",
       "status": "ok",
-      "items": 13
+      "items": 15
     }
   ],
   "items": [
     {
-      "title": "WWE NXT Results 12/15/26 W/ Live Updates",
-      "url": "https://www.wrestlinginc.com/2346209/wwe-nxt-december-15-2026-results/",
+      "title": "WWE Evolve (16/12/2026)",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DbGRyVXpmeUZrMU5TbjhHamJUWjdIN2RpRzNiN2Vyb1laS2paSERYT2RUZnBHdTh5enY1OUhMRVhDbTJuc3lwRGxOeVNlVnFleHdzX2Nn?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-17T01:17:25.000Z",
+      "category": "noticias",
+      "summary": "WWE Evolve (16/12/2026) Wrestling PT"
+    },
+    {
+      "title": "WWE Main Event (16/12/2026)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBia2NWdVVJWVl4YlhWaldHSlAtRE5tSWRpdWtHNUxXRC04UUtNS1gzUU5iLVN3WC16MHE1aENyOS1EM0l6clZMSHZQU2JYM2lydTdwbnpSMFExb00?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-17T01:12:40.000Z",
+      "category": "noticias",
+      "summary": "WWE Main Event (16/12/2026) Wrestling PT"
+    },
+    {
+      "title": "WWE Worlds Collide: Doomsday (16/12/2026)",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByZHpJdkF6X09SMzQ0UTVYZ2ZuNGpXQUtoVW11dFFOU2VGR2d0YmVBUkVfT1RmZVZNQk03Y2JzZ2xFeE44dEo4UkxBSV9DU2ZVWk41T3FvUmVPbXROWmROYU5WSDNXbUNUYnY1bA?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-17T01:02:51.000Z",
+      "category": "noticias",
+      "summary": "WWE Worlds Collide: Doomsday (16/12/2026) Wrestling PT"
+    },
+    {
+      "title": "Charlotte Flair explica o que a torna uma lutadora única",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOLTVFMkExWEoxczBkejVKWnFQbFAxMk51cF83N3JuOTRxZzk5S1lZTWNxdnJPSDExU0ROZEUxSjJGd1V3TjMxcHh0d1ZNams3Ykt0RDVQVTlJdGZ0RHVFRndFVV9heDdFM1dwN3lFWGN0S3JldWlJVzNYQVR3dUNLQlhJLWo?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-17T00:02:37.000Z",
+      "category": "noticias",
+      "summary": "Charlotte Flair explica o que a torna uma lutadora única Wrestling PT"
+    },
+    {
+      "title": "ESPN espera mais colaborações entre a WWE e a Disney",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE40WDBCQUhsbEVBUEMtUG1aUFRMSzh2NUs4TGRnRFRXM2M4QW10RDlPYUpsYWFORjJSd09pU0JIQkQzdEpyS2trQlNZMDJKQkN0aFBXSjhiZk1zWmRCbE5ndWdKMC1MUTBBZm1aY2VBaUFfaGRXSHFocGRmamRTS1E?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-16T23:02:27.000Z",
+      "category": "noticias",
+      "summary": "ESPN espera mais colaborações entre a WWE e a Disney Wrestling PT"
+    },
+    {
+      "title": "Grande Steel Cage Match anunciado para evento no MSG",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5wZHM2a013MFJ6cHZJblZvNzVBSHRuWHg3RmQtbzVxcGVoQmJWY01xOTJRc2JjQ1V5eURuSnJmV2FoOEdEeXpBQXR5OFdwTENMbWpmc3JFN25DM25MWXdJQUtRYlprQ3pyRF9VMHFUakxXR25XWTViTjk1ZGFLbDg?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-16T22:51:57.000Z",
+      "category": "eventos",
+      "summary": "Grande Steel Cage Match anunciado para evento no MSG Wrestling PT"
+    },
+    {
+      "title": "Backstage Update On TNA Contract Status Of Zer0 (Aka Bill Collier) & Harley Hudson",
+      "url": "https://www.wrestlinginc.com/2348711/tna-zero-bill-collier-contract-resign/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T22:00:00.000Z",
+      "publishedAt": "2026-12-16T22:24:22.000Z",
+      "category": "noticias",
+      "summary": "A backstage update on the TNA contractual status of Zer0 (aka BIll Collier) and Harley Hudson reveals that both have agreed to new deals with the promotion"
+    },
+    {
+      "title": "WWE Worlds Collide Doomsday 12/16/26 Results W/ Live Updates",
+      "url": "https://www.wrestlinginc.com/2348662/wwe-worlds-collide-avengers-doomsday-12-16-2026-results/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-16T22:00:00.000Z",
       "category": "resultados",
-      "summary": "This is Wrestling Inc.'s live blog for \"WWE NXT\" on December 15, 2026, with a six man tag team match pitting Vanity Project against Zilla Fatu & Ultranueva!"
+      "summary": "This is Wrestling Inc.'s live coverage of WWE Worlds Collide Doomsday, emanating from the AdventHealth Arena in Florida."
     },
     {
-      "title": "More TNA Stars Announce They Have Re-Signed With The Company",
-      "url": "https://www.wrestlinginc.com/2347368/tna-ryan-nemeth-cedric-alexander-alisha-edwards-more-stars-announce-re-signed-company/",
+      "title": "POST NEWS: IYO SKY off TV, Matchroom seeking sale & Stephanie Vaquer speaks out",
+      "url": "https://www.postwrestling.com/2026/12/16/post-news-iyo-sky-off-tv-matchroom-seeking-sale-stephanie-vaquer-speaks-out/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-16T21:34:24.000Z",
+      "category": "resultados",
+      "summary": "Jack Wannan recaps the news for Wednesday, December 16, including IYO SKY’s sudden departure from TV, Stephanie Vaquer opening up about surviving abuse, TNA re-signing numerous wrestlers, plus a pr…"
+    },
+    {
+      "title": "ESPN Hoping For 'Many More' Collaborations Between WWE & Disney After Worlds Collide",
+      "url": "https://www.wrestlinginc.com/2348608/espn-wwe-disney-worlds-collide-doomsday-collaborations-many-more/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T21:56:34.000Z",
+      "publishedAt": "2026-12-16T21:04:37.000Z",
       "category": "noticias",
-      "summary": "The re-signing train continues to roll through TNA Wrestling, with three more talents confirming their decision to remain with the Anthem-owned company."
+      "summary": "An ESPN executive says the broadcasting network is hoping for \"many more\" collaborations between WWE and Disney coming out of Worlds Collide Doomsday"
     },
     {
-      "title": "Dave Meltzer: Bayley Will Remain With WWE 'At Least For Now'",
-      "url": "https://www.wrestlinginc.com/2347306/wwe-dave-meltzer-bayley-remain-at-least-for-now/",
+      "title": "WWE Worlds Collide Doomsday Spoilers From 12/15 Taping In Orlando Reportedly Revealed",
+      "url": "https://www.wrestlinginc.com/2348309/wwe-worlds-collide-doomsday-spoilers-december-15-orlando-espn/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T21:27:48.000Z",
+      "publishedAt": "2026-12-16T18:26:48.000Z",
       "category": "noticias",
-      "summary": "Months after rumors of her contractual status emerged, Dave Meltzer reaffirms that Bayley will remain in WWE \"at least for now\" following her win on Raw"
+      "summary": "Spoilers for WWE's Worlds Collide Doomsday special taped on December 15 have been revealed, suggesting a night of Marvel crossovers and WWE main roster wins"
     },
     {
-      "title": "John Cena: \"LA Knight merece mais destaque na WWE\"",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9PWl9Eb0F0Mmw4bWlJb095U1N6Sms3WXBIY2ZEV1FoeWNZUHV2ZURLOEhHdFREVjhyY3JzaVZrdjB4TDF1WTB0clczMWl5OEhVelVHSnRCQzEzTUZqbWpNNWJwNWpjUDF3UEs0SF9VX3Zjd0xoLTk3bQ?oc=5",
+      "title": "Roman Reigns lança novo negócio fora da WWE",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1xTTRxenFNR3dCUjc0QlMzMEJSa3pQQmMxWTI0NWtyckdOUElkeVBXX1NEWkFvZjBmQTVfR0R5ODVhU0VSMS0zeWhNMnRja0NMc01CLW1JYzhfNlp6M2JXMlJFSXNsSE5SUUM2MC1OOGFGZWM?oc=5",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-15T21:02:57.000Z",
+      "publishedAt": "2026-12-16T18:04:38.000Z",
       "category": "noticias",
-      "summary": "John Cena: \"LA Knight merece mais destaque na WWE\" Wrestling PT"
+      "summary": "Roman Reigns lança novo negócio fora da WWE Wrestling PT"
     },
     {
-      "title": "Report: WrestleMania 43 to air live at 5 p.m. ET on April 10 and 11 in Riyadh, Saudi Arabia",
-      "url": "https://www.postwrestling.com/2026/12/15/report-wrestlemania-43-to-air-live-at-5-p-m-et-on-april-10-and-11-in-riyadh-saudi-arabia/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-15T19:58:33.000Z",
-      "category": "eventos",
-      "summary": "WWE officially announced the time and dates for WrestleMania 43, but it’s unclear, officially, if the event will air live or be taped to air at 5 p.m. ET on April 10 and 11. Sean Ross Sapp of Fight…"
-    },
-    {
-      "title": "Report: WWE WrestleMania 43 To Stream Live At Midnight Local Time In Saudi Arabia",
-      "url": "https://www.wrestlinginc.com/2347154/wwe-wrestlemania-43-saudi-arabia-report-stream-live-midnight-local-time/",
+      "title": "WWE's Stephanie Vaquer Says She Received Death Threats Over Case Against Ex-AAA Star",
+      "url": "https://www.wrestlinginc.com/2348136/wwe-stephanie-vaquer-death-threats-aaa-cuatrero-hiedra/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T19:54:46.000Z",
-      "category": "eventos",
-      "summary": "On Monday, WWE announced that WrestleMania 43 will take place on April 10 & 11. On Tuesday, it was confirmed that the shows will be live at midnight in Riyadh."
-    },
-    {
-      "title": "WWE NXT's Shiloh Hill Comments On Coming Up Short In John Cena Classic",
-      "url": "https://www.wrestlinginc.com/2347131/wwe-nxt-shiloh-hill-john-cena-classic-comments-coming-up-short/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T19:39:53.000Z",
+      "publishedAt": "2026-12-16T17:07:20.000Z",
       "category": "noticias",
-      "summary": "WWE NXT's Shiloh Hill comments on coming up short in the John Cena Classic, thanking the fans for their support while praising his opponent Kevin Owens"
+      "summary": "WWE's Stephanie Vaquer details receiving death threats and other forms of harassment over her domestic violence/femicide case against ex-AAA star Cuatrero"
     },
     {
-      "title": "Backstage Report On WWE Not Announcing WrestleMania 43 Venue",
-      "url": "https://www.wrestlinginc.com/2347097/wwe-wrestlemania-43-backstage-report-not-announcing-venue/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T19:22:19.000Z",
-      "category": "eventos",
-      "summary": "During the announcement of WrestleMania 43 dates and start times, the location was left out. There is speculation on why WWE deliberately left it out."
-    },
-    {
-      "title": "WWE prepara eventos temáticos de \"Vingadores: Doutor Destino\" em acordo com a Marvel",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRlJjVDVTQ1k1LThZbldNam14eTBpMnRpcjJMalJJeW5TeFV0QktrcXZxbFBVck5MU0ZhNEMzcmJlWHJDX3NERUZpdHRYd0JQWi1vOThVdkE2TzVlRnI0U010ajZzd25YZlVZM1pZWFVhaVZIaFJBbUpkSGJRMDBMZWI3Wk03YmRhVzZlZzdCa2NGS21zNUttN2VLOXFYSEcxR3paRVA0YVZBVXlDVEVIdWUxQWRMSkxwclM0?oc=5",
-      "source": "MKT Esportivo",
-      "publishedAt": "2026-12-15T19:00:19.000Z",
-      "category": "eventos",
-      "summary": "WWE prepara eventos temáticos de \"Vingadores: Doutor Destino\" em acordo com a Marvel MKT Esportivo"
-    },
-    {
-      "title": "Oba Femi Confirms He Will Return To WWE In First Comments Since Bronson Reed's Death",
-      "url": "https://www.wrestlinginc.com/2346997/wwe-oba-femi-bronson-reed-confirms-return-first-comments-death/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T18:20:05.000Z",
-      "category": "noticias",
-      "summary": "Oba Femi makes his first public comments since Bronson Reed's death, sending his best wishes to Reed's family, and confirming that he will return to WWE"
-    },
-    {
-      "title": "Oba Femi quebra silêncio sobre o seu regresso à WWE",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1va2FpUXhmd2E2WHFiTVZrUllpNjBweW9SaUpaSHNBRHBpRlk4c2o0TElwRnB3c3E0YkpoUTQtLXpYU21Mb1YyZzhETTdTWWptVUI3Q1hIZGlBRGtCRjZILU5fb3pONjhjeTNDWjdOd2k2YmtBSWpQRUtHeWVuUQ?oc=5",
+      "title": "Cody Rhodes: \"Quero voltar a ser campeão mundial em breve\"",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZWhRYW1iZ0d5bUlEdW1tRktzYnJ1M2xPblhSNkJydkxfTzdraHZSX1RSdlFuRDFza0lBWFRGMTNKTlA3cHdYMzFQLUJMdjRqX3MxZFJmSm1naVVDcHRYRlVaZkJlemlXRDFHVmIyM2syNnpwOVlwRmt1a082MlFkeXhiZw?oc=5",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-15T17:06:00.000Z",
-      "category": "noticias",
-      "summary": "Oba Femi quebra silêncio sobre o seu regresso à WWE Wrestling PT"
+      "publishedAt": "2026-12-16T17:01:11.000Z",
+      "category": "titulos",
+      "summary": "Cody Rhodes: \"Quero voltar a ser campeão mundial em breve\" Wrestling PT"
     },
     {
-      "title": "Oba Femi shares memories of Bronson Reed, says he’ll be back on TV “soon”",
-      "url": "https://www.postwrestling.com/2026/12/15/oba-femi-shares-memories-of-bronson-reed-says-hell-be-back-on-tv-soon/",
+      "title": "TNA announces re-signing of Cedric Alexander, four others",
+      "url": "https://www.postwrestling.com/2026/12/16/tna-announces-re-signing-of-cedric-alexander-four-others/",
       "source": "POST Wrestling",
-      "publishedAt": "2026-12-15T16:51:02.000Z",
-      "category": "eventos",
-      "summary": "Oba Femi recently spoke for the first time since Crown Jewel and the passing of Jermaine Haley, a.k.a. Bronson Reed. Chris Van Vliet sat down for a brief interview with Femi and asked how he’s been…"
+      "publishedAt": "2026-12-16T16:55:53.000Z",
+      "category": "noticias",
+      "summary": "TNA has announced a flurry of new re-signings over the past few days. Cedric Alexander, Ryan Nemeth, Alisha Edwards, Harley Hudson and Zer0 (formerly Special Agent Zero) have all inked new deals wi…"
     },
     {
-      "title": "Dwayne “The Rock” Johnson says he didn’t announce his retirement at WWE Survivor Series: War Games",
-      "url": "https://www.postwrestling.com/2026/12/15/dwayne-the-rock-johnson-says-he-didnt-announce-his-retirement-at-wwe-survivor-series-war-games/",
+      "title": "Report: Hearn family looking into sale of Matchroom",
+      "url": "https://www.postwrestling.com/2026/12/16/report-hearn-family-looking-into-sale-of-matchroom/",
       "source": "POST Wrestling",
-      "publishedAt": "2026-12-15T16:07:36.000Z",
+      "publishedAt": "2026-12-16T16:42:06.000Z",
+      "category": "noticias",
+      "summary": "Matchroom, the Hearn-family-owned entertainment company which has become a powerhouse in boxing and darts, is reportedly being shopped around. Eddie Hearn is looking into selling the company at a v…"
+    },
+    {
+      "title": "Stephanie Vaquer opens up on surviving domestic violence",
+      "url": "https://www.postwrestling.com/2026/12/16/stephanie-vaquer-opens-up-on-surviving-domestic-violence/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-16T15:41:56.000Z",
+      "category": "noticias",
+      "summary": "Stephanie Vaquer has opened up about her past as a domestic violence survivor in a series of social media posts. The discussion around Vaquer’s past initially opened back up after the WWE talent ex…"
+    },
+    {
+      "title": "WWE Raw Ratings & Viewership Report: 12/7/2026",
+      "url": "https://www.wrestlinginc.com/2347656/wwe-raw-ratings-viewership-report-december-7-2026/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-16T15:30:00.000Z",
       "category": "eventos",
-      "summary": "WWE celebrated 30 years of The Rock at Survivor Series: War Games this year, but his promo still had fans stumped about what his next plans in pro wrestling were. Dwayne Johnson went out to greet t…"
+      "summary": "WWE Raw returned to the top 10 of the ratings for the December 7 episode, which was the go-home show for the WrestlePalooza PLE."
     },
     {
-      "title": "WWE NXT Viewership & Ratings Report: 12/8/2026",
-      "url": "https://www.wrestlinginc.com/2346230/wwe-nxt-viewership-ratings-december-8-2026/",
+      "title": "John Cena Clarifies Which Elements Of WWE's John Cena Classic Were His Idea",
+      "url": "https://www.wrestlinginc.com/2347569/wwe-john-cena-classic-clarifies-elements-his-idea/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T15:00:00.000Z",
+      "publishedAt": "2026-12-16T15:00:00.000Z",
       "category": "noticias",
-      "summary": "WWE NXT's average viewership increased for its December 8, 2026, episode, which aired just days before the inaugural John Cena Classic."
+      "summary": "WWE legend John Cena has detailed his specific contributions to the John Cena Classic and the elements of the inaugural show he had no say in."
     },
     {
-      "title": "Matt Hardy Reacts To Report Of TNA Departure: 'What Was His Source?'",
-      "url": "https://www.wrestlinginc.com/2346225/tna-matt-hardy-reacts-report-departure-source/",
+      "title": "Stephanie McMahon Says Her Daughter Started WWE Training But 'Lost The Bug'",
+      "url": "https://www.wrestlinginc.com/2347579/wwe-stephanie-mcmahon-daughter-started-training-lost-bug/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T14:30:00.000Z",
+      "publishedAt": "2026-12-16T14:30:00.000Z",
       "category": "noticias",
-      "summary": "Matt Hardy has responded to rumors of him and his brother Jeff Hardy leaving TNA Wrestling, claiming that they're happy and will be there in 2027."
+      "summary": "Stephanie McMahon has revealed that her daughter Aurora trained at the Performance Center to become a wrestler but eventually decided against it."
     },
     {
-      "title": "WWE Announces Date & Location For Next Edition Of Saturday Night's Main Event",
-      "url": "https://www.wrestlinginc.com/2346218/wwe-saturday-nights-main-event-date-location-march-6-orlando/",
+      "title": "Former WWE Star Says He'd Turn Down Hall Of Fame Induction If It Was In Saudi Arabia",
+      "url": "https://www.wrestlinginc.com/2345896/wwe-spike-dudley-turn-down-hall-of-fame-induction-saudi-arabia/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T14:00:00.000Z",
+      "publishedAt": "2026-12-16T13:30:00.000Z",
       "category": "noticias",
-      "summary": "The first Saturday Night's Main Event of 2027 will be held in March, with WWE set to bring the show to a state with which it recently signed a deal."
+      "summary": "This WWE Legends signee says he would turn down an invite to the 2027 Hall of Fame if it was in Saudi Arabia."
     },
     {
-      "title": "Zilla Fatu presta homenagem emocionante a Umaga no WWE RAW",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOb1ZRSWR4eEVtY0lvRkRDUlpVVjNNRDMxZlVOQ1Q2b3VuMDQzN2VuQ1BmNkNPMGpkdXpfdVhoeDhCQy1NWkt1b3dPMnM4djJFeGE3cHBLR1JYeHhaVERUOGtkLU5MX0MtZl9HSm9kQ1o3QkZVMmEtQVhacEFUNUdtWmFNOVV6THlMWl9DOUdUUHB5Mzl5Ymc3bk8za1VnS1EwZTZPdGdxX3JkNGlheFdwYk50RWY?oc=5",
+      "title": "WWE NXT - 12/15/2026: 3 Things We Hated & 3 Things We Loved",
+      "url": "https://www.wrestlinginc.com/2347641/wwe-nxt-december-15-2026-3-things-hated-loved-opinion-review/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-16T09:48:54.000Z",
+      "category": "noticias",
+      "summary": "The best and the worst of the December 15 edition of WWE NXT."
+    },
+    {
+      "title": "Grandes Spoilers para o Worlds Collide: Doomsday",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE45ZkUtYVU4MWdwUGhZckswNk9yeVpyc2ZsX0lMS0NhV21FZjN0WFMxQ2RkUW9wLUhnZ19zWEUzQVNpcGE2TTZGRWcxbEl1MmxXRk5LT2I2WWlQM3Y3bGdodEQ4bjJ3MVBqZXdBU04xWm1MUnFNNHVtTA?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-16T08:54:48.000Z",
+      "category": "noticias",
+      "summary": "Grandes Spoilers para o Worlds Collide: Doomsday Wrestling PT"
+    },
+    {
+      "title": "WWE NXT (15/12/2026): Desafio lançado",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5RdTN5aUJ4Q3h6OTQ5VHdtRUtTU1htZXZkYTMzZGRuRENPRDNOSWhEbjR0VVNvSnREaVpQSzBHUFU2VExHYTgwTTZEVHAzUGZvV0E?oc=5",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-16T06:12:57.000Z",
+      "category": "noticias",
+      "summary": "WWE NXT (15/12/2026): Desafio lançado Wrestling PT"
+    },
+    {
+      "title": "Grande estrela deixa no ar regresso à WWE e presta homenagem a Bronson Reed",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNU1NZMzV3OFdZN0JreFJQVlBObUJjLXVHV3EtMWdxVkRXRk5wQ05vLTVVblN4RXBGbHlnUGxmczBlTUlYSzBRckRSMWJ3X0tDOGRha2I1UldsbTRhRXU0b1FycEpYWEpqMFpkX0tCTW5DU2hPczljQnVIMDM5cDh6WndpYWREcUNTTWtrdkFhRnJFejJEX3lkU0UxdTVrbkxDamVyN2NvdVJJZi1UVG5kWGtubWhHVzhGVkQ4aW1xcVg4cXNxTW94dmR0OA?oc=5",
       "source": "wrestling-world.com",
-      "publishedAt": "2026-12-15T06:10:30.000Z",
+      "publishedAt": "2026-12-16T04:10:34.000Z",
       "category": "noticias",
-      "summary": "Zilla Fatu presta homenagem emocionante a Umaga no WWE RAW www.wrestling-world.com"
+      "summary": "Grande estrela deixa no ar regresso à WWE e presta homenagem a Bronson Reed www.wrestling-world.com"
     },
     {
-      "title": "WWE RAW John Cena Classic 12/14/2026: 3 Things We Hated & 3 Things We Loved",
-      "url": "https://www.wrestlinginc.com/2346223/wwe-raw-john-cena-classic-december-14-2026-hated-loved-opinion-review/",
+      "title": "IYO SKY taken out by mystery attacker, WWE reportedly writing her off for ‘foreseeable future’",
+      "url": "https://www.postwrestling.com/2026/12/15/iyo-sky-taken-out-by-mystery-attacker-wwe-reportedly-writing-her-off-for-foreseeable-future/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-16T03:30:02.000Z",
+      "category": "noticias",
+      "summary": "It looks like WWE has written IYO SKY off their programming. A video clip posted to WWE’s social media pages on Tuesday night showed SKY being taken out by an unidentified attacker in the parking l…"
+    },
+    {
+      "title": "Health Update On WWE Women's IC Champion IYO SKY",
+      "url": "https://www.wrestlinginc.com/2347495/health-update-wwe-womens-ic-champion-iyo-sky/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T05:58:10.000Z",
-      "category": "noticias",
-      "summary": "On the night of the inaugural John Cena Classic, here are three things we hated and three things we loved about the (second) 12/14/26 episode of \"WWE Raw!\""
+      "publishedAt": "2026-12-16T03:21:47.000Z",
+      "category": "titulos",
+      "summary": "There's been an update on Iyo Sky after she appeared to be written off WWE programming on Tuesday."
     },
     {
-      "title": "Gable diz que a intervenção de Styles mudou a sua carreira na WWE",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQRG1xamNJdHY1ZW9neTducWx1WkhBX1NLMTNEWk93TUFRdHBleFhhU196RWtuX3h5S1QtTndfMHFrc1B3Wm8wT290YXd3LW5XNS1RR09hdHFNUUEwWEZxdXE0N0U0UjRlcGdkTjNkYmdsOF8tcTJUT092UFVBdWt0aTFNRS1sZUMwZXprRG5Vbk5QWm52djZ2MUg3azZ6ZVRZMnFFWkxtaXh3LWJEeWhnU2tpbTVSYllVYU9LV0ZR?oc=5",
+      "title": "Grayson Waller vs. Mason Rook rematch, Kendal Grey vs. Thea Hail set for 12/22 WWE NXT",
+      "url": "https://www.postwrestling.com/2026/12/15/grayson-waller-vs-mason-rook-rematch-kendal-grey-vs-thea-hail-set-for-12-22-wwe-nxt/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-16T03:21:13.000Z",
+      "category": "titulos",
+      "summary": "The second-to-last NXT TV episode of the year is set to be high-stakes. Three title matchups have been confirmed for next Tuesday’s show, which will air live from the WWE Performance Center in Orla…"
+    },
+    {
+      "title": "WWE marca a WrestleMania 43 para os dias 10 e 11 de abril",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdGdNbGc5eXM3cFlYekZfVnh2a3hxOWlESDkwd2RXN0ZlMVRfMlBUa3hRNzVFUmNsbVRnMFNEOGlucVpWM1RrOUZNRUFSTldqdGNCS3JNT1VUZzdIaU54ekI1cklfS2FScUlpMHA0UmlWVnAwa3Zla05HZnFGVS1HaFlEM1ZJVktCcVViYllzRnNBSllNVzBwUER3S2VIbFRMSy1leUhoSzZyM1NwZTNocFZGbw?oc=5",
       "source": "wrestling-world.com",
-      "publishedAt": "2026-12-15T05:10:33.000Z",
-      "category": "noticias",
-      "summary": "Gable diz que a intervenção de Styles mudou a sua carreira na WWE www.wrestling-world.com"
+      "publishedAt": "2026-12-16T03:10:31.000Z",
+      "category": "eventos",
+      "summary": "WWE marca a WrestleMania 43 para os dias 10 e 11 de abril www.wrestling-world.com"
     },
     {
-      "title": "WWE The John Cena Classic (14/12/2026)",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9VaEFFZmVRWC1hU1o4dVBjMXJYXzRHMVRLZHR1RGlqZGRsSGkyZHJGNjJHXzBwZERVTklDV2pnMmdZWXl4c1poWXF6LW9vU1U1dXpGZXBoUnRKV3FLeHFGbkpKMW9tUW5wSFE?oc=5",
+      "title": "IYO SKY foi atacada no Performance Center da WWE",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9Zc2hwaVBJblpvTzFNdUw4X0VrY3o1ZzItQmpFOEJXdm5HTk11RFhxSl9tS0pjWHViTGdKdzI1ZUpqSjJnaFZhTzhWVUk4RmFVREhMT2hXQnZNV0tPaWgzSENkQWF4NFVlWnN0TDZGMjdVMTZXems0b2NB?oc=5",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-15T04:47:46.000Z",
+      "publishedAt": "2026-12-16T02:59:03.000Z",
       "category": "noticias",
-      "summary": "WWE The John Cena Classic (14/12/2026) Wrestling PT"
-    },
-    {
-      "title": "Zilla Fatu, Kelani Jordan Win John Cena Classic Title Belts Despite Losses On WWE Raw",
-      "url": "https://www.wrestlinginc.com/2346203/wwe-raw-john-cena-classic-zilla-fatu-kelani-jordan-title-belts-losses/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T04:08:25.000Z",
-      "category": "noticias",
-      "summary": "Zilla Fatu and Kelani Jordan were announced as the inaugural John Cena Classic winners to conclude the \"WWE Raw\" special."
-    },
-    {
-      "title": "WWE confirma datas e horário da WrestleMania 43",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9HLXRfb2ExdlVTMks3RFktTklQQjhGZ0xKeld5b1RWanFKN1JuSU1KV0hlaEVxYUpYMVNOdFMwV2syTHZJREw4UUdOZ2ozN0t0bFZicWJsY1p4eE5xR0Jqdy02b0stVXZOZjdKT3N1dUljS2pXeVdMWA?oc=5",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-15T04:08:04.000Z",
-      "category": "eventos",
-      "summary": "WWE confirma datas e horário da WrestleMania 43 Wrestling PT"
-    },
-    {
-      "title": "John Cena Classic: WWE Raw Review 12/14/26",
-      "url": "https://www.postwrestling.com/2026/12/14/john-cena-classic-wwe-raw-review-12-14-26-live-1035pm-et/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-15T03:48:46.000Z",
-      "category": "noticias",
-      "summary": "John Pollock and Wai Ting review the inaugural John Cena Classic edition of WWE Raw, featuring WWE vs. NXT showcase matches headlined by Cody Rhodes vs. Zilla Fatu, plus a fan vote to crown the tou…"
-    },
-    {
-      "title": "Zilla Fatu, Kelani Jordan win inaugural WWE John Cena Classic",
-      "url": "https://www.postwrestling.com/2026/12/14/zilla-fatu-kelani-jordan-win-inaugural-wwe-john-cena-classic/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-15T03:47:40.000Z",
-      "category": "noticias",
-      "summary": "The first-ever John Cena Classic Champions have been crowned. Zilla Fatu and Kelani Jordan won the fan vote on Monday evening following a night of WWE action from the ESPN Wide World of Sports Comp…"
-    },
-    {
-      "title": "John Cena Announces WWE WrestleMania 43 Dates & Times, Doesn't Mention Saudi Arabia",
-      "url": "https://www.wrestlinginc.com/2346196/john-cena-wwe-wrestlemania-43-dates-times-saudi-arabia/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T03:33:08.000Z",
-      "category": "eventos",
-      "summary": "During the John Cena Classic, a video of Cena aired to confirm the rumored WWE WrestleMania dates. He also revealed the start times, but not the location."
-    },
-    {
-      "title": "WWE confirms Wrestlemania 43 for April 10 and 11",
-      "url": "https://www.postwrestling.com/2026/12/14/wwe-confirms-wrestlemania-43-for-april-10-and-11/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-15T02:53:39.000Z",
-      "category": "eventos",
-      "summary": "WWE has finally confirmed the date for next year’s Wrestlemania. The 43rd edition of Wrestlemania will take place on April 10 and 11, it was confirmed during this evening’s broadcast of Monday Nigh…"
-    },
-    {
-      "title": "WWE anuncia primeiro Saturday Night’s Main Event de 2027",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTnhOY0gtZ2RTX3hGaElfcFBpcXRxU2k2NFBCaFVLZ1Fqa205c09VUlRvZ1RPWFFWbl8tLVBfYUdjZ3FxNHFCaUNQSDJ0b3B0ckY0THNZRHJ1QTR6WmN1dlhBNmFjM0l4ZEczWXpRaDBVeFlsU3lXNFRmQnV6QzVJQy1qNA?oc=5",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-15T02:23:21.000Z",
-      "category": "noticias",
-      "summary": "WWE anuncia primeiro Saturday Night’s Main Event de 2027 Wrestling PT"
-    },
-    {
-      "title": "Triple H Says This WWE PPV Match Turned Him Into A Main Eventer",
-      "url": "https://www.wrestlinginc.com/2344588/wwe-triple-h-main-eventer-royal-rumble-2000-mick-foley/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-15T02:00:00.000Z",
-      "category": "eventos",
-      "summary": "Out of all the timeless matches he's had in his 30-year career, Triple H pinpoints which one turned him into a main event star."
-    },
-    {
-      "title": "WWE Saturday Night’s Main Event heading to Orlando on March 6",
-      "url": "https://www.postwrestling.com/2026/12/14/wwe-saturday-nights-main-event-heading-to-orlando-on-march-6/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-15T01:32:02.000Z",
-      "category": "noticias",
-      "summary": "The first WWE Saturday Night’s Main Event card of 2027 has been made official. It was announced on Monday that the next Saturday Night’s Main Event show will take place on March 6 from the Kia Cent…"
-    },
-    {
-      "title": "Three former UFC fighters plead not guilty in alleged gambling scheme",
-      "url": "https://www.postwrestling.com/2026/12/14/three-former-ufc-fighters-plead-not-guilty-in-alleged-gambling-scheme/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-15T00:43:06.000Z",
-      "category": "noticias",
-      "summary": "A trio of UFC fighters tied to an ongoing conspiracy case entered not guilty pleas in a New York courtroom on Monday, per an on-site report from Courthouse News. James Krause, Darrick Minner and Je…"
+      "summary": "IYO SKY foi atacada no Performance Center da WWE Wrestling PT"
     }
   ]
 }
