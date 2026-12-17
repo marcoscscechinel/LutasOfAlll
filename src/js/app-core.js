@@ -3,15 +3,15 @@ const app = window.WWEApp = {};
 const REFERENCE_DATE = new Date();
 
 const data = {
-    updatedAt: "2026-12-09",
-    wrestlerImages: WRESTLER_IMAGES,
-    showImages: {
+    updatedAt: typeof DATA_UPDATED_AT !== "undefined" ? DATA_UPDATED_AT : "2026-12-09",
+    wrestlerImages: typeof WRESTLER_IMAGES !== "undefined" ? WRESTLER_IMAGES : {},
+    showImages: typeof SHOW_IMAGES !== "undefined" ? SHOW_IMAGES : {
       raw: "src/img/events/raw.svg",
       smackdown: "src/img/events/smackdown.svg"
     },
-    champions: CHAMPIONS,
-    roster: ROSTER,
-    weeklyMatches: WEEKLY_MATCHES,
+    champions: typeof CHAMPIONS !== "undefined" ? CHAMPIONS : [],
+    roster: typeof ROSTER !== "undefined" ? ROSTER : [],
+    weeklyMatches: typeof WEEKLY_MATCHES !== "undefined" ? WEEKLY_MATCHES : [],
     matchHistory: typeof MATCH_HISTORY !== "undefined" ? MATCH_HISTORY : [],
     upcomingMatches: typeof UPCOMING_MATCHES !== "undefined" ? UPCOMING_MATCHES : [],
     ples: typeof PLES !== "undefined" ? PLES : [],

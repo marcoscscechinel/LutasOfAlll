@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { atomicWriteText, readJsonFile } from "./lib/atomic-json.mjs";
+import { renderFallbackData } from "./lib/fallback-data.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const templateRoot = path.join(root, "_site-templates");
@@ -62,15 +64,27 @@ for (const page of pages) {
   if (checkOnly) {
     changed.push(page.file);
   } else {
-    fs.writeFileSync(outputPath, html, "utf8");
+    await atomicWriteText(outputPath, html);
+  }
+}
+
+const data = await readJsonFile(path.join(root, "data", "data.json"));
+const fallbackPath = path.join(root, "src", "js", "data.js");
+const fallbackText = renderFallbackData(data);
+const currentFallback = fs.existsSync(fallbackPath) ? fs.readFileSync(fallbackPath, "utf8") : "";
+if (currentFallback !== fallbackText) {
+  if (checkOnly) {
+    changed.push("src/js/data.js");
+  } else {
+    await atomicWriteText(fallbackPath, fallbackText);
   }
 }
 
 if (checkOnly && changed.length) {
-  console.error(`Generated pages are out of date: ${changed.join(", ")}`);
+  console.error(`Generated files are out of date: ${changed.join(", ")}`);
   process.exitCode = 1;
 } else if (checkOnly) {
-  console.log(`All ${pages.length} generated pages are current.`);
+  console.log(`All ${pages.length} generated pages and src/js/data.js are current.`);
 } else {
-  console.log(`Generated ${pages.length} static pages.`);
+  console.log(`Generated ${pages.length} static pages and src/js/data.js.`);
 }

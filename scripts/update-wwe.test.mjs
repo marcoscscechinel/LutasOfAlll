@@ -228,3 +228,26 @@ test("data.js array sync keeps the rest of the fallback file intact", () => {
   assert.match(result, /"dateIso": "2026-12-16"/);
   assert.match(result, /const OTHER = true;/);
 });
+
+test("fallback generator writes every constant with valid JavaScript", async () => {
+  const { renderFallbackData, FALLBACK_CONSTANTS } = await import("./lib/fallback-data.mjs");
+  const source = renderFallbackData({
+    updatedAt: "2026-12-16",
+    wrestlerImages: {},
+    showImages: {},
+    champions: [],
+    roster: [],
+    weeklyMatches: [],
+    matchHistory: [],
+    upcomingMatches: [],
+    ples: [],
+    feuds: [],
+    tagTeams: [],
+    groups: []
+  });
+  for (const name of FALLBACK_CONSTANTS) {
+    assert.match(source, new RegExp(`^const\\s+${name}\\b`, "m"));
+  }
+  assert.match(source, /const DATA_UPDATED_AT = "2026-12-16";/);
+  assert.doesNotThrow(() => new Function(source));
+});

@@ -1,8 +1,8 @@
-import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Script } from "node:vm";
 import { atomicWriteJson, atomicWriteText, readJsonFile } from "./lib/atomic-json.mjs";
+import { FALLBACK_CONSTANTS, renderFallbackData } from "./lib/fallback-data.mjs";
 import { assertValidData, validateData } from "./validate-data.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -434,18 +434,13 @@ function replaceArrayConstant(source, name, value) {
   return `${source.slice(0, start)}${JSON.stringify(value, null, 2)}${source.slice(end + 1)}`;
 }
 
-async function syncFallbackData(data) {
-  let source = await fs.readFile(DATA_JS_PATH, "utf8");
-  const arrays = [
-    ["WEEKLY_MATCHES", data.weeklyMatches],
-    ["MATCH_HISTORY", data.matchHistory || []],
-    ["UPCOMING_MATCHES", data.upcomingMatches],
-    ["PLES", data.ples]
-  ];
-  for (const [name, value] of arrays) {
-    source = replaceArrayConstant(source, name, value);
+function validateFallbackText(fallbackText) {
+  for (const name of FALLBACK_CONSTANTS) {
+    if (!new RegExp(`^const\\s+${name}\\b`, "m").test(fallbackText)) {
+      throw new Error(`Generated fallback is missing ${name}; no files were written.`);
+    }
   }
-  return `${source.trimEnd()}\n`;
+  new Script(fallbackText, { filename: DATA_JS_PATH });
 }
 
 async function main() {
@@ -460,14 +455,8 @@ async function main() {
   if (imgUpdated || matchesUpdated || eventsUpdated) {
     data.updatedAt = new Date().toISOString().slice(0, 10);
     await assertValidData(data, schema);
-    const fallbackText = await syncFallbackData(data);
-    const fallbackArrays = ["WEEKLY_MATCHES", "MATCH_HISTORY", "UPCOMING_MATCHES", "PLES"];
-    for (const name of fallbackArrays) {
-      if (!new RegExp(`const\\s+${name}\\s*=\\s*\\[`).test(fallbackText)) {
-        throw new Error(`Generated fallback is missing ${name}; no files were written.`);
-      }
-    }
-    new Script(fallbackText, { filename: DATA_JS_PATH });
+    const fallbackText = renderFallbackData(data);
+    validateFallbackText(fallbackText);
     await atomicWriteJson(DATA_PATH, data, (candidate) => {
       const errors = validateData(candidate, schema);
       if (errors.length) throw new Error(errors.join("\n"));
@@ -487,7 +476,8 @@ export {
   isResultsTitle,
   replaceArrayConstant,
   resolveGoogleNewsUrl,
-  updatePastEvents
+  updatePastEvents,
+  validateFallbackText
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
