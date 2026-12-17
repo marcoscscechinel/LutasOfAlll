@@ -1,5 +1,17 @@
 ((app) => {
-  const { appendWrestlerLinks, createAvatarStack, data, daysSince, getBrandBadge, openModal, state, store } = app;
+  const {
+    appendWrestlerLinks,
+    createAvatarStack,
+    createEventBannerSvg,
+    data,
+    daysSince,
+    getBrandBadge,
+    openModal,
+    pleFromLocation,
+    pleSlug,
+    state,
+    store
+  } = app;
 
   /* Stats */
   function renderStats() {
@@ -112,22 +124,71 @@
     });
   }
 
+  function pleYearOf(ple) {
+    if (ple.year) return String(ple.year);
+    const match = String(ple.dateIso || ple.date || "").match(/\b(20\d{2})\b/);
+    return match ? match[1] : "";
+  }
+
+  function pleBannerSrc(ple) {
+    return ple.image || createEventBannerSvg(ple.name, `${ple.date}${ple.location ? ` • ${ple.location}` : ""}`, "ple");
+  }
+
   /* PLEs */
   function renderPles() {
     const grid = document.getElementById("ple-grid");
     if (!grid) return;
     grid.innerHTML = "";
 
-    const filtered = data.ples.filter((p) => state.pleStatus === "all" || p.status === state.pleStatus);
+    const yearSelect = document.getElementById("ple-year-select");
+    if (yearSelect && yearSelect.options.length <= 1) {
+      const years = Array.from(new Set((data.ples || []).map(pleYearOf).filter(Boolean)))
+        .sort((a, b) => b.localeCompare(a));
+      years.forEach((year) => {
+        const opt = document.createElement("option");
+        opt.value = year;
+        opt.textContent = year;
+        yearSelect.appendChild(opt);
+      });
+      yearSelect.value = state.pleYear;
+    }
+
+    const query = String(state.pleSearch || "").trim().toLowerCase();
+    const filtered = data.ples.filter((p) => {
+      if (state.pleStatus !== "all" && p.status !== state.pleStatus) return false;
+      if (state.pleYear !== "all" && pleYearOf(p) !== state.pleYear) return false;
+      if (query) {
+        const haystack = [
+          p.name,
+          p.location,
+          p.description,
+          ...(p.matches || []).flatMap((m) => [m.stipulation, m.match, ...(m.participants || [])])
+        ].filter(Boolean).join(" ").toLowerCase();
+        if (!haystack.includes(query)) return false;
+      }
+      return true;
+    });
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty-state">Nenhum PLE encontrado.</div>`;
+      grid.innerHTML = `<div class="empty-state">Nenhum PLE encontrado para esses filtros.</div>`;
       return;
     }
 
     filtered.forEach((ple) => {
       const card = document.createElement("article");
       card.className = `ple-card ${ple.status}`;
+
+      const bannerLink = document.createElement("a");
+      bannerLink.className = "ple-banner-link";
+      bannerLink.href = `ple.html?id=${encodeURIComponent(pleSlug(ple))}`;
+      const banner = document.createElement("img");
+      banner.className = "ple-banner-img";
+      banner.src = pleBannerSrc(ple);
+      banner.dataset.fallbackSrc = createEventBannerSvg(ple.name, ple.date, "ple");
+      banner.alt = ple.name;
+      banner.loading = "lazy";
+      bannerLink.appendChild(banner);
+      card.appendChild(bannerLink);
 
       const head = document.createElement("div");
       head.className = "ple-card-head";
@@ -141,11 +202,17 @@
 
       const dateSpan = document.createElement("span");
       dateSpan.className = "ple-meta";
-      dateSpan.textContent = ple.date;
+      dateSpan.textContent = ple.timeBrt && ple.status === "upcoming"
+        ? `${ple.date} • ${ple.timeBrt}`
+        : ple.date;
       top.appendChild(dateSpan);
 
       const title = document.createElement("h3");
-      title.textContent = ple.name;
+      const titleLink = document.createElement("a");
+      titleLink.className = "inline-profile-link";
+      titleLink.href = `ple.html?id=${encodeURIComponent(pleSlug(ple))}`;
+      titleLink.textContent = ple.name;
+      title.appendChild(titleLink);
 
       const loc = document.createElement("div");
       loc.className = "ple-meta";
@@ -234,12 +301,166 @@
       pleFoot.appendChild(detailBtn);
       const pleLink = document.createElement("a");
       pleLink.className = "inline-profile-link";
-      pleLink.href = "lutas.html";
-      pleLink.textContent = ple.status === "past" ? "Ver resultados no arquivo →" : "Ver agenda de lutas →";
+      pleLink.href = `ple.html?id=${encodeURIComponent(pleSlug(ple))}`;
+      pleLink.textContent = "Abrir página do evento →";
       pleFoot.appendChild(pleLink);
       card.appendChild(pleFoot);
       grid.appendChild(card);
     });
+  }
+
+  function renderPleDetail() {
+    const container = document.getElementById("ple-detail-body");
+    if (!container) return;
+
+    const ple = pleFromLocation();
+    if (!ple) {
+      container.innerHTML = "";
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "Evento não encontrado. ";
+      const back = document.createElement("a");
+      back.className = "inline-profile-link";
+      back.href = "ples.html";
+      back.textContent = "Voltar ao calendário de PLEs";
+      empty.appendChild(back);
+      container.appendChild(empty);
+      return;
+    }
+
+    container.innerHTML = "";
+
+    const backWrap = document.createElement("p");
+    backWrap.className = "profile-route-note";
+    const backBtn = document.createElement("a");
+    backBtn.className = "btn-outline";
+    backBtn.href = "ples.html";
+    backBtn.textContent = "← Voltar aos PLEs";
+    backWrap.appendChild(backBtn);
+    container.appendChild(backWrap);
+
+    const hero = document.createElement("div");
+    hero.className = "ple-hero";
+    const img = document.createElement("img");
+    img.className = "ple-hero-img";
+    img.src = pleBannerSrc(ple);
+    img.dataset.fallbackSrc = createEventBannerSvg(ple.name, ple.date, "ple");
+    img.alt = ple.name;
+    hero.appendChild(img);
+
+    const heroInfo = document.createElement("div");
+    heroInfo.className = "ple-hero-info";
+    const statusBadge = document.createElement("span");
+    statusBadge.className = ple.status === "upcoming" ? "badge badge-future" : "badge badge-past";
+    statusBadge.textContent = ple.status === "upcoming" ? "Próximo PLE" : "PLE realizado";
+    heroInfo.appendChild(statusBadge);
+
+    const h2 = document.createElement("h2");
+    h2.textContent = ple.name;
+    heroInfo.appendChild(h2);
+
+    const meta = document.createElement("p");
+    meta.className = "ple-hero-meta";
+    meta.textContent = [ple.date, ple.timeBrt, ple.location].filter(Boolean).join(" • ");
+    heroInfo.appendChild(meta);
+
+    if (ple.description) {
+      const desc = document.createElement("p");
+      desc.className = "ple-hero-desc";
+      desc.textContent = ple.description;
+      heroInfo.appendChild(desc);
+    }
+    hero.appendChild(heroInfo);
+    container.appendChild(hero);
+
+    const cardHeading = document.createElement("h3");
+    cardHeading.className = "subblock-title";
+    cardHeading.textContent = ple.status === "upcoming" ? "Card anunciado" : "Card e resultados";
+    container.appendChild(cardHeading);
+
+    const matchesList = document.createElement("div");
+    matchesList.className = "ple-detail-matches";
+    if (!ple.matches || !ple.matches.length) {
+      const note = document.createElement("div");
+      note.className = "empty-state";
+      note.textContent = ple.status === "past"
+        ? "Resultados ainda não disponíveis no arquivo."
+        : "Card ainda não anunciado pela WWE.";
+      matchesList.appendChild(note);
+    } else {
+      ple.matches.forEach((m, index) => {
+        const row = document.createElement("article");
+        const isTitle = Boolean(m.titleChange) || /championship|cintur|t[ií]tulo/i.test(m.stipulation || "");
+        row.className = `ple-detail-match${isTitle ? " title-bout" : ""}`;
+
+        const order = document.createElement("span");
+        order.className = "ple-match-order";
+        order.textContent = `#${index + 1}`;
+        row.appendChild(order);
+
+        if (m.participants && m.participants.length) {
+          row.appendChild(createAvatarStack(m.participants.slice(0, 4), "sm"));
+        }
+
+        const body = document.createElement("div");
+        body.className = "ple-detail-match-body";
+        const stip = document.createElement("div");
+        stip.className = "ple-match-stip";
+        stip.textContent = m.stipulation || "Combate";
+        body.appendChild(stip);
+
+        const matchTitle = document.createElement("div");
+        matchTitle.className = "ple-match-title";
+        matchTitle.textContent = m.match || "";
+        body.appendChild(matchTitle);
+
+        if (m.participants && m.participants.length) {
+          const links = document.createElement("div");
+          links.className = "ple-match-participants";
+          appendWrestlerLinks(links, m.participants, "");
+          body.appendChild(links);
+        }
+
+        const res = document.createElement("div");
+        res.className = "ple-match-res";
+        res.textContent = m.result || (ple.status === "upcoming" ? "Luta anunciada" : "Resultado não informado");
+        body.appendChild(res);
+
+        row.appendChild(body);
+        matchesList.appendChild(row);
+      });
+    }
+    container.appendChild(matchesList);
+
+    const pleKey = ple.name.toLowerCase().replace(/\s+\d{4}$/, "");
+    const related = (store.news?.items || []).filter((item) => item.title && item.title.toLowerCase().includes(pleKey)).slice(0, 4);
+    if (related.length) {
+      const newsHeading = document.createElement("h3");
+      newsHeading.className = "subblock-title";
+      newsHeading.style.marginTop = "24px";
+      newsHeading.textContent = "Notícias associadas";
+      container.appendChild(newsHeading);
+
+      const newsGrid = document.createElement("div");
+      newsGrid.className = "news-list";
+      related.forEach((item) => {
+        const a = document.createElement("a");
+        a.className = "news-item";
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        const h4 = document.createElement("h4");
+        h4.className = "news-item-title";
+        h4.textContent = item.title;
+        const metaEl = document.createElement("span");
+        metaEl.className = "news-item-meta";
+        metaEl.textContent = `${item.source || "Fonte"} • Ler original ↗`;
+        a.appendChild(h4);
+        a.appendChild(metaEl);
+        newsGrid.appendChild(a);
+      });
+      container.appendChild(newsGrid);
+    }
   }
 
   function createCompletedMatchCard(match) {
@@ -383,5 +604,5 @@
       }
     }
   }
-  Object.assign(app, { renderChampions, renderMatches, renderPles, renderStats });
+  Object.assign(app, { renderChampions, renderMatches, renderPleDetail, renderPles, renderStats });
 })(window.WWEApp);

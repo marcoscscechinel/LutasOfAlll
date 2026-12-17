@@ -4,12 +4,14 @@
     data,
     initLutadores,
     loadNews,
+    pleFromLocation,
     renderChampions,
     renderFeuds,
     renderGroups,
     renderLutadores,
     renderMatches,
     renderNews,
+    renderPleDetail,
     renderPles,
     renderStats,
     renderTagTeams,
@@ -31,7 +33,7 @@
 
   function applyActiveNavigation() {
     const page = document.body.dataset.page || "all";
-    const activePage = page === "lutador" ? "lutadores" : page;
+    const activePage = page === "lutador" ? "lutadores" : page === "ple" ? "ples" : page;
     document.querySelectorAll(".main-tab[data-page]").forEach((link) => {
       const active = link.dataset.page === activePage;
       link.classList.toggle("active", active);
@@ -53,6 +55,7 @@
       noticias: "Notícias",
       campeoes: "Campeões",
       ples: "PLEs",
+      ple: "PLEs",
       lutas: "Lutas",
       lutadores: "Lutadores",
       duplas: "Duplas",
@@ -87,6 +90,22 @@
       current.setAttribute("aria-current", "page");
       current.textContent = state.lutSelected || "Perfil";
       nav.appendChild(current);
+    } else if (page === "ple") {
+      const plesLink = document.createElement("a");
+      plesLink.href = "ples.html";
+      plesLink.textContent = "PLEs";
+      nav.appendChild(plesLink);
+
+      const sep2 = document.createElement("span");
+      sep2.setAttribute("aria-hidden", "true");
+      sep2.textContent = "→";
+      nav.appendChild(sep2);
+
+      const currentPle = pleFromLocation();
+      const current = document.createElement("span");
+      current.setAttribute("aria-current", "page");
+      current.textContent = currentPle ? currentPle.name : "Evento";
+      nav.appendChild(current);
     } else {
       const current = document.createElement("span");
       current.setAttribute("aria-current", "page");
@@ -101,6 +120,7 @@
     renderNews();
     renderChampions();
     renderPles();
+    renderPleDetail();
     renderMatches();
     renderLutadores();
     renderTagTeams();
@@ -148,6 +168,7 @@
         Object.assign(data, {
           updatedAt: json.updatedAt || data.updatedAt,
           wrestlerImages: { ...data.wrestlerImages, ...(json.wrestlerImages || {}) },
+          showImages: { ...(data.showImages || {}), ...(json.showImages || {}) },
           champions: json.champions,
           roster: json.roster,
           weeklyMatches: Array.isArray(json.weeklyMatches) ? json.weeklyMatches : data.weeklyMatches,
@@ -193,6 +214,22 @@
       state.pleStatus = val;
       renderPles();
     });
+
+    const pleYearSelect = document.getElementById("ple-year-select");
+    if (pleYearSelect) {
+      pleYearSelect.addEventListener("change", (event) => {
+        state.pleYear = event.target.value;
+        renderPles();
+      });
+    }
+
+    const pleSearchInput = document.getElementById("ple-search");
+    if (pleSearchInput) {
+      pleSearchInput.addEventListener("input", (event) => {
+        state.pleSearch = event.target.value;
+        renderPles();
+      });
+    }
 
     setupTabs("matches-tabs", (val) => {
       state.matchShow = val;
