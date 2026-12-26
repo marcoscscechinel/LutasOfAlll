@@ -28,7 +28,7 @@
 .brand-mark {
   background: #c8102e;
   color: #fff;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: var(--display-font);
   font-weight: 800;
   font-size: 1.3rem;
   padding: 4px 10px;
