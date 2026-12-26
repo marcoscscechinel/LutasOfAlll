@@ -1,270 +1,270 @@
 {
-  "generatedAt": "2026-12-17T01:20:06.357Z",
+  "generatedAt": "2026-12-26T00:40:51.422Z",
   "windowDays": 8,
   "counts": {
     "total": 30,
-    "noticias": 22,
+    "noticias": 23,
+    "resultados": 1,
     "eventos": 3,
-    "resultados": 2,
     "titulos": 3
   },
   "sources": [
     {
       "name": "Google Notícias",
       "status": "ok",
-      "items": 96
+      "items": 52
     },
     {
       "name": "Wrestling Inc.",
       "status": "ok",
-      "items": 17
+      "items": 9
     },
     {
       "name": "POST Wrestling",
       "status": "ok",
-      "items": 15
+      "items": 13
     }
   ],
   "items": [
     {
-      "title": "WWE Evolve (16/12/2026)",
-      "url": "https://wrestling.pt/wwe-evolve-16-12-2026/",
+      "title": "Detalhes sobre polémica entre Stephanie Vaquer e La Hiedra",
+      "url": "https://wrestling.pt/detalhes-sobre-polemica-entre-stephanie-vaquer-e-la-hiedra/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-17T01:17:25.000Z",
+      "publishedAt": "2026-12-25T23:03:21.000Z",
       "category": "noticias",
-      "summary": "WWE Evolve (16/12/2026) Wrestling PT"
+      "summary": "Detalhes sobre polémica entre Stephanie Vaquer e La Hiedra Wrestling PT"
     },
     {
-      "title": "WWE Main Event (16/12/2026)",
-      "url": "https://wrestling.pt/wwe-main-event-16-12-2026/",
+      "title": "Jade Cargill está afastada da WWE devido a lesão",
+      "url": "https://wrestling.pt/jade-cargill-esta-afastada-da-wwe-devido-a-lesao/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-17T01:12:40.000Z",
+      "publishedAt": "2026-12-25T22:03:18.000Z",
       "category": "noticias",
-      "summary": "WWE Main Event (16/12/2026) Wrestling PT"
+      "summary": "Jade Cargill está afastada da WWE devido a lesão Wrestling PT"
     },
     {
-      "title": "WWE Worlds Collide: Doomsday (16/12/2026)",
-      "url": "https://wrestling.pt/wwe-worlds-collide-doomsday-16-12-2026/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-17T01:02:51.000Z",
-      "category": "noticias",
-      "summary": "WWE Worlds Collide: Doomsday (16/12/2026) Wrestling PT"
-    },
-    {
-      "title": "Charlotte Flair explica o que a torna uma lutadora única",
-      "url": "https://wrestling.pt/charlotte-flair-explica-o-que-a-torna-uma-lutadora-unica/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-17T00:02:37.000Z",
-      "category": "noticias",
-      "summary": "Charlotte Flair explica o que a torna uma lutadora única Wrestling PT"
-    },
-    {
-      "title": "ESPN espera mais colaborações entre a WWE e a Disney",
-      "url": "https://wrestling.pt/espn-espera-mais-colaboracoes-entre-a-wwe-e-a-disney/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-16T23:02:27.000Z",
-      "category": "noticias",
-      "summary": "ESPN espera mais colaborações entre a WWE e a Disney Wrestling PT"
-    },
-    {
-      "title": "Grande Steel Cage Match anunciado para evento no MSG",
-      "url": "https://wrestling.pt/grande-steel-cage-match-anunciado-para-evento-no-msg/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-16T22:51:57.000Z",
-      "category": "eventos",
-      "summary": "Grande Steel Cage Match anunciado para evento no MSG Wrestling PT"
-    },
-    {
-      "title": "Backstage Update On TNA Contract Status Of Zer0 (Aka Bill Collier) & Harley Hudson",
-      "url": "https://www.wrestlinginc.com/2348711/tna-zero-bill-collier-contract-resign/",
+      "title": "WWE SmackDown Results 12/25/2026 W/ Live Updates",
+      "url": "https://www.wrestlinginc.com/2356401/wwe-smackdown-results-december-25-2026-liveblog/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T22:24:22.000Z",
-      "category": "noticias",
-      "summary": "A backstage update on the TNA contractual status of Zer0 (aka BIll Collier) and Harley Hudson reveals that both have agreed to new deals with the promotion"
-    },
-    {
-      "title": "WWE Worlds Collide Doomsday 12/16/26 Results W/ Live Updates",
-      "url": "https://www.wrestlinginc.com/2348662/wwe-worlds-collide-avengers-doomsday-12-16-2026-results/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T22:00:00.000Z",
+      "publishedAt": "2026-12-25T22:00:00.000Z",
       "category": "resultados",
-      "summary": "This is Wrestling Inc.'s live coverage of WWE Worlds Collide Doomsday, emanating from the AdventHealth Arena in Florida."
+      "summary": "The Christmas episode of \"WWE SmackDown\" features a Very Nice, Very Evil Street Fight between Danhausen & Ricky Saints. Tatum Paxley & Nia Jax will face off."
     },
     {
-      "title": "POST NEWS: IYO SKY off TV, Matchroom seeking sale & Stephanie Vaquer speaks out",
-      "url": "https://www.postwrestling.com/2026/12/16/post-news-iyo-sky-off-tv-matchroom-seeking-sale-stephanie-vaquer-speaks-out/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-16T21:34:24.000Z",
-      "category": "resultados",
-      "summary": "Jack Wannan recaps the news for Wednesday, December 16, including IYO SKY’s sudden departure from TV, Stephanie Vaquer opening up about surviving abuse, TNA re-signing numerous wrestlers, plus a pr…"
-    },
-    {
-      "title": "ESPN Hoping For 'Many More' Collaborations Between WWE & Disney After Worlds Collide",
-      "url": "https://www.wrestlinginc.com/2348608/espn-wwe-disney-worlds-collide-doomsday-collaborations-many-more/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T21:04:37.000Z",
-      "category": "noticias",
-      "summary": "An ESPN executive says the broadcasting network is hoping for \"many more\" collaborations between WWE and Disney coming out of Worlds Collide Doomsday"
-    },
-    {
-      "title": "WWE Worlds Collide Doomsday Spoilers From 12/15 Taping In Orlando Reportedly Revealed",
-      "url": "https://www.wrestlinginc.com/2348309/wwe-worlds-collide-doomsday-spoilers-december-15-orlando-espn/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T18:26:48.000Z",
-      "category": "noticias",
-      "summary": "Spoilers for WWE's Worlds Collide Doomsday special taped on December 15 have been revealed, suggesting a night of Marvel crossovers and WWE main roster wins"
-    },
-    {
-      "title": "Roman Reigns lança novo negócio fora da WWE",
-      "url": "https://wrestling.pt/roman-reigns-lanca-novo-negocio-fora-da-wwe/",
+      "title": "WWE anuncia regresso de Oba Femi e John Cena ao Raw",
+      "url": "https://wrestling.pt/wwe-anuncia-regresso-de-oba-femi-e-john-cena-ao-raw/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-16T18:04:38.000Z",
+      "publishedAt": "2026-12-25T21:28:05.000Z",
       "category": "noticias",
-      "summary": "Roman Reigns lança novo negócio fora da WWE Wrestling PT"
+      "summary": "WWE anuncia regresso de Oba Femi e John Cena ao Raw Wrestling PT"
     },
     {
-      "title": "WWE's Stephanie Vaquer Says She Received Death Threats Over Case Against Ex-AAA Star",
-      "url": "https://www.wrestlinginc.com/2348136/wwe-stephanie-vaquer-death-threats-aaa-cuatrero-hiedra/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T17:07:20.000Z",
+      "title": "Oba Femi & John Cena to appear on WWE Raw in Chicago next month",
+      "url": "https://www.postwrestling.com/2026/12/25/oba-femi-john-cena-to-appear-on-wwe-raw-in-chicago-next-month/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-25T19:59:19.000Z",
       "category": "noticias",
-      "summary": "WWE's Stephanie Vaquer details receiving death threats and other forms of harassment over her domestic violence/femicide case against ex-AAA star Cuatrero"
+      "summary": "Oba Femi will return to WWE programming on the second episode of Raw in the new year along with John Cena. WWE has announced Femi’s return for Monday, January 11, when Raw hits the United Center in…"
     },
     {
-      "title": "Cody Rhodes: \"Quero voltar a ser campeão mundial em breve\"",
-      "url": "https://wrestling.pt/cody-rhodes-quero-voltar-a-ser-campeao-mundial-em-breve/",
+      "title": "Gunther deixa grandes elogios a Finn Bálor",
+      "url": "https://wrestling.pt/gunther-deixa-grandes-elogios-a-finn-balor/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-16T17:01:11.000Z",
-      "category": "titulos",
-      "summary": "Cody Rhodes: \"Quero voltar a ser campeão mundial em breve\" Wrestling PT"
-    },
-    {
-      "title": "TNA announces re-signing of Cedric Alexander, four others",
-      "url": "https://www.postwrestling.com/2026/12/16/tna-announces-re-signing-of-cedric-alexander-four-others/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-16T16:55:53.000Z",
+      "publishedAt": "2026-12-25T19:03:13.000Z",
       "category": "noticias",
-      "summary": "TNA has announced a flurry of new re-signings over the past few days. Cedric Alexander, Ryan Nemeth, Alisha Edwards, Harley Hudson and Zer0 (formerly Special Agent Zero) have all inked new deals wi…"
+      "summary": "Gunther deixa grandes elogios a Finn Bálor Wrestling PT"
     },
     {
-      "title": "Report: Hearn family looking into sale of Matchroom",
-      "url": "https://www.postwrestling.com/2026/12/16/report-hearn-family-looking-into-sale-of-matchroom/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-16T16:42:06.000Z",
+      "title": "Drew McIntyre critica jovens wrestlers por procurarem fama",
+      "url": "https://wrestling.pt/drew-mcintyre-critica-jovens-wrestlers-por-procurarem-fama/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-25T18:02:57.000Z",
       "category": "noticias",
-      "summary": "Matchroom, the Hearn-family-owned entertainment company which has become a powerhouse in boxing and darts, is reportedly being shopped around. Eddie Hearn is looking into selling the company at a v…"
+      "summary": "Drew McIntyre critica jovens wrestlers por procurarem fama Wrestling PT"
     },
     {
-      "title": "Stephanie Vaquer opens up on surviving domestic violence",
-      "url": "https://www.postwrestling.com/2026/12/16/stephanie-vaquer-opens-up-on-surviving-domestic-violence/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-16T15:41:56.000Z",
+      "title": "Logan Paul acusa fãs da WWE de terem mentalidade de rebanho",
+      "url": "https://wrestling.pt/logan-paul-acusa-fas-da-wwe-de-terem-mentalidade-de-rebanho/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-25T17:02:35.000Z",
       "category": "noticias",
-      "summary": "Stephanie Vaquer has opened up about her past as a domestic violence survivor in a series of social media posts. The discussion around Vaquer’s past initially opened back up after the WWE talent ex…"
+      "summary": "Logan Paul acusa fãs da WWE de terem mentalidade de rebanho Wrestling PT"
     },
     {
-      "title": "WWE Raw Ratings & Viewership Report: 12/7/2026",
-      "url": "https://www.wrestlinginc.com/2347656/wwe-raw-ratings-viewership-report-december-7-2026/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T15:30:00.000Z",
+      "title": "Drew McIntyre sente falta do espírito de equipa na WWE",
+      "url": "https://wrestling.pt/drew-mcintyre-sente-falta-do-espirito-de-equipa-na-wwe/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-25T16:01:51.000Z",
+      "category": "noticias",
+      "summary": "Drew McIntyre sente falta do espírito de equipa na WWE Wrestling PT"
+    },
+    {
+      "title": "Logan Paul revela desacordo com equipa médica da WWE",
+      "url": "https://wrestling.pt/logan-paul-revela-desacordo-com-equipa-medica-da-wwe/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-25T15:02:23.000Z",
+      "category": "noticias",
+      "summary": "Logan Paul revela desacordo com equipa médica da WWE Wrestling PT"
+    },
+    {
+      "title": "WWE deverá estar interessada em Kazuchika Okada",
+      "url": "https://wrestling.pt/wwe-devera-estar-interessada-em-kazuchika-okada/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-25T14:01:33.000Z",
+      "category": "noticias",
+      "summary": "WWE deverá estar interessada em Kazuchika Okada Wrestling PT"
+    },
+    {
+      "title": "Razão da ausência de Stephanie Vaquer do evento no MSG",
+      "url": "https://wrestling.pt/razao-da-ausencia-de-stephanie-vaquer-do-evento-no-msg/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-25T13:03:14.000Z",
       "category": "eventos",
-      "summary": "WWE Raw returned to the top 10 of the ratings for the December 7 episode, which was the go-home show for the WrestlePalooza PLE."
+      "summary": "Razão da ausência de Stephanie Vaquer do evento no MSG Wrestling PT"
     },
     {
-      "title": "John Cena Clarifies Which Elements Of WWE's John Cena Classic Were His Idea",
-      "url": "https://www.wrestlinginc.com/2347569/wwe-john-cena-classic-clarifies-elements-his-idea/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T15:00:00.000Z",
-      "category": "noticias",
-      "summary": "WWE legend John Cena has detailed his specific contributions to the John Cena Classic and the elements of the inaugural show he had no say in."
-    },
-    {
-      "title": "Stephanie McMahon Says Her Daughter Started WWE Training But 'Lost The Bug'",
-      "url": "https://www.wrestlinginc.com/2347579/wwe-stephanie-mcmahon-daughter-started-training-lost-bug/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T14:30:00.000Z",
-      "category": "noticias",
-      "summary": "Stephanie McMahon has revealed that her daughter Aurora trained at the Performance Center to become a wrestler but eventually decided against it."
-    },
-    {
-      "title": "Former WWE Star Says He'd Turn Down Hall Of Fame Induction If It Was In Saudi Arabia",
-      "url": "https://www.wrestlinginc.com/2345896/wwe-spike-dudley-turn-down-hall-of-fame-induction-saudi-arabia/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T13:30:00.000Z",
-      "category": "noticias",
-      "summary": "This WWE Legends signee says he would turn down an invite to the 2027 Hall of Fame if it was in Saudi Arabia."
-    },
-    {
-      "title": "WWE NXT - 12/15/2026: 3 Things We Hated & 3 Things We Loved",
-      "url": "https://www.wrestlinginc.com/2347641/wwe-nxt-december-15-2026-3-things-hated-loved-opinion-review/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T09:48:54.000Z",
-      "category": "noticias",
-      "summary": "The best and the worst of the December 15 edition of WWE NXT."
-    },
-    {
-      "title": "Grandes Spoilers para o Worlds Collide: Doomsday",
-      "url": "https://wrestling.pt/grandes-spoilers-para-o-worlds-collide-doomsday/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-16T08:54:48.000Z",
-      "category": "noticias",
-      "summary": "Grandes Spoilers para o Worlds Collide: Doomsday Wrestling PT"
-    },
-    {
-      "title": "WWE NXT (15/12/2026): Desafio lançado",
-      "url": "https://wrestling.pt/wwe-nxt-15-12-2026/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-16T06:12:57.000Z",
-      "category": "noticias",
-      "summary": "WWE NXT (15/12/2026): Desafio lançado Wrestling PT"
-    },
-    {
-      "title": "Grande estrela deixa no ar regresso à WWE e presta homenagem a Bronson Reed",
-      "url": "https://www.wrestling-world.com/pt/news/news/wwe/43772/grande-estrela-deixa-no-ar-regresso-a-wwe-e-presta-homenagem-a-bronson-reed/",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-16T04:10:34.000Z",
-      "category": "noticias",
-      "summary": "Grande estrela deixa no ar regresso à WWE e presta homenagem a Bronson Reed www.wrestling-world.com"
-    },
-    {
-      "title": "IYO SKY taken out by mystery attacker, WWE reportedly writing her off for ‘foreseeable future’",
-      "url": "https://www.postwrestling.com/2026/12/15/iyo-sky-taken-out-by-mystery-attacker-wwe-reportedly-writing-her-off-for-foreseeable-future/",
+      "title": "The POST Wrestling Christmas Show 2026",
+      "url": "https://www.postwrestling.com/2026/12/25/the-post-wrestling-christmas-show-2026/",
       "source": "POST Wrestling",
-      "publishedAt": "2026-12-16T03:30:02.000Z",
+      "publishedAt": "2026-12-25T13:00:19.000Z",
       "category": "noticias",
-      "summary": "It looks like WWE has written IYO SKY off their programming. A video clip posted to WWE’s social media pages on Tuesday night showed SKY being taken out by an unidentified attacker in the parking l…"
+      "summary": "Many special guests stop by the POST Office to chat with John Pollock and Wai Ting for the 2026 POST Wrestling Christmas Show! Plus, your Christmas Jingles! 00:00:00 Intro 00:04:03 John & Wai Open…"
     },
     {
-      "title": "Health Update On WWE Women's IC Champion IYO SKY",
-      "url": "https://www.wrestlinginc.com/2347495/health-update-wwe-womens-ic-champion-iyo-sky/",
+      "title": "Very Naughty, Very Nice Street Fight em destaque no SmackDown",
+      "url": "https://wrestling.pt/very-naughty-very-nice-match-em-destaque-no-smackdown/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-25T12:01:55.000Z",
+      "category": "noticias",
+      "summary": "Very Naughty, Very Nice Street Fight em destaque no SmackDown Wrestling PT"
+    },
+    {
+      "title": "Triple H Talks Late Career Health Issues, Was Asked To Work WWE WrestleMania 37",
+      "url": "https://www.wrestlinginc.com/2352357/triple-h-late-career-health-issues-wwe-wrestlemania-37-vince-mcmahon/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-16T03:21:47.000Z",
-      "category": "titulos",
-      "summary": "There's been an update on Iyo Sky after she appeared to be written off WWE programming on Tuesday."
-    },
-    {
-      "title": "Grayson Waller vs. Mason Rook rematch, Kendal Grey vs. Thea Hail set for 12/22 WWE NXT",
-      "url": "https://www.postwrestling.com/2026/12/15/grayson-waller-vs-mason-rook-rematch-kendal-grey-vs-thea-hail-set-for-12-22-wwe-nxt/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-16T03:21:13.000Z",
-      "category": "titulos",
-      "summary": "The second-to-last NXT TV episode of the year is set to be high-stakes. Three title matchups have been confirmed for next Tuesday’s show, which will air live from the WWE Performance Center in Orla…"
-    },
-    {
-      "title": "WWE marca a WrestleMania 43 para os dias 10 e 11 de abril",
-      "url": "https://www.wrestling-world.com/pt/news/news/wwe/43767/wwe-marca-a-wrestlemania-43-para-os-dias-10-e-11-de-abril/",
-      "source": "wrestling-world.com",
-      "publishedAt": "2026-12-16T03:10:31.000Z",
+      "publishedAt": "2026-12-25T02:00:00.000Z",
       "category": "eventos",
-      "summary": "WWE marca a WrestleMania 43 para os dias 10 e 11 de abril www.wrestling-world.com"
+      "summary": "According to Paul \"Triple H\" Levesque, Vince McMahon asked him to work WWE WrestleMania 37 months before he learned about his genetic heart issue."
     },
     {
-      "title": "IYO SKY foi atacada no Performance Center da WWE",
-      "url": "https://wrestling.pt/iyo-sky-foi-atacada-no-performance-center-da-wwe/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-16T02:59:03.000Z",
+      "title": "Tommy Dreamer Thinks This WWE Raw Feud Makes For An 'Excellent' Rumble Match",
+      "url": "https://www.wrestlinginc.com/2356473/wwe-raw-tommy-dreamer-rumble-matchliv-morgan-bayley/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-24T22:07:34.000Z",
+      "category": "titulos",
+      "summary": "WWE legend Tommy Dreamer believes the 2027 Royal Rumble event would be an ideal stage for a championship match involving two of \"Raw's\" top stars."
+    },
+    {
+      "title": "Chelsea Green comments after ankle surgery and reflects on her year",
+      "url": "https://www.postwrestling.com/2026/12/24/chelsea-green-comments-after-ankle-surgery-and-reflects-on-her-year/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-24T19:05:16.000Z",
       "category": "noticias",
-      "summary": "IYO SKY foi atacada no Performance Center da WWE Wrestling PT"
+      "summary": "Chelsea Green commented on the health setbacks she endured this year after her ankle surgery this week. The WWE talent underwent surgery on Wednesday for torn ligaments in her right ankle. An angle…"
+    },
+    {
+      "title": "Athena ultrapassa reinado histórico de Hulk Hogan",
+      "url": "https://wrestling.pt/athena-ultrapassa-reinado-historico-de-hulk-hogan/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-24T18:02:22.000Z",
+      "category": "noticias",
+      "summary": "Athena ultrapassa reinado histórico de Hulk Hogan Wrestling PT"
+    },
+    {
+      "title": "Natalya Reacts To Seth Rollins & CM Punk Sharing Kiss During WWE Live Event",
+      "url": "https://www.wrestlinginc.com/2356312/wwe-natalya-seth-rollins-cm-punk-reacts-sharing-kiss-live-event/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-24T17:28:19.000Z",
+      "category": "eventos",
+      "summary": "WWE's CM Punk and Seth Rollins surprised everyone with a brief kiss after their Wrestlepalooza match. Natalya weighed in on the moment on \"Busted Open\"."
+    },
+    {
+      "title": "WWE NXT GM Robert Stone On Whether Zilla Fatu Has Lived Up To The Hype",
+      "url": "https://www.wrestlinginc.com/2356178/wwe-nxt-robert-stone-zilla-fatu-hype/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-24T16:30:00.000Z",
+      "category": "noticias",
+      "summary": "WWE NXT GM Robert Stone has assessed Zilla Fatu's time on the brand and discussed whether the young star has lived up to expectations."
+    },
+    {
+      "title": "WWE's Matt Cardona Shares Update On Wife Chelsea Green Following Surgery",
+      "url": "https://www.wrestlinginc.com/2356269/wwe-matt-cardona-chelsea-green-update-wife-surgery/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-24T16:21:41.000Z",
+      "category": "titulos",
+      "summary": "Former WWE Women's Champion Chelsea Green underwent surgery on her ankle and her husband, Matt Cardona provided an update after her surgery."
+    },
+    {
+      "title": "Chelsea Green operada com sucesso ao tornozelo",
+      "url": "https://wrestling.pt/chelsea-green-operada-com-sucesso-ao-tornozelo/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-24T16:01:58.000Z",
+      "category": "noticias",
+      "summary": "Chelsea Green operada com sucesso ao tornozelo Wrestling PT"
+    },
+    {
+      "title": "Matt Hardy Assesses TNA Star Leon Slater's Prospects In Potential Free Agency",
+      "url": "https://www.wrestlinginc.com/2356175/wwe-aew-tna-matt-hardy-leon-slater-prospects-free-agent/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-24T16:00:00.000Z",
+      "category": "noticias",
+      "summary": "Matt Hardy has discussed what the future holds for Leon Slater, suggesting that his TNA Wrestling colleague could be heading for the exit."
+    },
+    {
+      "title": "Bully Ray Likes The 'PG-13 Feel' He's Getting From This WWE Raw Feud",
+      "url": "https://www.wrestlinginc.com/2356124/wwe-raw-bully-ray-pg-13-chad-gable-ethan-page/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-24T15:30:00.000Z",
+      "category": "noticias",
+      "summary": "Bully Ray believes that a current personal feud on WWE Raw has an old-school feel, praising one of the stars involved in the rivalry."
+    },
+    {
+      "title": "Sol Ruca Announces Herself For Women's IC Ladder Match On Upcoming WWE Raw",
+      "url": "https://www.wrestlinginc.com/2356105/wwe-raw-main-event-sol-ruca-womens-intercontinental-title-ladder-match/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-24T14:30:00.000Z",
+      "category": "titulos",
+      "summary": "Former Women's Intercontinental Champion Sol Ruca has added herself to the ladder match to crown a new champion on the January 2027 episode of WWE Raw."
+    },
+    {
+      "title": "Após entrar em remissão da leucemia, Roman Reigns, de 41 anos, acumula fortuna de R$ 198 milhões e teve reinado de 1.316 dias na WWE",
+      "url": "https://www.gazetasp.com.br/mundo/apos-entrar-em-remissao-da-leucemia-roman-reigns-de-41-anos-acumula-fortuna-de-r-198-milhoes-e-teve-reinado-de-1-316-dias-na-wwe/",
+      "source": "Gazeta de São Paulo",
+      "publishedAt": "2026-12-24T12:15:00.000Z",
+      "category": "noticias",
+      "summary": "Após entrar em remissão da leucemia, Roman Reigns, de 41 anos, acumula fortuna de R$ 198 milhões e teve reinado de 1.316 dias na WWE Gazeta de São Paulo"
+    },
+    {
+      "title": "Servidores de WWE 2K25 serão desligados em 2027, menos no Switch 2",
+      "url": "https://criticalhits.com.br/games/servidores-de-wwe-2k25-serao-desligados-em-2027-menos-no-switch-2/",
+      "source": "Critical Hits",
+      "publishedAt": "2026-12-24T12:12:57.000Z",
+      "category": "noticias",
+      "summary": "Servidores de WWE 2K25 serão desligados em 2027, menos no Switch 2 Critical Hits"
+    },
+    {
+      "title": "WWE Main Event (23/12/2026)",
+      "url": "https://wrestling.pt/wwe-main-event-23-12-2026/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-24T07:36:58.000Z",
+      "category": "noticias",
+      "summary": "WWE Main Event (23/12/2026) Wrestling PT"
+    },
+    {
+      "title": "WWE Evolve (23/12/2026)",
+      "url": "https://wrestling.pt/wwe-evolve-23-12-2026/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-24T01:23:18.000Z",
+      "category": "noticias",
+      "summary": "WWE Evolve (23/12/2026) Wrestling PT"
+    },
+    {
+      "title": "Chelsea Green aborda renovação da divisão feminina da WWE",
+      "url": "https://wrestling.pt/chelsea-green-aborda-renovacao-da-divisao-feminina-da-wwe/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-24T00:01:39.000Z",
+      "category": "noticias",
+      "summary": "Chelsea Green aborda renovação da divisão feminina da WWE Wrestling PT"
     }
   ]
 }

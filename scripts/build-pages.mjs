@@ -6,7 +6,8 @@ import { renderFallbackData } from "./lib/fallback-data.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const templateRoot = path.join(root, "_site-templates");
-const shell = fs.readFileSync(path.join(templateRoot, "shell.html"), "utf8");
+const normalizeEol = (text) => text.replace(/\r\n/g, "\n");
+const shell = normalizeEol(fs.readFileSync(path.join(templateRoot, "shell.html"), "utf8"));
 const checkOnly = process.argv.includes("--check");
 const pages = [
   { file: "index.html", page: "all", title: "Tudo — Painel de Tudo WWE", nav: "all" },
@@ -38,7 +39,7 @@ const changed = [];
 
 for (const page of pages) {
   const contentPath = path.join(templateRoot, "pages", page.file);
-  const content = fs.readFileSync(contentPath, "utf8").trim();
+  const content = normalizeEol(fs.readFileSync(contentPath, "utf8")).trim();
   const replacements = {
     "{{title}}": page.title,
     "{{page}}": page.page,
@@ -58,7 +59,7 @@ for (const page of pages) {
   }
 
   const outputPath = path.join(root, page.file);
-  const current = fs.existsSync(outputPath) ? fs.readFileSync(outputPath, "utf8") : "";
+  const current = fs.existsSync(outputPath) ? normalizeEol(fs.readFileSync(outputPath, "utf8")) : "";
   if (current === html) continue;
 
   if (checkOnly) {
@@ -71,8 +72,8 @@ for (const page of pages) {
 const data = await readJsonFile(path.join(root, "data", "data.json"));
 const fallbackPath = path.join(root, "src", "js", "data.js");
 const fallbackText = renderFallbackData(data);
-const currentFallback = fs.existsSync(fallbackPath) ? fs.readFileSync(fallbackPath, "utf8") : "";
-if (currentFallback !== fallbackText) {
+const currentFallback = fs.existsSync(fallbackPath) ? normalizeEol(fs.readFileSync(fallbackPath, "utf8")) : "";
+if (currentFallback !== normalizeEol(fallbackText)) {
   if (checkOnly) {
     changed.push("src/js/data.js");
   } else {

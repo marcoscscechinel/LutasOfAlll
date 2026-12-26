@@ -1,4 +1,4 @@
-const DATA_UPDATED_AT = "2026-12-17";
+const DATA_UPDATED_AT = "2026-12-26";
 
 const WRESTLER_IMAGES = {
   "Angel": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Angel_Garza%2C_WrestleMania_XL.jpg/250px-Angel_Garza%2C_WrestleMania_XL.jpg",
@@ -12147,79 +12147,97 @@ const WEEKLY_MATCHES = [
   {
     "show": "raw",
     "showName": "Monday Night Raw",
-    "date": "14/12/2026",
+    "date": "21/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Post-match"
+    ],
+    "losers": [
+      "Becky down"
+    ],
+    "winnerLabel": "Post-match, Raquel hits the ring and",
+    "loserLabel": "Becky down",
+    "summary": "Post-match, Raquel hits the ring and beats Becky down! Exhorting Roxanne! to join the fray, grabbing her by the wrist and dragging her over but Lynch manages to bail. Perez looks up at Rodriguez, visibly upset, and Raquel spends a good minute cheesed off at Becky getting away before bothering to help her teammate out to the floor."
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "18/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Chelsea Green"
+    ],
+    "losers": [
+      "Blake Monroe"
+    ],
+    "winnerLabel": "Chelsea Green",
+    "loserLabel": "Blake Monroe",
+    "summary": "Chelsea Green defeated Blake Monroe"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "18/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Gunther"
+    ],
+    "losers": [
+      "Nathan Frazer"
+    ],
+    "winnerLabel": "Gunther",
+    "loserLabel": "Nathan Frazer",
+    "summary": "Gunther defeated Nathan Frazer"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "18/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Tatum Paxley",
+      "Charlotte Flair"
+    ],
+    "losers": [
+      "Nia Jax",
+      "Lash Legend"
+    ],
+    "winnerLabel": "Charlotte Flair and Tatum Paxley",
+    "loserLabel": "Nia Jax and Lash Legend",
+    "summary": "Charlotte Flair and Tatum Paxley defeated Nia Jax and Lash Legend to retain the WWE Women's Tag Team Titles"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "18/12/2026",
     "stipulation": "Luta pelo Título",
     "winners": [
-      "Bayley"
+      "Damian Priest"
     ],
     "losers": [
-      "Stephanie Vaquer"
+      "Trick Williams"
     ],
-    "winnerLabel": "Bayley",
-    "loserLabel": "Stephanie Vaquer",
-    "summary": "Bayley defeated Stephanie Vaquer to become #1 contender for the WWE Women's World Championship"
-  },
-  {
-    "show": "raw",
-    "showName": "Monday Night Raw",
-    "date": "14/12/2026",
-    "stipulation": "Luta da Semana",
-    "winners": [
-      "Carmelo Hayes",
-      "Cruz Montana"
-    ],
-    "losers": [
-      "Los Americanos"
-    ],
-    "winnerLabel": "Carmelo Hayes & Cruz Montana",
-    "loserLabel": "Los Americanos",
-    "summary": "Carmelo Hayes & Cruz Montana defeated Los Americanos"
-  },
-  {
-    "show": "raw",
-    "showName": "Monday Night Raw",
-    "date": "14/12/2026",
-    "stipulation": "Luta da Semana",
-    "winners": [
-      "LA Knight"
-    ],
-    "losers": [
-      "Chad Gable"
-    ],
-    "winnerLabel": "LA Knight",
-    "loserLabel": "Chad Gable",
-    "summary": "LA Knight defeated Chad Gable"
-  },
-  {
-    "show": "raw",
-    "showName": "Monday Night Raw",
-    "date": "14/12/2026",
-    "stipulation": "Luta da Semana",
-    "winners": [
-      "Seth Rollins"
-    ],
-    "losers": [
-      "Royce Keys"
-    ],
-    "winnerLabel": "Seth Rollins",
-    "loserLabel": "Royce Keys",
-    "summary": "Seth Rollins defeated Royce Keys via DQ"
-  },
+    "winnerLabel": "Damian Priest",
+    "loserLabel": "Trick Williams",
+    "summary": "Damian Priest defeated Trick Williams to win the WWE United States Championship"
+  }
+];
+
+const MATCH_HISTORY = [
   {
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
     "date": "11/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
-      "The Street Profits (Montez Ford"
+      "Cody Rhodes"
     ],
     "losers": [
-      "The Miz",
-      "Kit Wilson"
+      "Baron Corbin"
     ],
-    "winnerLabel": "The Street Profits (Montez Ford & Angelo Dawkins)",
-    "loserLabel": "The Miz & Kit Wilson",
-    "summary": "The Street Profits (Montez Ford & Angelo Dawkins) def. The Miz & Kit Wilson"
+    "winnerLabel": "Cody Rhodes",
+    "loserLabel": "Baron Corbin",
+    "summary": "Cody Rhodes def. Baron Corbin"
   },
   {
     "show": "smackdown",
@@ -12242,18 +12260,77 @@ const WEEKLY_MATCHES = [
     "date": "11/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
-      "Cody Rhodes"
+      "The Street Profits (Montez Ford"
     ],
     "losers": [
-      "Baron Corbin"
+      "The Miz",
+      "Kit Wilson"
     ],
-    "winnerLabel": "Cody Rhodes",
-    "loserLabel": "Baron Corbin",
-    "summary": "Cody Rhodes def. Baron Corbin"
-  }
-];
-
-const MATCH_HISTORY = [
+    "winnerLabel": "The Street Profits (Montez Ford & Angelo Dawkins)",
+    "loserLabel": "The Miz & Kit Wilson",
+    "summary": "The Street Profits (Montez Ford & Angelo Dawkins) def. The Miz & Kit Wilson"
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "14/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Seth Rollins"
+    ],
+    "losers": [
+      "Royce Keys"
+    ],
+    "winnerLabel": "Seth Rollins",
+    "loserLabel": "Royce Keys",
+    "summary": "Seth Rollins defeated Royce Keys via DQ"
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "14/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "LA Knight"
+    ],
+    "losers": [
+      "Chad Gable"
+    ],
+    "winnerLabel": "LA Knight",
+    "loserLabel": "Chad Gable",
+    "summary": "LA Knight defeated Chad Gable"
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "14/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Carmelo Hayes",
+      "Cruz Montana"
+    ],
+    "losers": [
+      "Los Americanos"
+    ],
+    "winnerLabel": "Carmelo Hayes & Cruz Montana",
+    "loserLabel": "Los Americanos",
+    "summary": "Carmelo Hayes & Cruz Montana defeated Los Americanos"
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "14/12/2026",
+    "stipulation": "Luta pelo Título",
+    "winners": [
+      "Bayley"
+    ],
+    "losers": [
+      "Stephanie Vaquer"
+    ],
+    "winnerLabel": "Bayley",
+    "loserLabel": "Stephanie Vaquer",
+    "summary": "Bayley defeated Stephanie Vaquer to become #1 contender for the WWE Women's World Championship"
+  },
   {
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
