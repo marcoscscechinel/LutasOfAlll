@@ -59,6 +59,14 @@
     return String(label || "").split("•")[0].trim();
   }
 
+  function isDuplicateSummary(title, summary) {
+    if (!summary) return true;
+    const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    const t = norm(title);
+    const s = norm(summary);
+    return Boolean(t && s && (s === t || (s.startsWith(t) && s.length <= t.length + 32)));
+  }
+
   function weekCardForShow(showKey, showName, brandClass) {
     const matches = (data.weeklyMatches || []).filter((match) => match.show === showKey);
     if (!matches.length) return "";
@@ -69,9 +77,14 @@
       .slice(0, 3)
       .map((match) => `<li><span class="news-winner">${esc(match.winnerLabel)}</span> <span class="news-beat">venceu</span> <span class="news-loser">${esc(match.loserLabel)}</span></li>`)
       .join("");
+    const coverImg = (data.showImages && data.showImages[showKey])
+      || createEventBannerSvg(showName, shortShowDate(dateLabel), showKey);
 
     return `
-      <article class="news-week-card">
+      <article class="news-week-card theme-${esc(showKey)}">
+        <a class="news-week-cover-link" href="lutas.html">
+          <img class="news-week-cover" src="${esc(coverImg)}" alt="${esc(showName)}" loading="lazy" />
+        </a>
         <div class="news-week-head">
           <span class="${brandClass}">${esc(showName)}</span>
           <span class="news-date">${esc(shortShowDate(dateLabel))}</span>
@@ -94,14 +107,18 @@
     const announced = (nextPle.matches || []).slice(0, 3)
       .map((match) => `<li><span class="news-stip">${esc(match.stipulation)}</span><span class="news-match">${esc(match.match)}</span></li>`)
       .join("");
+    const coverImg = nextPle.image || createEventBannerSvg(nextPle.name, nextPle.date, "ple");
 
     return `
       <article class="news-week-card ple">
+        <a class="news-week-cover-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">
+          <img class="news-week-cover" src="${esc(coverImg)}" alt="${esc(nextPle.name)}" loading="lazy" />
+        </a>
         <div class="news-week-head">
           <span class="badge badge-future">Próximo PLE</span>
           <span class="news-date">${esc(nextPle.date)}</span>
         </div>
-        <h3 class="news-week-title">${esc(nextPle.name)}</h3>
+        <h3 class="news-week-title"><a class="inline-profile-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">${esc(nextPle.name)}</a></h3>
         <p class="news-week-loc">${esc(nextPle.location)}</p>
         ${announced ? `<ul class="news-results">${announced}</ul>` : ""}
         <p class="news-week-foot">${(nextPle.matches || []).length} luta${(nextPle.matches || []).length === 1 ? "" : "s"} anunciada${(nextPle.matches || []).length === 1 ? "" : "s"}</p>
@@ -163,7 +180,7 @@
             <h4 class="news-item-title">
               <a class="news-item-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
             </h4>
-            ${item.summary ? `<p class="news-item-summary">${esc(item.summary)}</p>` : ""}
+            ${!isDuplicateSummary(item.title, item.summary) ? `<p class="news-item-summary">${esc(item.summary)}</p>` : ""}
             ${entityChips ? `<div class="news-item-links">${entityChips}</div>` : ""}
             <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • <a class="inline-profile-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Ler original ↗</a></span>
           </article>`;

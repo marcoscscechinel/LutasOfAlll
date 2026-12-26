@@ -1258,6 +1258,151 @@ select:focus-visible,
   transform: scale(1.02);
 }
 
+/* Temática própria por aba clicada e por marca/evento */
+.main-tab[data-page="noticias"].active { border-color: var(--story-border); color: var(--story); box-shadow: inset 0 -2px 0 var(--story); background: var(--story-bg); }
+.main-tab[data-page="campeoes"].active { border-color: var(--gold-border); color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); background: var(--gold-bg); }
+.main-tab[data-page="ples"].active { border-color: var(--ple-border); color: #d8b4fe; box-shadow: inset 0 -2px 0 var(--ple); background: var(--ple-bg); }
+.main-tab[data-page="lutas"].active { border-color: var(--future-border); color: #fb923c; box-shadow: inset 0 -2px 0 var(--future); background: var(--future-bg); }
+.main-tab[data-page="lutadores"].active { border-color: var(--sd-border); color: #7cb3ff; box-shadow: inset 0 -2px 0 var(--sd); background: var(--sd-bg); }
+.main-tab[data-page="duplas"].active { border-color: var(--tag-border); color: #22d3ee; box-shadow: inset 0 -2px 0 var(--tag); background: var(--tag-bg); }
+.main-tab[data-page="grupos"].active { border-color: var(--group-border); color: #2dd4bf; box-shadow: inset 0 -2px 0 var(--group); background: var(--group-bg); }
+.main-tab[data-page="rivalidades"].active { border-color: var(--feud-border); color: #fb7185; box-shadow: inset 0 -2px 0 var(--feud); background: var(--feud-bg); }
+
+.tab-btn.active[data-brand="raw"] { border-color: var(--raw-border); background: var(--raw-bg); color: #ff7b7b; }
+.tab-btn.active[data-brand="smackdown"] { border-color: var(--sd-border); background: var(--sd-bg); color: #7cb3ff; }
+.tab-btn.active[data-brand="ple"] { border-color: var(--ple-border); background: var(--ple-bg); color: #d8b4fe; }
+.tab-btn.active[data-brand="future"] { border-color: var(--future-border); background: var(--future-bg); color: #fb923c; }
+.tab-btn.active[data-brand="gold"] { border-color: var(--gold-border); background: var(--gold-bg); color: var(--gold); }
+
+/* Agrupamento por episódio em Lutas */
+.weekly-episodes-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.show-episode-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+
+.show-episode-group.theme-raw { border-top: 3px solid var(--raw); }
+.show-episode-group.theme-smackdown { border-top: 3px solid var(--sd); }
+
+.show-episode-head {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.show-episode-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.show-episode-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.show-episode-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.show-episode-meta h4 {
+  font-family: var(--display-font);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.show-episode-count {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.empty-state.compact {
+  padding: 14px 16px;
+  font-size: 0.86rem;
+}
+
+/* Capas nos cards da semana em Notícias */
+.news-week-cover-link {
+  display: block;
+  margin: -15px -16px 4px;
+  overflow: hidden;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-week-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.24s ease;
+}
+
+.news-week-cover-link:hover .news-week-cover {
+  transform: scale(1.02);
+}
+
+.news-week-card.theme-raw { border-top: 3px solid var(--raw); }
+.news-week-card.theme-smackdown { border-top: 3px solid var(--sd); }
+.news-week-card.ple { border-top: 3px solid var(--ple); }
+
+/* Destaque do momento atual em Rivalidades */
+.feud-chapter.current {
+  padding: 10px 12px;
+  border-left: 3px solid var(--feud);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--feud-bg);
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .topbar-inner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .brand-title p {
+    display: none;
+  }
+
+  .main-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+    padding-bottom: 4px;
+  }
+
+  .main-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .show-episode-head {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1020px) {
   .home-now {
     grid-template-columns: 1fr;

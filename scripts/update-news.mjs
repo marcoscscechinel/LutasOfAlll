@@ -120,12 +120,19 @@ function validIsoDateTime(value) {
   return !Number.isNaN(date.valueOf()) && date.toISOString() === value;
 }
 
-function summarize(html) {
+function summarize(html, title = "") {
   const text = toPlainText(html).replace(/\s+([.,;:!?])/g, "$1");
   if (!text) return "";
   const clean = text.replace(/^(foto|imagem|crédito|credit)[:\s].*/i, "").trim();
+  if (!clean) return "";
+  if (title && normalizeKey(clean).startsWith(normalizeKey(title)) && clean.length <= title.length + 32) {
+    return "";
+  }
   if (clean.length <= 200) return clean;
-  return `${clean.slice(0, 197).trimEnd()}…`;
+  const slice = clean.slice(0, 197);
+  const lastSpace = slice.lastIndexOf(" ");
+  const bounded = lastSpace > 120 ? slice.slice(0, lastSpace) : slice;
+  return `${bounded.trimEnd()}…`;
 }
 
 function parseFeed(xml) {
@@ -143,7 +150,7 @@ function parseFeed(xml) {
       url: link,
       publisher: cleanPublisher(publisher),
       publishedAt: dateRaw ? new Date(dateRaw) : null,
-      summary: summarize(description)
+      summary: summarize(description, titleWithoutPublisher(rawTitle, publisher))
     };
   });
 }

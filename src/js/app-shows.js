@@ -541,7 +541,7 @@
     const wkFiltered = data.weeklyMatches.filter((m) => state.matchShow === "all" || m.show === state.matchShow);
 
     if (upFiltered.length === 0) {
-      upList.innerHTML = `<div class="empty-state">Nenhuma luta futura encontrada para esse filtro.</div>`;
+      upList.innerHTML = `<div class="empty-state compact">Nenhuma luta futura anunciada no momento.</div>`;
     } else {
       upFiltered.forEach((match) => {
         const card = document.createElement("article");
@@ -599,9 +599,60 @@
     }
 
     if (wkFiltered.length === 0) {
-      wkList.innerHTML = `<div class="empty-state">Nenhum resultado semanal para esse filtro.</div>`;
+      wkList.innerHTML = `<div class="empty-state compact">Nenhum resultado semanal para esse filtro.</div>`;
     } else {
-      wkFiltered.forEach((match) => wkList.appendChild(createCompletedMatchCard(match)));
+      const grouped = new Map();
+      wkFiltered.forEach((match) => {
+        const key = `${match.show}__${match.date}`;
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(match);
+      });
+
+      grouped.forEach((matches) => {
+        const first = matches[0];
+        const groupWrap = document.createElement("section");
+        groupWrap.className = `show-episode-group theme-${first.show}`;
+
+        const header = document.createElement("div");
+        header.className = "show-episode-head";
+        const coverSrc = (data.showImages && data.showImages[first.show])
+          || createEventBannerSvg(first.showName || first.show, first.date, first.show);
+        const cover = document.createElement("img");
+        cover.className = "show-episode-cover";
+        cover.src = coverSrc;
+        cover.alt = first.showName || first.show;
+        cover.loading = "lazy";
+        header.appendChild(cover);
+
+        const meta = document.createElement("div");
+        meta.className = "show-episode-meta";
+        const topRow = document.createElement("div");
+        topRow.className = "show-episode-top";
+        topRow.appendChild(getBrandBadge(first.show));
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "match-date";
+        dateSpan.textContent = first.date;
+        topRow.appendChild(dateSpan);
+        meta.appendChild(topRow);
+
+        const titleEl = document.createElement("h4");
+        titleEl.textContent = first.showName || (first.show === "raw" ? "Monday Night Raw" : "Friday Night SmackDown");
+        meta.appendChild(titleEl);
+
+        const countEl = document.createElement("span");
+        countEl.className = "show-episode-count";
+        countEl.textContent = `${matches.length} luta${matches.length === 1 ? "" : "s"} registrada${matches.length === 1 ? "" : "s"}`;
+        meta.appendChild(countEl);
+        header.appendChild(meta);
+        groupWrap.appendChild(header);
+
+        const grid = document.createElement("div");
+        grid.className = "matches-list";
+        matches.forEach((match) => grid.appendChild(createCompletedMatchCard(match)));
+        groupWrap.appendChild(grid);
+
+        wkList.appendChild(groupWrap);
+      });
     }
 
     if (histList) {

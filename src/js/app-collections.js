@@ -146,10 +146,10 @@
 
       const chapters = document.createElement("div");
       chapters.className = "feud-chapters";
-      const addChapter = (label, text) => {
+      const addChapter = (label, text, isCurrent = false) => {
         if (!text) return;
         const row = document.createElement("div");
-        row.className = "feud-chapter";
+        row.className = isCurrent ? "feud-chapter current" : "feud-chapter";
         const strong = document.createElement("strong");
         strong.textContent = `${label}: `;
         row.appendChild(strong);
@@ -157,7 +157,7 @@
         chapters.appendChild(row);
       };
       addChapter("Como começou", feud.origin || feud.summary);
-      addChapter("Momento atual", feud.current);
+      addChapter("Momento atual", feud.current, true);
       addChapter("Próximo capítulo", feud.nextChapter);
       card.appendChild(chapters);
 
