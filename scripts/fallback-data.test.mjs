@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 test("src/js/data.js matches data.json and exposes every dashboard constant", async () => {
   const data = JSON.parse(await fs.readFile(path.join(root, "data", "data.json"), "utf8"));
   const expected = renderFallbackData(data);
-  const actual = await fs.readFile(path.join(root, "src", "js", "data.js"), "utf8");
+  const actual = (await fs.readFile(path.join(root, "src", "js", "data.js"), "utf8")).replace(/\r\n/g, "\n");
 
   assert.equal(actual, expected, "run node scripts/build-pages.mjs after changing data.json");
   validateFallbackText(actual);
