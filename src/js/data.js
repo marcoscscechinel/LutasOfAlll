@@ -12147,7 +12147,7 @@ const WEEKLY_MATCHES = [
   {
     "show": "raw",
     "showName": "Monday Night Raw",
-    "date": "21/12/2026",
+    "date": "22/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
       "Post-match"
@@ -12162,7 +12162,7 @@ const WEEKLY_MATCHES = [
   {
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
-    "date": "18/12/2026",
+    "date": "19/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
       "Chelsea Green"
@@ -12177,7 +12177,7 @@ const WEEKLY_MATCHES = [
   {
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
-    "date": "18/12/2026",
+    "date": "19/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
       "Gunther"
@@ -12188,6 +12188,56 @@ const WEEKLY_MATCHES = [
     "winnerLabel": "Gunther",
     "loserLabel": "Nathan Frazer",
     "summary": "Gunther defeated Nathan Frazer"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "19/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Tatum Paxley",
+      "Charlotte Flair"
+    ],
+    "losers": [
+      "Nia Jax",
+      "Lash Legend"
+    ],
+    "winnerLabel": "Charlotte Flair and Tatum Paxley",
+    "loserLabel": "Nia Jax and Lash Legend",
+    "summary": "Charlotte Flair and Tatum Paxley defeated Nia Jax and Lash Legend to retain the WWE Women's Tag Team Titles"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "19/12/2026",
+    "stipulation": "Luta pelo Título",
+    "winners": [
+      "Damian Priest"
+    ],
+    "losers": [
+      "Trick Williams"
+    ],
+    "winnerLabel": "Damian Priest",
+    "loserLabel": "Trick Williams",
+    "summary": "Damian Priest defeated Trick Williams to win the WWE United States Championship"
+  }
+];
+
+const MATCH_HISTORY = [
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "18/12/2026",
+    "stipulation": "Luta pelo Título",
+    "winners": [
+      "Damian Priest"
+    ],
+    "losers": [
+      "Trick Williams"
+    ],
+    "winnerLabel": "Damian Priest",
+    "loserLabel": "Trick Williams",
+    "summary": "Damian Priest defeated Trick Williams to win the WWE United States Championship"
   },
   {
     "show": "smackdown",
@@ -12210,20 +12260,47 @@ const WEEKLY_MATCHES = [
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
     "date": "18/12/2026",
-    "stipulation": "Luta pelo Título",
+    "stipulation": "Luta da Semana",
     "winners": [
-      "Damian Priest"
+      "Gunther"
     ],
     "losers": [
-      "Trick Williams"
+      "Nathan Frazer"
     ],
-    "winnerLabel": "Damian Priest",
-    "loserLabel": "Trick Williams",
-    "summary": "Damian Priest defeated Trick Williams to win the WWE United States Championship"
-  }
-];
-
-const MATCH_HISTORY = [
+    "winnerLabel": "Gunther",
+    "loserLabel": "Nathan Frazer",
+    "summary": "Gunther defeated Nathan Frazer"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "18/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Chelsea Green"
+    ],
+    "losers": [
+      "Blake Monroe"
+    ],
+    "winnerLabel": "Chelsea Green",
+    "loserLabel": "Blake Monroe",
+    "summary": "Chelsea Green defeated Blake Monroe"
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "21/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Post-match"
+    ],
+    "losers": [
+      "Becky down"
+    ],
+    "winnerLabel": "Post-match, Raquel hits the ring and",
+    "loserLabel": "Becky down",
+    "summary": "Post-match, Raquel hits the ring and beats Becky down! Exhorting Roxanne! to join the fray, grabbing her by the wrist and dragging her over but Lynch manages to bail. Perez looks up at Rodriguez, visibly upset, and Raquel spends a good minute cheesed off at Becky getting away before bothering to help her teammate out to the floor."
+  },
   {
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
