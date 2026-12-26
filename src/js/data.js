@@ -12162,32 +12162,85 @@ const WEEKLY_MATCHES = [
   {
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
-    "date": "19/12/2026",
+    "date": "26/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
-      "Chelsea Green"
+      "Trick Williams",
+      "Cody Rhodes",
+      "Kevin Owens"
     ],
     "losers": [
-      "Blake Monroe"
+      "Gunther",
+      "Damian Priest",
+      "Johnny Gargano",
+      "Baron Corbin"
     ],
-    "winnerLabel": "Chelsea Green",
-    "loserLabel": "Blake Monroe",
-    "summary": "Chelsea Green defeated Blake Monroe"
+    "winnerLabel": "Cody Rhodes, Finn Balor, Kevin Owens, Trick Williams, and The Street Profits",
+    "loserLabel": "Gunther, Damian Priest, Johnny Gargano, Baron Corbin, and the War Raiders",
+    "summary": "Cody Rhodes, Finn Balor, Kevin Owens, Trick Williams, and The Street Profits defeated Gunther, Damian Priest, Johnny Gargano, Baron Corbin, and the War Raiders"
   },
   {
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
-    "date": "19/12/2026",
+    "date": "26/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
-      "Gunther"
+      "Tatum Paxley"
     ],
     "losers": [
-      "Nathan Frazer"
+      "Nia Jax"
     ],
-    "winnerLabel": "Gunther",
-    "loserLabel": "Nathan Frazer",
-    "summary": "Gunther defeated Nathan Frazer"
+    "winnerLabel": "Tatum Paxley",
+    "loserLabel": "Nia Jax",
+    "summary": "Tatum Paxley defeated Nia Jax"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "26/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Tiffany Stratton"
+    ],
+    "losers": [
+      "Paige"
+    ],
+    "winnerLabel": "Tiffany Stratton",
+    "loserLabel": "Paige",
+    "summary": "Tiffany Stratton defeated Paige in a non-title match"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "26/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Danhausen"
+    ],
+    "losers": [
+      "Ricky Saints"
+    ],
+    "winnerLabel": "Danhausen",
+    "loserLabel": "Ricky Saints",
+    "summary": "Danhausen defeated Ricky Saints in a Very Naughty, Very Nice Street Fight"
+  }
+];
+
+const MATCH_HISTORY = [
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "19/12/2026",
+    "stipulation": "Luta pelo Título",
+    "winners": [
+      "Damian Priest"
+    ],
+    "losers": [
+      "Trick Williams"
+    ],
+    "winnerLabel": "Damian Priest",
+    "loserLabel": "Trick Williams",
+    "summary": "Damian Priest defeated Trick Williams to win the WWE United States Championship"
   },
   {
     "show": "smackdown",
@@ -12210,20 +12263,32 @@ const WEEKLY_MATCHES = [
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
     "date": "19/12/2026",
-    "stipulation": "Luta pelo Título",
+    "stipulation": "Luta da Semana",
     "winners": [
-      "Damian Priest"
+      "Gunther"
     ],
     "losers": [
-      "Trick Williams"
+      "Nathan Frazer"
     ],
-    "winnerLabel": "Damian Priest",
-    "loserLabel": "Trick Williams",
-    "summary": "Damian Priest defeated Trick Williams to win the WWE United States Championship"
-  }
-];
-
-const MATCH_HISTORY = [
+    "winnerLabel": "Gunther",
+    "loserLabel": "Nathan Frazer",
+    "summary": "Gunther defeated Nathan Frazer"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "19/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Chelsea Green"
+    ],
+    "losers": [
+      "Blake Monroe"
+    ],
+    "winnerLabel": "Chelsea Green",
+    "loserLabel": "Blake Monroe",
+    "summary": "Chelsea Green defeated Blake Monroe"
+  },
   {
     "show": "smackdown",
     "showName": "Friday Night SmackDown",
