@@ -1,4 +1,4 @@
-const DATA_UPDATED_AT = "2026-12-26";
+const DATA_UPDATED_AT = "2026-12-27";
 
 const WRESTLER_IMAGES = {
   "Angel": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Angel_Garza%2C_WrestleMania_XL.jpg/250px-Angel_Garza%2C_WrestleMania_XL.jpg",
@@ -91,7 +91,9 @@ const WRESTLER_IMAGES = {
   "Mariah May": "https://upload.wikimedia.org/wikipedia/commons/2/28/Mariah_May_in_April_2024_%28cropped%29.jpg",
   "Mike Santana": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Mike_Santana_2026.png/960px-Mike_Santana_2026.png",
   "Elton Prince": "https://www.wwe.com/f/styles/og_image/public/all/2021/02/NXTUK_London_10132020AT_0284--0e607b1baceae0b1f05c2e06e70d6c8a.jpg",
-  "Kit Wilson": "https://www.wwe.com/f/styles/og_image/public/all/2021/02/NXTUK_London_10122020AT_1343--f53b60542304aae820a3868b37d67b77.jpg"
+  "Kit Wilson": "https://www.wwe.com/f/styles/og_image/public/all/2021/02/NXTUK_London_10122020AT_1343--f53b60542304aae820a3868b37d67b77.jpg",
+  "Danhausen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Danhausen_at_San_Diego_Comic_Con_2026-2.jpg/960px-Danhausen_at_San_Diego_Comic_Con_2026-2.jpg",
+  "Ricky Starks": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/WMC_AEWSTARKS-CHAMP.jpg/960px-WMC_AEWSTARKS-CHAMP.jpg"
 };
 
 const SHOW_IMAGES = {
@@ -12166,7 +12168,6 @@ const WEEKLY_MATCHES = [
     "stipulation": "Luta da Semana",
     "winners": [
       "Trick Williams",
-      "Cody Rhodes",
       "Kevin Owens"
     ],
     "losers": [
@@ -12175,9 +12176,9 @@ const WEEKLY_MATCHES = [
       "Johnny Gargano",
       "Baron Corbin"
     ],
-    "winnerLabel": "Cody Rhodes, Finn Balor, Kevin Owens, Trick Williams, and The Street Profits",
-    "loserLabel": "Gunther, Damian Priest, Johnny Gargano, Baron Corbin, and the War Raiders",
-    "summary": "Cody Rhodes, Finn Balor, Kevin Owens, Trick Williams, and The Street Profits defeated Gunther, Damian Priest, Johnny Gargano, Baron Corbin, and the War Raiders"
+    "winnerLabel": "Rhodes, Kevin Owens, The Street Profits, Trick Williams, and Finn Balor",
+    "loserLabel": "Johnny Gargano, Gunther, War Raiders, Baron Corbin, and Damian Priest",
+    "summary": "Rhodes, Kevin Owens, The Street Profits, Trick Williams, and Finn Balor defeated Johnny Gargano, Gunther, War Raiders, Baron Corbin, and Damian Priest"
   },
   {
     "show": "smackdown",
@@ -12185,29 +12186,14 @@ const WEEKLY_MATCHES = [
     "date": "26/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
-      "Tatum Paxley"
+      "Paxley"
     ],
     "losers": [
-      "Nia Jax"
+      "Jax"
     ],
-    "winnerLabel": "Tatum Paxley",
-    "loserLabel": "Nia Jax",
-    "summary": "Tatum Paxley defeated Nia Jax"
-  },
-  {
-    "show": "smackdown",
-    "showName": "Friday Night SmackDown",
-    "date": "26/12/2026",
-    "stipulation": "Luta da Semana",
-    "winners": [
-      "Tiffany Stratton"
-    ],
-    "losers": [
-      "Paige"
-    ],
-    "winnerLabel": "Tiffany Stratton",
-    "loserLabel": "Paige",
-    "summary": "Tiffany Stratton defeated Paige in a non-title match"
+    "winnerLabel": "Paxley",
+    "loserLabel": "Jax",
+    "summary": "Paxley defeated Jax"
   },
   {
     "show": "smackdown",
@@ -12222,7 +12208,38 @@ const WEEKLY_MATCHES = [
     ],
     "winnerLabel": "Danhausen",
     "loserLabel": "Ricky Saints",
-    "summary": "Danhausen defeated Ricky Saints in a Very Naughty, Very Nice Street Fight"
+    "summary": "Danhausen defeated Ricky Saints"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "26/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Tatum Paxley"
+    ],
+    "losers": [
+      "Nia Jax"
+    ],
+    "winnerLabel": "Tatum Paxley",
+    "loserLabel": "Nia Jax",
+    "summary": "Tatum Paxley Defeated Nia Jax"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "26/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "The Miz",
+      "Kit Wilson"
+    ],
+    "losers": [
+      "up the Minihausens"
+    ],
+    "winnerLabel": "The Miz and Kit Wilson rushed the ring and",
+    "loserLabel": "up the Minihausens, only",
+    "summary": "The Miz and Kit Wilson rushed the ring and beat up the Minihausens, only to be met with a holiday surprise. Otis, dressed as a snowman, and Tazawa, as a nutcracker, came to their aid. Saints grabbed a candy cane kendo stick to force them out of the ring, before Danhausen slipped back into the ring with the referee."
   }
 ];
 
