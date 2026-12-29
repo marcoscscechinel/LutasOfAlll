@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-27T14:52:20.422Z",
+  "generatedAt": "2026-12-29T10:43:11.894Z",
   "windowDays": 8,
   "counts": {
     "total": 30,
-    "eventos": 1,
-    "titulos": 3,
     "noticias": 24,
+    "titulos": 2,
+    "eventos": 2,
     "resultados": 2
   },
   "sources": [
@@ -17,254 +17,254 @@
     {
       "name": "Wrestling Inc.",
       "status": "ok",
-      "items": 12
+      "items": 13
     },
     {
       "name": "POST Wrestling",
       "status": "ok",
-      "items": 11
+      "items": 9
     }
   ],
   "items": [
     {
-      "title": "Jinder Mahal: \"A WrestleMania já não é para os fãs de Wrestling\"",
-      "url": "https://wrestling.pt/jinder-mahal-a-wrestlemania-ja-nao-e-para-os-fas-de-wrestling/",
+      "title": "Novos combates anunciados para o próximo SmackDown",
+      "url": "https://wrestling.pt/novos-combates-anunciados-para-o-proximo-smackdown-3/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-27T14:03:37.000Z",
+      "publishedAt": "2026-12-29T08:04:47.000Z",
+      "category": "noticias",
+      "summary": ""
+    },
+    {
+      "title": "Cruz Montana e Carmelo Hayes vencem pelo The 946 e ficam com o título de duplas da WWE no Raw",
+      "url": "https://m.dongqiudi.com/pt/news/544273",
+      "source": "懂球帝",
+      "publishedAt": "2026-12-29T05:08:38.000Z",
+      "category": "titulos",
+      "summary": ""
+    },
+    {
+      "title": "WWE RAW 12/28/2026: 3 Things We Hated & 3 Things We Loved",
+      "url": "https://www.wrestlinginc.com/2358539/wwe-raw-december-28-2026-hated-loved-opinion-review/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-29T04:53:30.000Z",
+      "category": "noticias",
+      "summary": "On the last Monday night of the year, here are three things we hated and three things we loved about the 12/28/26 episode of \"WWE Raw!\""
+    },
+    {
+      "title": "Jacob Fatu Returns; New Champs Crowned: WWE Raw Review 12/28/26",
+      "url": "https://www.postwrestling.com/2026/12/28/wwe-raw-review-12-28-26-live-1035pm-et/",
+      "source": "POST Wrestling",
+      "publishedAt": "2026-12-29T03:37:05.000Z",
+      "category": "noticias",
+      "summary": "John Pollock and Wai Ting review the final WWE Raw of 2026 as Cruz Montana & Carmelo Hayes win the World Tag Team titles from Penta & Je’Von Evans, Jacob Fatu returns and attacks Seth Rollins,…"
+    },
+    {
+      "title": "WWE Raw (28/12/2026): Six-Man Tag Team Match",
+      "url": "https://wrestling.pt/wwe-raw-28-12-2026/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-29T02:54:31.000Z",
+      "category": "noticias",
+      "summary": ""
+    },
+    {
+      "title": "Vários combates anunciados para os próximos episódios do Raw",
+      "url": "https://wrestling.pt/varios-combates-marcados-para-os-proximos-episodios-do-raw/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-29T02:44:30.000Z",
+      "category": "noticias",
+      "summary": ""
+    },
+    {
+      "title": "Jacob Fatu Returns After Month-Long Absence, Rejoins War Against 946 On WWE Raw",
+      "url": "https://www.wrestlinginc.com/2358524/wwe-raw-jacob-fatu-return-month-absence-war-946-bloodline-seth-rollins/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-29T02:34:05.000Z",
+      "category": "noticias",
+      "summary": "Jacob Fatu returned to fight alongside his cousins against 946 to close \"WWE Raw.\""
+    },
+    {
+      "title": "WWE anuncia combate de regresso de Oba Femi",
+      "url": "https://wrestling.pt/combate-de-regresso-de-oba-femi-anunciado/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-29T02:29:31.000Z",
+      "category": "noticias",
+      "summary": ""
+    },
+    {
+      "title": "Jacob Fatu regressa e ataca 946 e Seth Rollins",
+      "url": "https://wrestling.pt/jacob-fatu-regressa-e-ataca-946-e-seth-rollins/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-29T02:29:31.000Z",
+      "category": "noticias",
+      "summary": ""
+    },
+    {
+      "title": "Carmelo Hayes e Cruz Montana conquistam os World Tag Team Titles",
+      "url": "https://wrestling.pt/carmelo-hayes-cruz-montana-conquistam-os-world-tag-titles/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-29T02:09:30.000Z",
+      "category": "noticias",
+      "summary": ""
+    },
+    {
+      "title": "Big Cass Reflects On 2018 WWE Release, Says Vince McMahon Left Door Open For Return",
+      "url": "https://www.wrestlinginc.com/2356652/big-cass-2018-wwe-release-vince-mcmahon-door-open-return/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-29T02:00:00.000Z",
+      "category": "noticias",
+      "summary": "Big Cass remembers his release from WWE, and how former chairman Vince McMahon kept the door open for him."
+    },
+    {
+      "title": "946 Defeat Je'Von Evans & Penta, Capture World Tag Titles On Last WWE Raw Of 2026",
+      "url": "https://www.wrestlinginc.com/2358505/wwe-raw-946-jevon-evans-penta-world-tag-titles-carmelo-hayes-cruz-montana/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-29T00:58:37.000Z",
+      "category": "noticias",
+      "summary": "Carmelo Hayes and Cruz Montana dethroned Je'Von Evans and Penta to become World Tag Team Champions during \"WWE Raw.\""
+    },
+    {
+      "title": "Esta Semana no Wrestling - 28/12/2026",
+      "url": "https://www.abola.pt/video/esta-semana-no-wrestling-28122026-2026122816362430577",
+      "source": "A Bola",
+      "publishedAt": "2026-12-28T23:59:00.000Z",
+      "category": "noticias",
+      "summary": ""
+    },
+    {
+      "title": "Presença da Bloodline e Seth Rollins em destaque no Raw",
+      "url": "https://wrestling.pt/world-tag-team-title-match-em-destaque-no-raw-5/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-28T23:54:28.000Z",
+      "category": "noticias",
+      "summary": ""
+    },
+    {
+      "title": "MVP: \"TKO trai os fãs ao fazer a WrestleMania na Arábia Saudita\"",
+      "url": "https://wrestling.pt/mvp-tko-trai-os-fas-ao-fazer-wrestlemania-na-arabia-saudita/",
+      "source": "Wrestling PT",
+      "publishedAt": "2026-12-28T23:32:57.000Z",
       "category": "eventos",
       "summary": ""
     },
     {
-      "title": "AAA Guerra de Titanes Night Two: Las Tóxicas implode, mystery man comes to Psycho Clown’s aid",
-      "url": "https://www.postwrestling.com/2026/12/27/aaa-guerra-de-titanes-night-two-las-toxicas-implode-mystery-man-comes-to-psycho-clowns-aid/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-27T14:00:22.000Z",
-      "category": "titulos",
-      "summary": "La Hiedra turned on Flammer following an unsuccessful challenge for the AAA Reina de Reinas Championship at Guerra de Titanes. The second installment of AAA’s year-end event, taped on December 19…"
-    },
-    {
-      "title": "WWE's Zilla Fatu Talks Separating Himself From The Bloodline, Evolving Umaga's Legacy",
-      "url": "https://www.wrestlinginc.com/2356273/wwe-zilla-fatu-separating-bloodline-evolving-umaga-legacy-father/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-27T13:30:00.000Z",
-      "category": "noticias",
-      "summary": "Zilla Fatu knows that he comes from a wrestling dynasty, but still wants to be his own man in WWE."
-    },
-    {
-      "title": "Rey Mysterio despede-se do Madison Square Garden",
-      "url": "https://wrestling.pt/rey-mysterio-despede-se-do-madison-square-garden/",
+      "title": "Possível data de regresso de Randy Orton revelada",
+      "url": "https://wrestling.pt/possivel-data-de-regresso-de-randy-orton-revelada-2/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-27T13:03:38.000Z",
+      "publishedAt": "2026-12-28T23:04:25.000Z",
       "category": "noticias",
       "summary": ""
     },
     {
-      "title": "March 31 is Going to Be a Bad Day for WWE 2K25 Players",
-      "url": "https://www.imdb.com/pt/news/ni66168917/?ref_=tt_nwr_2",
-      "source": "IMDb",
-      "publishedAt": "2026-12-27T12:42:34.000Z",
-      "category": "noticias",
-      "summary": ""
-    },
-    {
-      "title": "WWE's Zilla Fatu Opens Up About Connection With 'Father Figure' Booker T",
-      "url": "https://www.wrestlinginc.com/2355820/wwe-zilla-fatu-connection-father-figure-booker-t/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-27T04:59:00.000Z",
-      "category": "noticias",
-      "summary": "The son of the late Umaga said that Booker T has long been a friend of the family and supported him after his release from prison."
-    },
-    {
-      "title": "Big Cass Says This Former WWE Star Drove Him To Rehab, Saved His Life",
-      "url": "https://www.wrestlinginc.com/2355808/big-cass-wwe-shannon-moore-drove-rehab-saved-life/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-26T21:00:00.000Z",
-      "category": "noticias",
-      "summary": "The recently returned big man credited a former WWE star for saving his life by getting him to stay in rehab for alcoholism."
-    },
-    {
-      "title": "Tommy Dreamer Says This WWE Raw Star Needs A 'Shot In The Arm'",
-      "url": "https://www.wrestlinginc.com/2356830/wwe-raw-tommy-dreamer-joe-hendry-shot/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-26T20:54:21.000Z",
-      "category": "noticias",
-      "summary": "Wrestling legend Tommy Dreamer believes this \"WWE Raw\" star deserves a career boost."
-    },
-    {
-      "title": "Bully Ray Says This WWE Raw Star Reminds Him Of Gollum From Lord The Rings",
-      "url": "https://www.wrestlinginc.com/2356797/wwe-raw-bully-ray-ethan-page-gollum-lotr/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-26T19:14:12.000Z",
-      "category": "noticias",
-      "summary": "Hall of Famer Bully Ray can't help but see Gollum from \"The Lord of the Rings\" in this WWE main roster star."
-    },
-    {
-      "title": "WWE's Big Cass Insists He's A Singles Wrestler, Isn't Focused On Enzo Amore Reunion",
-      "url": "https://www.wrestlinginc.com/2354445/wwe-big-cass-singles-wrestler-enzo-amore-reunion/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-26T18:00:00.000Z",
-      "category": "noticias",
-      "summary": "Since making his WWE return earlier this year, Big Cass has been positioned as a singles wrestler, and he'd like it to stay that way for the time being."
-    },
-    {
-      "title": "WWE HOFer JBL Recalls Backstage Fight Between Batista & Booker T",
-      "url": "https://www.wrestlinginc.com/2354975/wwe-jbl-booker-t-batista-backstage-fight/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-26T17:00:00.000Z",
-      "category": "noticias",
-      "summary": "WWE HOFer JBL looks back on the infamous fight between two former World Heavyweight Champions."
-    },
-    {
-      "title": "Two title matches, Cody Rhodes vs. Baron Corbin set for New Year’s Day SmackDown",
-      "url": "https://www.postwrestling.com/2026/12/26/two-title-matches-cody-rhodes-vs-baron-corbin-set-for-new-years-day-smackdown/",
+      "title": "POST NEWS: Chelsea Green’s injuries, AAA debut & Dream Queendom preview",
+      "url": "https://www.postwrestling.com/2026/12/28/post-news-chelsea-greens-injuries-aaa-debut-dream-queendom-preview/",
       "source": "POST Wrestling",
-      "publishedAt": "2026-12-26T15:37:03.000Z",
-      "category": "titulos",
-      "summary": "WWE will kick off the new year with two championship matches and a rematch between Cody Rhodes and Baron Corbin. The January 1 edition of SmackDown is scheduled to mark the show’s return to three…"
-    },
-    {
-      "title": "JBL Believes Matt & Jeff Hardy Will End Their Careers In WWE",
-      "url": "https://www.wrestlinginc.com/2353559/wwe-jbl-matt-jeff-hardy-believes-end-careers/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-26T15:30:00.000Z",
-      "category": "noticias",
-      "summary": "WWE HOFer JBL thinks that The Hardy Boys have one final WWE run in them."
-    },
-    {
-      "title": "WWE NXT Backstage Environment Took Shiloh Hill By Surprise",
-      "url": "https://www.wrestlinginc.com/2353253/wwe-nxt-shiloh-hill-backstage-environment-surprise/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-26T13:30:00.000Z",
-      "category": "noticias",
-      "summary": "When Shiloh Hill first arrived in the WWE developmental system, he found the environment to be somewhat different from what he expected."
-    },
-    {
-      "title": "Cody Rhodes lidera vitória em 12-Days of Christmas Match",
-      "url": "https://wrestling.pt/cody-rhodes-lidera-vitoria-em-12-days-of-christmas-match/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-26T11:39:51.000Z",
+      "publishedAt": "2026-12-28T22:05:31.000Z",
       "category": "resultados",
-      "summary": ""
+      "summary": "John Pollock recaps the news for Monday, December 28, including a full list of Chelsea Green’s injuries, a new character in AAA, and a preview of Dream Queendom. Available for Double Double &…"
     },
     {
-      "title": "Hornswoggle regressa à WWE no SmackDown",
-      "url": "https://wrestling.pt/hornswoggle-regressa-a-wwe-no-smackdown/",
+      "title": "Ricky Saints: \"Ainda não cheguei onde quero na WWE\"",
+      "url": "https://wrestling.pt/ricky-saints-admite-ainda-nao-ter-chegado-onde-quer-na-wwe/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-26T11:34:49.000Z",
+      "publishedAt": "2026-12-28T22:04:24.000Z",
       "category": "noticias",
       "summary": ""
     },
     {
-      "title": "Jacy Jayne bate recorde como WWE Women’s US Champion",
-      "url": "https://wrestling.pt/jacy-jayne-bate-recorde-como-wwe-womens-us-champion/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-26T11:28:27.000Z",
-      "category": "titulos",
-      "summary": ""
-    },
-    {
-      "title": "Novos combates anunciados para o próximo SmackDown",
-      "url": "https://wrestling.pt/novos-combates-anunciados-para-o-proximo-smackdown-3/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-26T11:07:53.000Z",
-      "category": "noticias",
-      "summary": ""
-    },
-    {
-      "title": "WWE SmackDown (25/12/2026): Very Naughty, Very Nice Street Fight",
-      "url": "https://wrestling.pt/wwe-smackdown-25-12-2026/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-26T10:59:40.000Z",
-      "category": "noticias",
-      "summary": ""
-    },
-    {
-      "title": "WWE SmackDown - 12/25/2026: 3 Things We Hated & 3 Things We Loved",
-      "url": "https://www.wrestlinginc.com/2356673/wwe-smackdown-december-25-2026-3-things-hated-loved-opinion-review/",
+      "title": "Michelle McCool Comments On Potential WWE Royal Rumble Return",
+      "url": "https://www.wrestlinginc.com/2358385/wwe-royal-rumble-2027-michelle-mccool-comments-potential-return/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-26T07:25:05.000Z",
-      "category": "noticias",
-      "summary": "The best and the worst of the Christmas edition of SmackDown."
+      "publishedAt": "2026-12-28T21:54:44.000Z",
+      "category": "eventos",
+      "summary": "Michelle McCool comments on a potential WWE Royal Rumble return, admitting she doesn't know where the PLE will take place, but would be up for competing"
     },
     {
-      "title": "Triple H Explains Why WWE's Attitude Era Was A 'Magical' Time",
-      "url": "https://www.wrestlinginc.com/2352844/wwe-triple-h-attitude-era-magical/",
+      "title": "WWE Raw 12/28/2026 Results w/Live Updates: New Tag Champs Crowned, Jacob Fatu Returns",
+      "url": "https://www.wrestlinginc.com/2357934/wwe-raw-december-28-2026-results-liveblog/",
       "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-26T02:00:00.000Z",
-      "category": "noticias",
-      "summary": "Looking back at the changes that took place during WWE's \"Attitude Era,\" Paul Levesque explained why fans are right that it was a \"magical\" time."
-    },
-    {
-      "title": "WWE anuncia regresso de Oba Femi e John Cena ao Raw",
-      "url": "https://wrestling.pt/wwe-anuncia-regresso-de-oba-femi-e-john-cena-ao-raw/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-26T00:06:07.000Z",
-      "category": "noticias",
-      "summary": ""
-    },
-    {
-      "title": "Detalhes sobre polémica entre Stephanie Vaquer e La Hiedra",
-      "url": "https://wrestling.pt/detalhes-sobre-polemica-entre-stephanie-vaquer-e-la-hiedra/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-25T23:03:15.000Z",
-      "category": "noticias",
-      "summary": ""
-    },
-    {
-      "title": "Jade Cargill está afastada da WWE devido a lesão",
-      "url": "https://wrestling.pt/jade-cargill-esta-afastada-da-wwe-devido-a-lesao/",
-      "source": "Wrestling PT",
-      "publishedAt": "2026-12-25T22:03:05.000Z",
-      "category": "noticias",
-      "summary": ""
-    },
-    {
-      "title": "WWE SmackDown Results 12/25/2026 W/ Live Updates: Nick Aldis Makes 12-Days Of Xmas Tag Match",
-      "url": "https://www.wrestlinginc.com/2356401/wwe-smackdown-results-december-25-2026-liveblog/",
-      "source": "Wrestling Inc.",
-      "publishedAt": "2026-12-25T22:00:00.000Z",
+      "publishedAt": "2026-12-28T21:30:00.000Z",
       "category": "resultados",
-      "summary": "The Christmas episode of \"WWE SmackDown\" features a Very Nice, Very Evil Street Fight between Danhausen & Ricky Saints. Tatum Paxley & Nia Jax will face off."
+      "summary": "Matches for the final \"WWE Raw\" of 2026 include Bayley vs. Roxanne Perez & 946's Carmelo Hayes & Cruz Montana challenging for the tag titles."
     },
     {
-      "title": "Oba Femi & John Cena to appear on WWE Raw in Chicago next month",
-      "url": "https://www.postwrestling.com/2026/12/25/oba-femi-john-cena-to-appear-on-wwe-raw-in-chicago-next-month/",
-      "source": "POST Wrestling",
-      "publishedAt": "2026-12-25T19:59:19.000Z",
+      "title": "WWE's The Rock Says He Is Leaving The Door Open For A Return To The Ring",
+      "url": "https://www.wrestlinginc.com/2358225/wwe-rock-dwayne-johnson-leaving-door-open-return-ring/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-28T20:55:12.000Z",
       "category": "noticias",
-      "summary": "Oba Femi will return to WWE programming on the second episode of Raw in the new year along with John Cena. WWE has announced Femi’s return for Monday, January 11, when Raw hits the United Center…"
+      "summary": "Dwayne \"The Rock\" Johnson has shared his current thoughts on the possibility of stepping back inside a WWE ring as a wrestler."
     },
     {
-      "title": "Gunther deixa grandes elogios a Finn Bálor",
-      "url": "https://wrestling.pt/gunther-deixa-grandes-elogios-a-finn-balor/",
+      "title": "5 Coisas que a WWE fez bem em 2026",
+      "url": "https://wrestling.pt/5-coisas-que-a-wwe-fez-bem-em-2026/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-25T19:02:47.000Z",
+      "publishedAt": "2026-12-28T20:03:16.000Z",
       "category": "noticias",
       "summary": ""
     },
     {
-      "title": "Drew McIntyre critica jovens wrestlers por procurarem fama",
-      "url": "https://wrestling.pt/drew-mcintyre-critica-jovens-wrestlers-por-procurarem-fama/",
+      "title": "Bayley: \"Não quero saber se apareço nos programas televisivos\"",
+      "url": "https://wrestling.pt/bayley-nao-quero-saber-se-apareco-nos-programas-televisivos/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-25T18:02:47.000Z",
+      "publishedAt": "2026-12-28T19:04:22.000Z",
       "category": "noticias",
       "summary": ""
     },
     {
-      "title": "Logan Paul acusa fãs da WWE de terem mentalidade de rebanho",
-      "url": "https://wrestling.pt/logan-paul-acusa-fas-da-wwe-de-terem-mentalidade-de-rebanho/",
+      "title": "Chelsea Green revela detalhes da cirurgia ao tornozelo",
+      "url": "https://wrestling.pt/chelsea-green-revela-detalhes-da-cirurgia-ao-tornozelo/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-25T17:02:44.000Z",
+      "publishedAt": "2026-12-28T18:04:20.000Z",
       "category": "noticias",
       "summary": ""
     },
     {
-      "title": "Drew McIntyre sente falta do espírito de equipa na WWE",
-      "url": "https://wrestling.pt/drew-mcintyre-sente-falta-do-espirito-de-equipa-na-wwe/",
+      "title": "Latest Update On Bayley's WWE Contract Negotiations",
+      "url": "https://www.wrestlinginc.com/2357902/wwe-bayley-contract-negotiations-latest-update/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-28T17:58:21.000Z",
+      "category": "noticias",
+      "summary": "Another update on Bayley's WWE contract negotiations reveals the two sides are still talking, but no deal has been reached as of this past weekend"
+    },
+    {
+      "title": "NBA Coach J.B. Bickerstaff Distracted By WWE's Omos During Pre-Game Press Conference",
+      "url": "https://www.wrestlinginc.com/2357861/wwe-nba-jb-bickerstaff-omos-distracted-pre-game-press-conference/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-28T17:40:54.000Z",
+      "category": "noticias",
+      "summary": "Detroit Pistons Head Coach J.B. Bickerstaff was in shock and awe after seeing WWE star Omos at a recent pre-game press conference."
+    },
+    {
+      "title": "Former WWE Star Matt Riddle Clarifies MLW Status",
+      "url": "https://www.wrestlinginc.com/2357127/former-wwe-star-matt-riddle-clarifies-mlw-status/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-28T15:00:00.000Z",
+      "category": "noticias",
+      "summary": "Ex-WWE star Matt Riddle has revealed that he isn't permanently signed with MLW, despite enjoying his time with the promotion."
+    },
+    {
+      "title": "Bayley continua em negociações com a WWE",
+      "url": "https://wrestling.pt/bayley-continua-em-negociacoes-com-a-wwe/",
       "source": "Wrestling PT",
-      "publishedAt": "2026-12-25T16:02:06.000Z",
+      "publishedAt": "2026-12-28T14:11:40.000Z",
       "category": "noticias",
       "summary": ""
+    },
+    {
+      "title": "WWE Smackdown Viewership & Ratings Report: 12/18/2026",
+      "url": "https://www.wrestlinginc.com/2357110/wwe-smackdown-viewership-ratings-december-18-2026/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-28T14:00:00.000Z",
+      "category": "noticias",
+      "summary": "The December 18 edition of WWE SmackDown saw a dip in both average viewership and key demographic ratings."
+    },
+    {
+      "title": "Stephanie McMahon Recalls WWE Women's Title Reign, Losing To Lita",
+      "url": "https://www.wrestlinginc.com/2356517/wwe-stephanie-mcmahon-lita-womens-title-reign-losing/",
+      "source": "Wrestling Inc.",
+      "publishedAt": "2026-12-28T13:30:00.000Z",
+      "category": "titulos",
+      "summary": "Stephanie McMahon reminisces on her reign as WWE Women's Champion, which began with a victory over Jacqueline in March 2000."
     }
   ]
 }
