@@ -153,6 +153,22 @@ async function fillMissingImages(data) {
   return updated;
 }
 
+function translateMatchSummaryPt(text) {
+  return String(text || "")
+    .replace(/\bdefeated\b/gi, "venceu")
+    .replace(/\bdef\.\b/gi, "venceu")
+    .replace(/\bto win the\b/gi, "para conquistar o")
+    .replace(/\bto retain the\b/gi, "para manter o")
+    .replace(/\bto become #1 contender for the\b/gi, "para se tornar desafiante nº 1 ao")
+    .replace(/\bin a non-title match\b/gi, "em luta sem título em jogo")
+    .replace(/\bvia DQ\b/gi, "por desqualificação (DQ)")
+    .replace(/\bvia disqualification\b/gi, "por desqualificação (DQ)")
+    .replace(/\bvia pinfall\b/gi, "por pinfall")
+    .replace(/\bvia submission\b/gi, "por submissão")
+    .replace(/\bvia count-out\b/gi, "por contagem (count-out)")
+    .replace(/\band\b/g, "e");
+}
+
 function parseRssItems(xml) {
   const items = [];
   const itemMatches = xml.match(/<item>([\s\S]*?)<\/item>/gi) || [];
@@ -226,7 +242,7 @@ function extractMatchesFromHtml(html, show, showName, dateLabel, knownNames) {
       losers: losers.length ? losers : [loserLabel.split(/[,&]/)[0].trim()],
       winnerLabel,
       loserLabel,
-      summary: text
+      summary: translateMatchSummaryPt(text)
     });
   }
   return matches.slice(0, 8);

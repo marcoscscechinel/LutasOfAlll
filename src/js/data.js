@@ -12150,16 +12150,16 @@ const WEEKLY_MATCHES = [
     "show": "raw",
     "showName": "Monday Night Raw",
     "date": "22/12/2026",
-    "stipulation": "Luta da Semana",
+    "stipulation": "Pós-luta • Lynch vs. Perez",
     "winners": [
-      "Post-match"
+      "Raquel Rodriguez"
     ],
     "losers": [
-      "Becky down"
+      "Becky Lynch"
     ],
-    "winnerLabel": "Post-match, Raquel hits the ring and",
-    "loserLabel": "Becky down",
-    "summary": "Post-match, Raquel hits the ring and beats Becky down! Exhorting Roxanne! to join the fray, grabbing her by the wrist and dragging her over but Lynch manages to bail. Perez looks up at Rodriguez, visibly upset, and Raquel spends a good minute cheesed off at Becky getting away before bothering to help her teammate out to the floor."
+    "winnerLabel": "Raquel Rodriguez (ataque pós-luta)",
+    "loserLabel": "Becky Lynch",
+    "summary": "Após o combate entre Becky Lynch e Roxanne Perez, Raquel Rodriguez invadiu o ringue para atacar Becky, tentando puxar Roxanne para o ataque. Becky conseguiu escapar, deixando Roxanne visivelmente frustrada antes de Raquel ajudá-la a sair do ringue."
   },
   {
     "show": "smackdown",
@@ -12179,7 +12179,7 @@ const WEEKLY_MATCHES = [
     ],
     "winnerLabel": "Cody Rhodes, Finn Balor, Kevin Owens, Trick Williams, and The Street Profits",
     "loserLabel": "Gunther, Damian Priest, Johnny Gargano, Baron Corbin, and the War Raiders",
-    "summary": "Cody Rhodes, Finn Balor, Kevin Owens, Trick Williams, and The Street Profits defeated Gunther, Damian Priest, Johnny Gargano, Baron Corbin, and the War Raiders"
+    "summary": "Cody Rhodes, Finn Balor, Kevin Owens, Trick Williams, e The Street Profits venceu Gunther, Damian Priest, Johnny Gargano, Baron Corbin, e os War Raiders"
   },
   {
     "show": "smackdown",
@@ -12194,7 +12194,7 @@ const WEEKLY_MATCHES = [
     ],
     "winnerLabel": "Tatum Paxley",
     "loserLabel": "Nia Jax",
-    "summary": "Tatum Paxley defeated Nia Jax"
+    "summary": "Tatum Paxley venceu Nia Jax"
   },
   {
     "show": "smackdown",
@@ -12209,7 +12209,7 @@ const WEEKLY_MATCHES = [
     ],
     "winnerLabel": "Tiffany Stratton",
     "loserLabel": "Paige",
-    "summary": "Tiffany Stratton defeated Paige in a non-title match"
+    "summary": "Tiffany Stratton venceu Paige em luta sem título em jogo"
   },
   {
     "show": "smackdown",
@@ -12224,7 +12224,7 @@ const WEEKLY_MATCHES = [
     ],
     "winnerLabel": "Danhausen",
     "loserLabel": "Ricky Saints",
-    "summary": "Danhausen defeated Ricky Saints in a Very Naughty, Very Nice Street Fight"
+    "summary": "Danhausen venceu Ricky Saints em uma Street Fight especial de fim de ano"
   }
 ];
 
@@ -12242,7 +12242,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Damian Priest",
     "loserLabel": "Trick Williams",
-    "summary": "Damian Priest defeated Trick Williams to win the WWE United States Championship"
+    "summary": "Damian Priest venceu Trick Williams para conquistar o WWE United States Championship"
   },
   {
     "show": "smackdown",
@@ -12259,7 +12259,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Charlotte Flair and Tatum Paxley",
     "loserLabel": "Nia Jax and Lash Legend",
-    "summary": "Charlotte Flair and Tatum Paxley defeated Nia Jax and Lash Legend to retain the WWE Women's Tag Team Titles"
+    "summary": "Charlotte Flair e Tatum Paxley venceu Nia Jax e Lash Legend para manter os WWE Women's Tag Team Titles"
   },
   {
     "show": "smackdown",
@@ -12274,7 +12274,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Gunther",
     "loserLabel": "Nathan Frazer",
-    "summary": "Gunther defeated Nathan Frazer"
+    "summary": "Gunther venceu Nathan Frazer"
   },
   {
     "show": "smackdown",
@@ -12289,7 +12289,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Chelsea Green",
     "loserLabel": "Blake Monroe",
-    "summary": "Chelsea Green defeated Blake Monroe"
+    "summary": "Chelsea Green venceu Blake Monroe"
   },
   {
     "show": "smackdown",
@@ -12304,7 +12304,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Damian Priest",
     "loserLabel": "Trick Williams",
-    "summary": "Damian Priest defeated Trick Williams to win the WWE United States Championship"
+    "summary": "Damian Priest venceu Trick Williams para conquistar o WWE United States Championship"
   },
   {
     "show": "smackdown",
@@ -12321,7 +12321,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Charlotte Flair and Tatum Paxley",
     "loserLabel": "Nia Jax and Lash Legend",
-    "summary": "Charlotte Flair and Tatum Paxley defeated Nia Jax and Lash Legend to retain the WWE Women's Tag Team Titles"
+    "summary": "Charlotte Flair e Tatum Paxley venceu Nia Jax e Lash Legend para manter os WWE Women's Tag Team Titles"
   },
   {
     "show": "smackdown",
@@ -12336,7 +12336,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Gunther",
     "loserLabel": "Nathan Frazer",
-    "summary": "Gunther defeated Nathan Frazer"
+    "summary": "Gunther venceu Nathan Frazer"
   },
   {
     "show": "smackdown",
@@ -12351,22 +12351,22 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Chelsea Green",
     "loserLabel": "Blake Monroe",
-    "summary": "Chelsea Green defeated Blake Monroe"
+    "summary": "Chelsea Green venceu Blake Monroe"
   },
   {
     "show": "raw",
     "showName": "Monday Night Raw",
     "date": "21/12/2026",
-    "stipulation": "Luta da Semana",
+    "stipulation": "Pós-luta • Lynch vs. Perez",
     "winners": [
-      "Post-match"
+      "Raquel Rodriguez"
     ],
     "losers": [
-      "Becky down"
+      "Becky Lynch"
     ],
-    "winnerLabel": "Post-match, Raquel hits the ring and",
-    "loserLabel": "Becky down",
-    "summary": "Post-match, Raquel hits the ring and beats Becky down! Exhorting Roxanne! to join the fray, grabbing her by the wrist and dragging her over but Lynch manages to bail. Perez looks up at Rodriguez, visibly upset, and Raquel spends a good minute cheesed off at Becky getting away before bothering to help her teammate out to the floor."
+    "winnerLabel": "Raquel Rodriguez (ataque pós-luta)",
+    "loserLabel": "Becky Lynch",
+    "summary": "Após o combate entre Becky Lynch e Roxanne Perez, Raquel Rodriguez invadiu o ringue para atacar Becky, tentando puxar Roxanne para o ataque. Becky conseguiu escapar, deixando Roxanne visivelmente frustrada antes de Raquel ajudá-la a sair do ringue."
   },
   {
     "show": "smackdown",
@@ -12381,7 +12381,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Cody Rhodes",
     "loserLabel": "Baron Corbin",
-    "summary": "Cody Rhodes def. Baron Corbin"
+    "summary": "Cody Rhodes venceu Baron Corbin"
   },
   {
     "show": "smackdown",
@@ -12396,7 +12396,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Paige",
     "loserLabel": "Blake Monroe",
-    "summary": "Paige def. Blake Monroe. Tiffany Stratton and Chelsea Green got involved in the match."
+    "summary": "Paige venceu Blake Monroe. Tiffany Stratton e Chelsea Green interferiram no combate."
   },
   {
     "show": "smackdown",
@@ -12412,7 +12412,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "The Street Profits (Montez Ford & Angelo Dawkins)",
     "loserLabel": "The Miz & Kit Wilson",
-    "summary": "The Street Profits (Montez Ford & Angelo Dawkins) def. The Miz & Kit Wilson"
+    "summary": "The Street Profits (Montez Ford & Angelo Dawkins) venceu The Miz & Kit Wilson"
   },
   {
     "show": "raw",
@@ -12427,7 +12427,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Seth Rollins",
     "loserLabel": "Royce Keys",
-    "summary": "Seth Rollins defeated Royce Keys via DQ"
+    "summary": "Seth Rollins venceu Royce Keys por desqualificação (DQ)"
   },
   {
     "show": "raw",
@@ -12442,7 +12442,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "LA Knight",
     "loserLabel": "Chad Gable",
-    "summary": "LA Knight defeated Chad Gable"
+    "summary": "LA Knight venceu Chad Gable"
   },
   {
     "show": "raw",
@@ -12458,7 +12458,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Carmelo Hayes & Cruz Montana",
     "loserLabel": "Los Americanos",
-    "summary": "Carmelo Hayes & Cruz Montana defeated Los Americanos"
+    "summary": "Carmelo Hayes & Cruz Montana venceu Los Americanos"
   },
   {
     "show": "raw",
@@ -12473,7 +12473,7 @@ const MATCH_HISTORY = [
     ],
     "winnerLabel": "Bayley",
     "loserLabel": "Stephanie Vaquer",
-    "summary": "Bayley defeated Stephanie Vaquer to become #1 contender for the WWE Women's World Championship"
+    "summary": "Bayley venceu Stephanie Vaquer e se tornou desafiante nº 1 ao WWE Women's World Championship"
   },
   {
     "show": "smackdown",
