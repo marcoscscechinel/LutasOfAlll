@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111317" />
+  <title>Guia da WWE — Painel de Tudo WWE</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="src/css/main.css" />
+</head>
+<body data-page="guia">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">WWE</div>
+        <div class="brand-title">
+          <h1>Painel de Tudo</h1>
+          <p>Campeões, PLEs, Lutas, Lutadores, Duplas, Grupos, Rivalidades e Guia da WWE em páginas independentes</p>
+        </div>
+      </div>
+      <nav class="main-tabs" id="main-tabs" aria-label="Navegação do Painel de Tudo">
+        <a class="main-tab" data-page="all" href="index.html">Tudo</a>
+        <a class="main-tab" data-page="noticias" href="noticias.html">Notícias</a>
+        <a class="main-tab" data-page="campeoes" href="campeoes.html">Campeões</a>
+        <a class="main-tab" data-page="ples" href="ples.html">PLEs</a>
+        <a class="main-tab" data-page="lutas" href="lutas.html">Lutas</a>
+        <a class="main-tab" data-page="lutadores" href="lutadores.html">Lutadores</a>
+        <a class="main-tab" data-page="duplas" href="duplas.html">Duplas</a>
+        <a class="main-tab" data-page="grupos" href="grupos.html">Grupos</a>
+        <a class="main-tab" data-page="rivalidades" href="rivalidades.html">Rivalidades</a>
+        <a class="main-tab" data-page="guia" href="guia.html">Guia</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main-content">
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Trilha de navegação" hidden></nav>
+    <section id="guia" class="section guide-section" data-section="guia">
+          <div class="section-banner theme-guide">
+            <div class="section-title-group">
+              <h2 id="guide-heading">Guia da WWE</h2>
+              <p>Entenda os termos do wrestling e veja cada tipo de combate encenado em 3D, passo a passo.</p>
+            </div>
+            <div class="controls">
+              <div class="tab-group" id="guide-cat-tabs" role="group" aria-label="Filtrar tipos de combate por categoria">
+                <button type="button" class="tab-btn active" data-guide-cat="all" aria-pressed="true">Todos</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-body guide-body">
+            <div class="guide-layout">
+              <div class="guide-stage" id="guide-stage" data-guide-stage data-guide-scene="singles" aria-label="Palco 3D do tipo de combate selecionado">
+                <div class="guide-stage-head">
+                  <div class="guide-stage-title">
+                    <span class="guide-kicker">Cena 3D interativa</span>
+                    <h3 id="guide-stage-title" data-guide-title>Singles Match</h3>
+                    <p class="guide-stage-aka" data-guide-aka hidden></p>
+                  </div>
+                  <span class="guide-3d-tag" aria-hidden="true">3D</span>
+                </div>
+
+                <div class="guide-viewport">
+                  <canvas class="guide-canvas" id="guide-canvas" width="960" height="540" tabindex="0" role="img" aria-label="Cena 3D do combate selecionado"></canvas>
+                  <div class="guide-hud" aria-live="polite">
+                    <span class="guide-phase" data-guide-phase>Pronto para reproduzir</span>
+                    <span class="guide-time" data-guide-time>0,0s / 5,0s</span>
+                  </div>
+                  <p class="guide-cam-hint" aria-hidden="true">Arraste para girar a câmera · clique duas vezes para recentralizar</p>
+                </div>
+
+                <div class="guide-progress">
+                  <input type="range" class="guide-scrub" data-guide-scrub min="0" max="1000" step="1" value="0" aria-label="Linha do tempo da cena 3D" />
+                </div>
+
+                <div class="guide-controls">
+                  <button type="button" class="btn-outline guide-btn" data-guide-step="prev" aria-label="Tipo de combate anterior">⏮ Anterior</button>
+                  <button type="button" class="btn-outline guide-btn guide-btn-primary" data-guide-play aria-pressed="false">▶ Play</button>
+                  <button type="button" class="btn-outline guide-btn" data-guide-step="next" aria-label="Próximo tipo de combate">Próximo ⏭</button>
+                  <button type="button" class="btn-outline guide-btn" data-guide-reset>↺ Reiniciar</button>
+                  <button type="button" class="btn-outline guide-btn guide-speed" data-guide-speed aria-label="Velocidade de reprodução">1x</button>
+                </div>
+
+                <div class="guide-phases-wrap">
+                  <span class="guide-phases-label">Etapas da cena</span>
+                  <div class="guide-phases" data-guide-phases role="group" aria-label="Etapas da cena 3D"></div>
+                </div>
+
+                <p class="guide-error" data-guide-error hidden></p>
+                <p class="guide-hint">No teclado: <b>Espaço</b> reproduz ou pausa, <b>←</b> e <b>→</b> avançam a cena e <b>Home</b> reinicia.</p>
+              </div>
+
+              <aside class="guide-detail" id="guide-detail" aria-live="polite" aria-label="Detalhes do tipo de combate selecionado"></aside>
+            </div>
+
+            <div class="guide-matches-block" aria-labelledby="guide-matches-title">
+              <div class="guide-block-head">
+                <h3 id="guide-matches-title">Tipos de combate</h3>
+                <span class="guide-count" id="guide-match-count" aria-live="polite"></span>
+              </div>
+              <div class="guide-matches" id="guide-matches"></div>
+            </div>
+
+            <div class="guide-glossary-block" id="guide-glossary" aria-labelledby="guide-glossary-title">
+              <div class="guide-block-head">
+                <h3 id="guide-glossary-title">Glossário da WWE</h3>
+                <span class="guide-count" id="guide-glossary-count" aria-live="polite"></span>
+              </div>
+              <div class="guide-glossary-controls">
+                <input
+                  type="search"
+                  id="guide-glossary-search"
+                  class="search-input guide-glossary-search"
+                  placeholder="Buscar termo (ex.: heel, workrate, cash-in)"
+                  aria-label="Buscar termo no glossário"
+                  autocomplete="off"
+                />
+                <div class="tab-group" id="guide-glossary-tabs" role="group" aria-label="Filtrar glossário por categoria">
+                  <button type="button" class="tab-btn active" data-guide-glossary-cat="all" aria-pressed="true">Todos</button>
+                </div>
+              </div>
+              <div class="guide-glossary-list" id="guide-glossary-list"></div>
+            </div>
+          </div>
+        </section>
+  </main>
+  <footer>
+    <span>Painel de Tudo • WWE • páginas independentes</span>
+    <span id="footer-updated">Carregando atualização…</span>
+  </footer>
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">✕</button>
+      <div class="modal-header" id="modal-header"></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <script src="src/js/data.js"></script>
+  <script src="src/js/profiles.js"></script>
+  <script src="src/js/app-core.js"></script>
+  <script src="src/js/news-pt.js"></script>
+  <script src="src/js/app-shows.js"></script>
+  <script src="src/js/wrestlers-filters.js"></script>
+  <script src="src/js/moves-data.js"></script>
+  <script src="src/js/move-stage-3d.js"></script>
+  <script src="src/js/guide-data.js"></script>
+  <script src="src/js/guide-scenes-3d.js"></script>
+  <script src="src/js/app-guide.js"></script>
+  <script src="src/js/wrestlers-profile.js"></script>
+  <script src="src/js/app-wrestlers.js"></script>
+  <script src="src/js/app-collections.js"></script>
+  <script src="src/js/app-news.js"></script>
+  <script src="src/js/app.js"></script>
+</body>
+</html>

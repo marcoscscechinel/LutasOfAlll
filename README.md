@@ -1,11 +1,11 @@
 # WWE Central
 
-Painel estático da WWE com campeões, elenco do Raw e SmackDown, notícias, lutas, PLEs, duplas, grupos e rivalidades. Cada área principal tem uma página própria; os dados são compartilhados entre as páginas e continuam sendo atualizados pelo GitHub Actions.
+Painel estático da WWE com campeões, elenco do Raw e SmackDown, notícias, lutas, PLEs, duplas, grupos, rivalidades e um guia ilustrado em 3D. Cada área principal tem uma página própria; os dados são compartilhados entre as páginas e continuam sendo atualizados pelo GitHub Actions.
 
 ## Páginas
 
 - `index.html`: visão geral.
-- `noticias.html`, `campeoes.html`, `ples.html`, `lutas.html`, `lutadores.html`, `duplas.html`, `grupos.html` e `rivalidades.html`: páginas das áreas do painel.
+- `noticias.html`, `campeoes.html`, `ples.html`, `lutas.html`, `lutadores.html`, `duplas.html`, `grupos.html`, `rivalidades.html` e `guia.html`: páginas das áreas do painel. O guia reúne glossário pesquisável e 21 tipos de combate com cenas 3D interativas (`guia.html?tipo=ladder` abre uma cena específica).
 - `lutador.html?id=<slug>`: perfil completo, por exemplo `lutador.html?id=sami-zayn`. A busca do elenco permanece disponível no perfil.
 
 Os perfis curados legados ficam em `src/js/profiles.js`; dossiês no formato `roster[].wiki` ficam em `data/data.json` e são renderizados nas mesmas sete áreas do perfil. Campos ainda sem confirmação de fonte são identificados como `[A CONFERIR]`/`revisaoPendente`, em vez de tratados como fatos.
@@ -21,7 +21,7 @@ Os perfis curados legados ficam em `src/js/profiles.js`; dossiês no formato `ro
 
 O shell comum fica em `_site-templates/shell.html`; `_site-templates/pages/` guarda apenas o conteúdo exclusivo de cada página. Gere os HTML estáticos com `node scripts/build-pages.mjs`; use `--check` para encontrar páginas desatualizadas.
 
-Os scripts são clássicos e carregados em ordem pelo shell. `src/js/app-core.js` inicializa dados, estado compartilhado e utilitários; `app-shows.js`, `app-wrestlers.js`, `app-collections.js` e `app-news.js` renderizam suas áreas; `app.js` conecta filtros e eventos pela API `window.WWEApp`.
+Os scripts são clássicos e carregados em ordem pelo shell. `src/js/app-core.js` inicializa dados, estado compartilhado e utilitários; `app-shows.js`, `app-wrestlers.js`, `app-collections.js` e `app-news.js` renderizam suas áreas; `move-stage-3d.js`, `guide-data.js`, `guide-scenes-3d.js` e `app-guide.js` cuidam do player de golpes e do guia 3D; `app.js` conecta filtros e eventos pela API `window.WWEApp`.
 
 Para testar localmente, abra um terminal na pasta do projeto e rode `python3 -m http.server 8000`; depois acesse `http://localhost:8000`.
 

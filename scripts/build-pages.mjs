@@ -20,6 +20,7 @@ const pages = [
   { file: "duplas.html", page: "duplas", title: "Duplas — Painel de Tudo WWE", nav: "duplas" },
   { file: "grupos.html", page: "grupos", title: "Grupos — Painel de Tudo WWE", nav: "grupos" },
   { file: "rivalidades.html", page: "rivalidades", title: "Rivalidades — Painel de Tudo WWE", nav: "rivalidades" },
+  { file: "guia.html", page: "guia", title: "Guia da WWE — Painel de Tudo WWE", nav: "guia" },
   { file: "lutador.html", page: "lutador", title: "Perfil do lutador — Painel de Tudo WWE", nav: "lutadores" }
 ];
 const navigation = [
@@ -31,7 +32,8 @@ const navigation = [
   ["lutadores", "Lutadores", "lutadores.html"],
   ["duplas", "Duplas", "duplas.html"],
   ["grupos", "Grupos", "grupos.html"],
-  ["rivalidades", "Rivalidades", "rivalidades.html"]
+  ["rivalidades", "Rivalidades", "rivalidades.html"],
+  ["guia", "Guia", "guia.html"]
 ]
   .map(([page, label, href]) => `        <a class="main-tab" data-page="${page}" href="${href}">${label}</a>`)
   .join("\n");

@@ -61,6 +61,7 @@
       duplas: "Duplas",
       grupos: "Grupos",
       rivalidades: "Rivalidades",
+      guia: "Guia",
       lutador: "Lutadores"
     };
     nav.hidden = false;
@@ -196,6 +197,7 @@
       ? "all"
       : document.body.dataset.page || "all";
     applyActiveNavigation();
+    if (typeof app.initGuide === "function") app.initGuide();
     document.addEventListener("error", (event) => {
       const image = event.target;
       if (!(image instanceof HTMLImageElement) || !image.dataset.fallbackSrc) return;
