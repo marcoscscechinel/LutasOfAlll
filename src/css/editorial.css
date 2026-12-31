@@ -1605,6 +1605,241 @@ select:focus-visible,
   border-color: var(--char-accent, var(--gold-border));
 }
 
+/* Golpes (Finisher & Signature) com animação interativa */
+.moves-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.move-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+}
+
+.move-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.move-card-head h5 {
+  font-family: var(--display-font);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.move-aka {
+  font-size: 0.8rem;
+  color: var(--gold);
+}
+
+.move-history {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.move-stage {
+  position: relative;
+  height: 108px;
+  margin-top: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #10141e 0%, #161c2a 72%, #242c3f 72%, #1a2030 100%);
+  overflow: hidden;
+}
+
+.move-ring-mat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  height: 2px;
+  background: var(--gold-border);
+}
+
+.move-figure {
+  position: absolute;
+  bottom: 30px;
+  width: 22px;
+  height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: bottom center;
+}
+
+.move-figure .fig-head {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-bottom: 2px;
+}
+
+.move-figure .fig-body {
+  width: 14px;
+  height: 30px;
+  border-radius: 5px;
+  background: currentColor;
+}
+
+.move-attacker {
+  left: 28%;
+  color: var(--gold);
+}
+
+.move-defender {
+  left: 62%;
+  color: #94a3b8;
+}
+
+.move-impact {
+  position: absolute;
+  left: 56%;
+  bottom: 42px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.move-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* Animações por tipo de golpe */
+.move-stage.is-playing .move-impact {
+  animation: moveImpact 1.1s ease-out forwards;
+}
+
+.move-stage.is-playing[data-anim="spear"] .move-attacker {
+  animation: atkSpear 1.1s ease-in-out forwards;
+}
+.move-stage.is-playing[data-anim="spear"] .move-defender {
+  animation: defFallBack 1.1s ease-out forwards;
+}
+
+.move-stage.is-playing[data-anim="cutter"] .move-attacker {
+  animation: atkCutter 1.1s ease-in-out forwards;
+}
+.move-stage.is-playing[data-anim="cutter"] .move-defender {
+  animation: defFaceplant 1.1s ease-out forwards;
+}
+
+.move-stage.is-playing[data-anim="stomp"] .move-attacker {
+  animation: atkStomp 1.1s ease-in-out forwards;
+}
+.move-stage.is-playing[data-anim="stomp"] .move-defender {
+  animation: defFaceplant 1.1s ease-out forwards;
+}
+
+.move-stage.is-playing[data-anim="kick"] .move-attacker,
+.move-stage.is-playing[data-anim="strike"] .move-attacker {
+  animation: atkKick 1.1s ease-in-out forwards;
+}
+.move-stage.is-playing[data-anim="kick"] .move-defender,
+.move-stage.is-playing[data-anim="strike"] .move-defender {
+  animation: defFallBack 1.1s ease-out forwards;
+}
+
+.move-stage.is-playing[data-anim="aerial"] .move-attacker {
+  animation: atkAerial 1.1s ease-in-out forwards;
+}
+.move-stage.is-playing[data-anim="aerial"] .move-defender {
+  animation: defFallBack 1.1s ease-out forwards;
+}
+
+.move-stage.is-playing[data-anim="slam"] .move-attacker {
+  animation: atkSlam 1.1s ease-in-out forwards;
+}
+.move-stage.is-playing[data-anim="slam"] .move-defender {
+  animation: defFallBack 1.1s ease-out forwards;
+}
+
+.move-stage.is-playing[data-anim="submission"] .move-attacker {
+  animation: atkSub 1.1s ease-in-out forwards;
+}
+.move-stage.is-playing[data-anim="submission"] .move-defender {
+  animation: defSub 1.1s ease-in-out forwards;
+}
+
+@keyframes moveImpact {
+  0%, 48% { opacity: 0; transform: scale(0.3); }
+  58% { opacity: 0.95; transform: scale(1.4); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+@keyframes atkSpear {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(75px) rotate(22deg); }
+  100% { transform: translateX(92px) translateY(14px) rotate(70deg); }
+}
+
+@keyframes atkCutter {
+  0% { transform: translate(0, 0); }
+  40% { transform: translate(55px, -22px) rotate(-18deg); }
+  100% { transform: translate(65px, 16px) rotate(-85deg); }
+}
+
+@keyframes atkStomp {
+  0% { transform: translate(0, 0); }
+  38% { transform: translate(48px, -32px); }
+  60% { transform: translate(68px, 6px); }
+  100% { transform: translate(78px, 0); }
+}
+
+@keyframes atkKick {
+  0% { transform: translateX(0) rotate(0); }
+  45% { transform: translateX(52px) rotate(-25deg); }
+  100% { transform: translateX(46px) rotate(0); }
+}
+
+@keyframes atkAerial {
+  0% { transform: translate(-25px, -38px); }
+  55% { transform: translate(68px, -16px) rotate(45deg); }
+  100% { transform: translate(74px, 16px) rotate(88deg); }
+}
+
+@keyframes atkSlam {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(52px) translateY(-12px); }
+  100% { transform: translateX(52px) translateY(4px); }
+}
+
+@keyframes atkSub {
+  0% { transform: translateX(0); }
+  55%, 100% { transform: translateX(58px) translateY(8px) rotate(18deg); }
+}
+
+@keyframes defFallBack {
+  0%, 45% { transform: translateX(0) rotate(0); }
+  100% { transform: translateX(26px) translateY(16px) rotate(88deg); }
+}
+
+@keyframes defFaceplant {
+  0%, 45% { transform: translateX(0) rotate(0); }
+  100% { transform: translateX(18px) translateY(16px) rotate(-88deg); }
+}
+
+@keyframes defSub {
+  0%, 40% { transform: translateX(0); }
+  70%, 100% { transform: translateX(8px) translateY(10px) rotate(60deg); }
+}
+
 @media (max-width: 1020px) {
   .home-now {
     grid-template-columns: 1fr;

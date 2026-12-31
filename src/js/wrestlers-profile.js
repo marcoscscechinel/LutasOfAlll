@@ -307,12 +307,17 @@
     const wins = results.filter((item) => item.won === true).length;
     const losses = results.filter((item) => item.won === false).length;
 
+    const moves = typeof app.getWrestlerMoves === "function"
+      ? app.getWrestlerMoves(wrestler.name, facts.finishers)
+      : { finishers: [], signatures: [] };
+
     return {
       name: wrestler.name,
       brand: wrestler.brand,
       division: wrestler.division,
       title: wrestler.title || "",
       facts,
+      moves,
       chapters,
       rivalries,
       alliances,

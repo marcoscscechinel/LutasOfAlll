@@ -28,6 +28,7 @@
 
   const LUT_DETAIL_TABS = [
     { id: "historia", label: "História" },
+    { id: "golpes", label: "Golpes" },
     { id: "rivalidades", label: "Rivalidades" },
     { id: "aliancas", label: "Alianças" },
     { id: "titulos", label: "Títulos" },
@@ -217,7 +218,42 @@
     return blocks.join("");
   }
 
+  function lutMovesHtml(profile) {
+    const finishers = (profile.moves?.finishers || []).map((m) => ({ ...m, kind: "Finisher" }));
+    const signatures = (profile.moves?.signatures || []).map((m) => ({ ...m, kind: "Signature" }));
+    const allMoves = [...finishers, ...signatures];
+    if (!allMoves.length) {
+      return `<p class="lut-empty-inline">Nenhum golpe cadastrado na ficha técnica atual deste lutador.</p>`;
+    }
+    return `<div class="moves-grid">${allMoves.map((move) => `
+      <article class="move-card">
+        <div class="move-card-head">
+          <span class="badge ${move.kind === "Finisher" ? "badge-champ" : "badge-sd"}">${esc(move.kind)}</span>
+          <h5>${esc(move.name)}</h5>
+        </div>
+        ${move.alsoKnownAs ? `<p class="move-aka"><strong>Outros nomes na WWE:</strong> ${esc(move.alsoKnownAs)}</p>` : ""}
+        <p class="move-history">${esc(move.history)}</p>
+        <div class="move-stage" data-anim="${esc(move.animType || "slam")}">
+          <div class="move-ring-mat" aria-hidden="true"></div>
+          <div class="move-figure move-attacker" aria-hidden="true">
+            <span class="fig-head"></span>
+            <span class="fig-body"></span>
+          </div>
+          <div class="move-figure move-defender" aria-hidden="true">
+            <span class="fig-head"></span>
+            <span class="fig-body"></span>
+          </div>
+          <span class="move-impact" aria-hidden="true"></span>
+        </div>
+        <div class="move-controls">
+          <button type="button" class="btn-outline" data-move-play>▶ Play</button>
+          <button type="button" class="btn-outline" data-move-reset>↺ Voltar</button>
+        </div>
+      </article>`).join("")}</div>`;
+  }
+
   function lutDetailTabHtml(profile, tab) {
+    if (tab === "golpes") return lutMovesHtml(profile);
     if (tab === "rivalidades") return lutRivalriesHtml(profile);
     if (tab === "aliancas") return lutAlliancesHtml(profile);
     if (tab === "titulos") return lutReignsHtml(profile);
@@ -410,6 +446,7 @@
 
       <nav class="lut-snav" aria-label="Seções do perfil">
         <button type="button" class="active" data-lut-jump="lut-sec-historia">História</button>
+        <button type="button" data-lut-jump="lut-sec-golpes">Golpes</button>
         <button type="button" data-lut-jump="lut-sec-rivalidades">Rivalidades</button>
         <button type="button" data-lut-jump="lut-sec-aliancas">Alianças</button>
         <button type="button" data-lut-jump="lut-sec-titulos">Títulos</button>
@@ -430,6 +467,9 @@
             .map((chapter) => `<div id="lut-ch-${esc(chapter.title).replace(/[^A-Za-z0-9]+/g, "-")}"></div>`)
             .join("")}
           ${lutHistoryHtml(profile)}
+
+          <h4 id="lut-sec-golpes">Finishers &amp; Signatures</h4>
+          ${lutMovesHtml(profile)}
 
           <h4 id="lut-sec-rivalidades">Rivalidades</h4>
           ${lutRivalriesHtml(profile)}
@@ -690,6 +730,22 @@
         }
         if (event.target.closest("[data-lut-clear]")) {
           clearLutFilters();
+          return;
+        }
+        const playBtn = event.target.closest("[data-move-play]");
+        if (playBtn) {
+          const stage = playBtn.closest(".move-card")?.querySelector(".move-stage");
+          if (stage) {
+            stage.classList.remove("is-playing");
+            void stage.offsetWidth;
+            stage.classList.add("is-playing");
+          }
+          return;
+        }
+        const resetBtn = event.target.closest("[data-move-reset]");
+        if (resetBtn) {
+          const stage = resetBtn.closest(".move-card")?.querySelector(".move-stage");
+          if (stage) stage.classList.remove("is-playing");
         }
       });
     }
@@ -704,6 +760,22 @@
         }
         if (event.target.closest("[data-lut-clear]")) {
           clearLutFilters();
+          return;
+        }
+        const playBtn = event.target.closest("[data-move-play]");
+        if (playBtn) {
+          const stage = playBtn.closest(".move-card")?.querySelector(".move-stage");
+          if (stage) {
+            stage.classList.remove("is-playing");
+            void stage.offsetWidth;
+            stage.classList.add("is-playing");
+          }
+          return;
+        }
+        const resetBtn = event.target.closest("[data-move-reset]");
+        if (resetBtn) {
+          const stage = resetBtn.closest(".move-card")?.querySelector(".move-stage");
+          if (stage) stage.classList.remove("is-playing");
         }
       });
     }
@@ -728,6 +800,22 @@
               btn.classList.toggle("active", btn === jump);
             });
           }
+          return;
+        }
+        const playBtn = event.target.closest("[data-move-play]");
+        if (playBtn) {
+          const stage = playBtn.closest(".move-card")?.querySelector(".move-stage");
+          if (stage) {
+            stage.classList.remove("is-playing");
+            void stage.offsetWidth;
+            stage.classList.add("is-playing");
+          }
+          return;
+        }
+        const resetBtn = event.target.closest("[data-move-reset]");
+        if (resetBtn) {
+          const stage = resetBtn.closest(".move-card")?.querySelector(".move-stage");
+          if (stage) stage.classList.remove("is-playing");
         }
 
       });
