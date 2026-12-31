@@ -218,38 +218,77 @@
     return blocks.join("");
   }
 
-  function lutMovesHtml(profile) {
-    const finishers = (profile.moves?.finishers || []).map((m) => ({ ...m, kind: "Finisher" }));
-    const signatures = (profile.moves?.signatures || []).map((m) => ({ ...m, kind: "Signature" }));
-    const allMoves = [...finishers, ...signatures];
-    if (!allMoves.length) {
-      return `<p class="lut-empty-inline">Nenhum golpe cadastrado na ficha técnica atual deste lutador.</p>`;
-    }
-    return `<div class="moves-grid">${allMoves.map((move) => `
-      <article class="move-card">
+  function lutMoveCardHtml(move, kind) {
+    const anim = move.animType || "slam";
+    return `
+      <article class="move-card" data-move-kind="${esc(kind)}">
         <div class="move-card-head">
-          <span class="badge ${move.kind === "Finisher" ? "badge-champ" : "badge-sd"}">${esc(move.kind)}</span>
+          <span class="badge ${kind === "Finisher" ? "badge-champ" : "badge-sd"}">${esc(kind)}</span>
           <h5>${esc(move.name)}</h5>
         </div>
-        ${move.alsoKnownAs ? `<p class="move-aka"><strong>Outros nomes na WWE:</strong> ${esc(move.alsoKnownAs)}</p>` : ""}
+        ${move.alsoKnownAs ? `<p class="move-aka"><strong>Outros nomes na história da WWE:</strong> ${esc(move.alsoKnownAs)}</p>` : ""}
         <p class="move-history">${esc(move.history)}</p>
-        <div class="move-stage" data-anim="${esc(move.animType || "slam")}">
-          <div class="move-ring-mat" aria-hidden="true"></div>
-          <div class="move-figure move-attacker" aria-hidden="true">
-            <span class="fig-head"></span>
-            <span class="fig-body"></span>
+        <div class="move-player" data-move-player data-move-anim="${esc(anim)}" data-move-name="${esc(move.name)}" data-move-kind="${esc(kind)}">
+          <div class="move-viewport">
+            <canvas class="move-canvas" width="640" height="360" tabindex="0" role="img" aria-label="Animação 3D do golpe ${esc(move.name)}"></canvas>
+            <div class="move-hud" aria-live="polite">
+              <span class="move-phase" data-move-phase>Pronto para reproduzir</span>
+              <span class="move-time" data-move-time>0,0s / 2,8s</span>
+            </div>
+            <span class="move-3d-tag" aria-hidden="true">3D</span>
           </div>
-          <div class="move-figure move-defender" aria-hidden="true">
-            <span class="fig-head"></span>
-            <span class="fig-body"></span>
+          <div class="move-progress">
+            <input class="move-scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Linha do tempo do golpe ${esc(move.name)}" />
           </div>
-          <span class="move-impact" aria-hidden="true"></span>
+          <div class="move-controls">
+            <button type="button" class="btn-outline move-btn move-btn-primary" data-move-play aria-pressed="false" aria-label="Reproduzir animação 3D do golpe ${esc(move.name)}">▶ Play</button>
+            <button type="button" class="btn-outline move-btn" data-move-step="back" aria-label="Voltar na animação do golpe ${esc(move.name)}">◀ Voltar</button>
+            <button type="button" class="btn-outline move-btn" data-move-reset aria-label="Reiniciar animação do golpe ${esc(move.name)}">↺ Reiniciar</button>
+            <button type="button" class="btn-outline move-btn move-speed" data-move-speed aria-label="Velocidade da animação do golpe ${esc(move.name)}">1x</button>
+          </div>
+          <p class="move-hint">Dê play, pause, arraste a barra do tempo ou gire a cena com o mouse para ver o golpe em 3D por qualquer ângulo.</p>
         </div>
-        <div class="move-controls">
-          <button type="button" class="btn-outline" data-move-play>▶ Play</button>
-          <button type="button" class="btn-outline" data-move-reset>↺ Voltar</button>
-        </div>
-      </article>`).join("")}</div>`;
+      </article>`;
+  }
+
+  function lutMovesHtml(profile) {
+    const finishers = profile.moves?.finishers || [];
+    const signatures = profile.moves?.signatures || [];
+    if (!finishers.length && !signatures.length) {
+      return `<p class="lut-empty-inline">Nenhum golpe cadastrado na ficha técnica atual deste lutador.</p>`;
+    }
+    const groups = [];
+    if (finishers.length) {
+      groups.push(`
+        <section class="moves-group moves-group-finishers">
+          <div class="moves-group-head">
+            <h5>Finishers</h5>
+            <p>Os golpes que encerram a luta. Cada finisher mostra também os outros nomes que já teve na história da WWE.</p>
+          </div>
+          <div class="moves-grid">${finishers.map((move) => lutMoveCardHtml(move, "Finisher")).join("")}</div>
+        </section>`);
+    }
+    if (signatures.length) {
+      groups.push(`
+        <section class="moves-group moves-group-signatures">
+          <div class="moves-group-head">
+            <h5>Signatures</h5>
+            <p>Golpes de assinatura usados para preparar o finisher ou virar o ritmo do combate.</p>
+          </div>
+          <div class="moves-grid">${signatures.map((move) => lutMoveCardHtml(move, "Signature")).join("")}</div>
+        </section>`);
+    }
+    return `<div class="moves-intro">
+        <p>Os nomes dos golpes são mantidos em inglês, como são conhecidos na WWE. As explicações e a história de cada golpe estão em português.</p>
+        <p>Cada card tem uma animação 3D interativa: use <strong>Play</strong> para assistir, <strong>Voltar</strong> para retroceder um trecho, a barra do tempo para ir a qualquer momento e o mouse para girar a câmera.</p>
+      </div>
+      ${groups.join("")}`;
+  }
+
+  function mountMoves(container) {
+    if (container && typeof app.mountMoveStages === "function") {
+      app.mountMoveStages(container);
+    }
   }
 
   function lutDetailTabHtml(profile, tab) {
@@ -344,6 +383,7 @@
       <div class="lut-dbody" role="tabpanel" aria-label="${esc(state.lutDetailTab)}">
         ${lutDetailTabHtml(profile, state.lutDetailTab)}
       </div>`;
+    mountMoves(container);
   }
 
   function renderLutCards(list) {
@@ -498,6 +538,7 @@
           </section>
         </div>
       </div>`;
+    mountMoves(container);
   }
 
   function renderLutadores() {
@@ -730,22 +771,6 @@
         }
         if (event.target.closest("[data-lut-clear]")) {
           clearLutFilters();
-          return;
-        }
-        const playBtn = event.target.closest("[data-move-play]");
-        if (playBtn) {
-          const stage = playBtn.closest(".move-card")?.querySelector(".move-stage");
-          if (stage) {
-            stage.classList.remove("is-playing");
-            void stage.offsetWidth;
-            stage.classList.add("is-playing");
-          }
-          return;
-        }
-        const resetBtn = event.target.closest("[data-move-reset]");
-        if (resetBtn) {
-          const stage = resetBtn.closest(".move-card")?.querySelector(".move-stage");
-          if (stage) stage.classList.remove("is-playing");
         }
       });
     }
@@ -760,22 +785,6 @@
         }
         if (event.target.closest("[data-lut-clear]")) {
           clearLutFilters();
-          return;
-        }
-        const playBtn = event.target.closest("[data-move-play]");
-        if (playBtn) {
-          const stage = playBtn.closest(".move-card")?.querySelector(".move-stage");
-          if (stage) {
-            stage.classList.remove("is-playing");
-            void stage.offsetWidth;
-            stage.classList.add("is-playing");
-          }
-          return;
-        }
-        const resetBtn = event.target.closest("[data-move-reset]");
-        if (resetBtn) {
-          const stage = resetBtn.closest(".move-card")?.querySelector(".move-stage");
-          if (stage) stage.classList.remove("is-playing");
         }
       });
     }
@@ -802,22 +811,6 @@
           }
           return;
         }
-        const playBtn = event.target.closest("[data-move-play]");
-        if (playBtn) {
-          const stage = playBtn.closest(".move-card")?.querySelector(".move-stage");
-          if (stage) {
-            stage.classList.remove("is-playing");
-            void stage.offsetWidth;
-            stage.classList.add("is-playing");
-          }
-          return;
-        }
-        const resetBtn = event.target.closest("[data-move-reset]");
-        if (resetBtn) {
-          const stage = resetBtn.closest(".move-card")?.querySelector(".move-stage");
-          if (stage) stage.classList.remove("is-playing");
-        }
-
       });
     }
 

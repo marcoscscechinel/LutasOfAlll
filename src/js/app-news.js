@@ -13,27 +13,24 @@
     noticias: "Notícia"
   };
 
-  function isEnglishHeadline(title) {
-    return /\b(wwe|raw|smackdown|results|updates|remains|signs|re-signed|star|stars|title|championship|match|against|after|before|rumor|reportedly|could|will|with|from)\b/i.test(String(title || ""))
-      && !/[ãõáéíóúâêôç]/i.test(String(title || ""));
+  function newsCopy(item) {
+    if (typeof app.translateNewsItem === "function") return app.translateNewsItem(item);
+    const title = String(item?.title || "");
+    const summary = String(item?.summary || "");
+    return {
+      title,
+      summary,
+      originalTitle: title,
+      originalSummary: summary,
+      translatedTitle: false,
+      translatedSummary: false,
+      translated: false
+    };
   }
 
   function localizeNewsTextPt(text) {
-    return String(text || "")
-      .replace(/\bThis is Wrestling Inc\.'s live blog for\b/gi, "Cobertura ao vivo do Wrestling Inc. para")
-      .replace(/\bMonths after rumors of\b/gi, "Meses após rumores sobre")
-      .replace(/\breaffirms that\b/gi, "reafirma que")
-      .replace(/\bwill remain in WWE\b/gi, "permanecerá na WWE")
-      .replace(/\bat least for now\b/gi, "pelo menos por enquanto")
-      .replace(/\bfollowing her win on\b/gi, "após sua vitória no")
-      .replace(/\bfollowing his win on\b/gi, "após sua vitória no")
-      .replace(/\bwith a six man tag team match pitting\b/gi, "com uma luta de trios envolvendo")
-      .replace(/\bagainst\b/gi, "contra")
-      .replace(/\bdefeated\b/gi, "venceu")
-      .replace(/\bannounced\b/gi, "anunciou")
-      .replace(/\breportedly\b/gi, "segundo relatos")
-      .replace(/\bresults\b/gi, "resultados")
-      .replace(/\blive updates\b/gi, "atualizações ao vivo");
+    if (typeof app.translateNewsToPt === "function") return app.translateNewsToPt(text);
+    return String(text || "");
   }
 
   function classifyNewsCertainty(item) {
@@ -194,22 +191,21 @@
           ...entities.ples.map((ple) => `<a class="news-entity-chip ple" href="ple.html?id=${encodeURIComponent(pleSlug(ple))}">${esc(ple.name)}</a>`)
         ].join("");
         const safeUrl = safeExternalUrl(item.url);
-        const localizedSummary = !isDuplicateSummary(item.title, item.summary)
-          ? localizeNewsTextPt(item.summary)
-          : "";
-        const langNote = isEnglishHeadline(item.title) ? "Título original (inglês)" : "Matéria em português";
+        const copy = newsCopy(item);
+        const localizedSummary = !isDuplicateSummary(copy.title, copy.summary) ? copy.summary : "";
+        const langNote = copy.translated ? "Traduzido para PT-BR" : "Em português";
         return `
-          <article class="news-item">
+          <article class="news-item" lang="pt-BR">
             <div class="news-item-badges">
               <span class="news-cat cat-${esc(item.category)}">${esc(label)}</span>
               <span class="news-cert cert-${esc(certainty.key)}">${esc(certainty.label)}</span>
             </div>
             <h4 class="news-item-title">
-              <a class="news-item-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
+              <a class="news-item-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.title)}</a>
             </h4>
             ${localizedSummary ? `<p class="news-item-summary">${esc(localizedSummary)}</p>` : ""}
             ${entityChips ? `<div class="news-item-links">${entityChips}</div>` : ""}
-            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • ${langNote} • <a class="inline-profile-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Ler original ↗</a></span>
+            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • ${langNote} • <a class="inline-profile-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Ler matéria completa ↗</a></span>
           </article>`;
       })
       .join("");
@@ -297,7 +293,8 @@
       .filter((item) => item.title && item.title.toLowerCase().includes(showKeyword))
       .slice(0, 2)
       .forEach((item) => {
-        const body = !isDuplicateSummary(item.title, item.summary) ? item.summary : item.title;
+        const copy = newsCopy(item);
+        const body = !isDuplicateSummary(copy.title, copy.summary) ? copy.summary : copy.title;
         pushBullet("Bastidores / repercussão", body);
       });
 
@@ -403,13 +400,14 @@
           const certainty = classifyNewsCertainty(item);
           const pubDate = formatNewsDate(item.publishedAt);
           const safeUrl = safeExternalUrl(item.url);
+          const copy = newsCopy(item);
           return `
             <li>
               <a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">
-                <span class="home-news-title">${esc(item.title)}</span>
+                <span class="home-news-title">${esc(copy.title)}</span>
                 <span class="home-news-meta">
                   <span class="news-cert cert-${esc(certainty.key)}">${esc(certainty.label)}</span>
-                  ${esc(item.source || "Fonte")}${pubDate ? ` • ${pubDate}` : ""}
+                  ${esc(item.source || "Fonte")}${pubDate ? ` • ${pubDate}` : ""}${copy.translated ? " • PT-BR" : ""}
                 </span>
               </a>
             </li>`;

@@ -310,6 +310,9 @@
     const moves = typeof app.getWrestlerMoves === "function"
       ? app.getWrestlerMoves(wrestler.name, facts.finishers)
       : { finishers: [], signatures: [] };
+    if (moves.finishers && moves.finishers.length) {
+      facts.finishers = moves.finishers.map((move) => move.name);
+    }
 
     return {
       name: wrestler.name,
