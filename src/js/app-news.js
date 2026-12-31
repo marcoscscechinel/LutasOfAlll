@@ -13,6 +13,29 @@
     noticias: "Notícia"
   };
 
+  function isEnglishHeadline(title) {
+    return /\b(wwe|raw|smackdown|results|updates|remains|signs|re-signed|star|stars|title|championship|match|against|after|before|rumor|reportedly|could|will|with|from)\b/i.test(String(title || ""))
+      && !/[ãõáéíóúâêôç]/i.test(String(title || ""));
+  }
+
+  function localizeNewsTextPt(text) {
+    return String(text || "")
+      .replace(/\bThis is Wrestling Inc\.'s live blog for\b/gi, "Cobertura ao vivo do Wrestling Inc. para")
+      .replace(/\bMonths after rumors of\b/gi, "Meses após rumores sobre")
+      .replace(/\breaffirms that\b/gi, "reafirma que")
+      .replace(/\bwill remain in WWE\b/gi, "permanecerá na WWE")
+      .replace(/\bat least for now\b/gi, "pelo menos por enquanto")
+      .replace(/\bfollowing her win on\b/gi, "após sua vitória no")
+      .replace(/\bfollowing his win on\b/gi, "após sua vitória no")
+      .replace(/\bwith a six man tag team match pitting\b/gi, "com uma luta de trios envolvendo")
+      .replace(/\bagainst\b/gi, "contra")
+      .replace(/\bdefeated\b/gi, "venceu")
+      .replace(/\bannounced\b/gi, "anunciou")
+      .replace(/\breportedly\b/gi, "segundo relatos")
+      .replace(/\bresults\b/gi, "resultados")
+      .replace(/\blive updates\b/gi, "atualizações ao vivo");
+  }
+
   function classifyNewsCertainty(item) {
     const source = String(item?.source || "").toLowerCase();
     const text = `${item?.title || ""} ${item?.summary || ""}`.toLowerCase();
@@ -171,6 +194,10 @@
           ...entities.ples.map((ple) => `<a class="news-entity-chip ple" href="ple.html?id=${encodeURIComponent(pleSlug(ple))}">${esc(ple.name)}</a>`)
         ].join("");
         const safeUrl = safeExternalUrl(item.url);
+        const localizedSummary = !isDuplicateSummary(item.title, item.summary)
+          ? localizeNewsTextPt(item.summary)
+          : "";
+        const langNote = isEnglishHeadline(item.title) ? "Título original (inglês)" : "Matéria em português";
         return `
           <article class="news-item">
             <div class="news-item-badges">
@@ -180,9 +207,9 @@
             <h4 class="news-item-title">
               <a class="news-item-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
             </h4>
-            ${!isDuplicateSummary(item.title, item.summary) ? `<p class="news-item-summary">${esc(item.summary)}</p>` : ""}
+            ${localizedSummary ? `<p class="news-item-summary">${esc(localizedSummary)}</p>` : ""}
             ${entityChips ? `<div class="news-item-links">${entityChips}</div>` : ""}
-            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • <a class="inline-profile-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Ler original ↗</a></span>
+            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • ${langNote} • <a class="inline-profile-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Ler original ↗</a></span>
           </article>`;
       })
       .join("");
