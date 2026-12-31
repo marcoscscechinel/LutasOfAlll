@@ -1570,6 +1570,41 @@ select:focus-visible,
   }
 }
 
+/* Cores personalizadas por personagem, campeão, dupla, grupo e rivalidade */
+.lut-id[style*="--char-accent"],
+.lut-card[style*="--char-accent"] {
+  border-top: 3px solid var(--char-accent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--char-accent) 13%, var(--surface)), var(--surface) 65%);
+}
+
+.lut-card[style*="--char-accent"]:hover {
+  border-color: var(--char-accent);
+}
+
+.lut-hero[style*="--char-accent"] {
+  border-bottom: 3px solid var(--char-accent);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--char-accent) 18%, transparent);
+}
+
+.data-table tbody tr[data-brand-theme] {
+  border-left: 3px solid var(--char-accent, var(--gold));
+}
+
+.data-table tbody tr[data-brand-theme]:hover {
+  background: color-mix(in srgb, var(--char-accent, var(--gold)) 10%, var(--surface-alt));
+}
+
+.entity-card[data-brand-theme],
+.feud-card[data-brand-theme] {
+  border-top: 3px solid var(--char-accent, var(--gold));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--char-accent, var(--gold)) 11%, var(--surface-alt)), var(--surface) 70%);
+}
+
+.entity-card[data-brand-theme]:hover,
+.feud-card[data-brand-theme]:hover {
+  border-color: var(--char-accent, var(--gold-border));
+}
+
 @media (max-width: 1020px) {
   .home-now {
     grid-template-columns: 1fr;

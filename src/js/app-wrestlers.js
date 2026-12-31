@@ -18,7 +18,8 @@
     state,
     syncLutFiltersToUrl,
     syncWrestlerLocation,
-    wrestlerSlug
+    wrestlerSlug,
+    wrestlerThemeStyle
   } = app;
 
   /* ============================================================
@@ -285,7 +286,7 @@
     const profile = buildProfile(state.lutSelected);
 
     container.innerHTML = `
-      <div class="lut-id">
+      <div class="lut-id" style="${esc(wrestlerThemeStyle(profile.name))}">
         <span class="lut-id-photo"><img src="${lutImage(profile.name)}" ${lutImageFallbackAttr(profile.name)} alt="${esc(profile.name)}" loading="lazy" referrerpolicy="no-referrer"></span>
         <div class="lut-id-text">
           <h3>${esc(profile.name)}</h3>
@@ -332,7 +333,7 @@
         const groups = lutGroupsOf(wrestler.name);
         const groupNames = groups.map((item) => item.name).join(" e ");
         return `
-          <button type="button" class="lut-card" data-lut-profile="${esc(wrestler.name)}">
+          <button type="button" class="lut-card" style="${esc(wrestlerThemeStyle(wrestler.name))}" data-lut-profile="${esc(wrestler.name)}">
             <span class="lut-card-photo"><img src="${lutImage(wrestler.name)}" ${lutImageFallbackAttr(wrestler.name)} alt="" loading="lazy" referrerpolicy="no-referrer"></span>
             <span class="lut-card-name">${esc(wrestler.name)}</span>
             <span class="lut-card-badges">
@@ -391,7 +392,7 @@
     container.innerHTML = `
       ${backLink}
 
-      <div class="lut-hero">
+      <div class="lut-hero" style="${esc(wrestlerThemeStyle(profile.name))}">
         <img class="lut-hero-img" src="${lutImage(profile.name)}" ${lutImageFallbackAttr(profile.name)} alt="${esc(profile.name)}" loading="lazy" referrerpolicy="no-referrer">
         <div class="lut-hero-scrim" aria-hidden="true"></div>
         <div class="lut-hero-inner">

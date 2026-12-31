@@ -191,6 +191,64 @@
       .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
   }
 
+  const GIMMICK_COLORS = {
+    "Cody Rhodes": "#2563eb",
+    "Roman Reigns": "#dc2626",
+    "CM Punk": "#e11d48",
+    "Seth Rollins": "#a855f7",
+    "Rhea Ripley": "#9333ea",
+    "Gunther": "#b91c1c",
+    "Drew McIntyre": "#3b82f6",
+    "Jey Uso": "#06b6d4",
+    "Jimmy Uso": "#ef4444",
+    "Solo Sikoa": "#ea580c",
+    "Jacob Fatu": "#f97316",
+    "Tiffany Stratton": "#ec4899",
+    "Liv Morgan": "#f43f5e",
+    "Bianca Belair": "#d946ef",
+    "Jade Cargill": "#10b981",
+    "Becky Lynch": "#f97316",
+    "Bayley": "#f59e0b",
+    "Iyo Sky": "#0ea5e9",
+    "Asuka": "#14b8a6",
+    "LA Knight": "#eab308",
+    "Randy Orton": "#84cc16",
+    "Kevin Owens": "#ef4444",
+    "Sami Zayn": "#f59e0b",
+    "Damian Priest": "#a855f7",
+    "Finn Bálor": "#dc2626",
+    "Dominik Mysterio": "#9333ea",
+    "Penta": "#e11d48",
+    "Rey Mysterio": "#22c55e",
+    "Bron Breakker": "#3b82f6",
+    "Charlotte Flair": "#eab308",
+    "Nia Jax": "#a855f7",
+    "Chelsea Green": "#ec4899",
+    "Alexa Bliss": "#c084fc",
+    "Uncle Howdy": "#2dd4bf",
+    "Trick Williams": "#f59e0b",
+    "Stephanie Vaquer": "#e11d48",
+    "Lyra Valkyria": "#38bdf8",
+    "Roxanne Perez": "#ec4899",
+    "Carmelo Hayes": "#eab308"
+  };
+
+  function wrestlerAccentColor(nameOrWrestler) {
+    const name = typeof nameOrWrestler === "string" ? nameOrWrestler : nameOrWrestler?.name || "";
+    if (GIMMICK_COLORS[name]) return GIMMICK_COLORS[name];
+    let hash = 0;
+    for (let i = 0; i < name.length; i++) {
+      hash = name.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const hue = Math.abs(hash) % 360;
+    return `hsl(${hue}, 72%, 56%)`;
+  }
+
+  function wrestlerThemeStyle(nameOrWrestler) {
+    const color = wrestlerAccentColor(nameOrWrestler);
+    return `--char-accent: ${color};`;
+  }
+
   Object.assign(app, {
     esc,
     brandShort,
@@ -202,6 +260,8 @@
     hasActiveLutFilters,
     syncLutFiltersToUrl,
     restoreLutFiltersFromUrl,
-    lutFiltered
+    lutFiltered,
+    wrestlerAccentColor,
+    wrestlerThemeStyle
   });
 })(window.WWEApp);

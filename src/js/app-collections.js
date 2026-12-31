@@ -16,6 +16,10 @@
     filtered.forEach((team) => {
       const card = document.createElement("article");
       card.className = "entity-card tag-card";
+      card.dataset.brandTheme = team.brand || "interbrand";
+      if (team.members && team.members[0] && typeof app.wrestlerAccentColor === "function") {
+        card.style.setProperty("--char-accent", app.wrestlerAccentColor(team.members[0]));
+      }
 
       const head = document.createElement("div");
       head.className = "entity-head";
@@ -66,6 +70,10 @@
     filtered.forEach((group) => {
       const card = document.createElement("article");
       card.className = "entity-card group-card";
+      card.dataset.brandTheme = group.brand || "interbrand";
+      if (group.leader && typeof app.wrestlerAccentColor === "function") {
+        card.style.setProperty("--char-accent", app.wrestlerAccentColor(group.leader));
+      }
 
       const head = document.createElement("div");
       head.className = "entity-head";
@@ -111,6 +119,10 @@
     data.feuds.forEach((feud) => {
       const card = document.createElement("article");
       card.className = "feud-card";
+      card.dataset.brandTheme = feud.brand || "interbrand";
+      if (feud.sideA && feud.sideA[0] && typeof app.wrestlerAccentColor === "function") {
+        card.style.setProperty("--char-accent", app.wrestlerAccentColor(feud.sideA[0]));
+      }
 
       const head = document.createElement("div");
       head.className = "feud-head";

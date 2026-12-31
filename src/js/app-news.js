@@ -240,10 +240,46 @@
 
     const latestDate = matches[0].date;
     const sameNight = matches.filter((m) => m.date === latestDate);
-    const rowsHtml = sameNight
-      .slice(0, 4)
-      .map((m) => `<li><strong>${esc(m.winnerLabel)}</strong> <span class="news-beat">venceu</span> ${esc(m.loserLabel)}${m.stipulation ? ` <span class="home-show-stip">(${esc(m.stipulation)})</span>` : ""}</li>`)
-      .join("");
+    const storyBullets = [];
+    const seenTexts = new Set();
+    const pushBullet = (label, text) => {
+      const clean = String(text || "").trim();
+      if (!clean) return;
+      const key = clean.toLowerCase().slice(0, 60);
+      if (seenTexts.has(key)) return;
+      seenTexts.add(key);
+      storyBullets.push({ label, text: clean });
+    };
+
+    sameNight.forEach((m) => {
+      if (m.summary) {
+        pushBullet(m.stipulation || "No ringue", m.summary);
+      }
+    });
+
+    (data.feuds || [])
+      .filter((f) => f.brand === showKey)
+      .slice(0, 2)
+      .forEach((f) => {
+        const text = f.current || f.summary || f.origin;
+        if (text) pushBullet(f.title || "Rivalidade", text);
+      });
+
+    const showKeyword = showKey === "raw" ? "raw" : "smackdown";
+    (store.news?.items || [])
+      .filter((item) => item.title && item.title.toLowerCase().includes(showKeyword))
+      .slice(0, 2)
+      .forEach((item) => {
+        const body = !isDuplicateSummary(item.title, item.summary) ? item.summary : item.title;
+        pushBullet("Bastidores / repercussão", body);
+      });
+
+    const rowsHtml = storyBullets.length
+      ? storyBullets
+        .slice(0, 4)
+        .map((b) => `<li><span class="home-now-stip">${esc(b.label)}</span>${esc(b.text)}</li>`)
+        .join("")
+      : `<li>Episódio registrado com ${sameNight.length} combate${sameNight.length === 1 ? "" : "s"} no arquivo.</li>`;
 
     container.innerHTML = `
       <a class="home-now-banner-link" href="lutas.html">
@@ -254,9 +290,9 @@
         <span class="home-now-date">${esc(shortShowDate(latestDate))}</span>
       </div>
       <h3>${esc(sameNight[0].showName || showTitle)}</h3>
-      <p class="home-now-sub">Resumo da noite • ${sameNight.length} combate${sameNight.length === 1 ? "" : "s"} registrado${sameNight.length === 1 ? "" : "s"}</p>
+      <p class="home-now-sub">Resumo da noite • histórias, gimmicks e desdobramentos</p>
       <ul class="home-now-list">${rowsHtml}</ul>
-      <a class="home-now-link" href="lutas.html">Ver resultados completos →</a>`;
+      <a class="home-now-link" href="lutas.html">Ver resultados e lutas da noite (${sameNight.length}) →</a>`;
   }
 
   function renderHomeNow() {

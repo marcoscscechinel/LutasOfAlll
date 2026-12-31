@@ -47,6 +47,10 @@
 
     filtered.forEach((champ) => {
       const tr = document.createElement("tr");
+      tr.dataset.brandTheme = champ.brand || "interbrand";
+      if (champ.holders && champ.holders[0] && typeof app.wrestlerAccentColor === "function") {
+        tr.style.setProperty("--char-accent", app.wrestlerAccentColor(champ.holders[0]));
+      }
 
       const tdHolder = document.createElement("td");
       const cell = document.createElement("div");
