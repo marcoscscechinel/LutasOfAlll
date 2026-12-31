@@ -186,6 +186,7 @@
     filtered.forEach((ple) => {
       const card = document.createElement("article");
       card.className = `ple-card ${ple.status}`;
+      if (ple.theme) card.dataset.pleTheme = ple.theme;
 
       const bannerLink = document.createElement("a");
       bannerLink.className = "ple-banner-link";
@@ -350,6 +351,7 @@
 
     const hero = document.createElement("div");
     hero.className = "ple-hero";
+    if (ple.theme) hero.dataset.pleTheme = ple.theme;
     const img = document.createElement("img");
     img.className = "ple-hero-img";
     img.src = pleBannerSrc(ple);
@@ -359,10 +361,23 @@
 
     const heroInfo = document.createElement("div");
     heroInfo.className = "ple-hero-info";
+    const badgeRow = document.createElement("div");
+    badgeRow.className = "ple-hero-badges";
     const statusBadge = document.createElement("span");
-    statusBadge.className = ple.status === "upcoming" ? "badge badge-future" : "badge badge-past";
+    statusBadge.className = ple.status === "upcoming" ? "badge badge-ple-theme" : "badge badge-past";
     statusBadge.textContent = ple.status === "upcoming" ? "Próximo PLE" : "PLE realizado";
-    heroInfo.appendChild(statusBadge);
+    badgeRow.appendChild(statusBadge);
+    if (ple.status === "upcoming" && ple.dateIso) {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const diff = Math.round((Date.parse(`${ple.dateIso}T00:00:00Z`) - Date.parse(`${todayIso}T00:00:00Z`)) / (1000 * 60 * 60 * 24));
+      if (!Number.isNaN(diff) && diff >= 0) {
+        const cdBadge = document.createElement("span");
+        cdBadge.className = "badge badge-champ";
+        cdBadge.textContent = diff === 0 ? "É hoje" : diff === 1 ? "Falta 1 dia" : `Faltam ${diff} dias`;
+        badgeRow.appendChild(cdBadge);
+      }
+    }
+    heroInfo.appendChild(badgeRow);
 
     const h2 = document.createElement("h2");
     h2.textContent = ple.name;

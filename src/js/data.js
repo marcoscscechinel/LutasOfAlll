@@ -12681,7 +12681,8 @@ const PLES = [
     "image": "src/img/events/wrestlepalooza-2026.svg",
     "year": 2026,
     "timeBrt": "Evento realizado",
-    "brand": "main"
+    "brand": "main",
+    "theme": "wrestlepalooza"
   },
   {
     "id": "royal-rumble-2027",
@@ -12716,7 +12717,8 @@ const PLES = [
     "image": "src/img/events/royal-rumble-2027.svg",
     "year": 2027,
     "timeBrt": "20:00 (Brasília)",
-    "brand": "main"
+    "brand": "main",
+    "theme": "rumble"
   },
   {
     "id": "elimination-chamber-2027",
@@ -12730,7 +12732,8 @@ const PLES = [
     "image": "src/img/events/elimination-chamber-2027.svg",
     "year": 2027,
     "timeBrt": "21:00 (Brasília)",
-    "brand": "main"
+    "brand": "main",
+    "theme": "chamber"
   },
   {
     "id": "wrestlemania-43",
@@ -12744,7 +12747,8 @@ const PLES = [
     "image": "src/img/events/wrestlemania-43.svg",
     "year": 2027,
     "timeBrt": "Horário a confirmar",
-    "brand": "main"
+    "brand": "main",
+    "theme": "wrestlemania"
   },
   {
     "id": "survivor-series-2026",
@@ -12798,7 +12802,8 @@ const PLES = [
     "year": 2026,
     "timeBrt": "Evento realizado",
     "brand": "main",
-    "dateIso": "2026-11-28"
+    "dateIso": "2026-11-28",
+    "theme": "survivor"
   },
   {
     "id": "crown-jewel-2026",
@@ -12858,7 +12863,8 @@ const PLES = [
     "year": 2026,
     "timeBrt": "Evento realizado",
     "brand": "main",
-    "dateIso": "2026-11-07"
+    "dateIso": "2026-11-07",
+    "theme": "crown"
   }
 ];
 

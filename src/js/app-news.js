@@ -217,11 +217,57 @@
       .join("");
   }
 
+  function renderHomeShowCard(container, showKey, showTitle, badgeClass) {
+    if (!container) return;
+    const matches = (data.weeklyMatches || []).filter((m) => m.show === showKey);
+    const showFallback = createEventBannerSvg(showTitle, "", showKey);
+    const showImg = (data.showImages && data.showImages[showKey]) || showFallback;
+
+    if (!matches.length) {
+      container.innerHTML = `
+        <a class="home-now-banner-link" href="lutas.html">
+          <img class="home-now-banner" src="${esc(showImg)}" data-fallback-src="${esc(showFallback)}" alt="${esc(showTitle)}" loading="lazy" />
+        </a>
+        <div class="home-now-head">
+          <span class="${badgeClass}">${esc(showTitle)}</span>
+          <span class="home-now-date">Sem registro recente</span>
+        </div>
+        <h3>${esc(showTitle)}</h3>
+        <p class="home-now-empty">Nenhum resultado registrado na última semana.</p>
+        <a class="home-now-link" href="lutas.html">Ver arquivo de lutas →</a>`;
+      return;
+    }
+
+    const latestDate = matches[0].date;
+    const sameNight = matches.filter((m) => m.date === latestDate);
+    const rowsHtml = sameNight
+      .slice(0, 4)
+      .map((m) => `<li><strong>${esc(m.winnerLabel)}</strong> <span class="news-beat">venceu</span> ${esc(m.loserLabel)}${m.stipulation ? ` <span class="home-show-stip">(${esc(m.stipulation)})</span>` : ""}</li>`)
+      .join("");
+
+    container.innerHTML = `
+      <a class="home-now-banner-link" href="lutas.html">
+        <img class="home-now-banner" src="${esc(showImg)}" data-fallback-src="${esc(showFallback)}" alt="${esc(showTitle)}" loading="lazy" />
+      </a>
+      <div class="home-now-head">
+        <span class="${badgeClass}">${esc(showTitle)}</span>
+        <span class="home-now-date">${esc(shortShowDate(latestDate))}</span>
+      </div>
+      <h3>${esc(sameNight[0].showName || showTitle)}</h3>
+      <p class="home-now-sub">Resumo da noite • ${sameNight.length} combate${sameNight.length === 1 ? "" : "s"} registrado${sameNight.length === 1 ? "" : "s"}</p>
+      <ul class="home-now-list">${rowsHtml}</ul>
+      <a class="home-now-link" href="lutas.html">Ver resultados completos →</a>`;
+  }
+
   function renderHomeNow() {
+    const rawCard = document.getElementById("home-raw");
+    const sdCard = document.getElementById("home-smackdown");
     const pleCard = document.getElementById("home-next-ple");
-    const showCard = document.getElementById("home-last-show");
     const newsCard = document.getElementById("home-headlines");
-    if (!pleCard && !showCard && !newsCard) return;
+    if (!rawCard && !sdCard && !pleCard && !newsCard) return;
+
+    renderHomeShowCard(rawCard, "raw", "Monday Night Raw", "badge badge-raw");
+    renderHomeShowCard(sdCard, "smackdown", "Friday Night SmackDown", "badge badge-sd");
 
     const todayIso = REFERENCE_DATE.toISOString().slice(0, 10);
 
@@ -233,15 +279,17 @@
         .sort((a, b) => String(a.dateIso || "9999-12-31").localeCompare(String(b.dateIso || "9999-12-31")))[0];
 
       if (!nextPle) {
+        pleCard.removeAttribute("data-ple-theme");
         pleCard.innerHTML = `
           <div class="home-now-head">
-            <span class="badge badge-future">Próximo evento</span>
+            <span class="badge badge-future">Próximo PLE</span>
             <span class="home-now-date">Sem data confirmada</span>
           </div>
           <h3>Nenhum PLE futuro</h3>
           <p class="home-now-sub">Consulte os eventos anteriores no calendário.</p>
           <a class="home-now-link" href="ples.html">Ver calendário →</a>`;
       } else {
+        if (nextPle.theme) pleCard.dataset.pleTheme = nextPle.theme;
         const diff = daysUntilIso(nextPle.dateIso);
         const countdown = diff === null
           ? "Data a confirmar"
@@ -254,63 +302,24 @@
         const matchesHtml = matches.length
           ? `<ul class="home-now-list">${matches.map((m) => `<li><span class="home-now-stip">${esc(m.stipulation)}</span>${esc(m.match)}</li>`).join("")}</ul>`
           : `<p class="home-now-empty">Card ainda não anunciado pela WWE.</p>`;
-        const pleImg = nextPle.image || createEventBannerSvg(nextPle.name, nextPle.date, "ple");
+        const pleFallback = createEventBannerSvg(nextPle.name, nextPle.date, "ple");
+        const pleImg = nextPle.image || pleFallback;
         pleCard.innerHTML = `
           <a class="home-now-banner-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">
-            <img class="home-now-banner" src="${esc(pleImg)}" data-fallback-src="${esc(createEventBannerSvg(nextPle.name, nextPle.date, "ple"))}" alt="${esc(nextPle.name)}" loading="lazy" />
+            <img class="home-now-banner" src="${esc(pleImg)}" data-fallback-src="${esc(pleFallback)}" alt="${esc(nextPle.name)}" loading="lazy" />
           </a>
           <div class="home-now-head">
-            <span class="badge badge-future">Próximo PLE</span>
+            <span class="badge badge-ple-theme">Próximo PLE</span>
             <span class="home-now-countdown">${esc(countdown)}</span>
           </div>
           <h3><a class="inline-profile-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">${esc(nextPle.name)}</a></h3>
           <p class="home-now-sub">${esc(nextPle.date)}${nextPle.timeBrt ? ` • ${esc(nextPle.timeBrt)}` : ""}${nextPle.location ? ` • ${esc(nextPle.location)}` : ""}</p>
+          ${nextPle.description ? `<p class="home-ple-desc">${esc(nextPle.description)}</p>` : ""}
           ${matchesHtml}
-          <a class="home-now-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">Ver card completo (${(nextPle.matches || []).length}) →</a>`;
-      }
-    }
-
-    if (showCard) {
-      const weekly = (data.weeklyMatches || []).filter((m) => m.show !== "nxt");
-      if (!weekly.length) {
-        showCard.innerHTML = `
-          <div class="home-now-head">
-            <span class="badge badge-raw">Último programa</span>
-            <span class="home-now-date">Sem registros</span>
-          </div>
-          <h3>Resultados semanais</h3>
-          <p class="home-now-empty">Nenhum resultado semanal disponível no momento.</p>
-          <a class="home-now-link" href="lutas.html">Ver página de lutas →</a>`;
-      } else {
-        const latest = weekly[0];
-        const sameShow = weekly.filter((m) => m.show === latest.show && m.date === latest.date);
-        const badgeClass = latest.show === "raw"
-          ? "badge badge-raw"
-          : latest.show === "smackdown"
-            ? "badge badge-sd"
-            : "badge badge-cross";
-        const showLabel = latest.show === "raw"
-          ? "Raw"
-          : latest.show === "smackdown"
-            ? "SmackDown"
-            : latest.showName || "Programa";
-        const rowsHtml = sameShow
-          .slice(0, 3)
-          .map((m) => `<li><strong>${esc(m.winnerLabel)}</strong> <span class="news-beat">venceu</span> ${esc(m.loserLabel)}</li>`)
-          .join("");
-        const showFallback = createEventBannerSvg(showLabel, shortShowDate(latest.date), latest.show);
-        const showImg = (data.showImages && data.showImages[latest.show]) || showFallback;
-        showCard.innerHTML = `
-          <a class="home-now-banner-link" href="lutas.html">
-            <img class="home-now-banner" src="${esc(showImg)}" data-fallback-src="${esc(showFallback)}" alt="${esc(showLabel)}" loading="lazy" />
-          </a>
-          <div class="home-now-head">
-            <span class="${badgeClass}">${esc(showLabel)}</span>
-            <span class="home-now-date">${esc(shortShowDate(latest.date))}</span>
-          </div>
-          <h3>${esc(latest.showName || showLabel)}</h3>
-          <ul class="home-now-list">${rowsHtml}</ul>
-          <a class="home-now-link" href="lutas.html">Ver resultados (${sameShow.length} luta${sameShow.length === 1 ? "" : "s"}) →</a>`;
+          <div class="home-now-actions">
+            <a class="home-now-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">Abrir página do evento (${(nextPle.matches || []).length}) →</a>
+            <a class="home-now-link muted" href="ples.html">Todos os PLEs</a>
+          </div>`;
       }
     }
 

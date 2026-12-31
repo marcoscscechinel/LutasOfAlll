@@ -206,6 +206,7 @@
           "year": { "type": "integer", "minimum": 2020 },
           "timeBrt": { "type": "string", "minLength": 1 },
           "brand": { "type": "string", "enum": ["main", "special"] },
+          "theme": { "type": "string", "minLength": 1 },
           "revisaoPendente": { "type": "boolean" }
         }
       }

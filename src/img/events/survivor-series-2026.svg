@@ -1,21 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="SURVIVOR SERIES">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1c1312"/>
-      <stop offset="100%" stop-color="#101216"/>
+      <stop offset="0%" stop-color="#210e10"/>
+      <stop offset="100%" stop-color="#0d0f15"/>
     </linearGradient>
-    <radialGradient id="glow" cx="78%" cy="22%" r="60%">
-      <stop offset="0%" stop-color="#c84b31" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#c84b31" stop-opacity="0"/>
+    <radialGradient id="glow" cx="82%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="15%" cy="88%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="800" height="450" fill="url(#bg)"/>
   <rect width="800" height="450" fill="url(#glow)"/>
-  <path d="M0 390 L800 330 L800 450 L0 450 Z" fill="#c84b31" fill-opacity="0.09"/>
-  <rect x="44" y="42" width="6" height="366" fill="#c84b31"/>
-  <rect x="44" y="42" width="712" height="366" fill="none" stroke="#c84b31" stroke-opacity="0.24" stroke-width="1.5"/>
-  <text x="72" y="96" fill="#dfb55d" font-family="Arial Narrow, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">PREMIUM LIVE EVENT • WARGAMES</text>
-  <text x="72" y="235" fill="#f3f1ec" font-family="Arial Narrow, Impact, sans-serif" font-size="58" font-weight="800" letter-spacing="1">SURVIVOR SERIES</text>
-  <text x="72" y="292" fill="#c4bfb6" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="500">28 de novembro de 2026</text>
-  <rect x="72" y="346" width="120" height="4" fill="#c84b31"/>
+  <rect width="800" height="450" fill="url(#glow2)"/>
+  <path d="M0 390 L800 320 L800 450 L0 450 Z" fill="#dc2626" fill-opacity="0.11"/>
+  <path d="M560 0 L800 0 L800 180 Z" fill="#fbbf24" fill-opacity="0.08"/>
+  <rect x="44" y="42" width="7" height="366" rx="3" fill="#dc2626"/>
+  <rect x="44" y="42" width="712" height="366" rx="6" fill="none" stroke="#dc2626" stroke-opacity="0.28" stroke-width="1.5"/>
+  <text x="74" y="96" fill="#fbbf24" font-family="Arial Narrow, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4">PLE REALIZADO • WARGAMES</text>
+  <text x="74" y="218" fill="#f5f7fb" font-family="Arial Narrow, Impact, sans-serif" font-size="56" font-weight="800" letter-spacing="1">SURVIVOR SERIES</text>
+  <text x="74" y="274" fill="#d0d6e2" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600">Daikin Park • Houston, Texas</text>
+  <text x="74" y="314" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600">28 de novembro de 2026 • 4 lutas</text>
+  <rect x="74" y="352" width="136" height="4" rx="2" fill="#dc2626"/>
 </svg>

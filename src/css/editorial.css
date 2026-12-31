@@ -1436,6 +1436,140 @@ select:focus-visible,
   }
 }
 
+/* Homepage: Raw & SmackDown em destaque + PLE dedicado */
+.home-shows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px;
+}
+
+.home-now-raw {
+  border-top: 3px solid var(--raw);
+}
+
+.home-now-sd {
+  border-top: 3px solid var(--sd);
+}
+
+.home-show-stip {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.home-ple-desc {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.home-now-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.home-now-actions .home-now-link {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.home-now-link.muted {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.ple-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Temática própria por evento PLE */
+[data-ple-theme] {
+  --ple-accent: var(--ple);
+  --ple-tint: var(--ple-bg);
+  --ple-tint-border: var(--ple-border);
+}
+
+[data-ple-theme="rumble"] {
+  --ple-accent: #2563eb;
+  --ple-tint: rgba(37, 99, 235, 0.14);
+  --ple-tint-border: rgba(37, 99, 235, 0.42);
+}
+
+[data-ple-theme="chamber"] {
+  --ple-accent: #38bdf8;
+  --ple-tint: rgba(56, 189, 248, 0.12);
+  --ple-tint-border: rgba(56, 189, 248, 0.38);
+}
+
+[data-ple-theme="wrestlemania"] {
+  --ple-accent: #f59e0b;
+  --ple-tint: rgba(245, 158, 11, 0.14);
+  --ple-tint-border: rgba(245, 158, 11, 0.42);
+}
+
+[data-ple-theme="wrestlepalooza"] {
+  --ple-accent: #a855f7;
+  --ple-tint: rgba(168, 85, 247, 0.14);
+  --ple-tint-border: rgba(168, 85, 247, 0.4);
+}
+
+[data-ple-theme="survivor"] {
+  --ple-accent: #dc2626;
+  --ple-tint: rgba(220, 38, 38, 0.14);
+  --ple-tint-border: rgba(220, 38, 38, 0.4);
+}
+
+[data-ple-theme="crown"] {
+  --ple-accent: #eab308;
+  --ple-tint: rgba(234, 179, 8, 0.14);
+  --ple-tint-border: rgba(234, 179, 8, 0.42);
+}
+
+.ple-card[data-ple-theme],
+.home-now-ple[data-ple-theme],
+.ple-hero[data-ple-theme] {
+  border-top: 3px solid var(--ple-accent);
+  background: linear-gradient(155deg, var(--ple-tint), var(--surface) 60%);
+}
+
+.ple-card[data-ple-theme]:hover,
+.home-now-ple[data-ple-theme]:hover {
+  border-color: var(--ple-tint-border);
+}
+
+[data-ple-theme] .ple-hero-meta,
+[data-ple-theme] .home-now-countdown,
+[data-ple-theme] .ple-match-stip,
+[data-ple-theme] .home-now-stip {
+  color: var(--ple-accent);
+}
+
+.badge-ple-theme {
+  background: var(--ple-tint);
+  color: var(--ink);
+  border: 1px solid var(--ple-tint-border);
+}
+
+@media (max-width: 960px) {
+  .home-shows,
+  .home-editorial {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1020px) {
   .home-now {
     grid-template-columns: 1fr;
