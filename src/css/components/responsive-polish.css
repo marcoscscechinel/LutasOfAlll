@@ -103,20 +103,6 @@ textarea:disabled {
     width: 100%;
   }
 
-  .guide-speed {
-    grid-column: 1 / -1;
-    margin-left: 0;
-  }
-
-  .guide-phases {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .guide-phase-chip {
-    width: 100%;
-  }
-
   .hub-toolbar,
   .hub-beginner {
     padding: 14px;
@@ -182,13 +168,7 @@ textarea:disabled {
   .toggle-btn,
   .guide-btn,
   .lut-dtab,
-  .guide-phase-chip,
   .guide-term-chip {
     min-height: 44px;
-  }
-
-  .guide-scrub,
-  .move-scrub {
-    min-height: 32px;
   }
 }

@@ -2,7 +2,7 @@
       <div class="section-banner theme-guide">
         <div class="section-title-group">
           <h2 id="guide-heading">Guia da WWE</h2>
-          <p>Aprenda os termos do wrestling e veja cada tipo de combate explicado em uma cena 3D, passo a passo.</p>
+          <p>Aprenda os termos do wrestling e veja cada tipo de combate explicado em um GIF real, com regras, como vencer e termos ligados.</p>
         </div>
         <div class="controls">
           <div class="tab-group" id="guide-cat-tabs" role="group" aria-label="Filtrar tipos de combate por categoria">
@@ -13,44 +13,26 @@
 
       <div class="section-body guide-body">
         <div class="guide-layout">
-          <div class="guide-stage" id="guide-stage" data-guide-stage data-guide-scene="singles" aria-label="Palco 3D do tipo de combate selecionado">
+          <div class="guide-stage" id="guide-stage" data-guide-stage data-guide-scene="singles" aria-label="Cena em GIF do tipo de combate selecionado">
             <div class="guide-stage-head">
               <div class="guide-stage-title">
-                <span class="guide-kicker">Cena 3D interativa</span>
+                <span class="guide-kicker">Cena em GIF</span>
                 <h3 id="guide-stage-title" data-guide-title>Singles Match</h3>
                 <p class="guide-stage-aka" data-guide-aka hidden></p>
               </div>
-              <span class="guide-3d-tag" aria-hidden="true">3D</span>
             </div>
 
             <div class="guide-viewport">
-              <canvas class="guide-canvas" id="guide-canvas" width="960" height="540" tabindex="0" role="img" aria-label="Cena 3D do combate selecionado"></canvas>
-              <div class="guide-hud" aria-live="polite">
-                <span class="guide-phase" data-guide-phase>Pronto para reproduzir</span>
-                <span class="guide-time" data-guide-time>0,0s / 5,0s</span>
-              </div>
-              <p class="guide-cam-hint" aria-hidden="true">Arraste para girar a câmera · toque duas vezes para centralizar</p>
-            </div>
-
-            <div class="guide-progress">
-              <input type="range" class="guide-scrub" data-guide-scrub min="0" max="1000" step="1" value="0" aria-label="Linha do tempo da cena 3D" />
+              <img class="guide-gif" data-guide-gif alt="GIF real do combate selecionado" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
             </div>
 
             <div class="guide-controls">
               <button type="button" class="btn-outline guide-btn" data-guide-step="prev" aria-label="Tipo de combate anterior">⏮ Anterior</button>
-              <button type="button" class="btn-outline guide-btn guide-btn-primary" data-guide-play aria-pressed="false">▶ Play</button>
               <button type="button" class="btn-outline guide-btn" data-guide-step="next" aria-label="Próximo tipo de combate">Próximo ⏭</button>
-              <button type="button" class="btn-outline guide-btn" data-guide-reset>↺ Reiniciar</button>
-              <button type="button" class="btn-outline guide-btn guide-speed" data-guide-speed aria-label="Velocidade de reprodução">1x</button>
-            </div>
-
-            <div class="guide-phases-wrap">
-              <span class="guide-phases-label">Etapas da cena</span>
-              <div class="guide-phases" data-guide-phases role="group" aria-label="Etapas da cena 3D"></div>
             </div>
 
             <p class="guide-error" data-guide-error hidden></p>
-            <p class="guide-hint">Pelo teclado: <b>Espaço</b> toca ou pausa, <b>←</b> e <b>→</b> avançam a cena e <b>Home</b> volta ao começo.</p>
+            <p class="guide-hint">Navegue pelos botões ou pelo catálogo. O link da página guarda o tipo escolhido para compartilhar.</p>
           </div>
 
           <aside class="guide-detail" id="guide-detail" aria-live="polite" aria-label="Detalhes do tipo de combate selecionado"></aside>
@@ -86,5 +68,3 @@
         </div>
       </div>
     </section>
-    <script type="module" src="src/js/3d/rapier-physics.js"></script>
-    <script type="module" src="src/js/3d/guide-scenes-three.js"></script>

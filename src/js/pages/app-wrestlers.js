@@ -218,8 +218,24 @@
     return blocks.join("");
   }
 
+  function moveGifInfo(move, kind) {
+    const gifs = app.MEDIA_GIFS || {};
+    const name = String((move && move.name) || "");
+    const anim = (move && move.animType) || "slam";
+    const byName = gifs.movesByName && Object.prototype.hasOwnProperty.call(gifs.movesByName, name)
+      ? gifs.movesByName[name]
+      : "";
+    const raw = byName || (gifs.moves && gifs.moves[anim]) || "";
+    const fallback = typeof app.createEventBannerSvg === "function"
+      ? app.createEventBannerSvg(name || "Golpe", `${kind || "Golpe"} • GIF não disponível`, "ple")
+      : "";
+    const src = typeof app.safeAssetUrl === "function" ? app.safeAssetUrl(raw, "") : String(raw || "");
+    return { src: src || fallback, fallback, hasGif: Boolean(src) };
+  }
+
   function lutMoveCardHtml(move, kind) {
     const anim = move.animType || "slam";
+    const gif = moveGifInfo(move, kind);
     return `
       <article class="move-card" data-move-kind="${esc(kind)}">
         <div class="move-card-head">
@@ -228,25 +244,10 @@
         </div>
         ${move.alsoKnownAs ? `<p class="move-aka"><strong>Outros nomes na história da WWE:</strong> ${esc(move.alsoKnownAs)}</p>` : ""}
         <p class="move-history">${esc(move.history)}</p>
-        <div class="move-player" data-move-player data-move-anim="${esc(anim)}" data-move-name="${esc(move.name)}" data-move-kind="${esc(kind)}">
+        <div class="move-player" data-move-player data-move-anim="${esc(anim)}" data-move-name="${esc(move.name)}" data-move-kind="${esc(kind)}" data-move-gif="${gif.hasGif ? "url" : "fallback"}">
           <div class="move-viewport">
-            <canvas class="move-canvas" width="640" height="360" tabindex="0" role="img" aria-label="Animação 3D do golpe ${esc(move.name)}"></canvas>
-            <div class="move-hud" aria-live="polite">
-              <span class="move-phase" data-move-phase>Pronto para reproduzir</span>
-              <span class="move-time" data-move-time>0,0s / 2,8s</span>
-            </div>
-            <span class="move-3d-tag" aria-hidden="true">3D</span>
+            <img class="move-gif" src="${esc(gif.src)}" data-fallback-src="${esc(gif.fallback)}" alt="GIF real do golpe ${esc(move.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           </div>
-          <div class="move-progress">
-            <input class="move-scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Linha do tempo do golpe ${esc(move.name)}" />
-          </div>
-          <div class="move-controls">
-            <button type="button" class="btn-outline move-btn move-btn-primary" data-move-play aria-pressed="false" aria-label="Reproduzir animação 3D do golpe ${esc(move.name)}">▶ Play</button>
-            <button type="button" class="btn-outline move-btn" data-move-step="back" aria-label="Voltar na animação do golpe ${esc(move.name)}">◀ Voltar</button>
-            <button type="button" class="btn-outline move-btn" data-move-reset aria-label="Reiniciar animação do golpe ${esc(move.name)}">↺ Reiniciar</button>
-            <button type="button" class="btn-outline move-btn move-speed" data-move-speed aria-label="Velocidade da animação do golpe ${esc(move.name)}">1x</button>
-          </div>
-          <p class="move-hint">Dê play, pause, arraste a barra do tempo ou gire a cena com o mouse para ver o golpe em 3D por qualquer ângulo.</p>
         </div>
       </article>`;
   }
@@ -280,15 +281,9 @@
     }
     return `<div class="moves-intro">
         <p>Os nomes dos golpes são mantidos em inglês, como são conhecidos na WWE. As explicações e a história de cada golpe estão em português.</p>
-        <p>Cada card tem uma animação 3D interativa: use <strong>Play</strong> para assistir, <strong>Voltar</strong> para retroceder um trecho, a barra do tempo para ir a qualquer momento e o mouse para girar a câmera.</p>
+        <p>Cada card mostra um GIF real do golpe quando disponível. Se o GIF não carregar, aparece um cartão com o nome do golpe no lugar.</p>
       </div>
       ${groups.join("")}`;
-  }
-
-  function mountMoves(container) {
-    if (container && typeof app.mountMoveStages === "function") {
-      app.mountMoveStages(container);
-    }
   }
 
   function lutDetailTabHtml(profile, tab) {
@@ -383,7 +378,6 @@
       <div class="lut-dbody" role="tabpanel" aria-label="${esc(state.lutDetailTab)}">
         ${lutDetailTabHtml(profile, state.lutDetailTab)}
       </div>`;
-    mountMoves(container);
   }
 
   function renderLutCards(list) {
@@ -538,7 +532,6 @@
           </section>
         </div>
       </div>`;
-    mountMoves(container);
   }
 
   function renderLutadores() {

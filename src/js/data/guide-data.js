@@ -338,7 +338,7 @@
     }
   ];
 
-  /* Tipos de combate: cada item aponta para uma cena 3D em guide-scenes-3d.js. */
+  /* Tipos de combate: cada item tem um id usado também como chave do GIF em media-gifs.js. */
   const matchCategories = [
     { id: "formato", label: "Formatos" },
     { id: "especiais", label: "Regras especiais" },

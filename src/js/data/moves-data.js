@@ -3,7 +3,7 @@
      Golpes atuais dos lutadores (finishers e signatures)
      - name: nome do golpe em inglês, como é conhecido na WWE.
      - alsoKnownAs: outros nomes que o golpe já teve na história.
-     - animType: coreografia usada pela animação 3D.
+     - animType: categoria do golpe, usada como chave do GIF em media-gifs.js.
      - history: explicação em português (PT-BR).
      ============================================================ */
 

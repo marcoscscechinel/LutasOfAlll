@@ -41,7 +41,7 @@ import { eventTheme } from "./event-theme-data.js";
   }
 
   // Temas de PLE são locais ao card/hero. O tema global só muda com marca explícita
-  // ou quando a página é a de um evento (para acompanhar topo, controles e cena 3D).
+  // ou quando a página é a de um evento (para acompanhar topo, controles e palco em GIF).
   const themedElements = new Set();
 
   function applyScopedThemes() {
@@ -140,7 +140,4 @@ import { eventTheme } from "./event-theme-data.js";
     });
   document.querySelectorAll("[data-hub-brand]")
     .forEach((target) => target.addEventListener("click", onBrandClick));
-  document.addEventListener("wwe-three-ready", () => {
-    apply(activeId);
-  });
 })();
