@@ -10,7 +10,7 @@
   if (!kit) return;
   const {
     PI, TAU, clamp, lerp, smooth, vec, rotX, rotY, rotZ,
-    cameraBasis, projectWithBasis, makePose, lerpPose, buildRig,
+    cameraBasis, projectWithBasis, makePose, lerpPose, samplePoseKeys, applyPosePhysics, buildRig,
     shade, rgba, PALETTES, RING, tracePolygon, pushBone, pushCircle,
     addBox, pushQuad3, addRing, addWrestler, addImpact, addArenaProps, drawArenaBackground
   } = kit;
@@ -72,21 +72,19 @@
     }, over));
   }
   function shift(poseObj, dy) {
-    return Object.assign({}, poseObj, { y: poseObj.y + dy });
+    const out = Object.assign({}, poseObj, { y: poseObj.y + dy });
+    if (poseObj.__keys) {
+      out.__keys = poseObj.__keys;
+      out.__p = poseObj.__p;
+    }
+    return out;
   }
   function poseAt(keys, p) {
-    if (p <= keys[0].t) return keys[0].pose;
-    const last = keys[keys.length - 1];
-    if (p >= last.t) return last.pose;
-    for (let i = 1; i < keys.length; i += 1) {
-      if (p <= keys[i].t) {
-        const a = keys[i - 1];
-        const b = keys[i];
-        const k = smooth((p - a.t) / Math.max(0.0001, b.t - a.t));
-        return lerpPose(a.pose, b.pose, k);
-      }
-    }
-    return last.pose;
+    const q = clamp(Number(p) || 0, 0, 1);
+    const sampled = samplePoseKeys(keys, q, (k) => k.pose);
+    sampled.__keys = keys;
+    sampled.__p = q;
+    return sampled;
   }
   const osc = (p, speed = 1, phase = 0) => 0.5 + 0.5 * Math.sin(p * TAU * speed + phase);
 
@@ -1847,12 +1845,26 @@
       else addRing(queue, project, scene.ringOpts || {});
     }
 
+    let actorCount = 0;
+    let impactShake = null;
     const helpers = {
       queue, project, p,
       actor(pose, palette, opts = {}) {
         const floorY = opts.floorY != null ? opts.floorY : 0;
-        const rig = buildRig(pose);
-        addPersonShadow(queue, project, pose, floorY, opts.shadowScale || 1);
+        const duration = opts.duration != null ? opts.duration : (scene.duration || 6);
+        actorCount += 1;
+        let live = pose;
+        if (pose && pose.__keys) {
+          live = applyPosePhysics(pose, {
+            samplePose: (q) => samplePoseKeys(pose.__keys, q, (k) => k.pose),
+            p: pose.__p,
+            duration,
+            floorY,
+            seed: opts.seed != null ? opts.seed : actorCount
+          });
+        }
+        const rig = buildRig(live);
+        addPersonShadow(queue, project, live, floorY, opts.shadowScale || 1);
         addWrestler(queue, rig, palette || PALETTES.attacker, project);
       },
       ref(pose, opts = {}) {
@@ -1861,7 +1873,10 @@
       impact(x, y, z, progress01, strength) {
         const pr = clamp(progress01, 0, 1);
         if (pr <= 0 || pr >= 1) return;
-        addImpact(queue, { position: [x, y, z], progress: pr, strength: strength || 1 }, project);
+        const s = strength || 1;
+        addImpact(queue, { position: [x, y, z], progress: pr, strength: s }, project);
+        const amp = Math.sin(pr * PI) * 3 * Math.min(1.3, s);
+        if (amp > 0.2) impactShake = { x: Math.sin(pr * 42 + p * 19) * amp, y: Math.cos(pr * 34 + p * 13) * amp * 0.7 };
       },
       ring(opts) { addRing(queue, project, opts); },
       arena(opts) { addArenaProps(queue, project, opts); },
@@ -1892,7 +1907,14 @@
     scene.build(helpers, p);
 
     queue.sort((a, b) => (b.depth - a.depth));
-    for (const item of queue) item.draw(ctx);
+    if (impactShake) {
+      ctx.save();
+      ctx.translate(impactShake.x, impactShake.y);
+      for (const item of queue) item.draw(ctx);
+      ctx.restore();
+    } else {
+      for (const item of queue) item.draw(ctx);
+    }
 
     // Vinheta de câmera
     const vignette = ctx.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.36, width / 2, height / 2, Math.max(width, height) * 0.74);
