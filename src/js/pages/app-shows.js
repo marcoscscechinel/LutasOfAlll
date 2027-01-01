@@ -1,6 +1,7 @@
 ((app) => {
   const {
     appendWrestlerLinks,
+    comparePles,
     createAvatarStack,
     createEventBannerSvg,
     data,
@@ -9,6 +10,7 @@
     openModal,
     pleFromLocation,
     pleSlug,
+    safeAssetUrl,
     safeExternalUrl,
     state,
     store
@@ -135,11 +137,12 @@
     return match ? match[1] : "";
   }
 
+  function pleBannerFallback(ple) {
+    return createEventBannerSvg(ple.name, `${ple.date || ""}${ple.location ? ` • ${ple.location}` : ""}`, "ple");
+  }
+
   function pleBannerSrc(ple) {
-    const src = safeExternalUrl(ple.image);
-    return src === "noticias.html"
-      ? createEventBannerSvg(ple.name, `${ple.date}${ple.location ? ` • ${ple.location}` : ""}`, "ple")
-      : src;
+    return safeAssetUrl(ple.image, pleBannerFallback(ple));
   }
 
   /* PLEs */
@@ -175,12 +178,7 @@
         if (!haystack.includes(query)) return false;
       }
       return true;
-    }).slice().sort((a, b) => {
-      if (a.status !== b.status) return a.status === "upcoming" ? -1 : 1;
-      const isoA = String(a.dateIso || (a.status === "upcoming" ? "9999-12-31" : "0000-01-01"));
-      const isoB = String(b.dateIso || (b.status === "upcoming" ? "9999-12-31" : "0000-01-01"));
-      return a.status === "upcoming" ? isoA.localeCompare(isoB) : isoB.localeCompare(isoA);
-    });
+    }).slice().sort(comparePles);
 
     if (filtered.length === 0) {
       grid.innerHTML = `<div class="empty-state">Nenhum PLE encontrado para esses filtros.</div>`;
@@ -198,7 +196,7 @@
       const banner = document.createElement("img");
       banner.className = "ple-banner-img";
       banner.src = pleBannerSrc(ple);
-      banner.dataset.fallbackSrc = createEventBannerSvg(ple.name, ple.date, "ple");
+      banner.dataset.fallbackSrc = pleBannerFallback(ple);
       banner.alt = ple.name;
       banner.loading = "lazy";
       bannerLink.appendChild(banner);
@@ -359,7 +357,7 @@
     const img = document.createElement("img");
     img.className = "ple-hero-img";
     img.src = pleBannerSrc(ple);
-    img.dataset.fallbackSrc = createEventBannerSvg(ple.name, ple.date, "ple");
+    img.dataset.fallbackSrc = pleBannerFallback(ple);
     img.alt = ple.name;
     hero.appendChild(img);
 
@@ -474,15 +472,19 @@
       related.forEach((item) => {
         const a = document.createElement("a");
         a.className = "news-item";
-        a.href = safeExternalUrl(item.url);
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
+        const safeUrl = safeExternalUrl(item.url);
+        a.href = safeUrl;
+        const isExternal = /^https?:\/\//i.test(safeUrl);
+        if (isExternal) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
         const h4 = document.createElement("h4");
         h4.className = "news-item-title";
         h4.textContent = item.title;
         const metaEl = document.createElement("span");
         metaEl.className = "news-item-meta";
-        metaEl.textContent = `${item.source || "Fonte"} • Ler original ↗`;
+        metaEl.textContent = `${item.source || "Fonte"} • ${isExternal ? "Ler original ↗" : "Ver notícias"}`;
         a.appendChild(h4);
         a.appendChild(metaEl);
         newsGrid.appendChild(a);
@@ -634,11 +636,12 @@
 
         const header = document.createElement("div");
         header.className = "show-episode-head";
-        const coverSrc = (data.showImages && data.showImages[first.show])
-          || createEventBannerSvg(first.showName || first.show, first.date, first.show);
+        const coverFallback = createEventBannerSvg(first.showName || first.show, first.date, first.show);
+        const coverSrc = safeAssetUrl(data.showImages && data.showImages[first.show], coverFallback);
         const cover = document.createElement("img");
         cover.className = "show-episode-cover";
         cover.src = coverSrc;
+        cover.dataset.fallbackSrc = coverFallback;
         cover.alt = first.showName || first.show;
         cover.loading = "lazy";
         header.appendChild(cover);

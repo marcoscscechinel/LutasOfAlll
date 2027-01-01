@@ -172,6 +172,7 @@
       cameraTargetYaw: 0,
       cameraTargetPitch: 0,
       inView: true,
+      webglLost: false,
       lastSample: null,
       phaseIndex: -1,
       size: { width: 0, height: 0 }
@@ -253,14 +254,43 @@
 
     function draw() {
       const { width, height, dpr } = measure();
-      let sample;
-      try {
-        if (guideScenes.renderGuideSceneThree) {
+      let sample = null;
+      if (guideScenes.renderGuideSceneThree && !state.webglLost) {
+        try {
           sample = guideScenes.renderGuideSceneThree(canvas, width, height, state.sceneId, state.t, {
             userYaw: state.cameraYaw,
             userPitch: state.cameraPitch,
             theme: app.eventTheme?.palette
           });
+        } catch (_) {
+          state.webglLost = true;
+        }
+      }
+      if (!sample) {
+        if (state.webglLost) {
+          try {
+            ensureFallbackCanvas();
+            if (!fallbackCtx) throw new Error("Canvas 2D indisponível");
+            fallbackCanvas.width = canvas.width;
+            fallbackCanvas.height = canvas.height;
+            fallbackCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            sample = guideScenes.renderGuideScene(fallbackCtx, width, height, state.sceneId, state.t, {
+              userYaw: state.cameraYaw,
+              userPitch: state.cameraPitch
+            });
+            if (dom.loadError && dom.loadError.hidden) {
+              dom.loadError.hidden = false;
+              dom.loadError.textContent = "WebGL indisponível; usando fallback 2D leve.";
+            }
+          } catch (_) {
+            if (dom.loadError && dom.loadError.hidden) {
+              dom.loadError.hidden = false;
+              dom.loadError.textContent = "Não foi possível desenhar esta cena 3D neste navegador.";
+            }
+            state.playing = false;
+            updateHud();
+            return null;
+          }
         } else {
           if (!ctx && canvas.getContext) ctx = canvas.getContext("2d");
           if (!ctx) {
@@ -276,29 +306,6 @@
             userPitch: state.cameraPitch
           });
         }
-      } catch (err) {
-        try {
-          ensureFallbackCanvas();
-          if (!fallbackCtx) throw err;
-          fallbackCanvas.width=canvas.width;
-          fallbackCanvas.height=canvas.height;
-          fallbackCtx.setTransform(dpr,0,0,dpr,0,0);
-          sample=guideScenes.renderGuideScene(fallbackCtx,width,height,state.sceneId,state.t,{
-            userYaw:state.cameraYaw,userPitch:state.cameraPitch
-          });
-          if(dom.loadError&&dom.loadError.hidden){
-            dom.loadError.hidden=false;
-            dom.loadError.textContent="WebGL indisponível; usando fallback 2D leve.";
-          }
-        } catch (_) {
-          if (dom.loadError && dom.loadError.hidden) {
-            dom.loadError.hidden = false;
-            dom.loadError.textContent = "Não foi possível desenhar esta cena 3D neste navegador.";
-          }
-          state.playing = false;
-          updateHud();
-          return null;
-        }
       }
       state.lastSample = sample;
       updateHud(sample);
@@ -306,13 +313,13 @@
     }
 
     if (doc) {
-      doc.addEventListener("wwe-rapier-failed", () => {
+      on(doc, "wwe-rapier-failed", () => {
         if (dom.loadError && dom.loadError.hidden) {
           dom.loadError.hidden = false;
           dom.loadError.textContent = "Física avançada indisponível; usando contenção procedural leve.";
         }
       });
-      doc.addEventListener("wwe-rapier-ready", () => {
+      on(doc, "wwe-rapier-ready", () => {
         draw();
       });
     }
@@ -695,6 +702,15 @@
         state.cameraPitch = state.cameraTargetPitch;
       }
       if (!state.playing) draw();
+    });
+    on(canvas, "webglcontextlost", (event) => {
+      event.preventDefault?.();
+      state.webglLost = true;
+      draw();
+    });
+    on(canvas, "webglcontextrestored", () => {
+      state.webglLost = false;
+      draw();
     });
     const endDrag = () => { state.dragging = false; };
     on(canvas, "pointerup", endDrag);

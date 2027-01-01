@@ -1,3 +1,115 @@
+/* Paleta local por evento: cada card/hero carrega a própria identidade,
+   sem contaminar o restante da página com o tema do primeiro PLE. */
+[data-ple-theme="neutral"] {
+  --event-accent: #a6b0c4;
+  --event-accent-rgb: 166, 176, 196;
+  --event-key: #d9e7ff;
+  --event-fill: #8cb8ff;
+  --event-rim: #f1d3ad;
+  --event-bg: #070b15;
+  --event-border: rgba(166, 176, 196, .35);
+}
+
+[data-ple-theme="raw"] {
+  --event-accent: #ef4444;
+  --event-accent-rgb: 239, 68, 68;
+  --event-key: #ffd0c6;
+  --event-fill: #668dcc;
+  --event-rim: #ff7b73;
+  --event-bg: #16080a;
+  --event-border: rgba(239, 68, 68, .42);
+}
+
+[data-ple-theme="smackdown"] {
+  --event-accent: #3b82f6;
+  --event-accent-rgb: 59, 130, 246;
+  --event-key: #b8d7ff;
+  --event-fill: #d55a58;
+  --event-rim: #79b7ff;
+  --event-bg: #07101f;
+  --event-border: rgba(59, 130, 246, .42);
+}
+
+[data-ple-theme="rumble"] {
+  --event-accent: #d8b56a;
+  --event-accent-rgb: 216, 181, 106;
+  --event-key: #fff0bf;
+  --event-fill: #6f8fc5;
+  --event-rim: #ffe2a3;
+  --event-bg: #14100a;
+  --event-border: rgba(216, 181, 106, .45);
+}
+
+[data-ple-theme="chamber"] {
+  --event-accent: #8fa8cf;
+  --event-accent-rgb: 143, 168, 207;
+  --event-key: #d5e5ff;
+  --event-fill: #5878a8;
+  --event-rim: #9fc5ff;
+  --event-bg: #080d18;
+  --event-border: rgba(111, 134, 170, .45);
+}
+
+[data-ple-theme="wrestlemania"] {
+  --event-accent: #b88cff;
+  --event-accent-rgb: 184, 140, 255;
+  --event-key: #eadcff;
+  --event-fill: #6d91d8;
+  --event-rim: #d6b7ff;
+  --event-bg: #10081c;
+  --event-border: rgba(184, 140, 255, .45);
+}
+
+[data-ple-theme="wrestlepalooza"] {
+  --event-accent: #22c55e;
+  --event-accent-rgb: 34, 197, 94;
+  --event-key: #c9ffd8;
+  --event-fill: #3b82f6;
+  --event-rim: #71ef9a;
+  --event-bg: #07140c;
+  --event-border: rgba(34, 197, 94, .42);
+}
+
+[data-ple-theme="survivor"] {
+  --event-accent: #f97316;
+  --event-accent-rgb: 249, 115, 22;
+  --event-key: #ffd4ad;
+  --event-fill: #3b82f6;
+  --event-rim: #ff9a55;
+  --event-bg: #190d07;
+  --event-border: rgba(249, 115, 22, .45);
+}
+
+[data-ple-theme="crown"] {
+  --event-accent: #eab308;
+  --event-accent-rgb: 234, 179, 8;
+  --event-key: #fff1a8;
+  --event-fill: #6f7c96;
+  --event-rim: #ffd84a;
+  --event-bg: #171204;
+  --event-border: rgba(234, 179, 8, .45);
+}
+
+[data-ple-theme="summerslam"] {
+  --event-accent: #ef4444;
+  --event-accent-rgb: 239, 68, 68;
+  --event-key: #ffd1c7;
+  --event-fill: #3b82f6;
+  --event-rim: #ff6a63;
+  --event-bg: #17090a;
+  --event-border: rgba(239, 68, 68, .42);
+}
+
+[data-ple-theme="backlash"] {
+  --event-accent: #a855f7;
+  --event-accent-rgb: 168, 85, 247;
+  --event-key: #eadcff;
+  --event-fill: #3b82f6;
+  --event-rim: #d49cff;
+  --event-bg: #12091b;
+  --event-border: rgba(168, 85, 247, .45);
+}
+
 .topbar {
   border-bottom-color: var(--event-accent, var(--gold));
 }

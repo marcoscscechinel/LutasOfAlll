@@ -50,7 +50,7 @@ const state = {
 
 function safeExternalUrl(raw) {
   const value = String(raw ?? "").trim();
-  if (!/^https?:\/\//i.test(value)) return "noticias.html";
+  if (!/^https?:\/\//i.test(value) || /[\u0000-\u001f\u007f]/.test(value)) return "noticias.html";
   try {
     const parsed = new URL(value);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "noticias.html";
@@ -59,6 +59,72 @@ function safeExternalUrl(raw) {
   } catch {
     return "noticias.html";
   }
+}
+
+function safeAssetUrl(raw, fallback = "") {
+  const value = String(raw ?? "").trim();
+  if (!value || /[\u0000-\u001f\u007f]/.test(value)) return fallback;
+  if (/^https?:\/\//i.test(value)) {
+    try {
+      const parsed = new URL(value);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return fallback;
+      if (parsed.username || parsed.password) return fallback;
+      return parsed.href;
+    } catch {
+      return fallback;
+    }
+  }
+  // Caminhos locais do projeto são permitidos; outros esquemas (javascript:, data:, vbscript:) não.
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return fallback;
+  if (value.startsWith("//") || value.includes("\\") || /(^|\/)\.\.(\/|$)/.test(value)) return fallback;
+  return value;
+}
+
+const PLE_MONTHS = {
+  janeiro: "01", fevereiro: "02", marco: "03", "março": "03", abril: "04",
+  maio: "05", junho: "06", julho: "07", agosto: "08", setembro: "09",
+  outubro: "10", novembro: "11", dezembro: "12"
+};
+
+function pleDateKey(ple) {
+  const iso = String(ple?.dateIso || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+  const label = String(ple?.date || "");
+  const monthMatch = label.match(/(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+(?:de\s+)?(\d{4})/i);
+  if (monthMatch) {
+    const month = PLE_MONTHS[monthMatch[1].toLowerCase()];
+    return `${monthMatch[2]}-${month}-01`;
+  }
+  const yearMatch = label.match(/\b(20\d{2})\b/);
+  return yearMatch ? `${yearMatch[1]}-12-31` : "";
+}
+
+function comparePles(a, b) {
+  const aUpcoming = a?.status === "upcoming";
+  const bUpcoming = b?.status === "upcoming";
+  if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1;
+  const aDate = pleDateKey(a);
+  const bDate = pleDateKey(b);
+  if (aDate !== bDate) {
+    if (!aDate) return 1;
+    if (!bDate) return -1;
+    return aUpcoming ? aDate.localeCompare(bDate) : bDate.localeCompare(aDate);
+  }
+  return String(a?.name || "").localeCompare(String(b?.name || ""), "pt-BR")
+    || String(a?.id || "").localeCompare(String(b?.id || ""));
+}
+
+function sortPles(list) {
+  return (Array.isArray(list) ? list.slice() : []).sort(comparePles);
+}
+
+function nextPle(ples, todayIso) {
+  const today = todayIso || REFERENCE_DATE.toISOString().slice(0, 10);
+  return sortPles(ples).find((ple) => {
+    if (!ple || ple.status !== "upcoming") return false;
+    const date = pleDateKey(ple);
+    return !date || date >= today;
+  }) || null;
 }
 
 function wrestlerSlug(name) {
@@ -115,7 +181,7 @@ function createAvatarImg(name, sizeClass = "") {
     img.alt = name;
     img.loading = "lazy";
     img.referrerPolicy = "no-referrer";
-    img.src = data.wrestlerImages[name] || createFallbackSvg(name);
+    img.src = safeAssetUrl(data.wrestlerImages && data.wrestlerImages[name], createFallbackSvg(name));
     img.onerror = function () {
       this.onerror = null;
       this.src = createFallbackSvg(name);
@@ -271,17 +337,22 @@ Object.assign(app, {
   REFERENCE_DATE,
   appendWrestlerLinks,
   closeModal,
+  comparePles,
   createAvatarStack,
   createEventBannerSvg,
   createFallbackSvg,
   data,
   daysSince,
   getBrandBadge,
+  nextPle,
   openModal,
+  pleDateKey,
   pleFromLocation,
   pleSlug,
+  safeAssetUrl,
   safeExternalUrl,
   setupTabs,
+  sortPles,
   state,
   store,
   syncWrestlerLocation,

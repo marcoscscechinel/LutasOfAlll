@@ -2394,6 +2394,7 @@
   const instances = new Map();
   let rafId = 0;
   let lastTs = 0;
+  let instanceSeq = 0;
   const requestFrame = (cb) => (typeof window.requestAnimationFrame === "function"
     ? window.requestAnimationFrame(cb)
     : setTimeout(() => cb(Date.now()), 16));
@@ -2410,8 +2411,14 @@
   }
 
   function releaseInstance(el, inst) {
-    if (inst && inst.state && inst.state.observer && inst.state.observer.disconnect) {
-      try { inst.state.observer.disconnect(); } catch (_) { /* ignore */ }
+    if (inst && inst.state) {
+      if (inst.state.observer && inst.state.observer.disconnect) {
+        try { inst.state.observer.disconnect(); } catch (_) { /* ignore */ }
+      }
+      if (inst.state.visibilityObserver && inst.state.visibilityObserver.disconnect) {
+        try { inst.state.visibilityObserver.disconnect(); } catch (_) { /* ignore */ }
+      }
+      if (inst.state.id) app.rapierPhysics?.reset?.(inst.state.id);
     }
     if (el) delete el._moveStage;
   }
@@ -2431,13 +2438,19 @@
     const dt = lastTs ? Math.min(0.05, Math.max(0, (now - lastTs) / 1000)) : 0;
     lastTs = now;
     let anyPlaying = false;
+    const hidden = typeof document !== "undefined" && document.hidden === true;
     for (const [el, inst] of instances) {
       if (el.isConnected === false) {
         releaseInstance(el, inst);
         instances.delete(el);
+        if (el._moveStage) delete el._moveStage;
         continue;
       }
       if (!inst.playing) continue;
+      if (hidden || inst.state.visible === false) {
+        anyPlaying = true;
+        continue;
+      }
       inst.t += (dt * inst.speed) / inst.duration;
       if (inst.t >= 1) {
         inst.t = 1;
@@ -2483,20 +2496,24 @@
 
     const state = {
       el, canvas, ctx, controls,
+      id: `mv${++instanceSeq}`,
       type: "slam", name: "", kind: "Finisher",
       t: 0, playing: false, speed: 1, duration: 2.8,
       userYaw: 0, userPitch: 0,
       dragging: false, dragX: 0, dragY: 0,
-      visible: true
+      visible: true, webglLost: false
     };
 
     function refresh() {
-      state.type = resolveAnimType(el.dataset.moveAnim || "slam");
+      const nextType = resolveAnimType(el.dataset.moveAnim || "slam");
+      const typeChanged = nextType !== state.type;
+      state.type = nextType;
       state.name = el.dataset.moveName || "Golpe";
       state.kind = el.dataset.moveKind || "Finisher";
       state.duration = getChoreography(state.type).duration;
       canvas.setAttribute("aria-label", `Animação 3D do golpe ${state.name} (${state.type})`);
       if (state.t > 1) state.t = 1;
+      if (typeChanged) app.rapierPhysics?.reset?.(state.id);
       updateHud();
     }
 
@@ -2525,45 +2542,57 @@
 
     function draw() {
       const { width, height, dpr } = measure();
-      let sample;
-      if (app.moveStage3D.renderSceneThree) {
+      let sample = null;
+      if (app.moveStage3D.renderSceneThree && !state.webglLost) {
         try {
           sample = app.moveStage3D.renderSceneThree(canvas, width, height, state.type, state.t, {
             userYaw: state.userYaw,
-            userPitch: state.userPitch
+            userPitch: state.userPitch,
+            instanceId: state.id
           });
         } catch (_) {
+          state.webglLost = true;
+        }
+      }
+      if (!sample) {
+        if (state.webglLost) {
           ensureFallbackCanvas();
-          if(!fallbackCtx)return null;
-          fallbackCanvas.width=canvas.width;
-          fallbackCanvas.height=canvas.height;
-          fallbackCtx.setTransform(dpr,0,0,dpr,0,0);
-          sample=renderScene(fallbackCtx,width,height,state.type,state.t,{
-            userYaw:state.userYaw,userPitch:state.userPitch
+          if (!fallbackCtx) {
+            updateHud();
+            return null;
+          }
+          fallbackCanvas.width = canvas.width;
+          fallbackCanvas.height = canvas.height;
+          fallbackCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          sample = renderScene(fallbackCtx, width, height, state.type, state.t, {
+            userYaw: state.userYaw,
+            userPitch: state.userPitch
+          });
+        } else {
+          if (!ctx && canvas.getContext) ctx = canvas.getContext("2d");
+          if (!ctx) {
+            updateHud();
+            return null;
+          }
+          sample = renderScene(ctx, width, height, state.type, state.t, {
+            userYaw: state.userYaw,
+            userPitch: state.userPitch
           });
         }
-      } else {
-        if (!ctx && canvas.getContext) ctx = canvas.getContext("2d");
-        if (!ctx) {
-          updateHud();
-          return null;
-        }
-        sample = renderScene(ctx, width, height, state.type, state.t, {
-          userYaw: state.userYaw,
-          userPitch: state.userPitch
-        });
       }
       updateHud(sample);
       return sample;
     }
 
-    if (typeof document !== "undefined") {
-      document.addEventListener("wwe-rapier-failed", () => {
-        el.dataset.physicsFallback = "procedural";
-      });
-      document.addEventListener("wwe-rapier-ready", () => {
-        draw();
-      });
+    if (typeof IntersectionObserver === "function") {
+      const visibilityObserver = new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        state.visible = entry ? entry.isIntersecting : true;
+      }, { rootMargin: "120px" });
+      try {
+        visibilityObserver.observe(el);
+        state.visibilityObserver = visibilityObserver;
+      } catch (_) { /* ignore */ }
     }
 
     function updateHud(sample) {
@@ -2643,6 +2672,15 @@
     }
 
     if (canvas.addEventListener) {
+      canvas.addEventListener("webglcontextlost", (event) => {
+        event.preventDefault?.();
+        state.webglLost = true;
+        draw();
+      });
+      canvas.addEventListener("webglcontextrestored", () => {
+        state.webglLost = false;
+        draw();
+      });
       canvas.addEventListener("pointerdown", (event) => {
         state.dragging = true;
         state.dragX = event.clientX || 0;
@@ -2745,18 +2783,40 @@
     for (const [el, inst] of instances) {
       releaseInstance(el, inst);
     }
-
-    if (typeof document !== "undefined") {
-      document.addEventListener("wwe-three-ready", (event) => {
-        if (event.detail?.module !== "move") return;
-        for (const inst of instances.values()) inst.draw();
-      });
-    }
     instances.clear();
     if (rafId) {
       cancelFrame(rafId);
       rafId = 0;
     }
+  }
+
+  function redrawAll() {
+    for (const inst of instances.values()) {
+      if (inst.el && inst.el.isConnected === false) continue;
+      try { inst.draw(); } catch (_) { /* ignore */ }
+    }
+  }
+
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("wwe-three-ready", (event) => {
+      if (event?.detail?.module && event.detail.module !== "move") return;
+      redrawAll();
+    });
+    document.addEventListener("wwe-rapier-ready", redrawAll);
+    document.addEventListener("wwe-rapier-failed", () => {
+      for (const inst of instances.values()) {
+        if (inst.el && inst.state) inst.el.dataset.physicsFallback = "procedural";
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) return;
+      for (const inst of instances.values()) {
+        if (inst.playing) {
+          ensureLoop();
+          return;
+        }
+      }
+    });
   }
 
   const sceneKit = {

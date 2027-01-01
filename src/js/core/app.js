@@ -48,6 +48,13 @@
     }
   }
 
+  function setPageTitle(label) {
+    const title = `${label} — Painel de Tudo WWE`;
+    if (document.title !== title) document.title = title;
+    const og = document.querySelector('meta[property="og:title"]');
+    if (og && og.getAttribute("content") !== title) og.setAttribute("content", title);
+  }
+
   function renderBreadcrumb() {
     const nav = document.getElementById("breadcrumb");
     if (!nav) return;
@@ -98,7 +105,7 @@
       current.setAttribute("aria-current", "page");
       current.textContent = label;
       nav.appendChild(current);
-      document.title = `${label} — Painel de Tudo WWE`;
+      setPageTitle(label);
       const heading = document.getElementById("lut-heading");
       if (heading && !state.lutSelected) heading.textContent = label;
     } else if (page === "ple") {
@@ -118,7 +125,7 @@
       current.setAttribute("aria-current", "page");
       current.textContent = label;
       nav.appendChild(current);
-      document.title = `${label} — Painel de Tudo WWE`;
+      setPageTitle(label);
     } else {
       const current = document.createElement("span");
       current.setAttribute("aria-current", "page");
@@ -279,6 +286,18 @@
     }
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeModal();
+    });
+
+    window.addEventListener("popstate", () => {
+      const page = document.body.dataset.page || "all";
+      if (page === "lutador") {
+        const selected = wrestlerFromLocation();
+        state.lutSelected = selected ? selected.name : null;
+        renderLutadores();
+      } else if (page === "ple") {
+        renderBreadcrumb();
+        renderPleDetail();
+      }
     });
 
     renderAll();

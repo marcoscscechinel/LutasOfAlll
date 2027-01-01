@@ -97,7 +97,7 @@ import * as THREE from "https://esm.sh/three@0.180.0";
   function syncProxy(proxy, targetX, targetZ) {
     if (!proxy || !ready) return null;
     const now = performance.now();
-    const dt = Math.max(.016, (now - lastStep) / 1000);
+    const dt = Math.max(.016, Math.min(.2, (now - lastStep) / 1000));
     const position = proxy.body.translation();
     const vx = (targetX - position.x) / dt;
     const vz = (targetZ - position.z) / dt;
@@ -120,16 +120,24 @@ import * as THREE from "https://esm.sh/three@0.180.0";
     lastStep = performance.now();
   }
 
-  function reset() {
+  function reset(prefix = "") {
     if (!ready || !world) return;
-    for (const proxy of proxies.values()) {
-      world.removeRigidBody(proxy.body);
+    const matches = (id) => {
+      if (!prefix) return true;
+      const value = String(id);
+      return value === prefix || value.startsWith(`${prefix}-`) || value.includes(`:${prefix}:`);
+    };
+    for (const [id, proxy] of [...proxies.entries()]) {
+      if (!matches(id)) continue;
+      try { world.removeRigidBody(proxy.body); } catch (_) { /* ignore */ }
+      proxies.delete(id);
     }
-    for (const proxy of memberProxies.values()) {
-      world.removeRigidBody(proxy.body);
+    for (const [id, proxy] of [...memberProxies.entries()]) {
+      if (!matches(id)) continue;
+      try { world.removeRigidBody(proxy.body); } catch (_) { /* ignore */ }
+      memberProxies.delete(id);
     }
-    proxies.clear();
-    memberProxies.clear();
+    lastStep = performance.now();
   }
 
   init().catch(() => {

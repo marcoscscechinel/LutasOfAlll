@@ -1,5 +1,13 @@
 ((app) => {
-  const { REFERENCE_DATE, createEventBannerSvg, data, pleSlug, safeExternalUrl, state, store, wrestlerSlug } = app;
+  const { REFERENCE_DATE, createEventBannerSvg, data, nextPle: pickNextPle, pleSlug, safeAssetUrl, safeExternalUrl, state, store, wrestlerSlug } = app;
+
+  function safeItemUrl(raw) {
+    return safeExternalUrl(raw);
+  }
+
+  function externalLinkAttrs(url) {
+    return /^https?:\/\//i.test(String(url || "")) ? ' target="_blank" rel="noopener noreferrer"' : "";
+  }
   const { esc } = app;
 
   /* ============================================================
@@ -97,13 +105,13 @@
       .slice(0, 3)
       .map((match) => `<li><span class="news-winner">${esc(match.winnerLabel)}</span> <span class="news-beat">venceu</span> <span class="news-loser">${esc(match.loserLabel)}</span></li>`)
       .join("");
-    const coverImg = (data.showImages && data.showImages[showKey])
-      || createEventBannerSvg(showName, shortShowDate(dateLabel), showKey);
+    const coverFallback = createEventBannerSvg(showName, shortShowDate(dateLabel), showKey);
+    const coverImg = safeAssetUrl(data.showImages && data.showImages[showKey], coverFallback);
 
     return `
       <article class="news-week-card theme-${esc(showKey)}">
         <a class="news-week-cover-link" href="lutas.html">
-          <img class="news-week-cover" src="${esc(coverImg)}" alt="${esc(showName)}" loading="lazy" />
+          <img class="news-week-cover" src="${esc(coverImg)}" data-fallback-src="${esc(coverFallback)}" alt="${esc(showName)}" loading="lazy" />
         </a>
         <div class="news-week-head">
           <span class="${brandClass}">${esc(showName)}</span>
@@ -115,24 +123,34 @@
       </article>`;
   }
 
-  function weekCardForNextPle() {
-    const todayIso = REFERENCE_DATE.toISOString().slice(0, 10);
-    const nextPle = (data.ples || [])
+  function findNextPle(todayIso) {
+    if (typeof pickNextPle === "function") return pickNextPle(data.ples, todayIso);
+    return (data.ples || [])
       .filter((ple) => ple.status === "upcoming")
       .filter((ple) => !ple.dateIso || ple.dateIso >= todayIso)
       .slice()
-      .sort((a, b) => String(a.dateIso || "9999-12-31").localeCompare(String(b.dateIso || "9999-12-31")))[0];
+      .sort((a, b) => String(a.dateIso || "9999-12-31").localeCompare(String(b.dateIso || "9999-12-31")))[0] || null;
+  }
+
+  function pleCoverImage(ple) {
+    const fallback = createEventBannerSvg(ple.name, ple.date, "ple");
+    return { src: safeAssetUrl(ple.image, fallback), fallback };
+  }
+
+  function weekCardForNextPle() {
+    const todayIso = REFERENCE_DATE.toISOString().slice(0, 10);
+    const nextPle = findNextPle(todayIso);
     if (!nextPle) return "";
 
     const announced = (nextPle.matches || []).slice(0, 3)
       .map((match) => `<li><span class="news-stip">${esc(match.stipulation)}</span><span class="news-match">${esc(match.match)}</span></li>`)
       .join("");
-    const coverImg = nextPle.image || createEventBannerSvg(nextPle.name, nextPle.date, "ple");
+    const cover = pleCoverImage(nextPle);
 
     return `
       <article class="news-week-card ple">
         <a class="news-week-cover-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">
-          <img class="news-week-cover" src="${esc(coverImg)}" alt="${esc(nextPle.name)}" loading="lazy" />
+          <img class="news-week-cover" src="${esc(cover.src)}" data-fallback-src="${esc(cover.fallback)}" alt="${esc(nextPle.name)}" loading="lazy" />
         </a>
         <div class="news-week-head">
           <span class="badge badge-future">Próximo PLE</span>
@@ -190,7 +208,8 @@
           ...entities.wrestlers.map((name) => `<a class="news-entity-chip" href="lutador.html?id=${encodeURIComponent(wrestlerSlug(name))}">${esc(name)}</a>`),
           ...entities.ples.map((ple) => `<a class="news-entity-chip ple" href="ple.html?id=${encodeURIComponent(pleSlug(ple))}">${esc(ple.name)}</a>`)
         ].join("");
-        const safeUrl = safeExternalUrl(item.url);
+        const safeUrl = safeItemUrl(item.url);
+        const linkAttrs = externalLinkAttrs(safeUrl);
         const copy = newsCopy(item);
         const localizedSummary = !isDuplicateSummary(copy.title, copy.summary) ? copy.summary : "";
         const langNote = copy.translated ? "Traduzido para PT-BR" : "Em português";
@@ -201,11 +220,11 @@
               <span class="news-cert cert-${esc(certainty.key)}">${esc(certainty.label)}</span>
             </div>
             <h4 class="news-item-title">
-              <a class="news-item-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.title)}</a>
+              <a class="news-item-link" href="${esc(safeUrl)}"${linkAttrs}>${esc(copy.title)}</a>
             </h4>
             ${localizedSummary ? `<p class="news-item-summary">${esc(localizedSummary)}</p>` : ""}
             ${entityChips ? `<div class="news-item-links">${entityChips}</div>` : ""}
-            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • ${langNote} • <a class="inline-profile-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Ler matéria completa ↗</a></span>
+            <span class="news-item-meta">${esc(item.source || "Fonte externa")}${date ? ` • Publicado em ${date}` : ""} • ${langNote} • <a class="inline-profile-link" href="${esc(safeUrl)}"${linkAttrs}>${linkAttrs ? "Ler matéria completa ↗" : "Ver notícias"}</a></span>
           </article>`;
       })
       .join("");
@@ -244,7 +263,7 @@
     if (!container) return;
     const matches = (data.weeklyMatches || []).filter((m) => m.show === showKey);
     const showFallback = createEventBannerSvg(showTitle, "", showKey);
-    const showImg = (data.showImages && data.showImages[showKey]) || showFallback;
+    const showImg = safeAssetUrl(data.showImages && data.showImages[showKey], showFallback);
 
     if (!matches.length) {
       container.innerHTML = `
@@ -332,11 +351,7 @@
     const todayIso = REFERENCE_DATE.toISOString().slice(0, 10);
 
     if (pleCard) {
-      const nextPle = (data.ples || [])
-        .filter((ple) => ple.status === "upcoming")
-        .filter((ple) => !ple.dateIso || ple.dateIso >= todayIso)
-        .slice()
-        .sort((a, b) => String(a.dateIso || "9999-12-31").localeCompare(String(b.dateIso || "9999-12-31")))[0];
+      const nextPle = findNextPle(todayIso);
 
       if (!nextPle) {
         pleCard.removeAttribute("data-ple-theme");
@@ -363,8 +378,9 @@
         const matchesHtml = matches.length
           ? `<ul class="home-now-list">${matches.map((m) => `<li><span class="home-now-stip">${esc(m.stipulation)}</span>${esc(m.match)}</li>`).join("")}</ul>`
           : `<p class="home-now-empty">Card ainda não anunciado pela WWE.</p>`;
-        const pleFallback = createEventBannerSvg(nextPle.name, nextPle.date, "ple");
-        const pleImg = nextPle.image || pleFallback;
+        const cover = pleCoverImage(nextPle);
+        const pleFallback = cover.fallback;
+        const pleImg = cover.src;
         pleCard.innerHTML = `
           <a class="home-now-banner-link" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}">
             <img class="home-now-banner" src="${esc(pleImg)}" data-fallback-src="${esc(pleFallback)}" alt="${esc(nextPle.name)}" loading="lazy" />
@@ -400,11 +416,11 @@
         const itemsHtml = headlines.map((item) => {
           const certainty = classifyNewsCertainty(item);
           const pubDate = formatNewsDate(item.publishedAt);
-          const safeUrl = safeExternalUrl(item.url);
+          const safeUrl = safeItemUrl(item.url);
           const copy = newsCopy(item);
           return `
             <li>
-              <a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">
+              <a href="${esc(safeUrl)}"${externalLinkAttrs(safeUrl)}>
                 <span class="home-news-title">${esc(copy.title)}</span>
                 <span class="home-news-meta">
                   <span class="news-cert cert-${esc(certainty.key)}">${esc(certainty.label)}</span>

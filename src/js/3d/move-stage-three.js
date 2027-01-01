@@ -11,19 +11,40 @@ import { OutputPass } from "https://esm.sh/three@0.180.0/examples/jsm/postproces
   if (!move || !kit) return;
   const { PI, TAU, clamp, lerp, smooth, buildRig, PALETTES } = kit;
 
-  let renderer, scene, camera, root, lastCanvas, cameraCurrent;
+  let renderer, scene, camera, root, stageRoot, actorRoot, lastCanvas, cameraCurrent;
   let ringSurfaceTexture=null;
   let composer=null,bloomPass=null;
   let environmentTexture=null, quality=1, frameSamples=[], lastQualityCheck=0;
+  let lastThemeKey="";
   const cache = new Map();
+  const cachedMaterials = new Set();
   const mat = (color, rough=.68, metal=.08) => {
     const key=`${color}-${rough}-${metal}`;
-    if(!cache.has(key))cache.set(key,new THREE.MeshPhysicalMaterial({
-      color:color||"#7a8498",roughness:rough,metalness:metal,
-      clearcoat:metal>.18?.42:.12,clearcoatRoughness:.28,envMapIntensity:.72
-    }));
+    if(!cache.has(key)){
+      const material=new THREE.MeshPhysicalMaterial({
+        color:color||"#7a8498",roughness:rough,metalness:metal,
+        clearcoat:metal>.18?.42:.12,clearcoatRoughness:.28,envMapIntensity:.72
+      });
+      cache.set(key,material);
+      cachedMaterials.add(material);
+    }
     return cache.get(key);
   };
+  function clearGroup(group) {
+    if(!group)return;
+    const geometries=new Set();
+    group.traverse((obj)=>{
+      if(obj.geometry)geometries.add(obj.geometry);
+      const materials=Array.isArray(obj.material)?obj.material:[obj.material];
+      materials.forEach((material)=>{
+        if(material&&!cachedMaterials.has(material)){
+          try{material.dispose();}catch(_){/* ignore */}
+        }
+      });
+    });
+    while(group.firstChild)group.remove(group.firstChild);
+    geometries.forEach((geometry)=>{try{geometry.dispose();}catch(_){/* ignore */}});
+  }
   function box(size,color,pos,rot=[0,0,0]) {
     const o=new THREE.Mesh(new THREE.BoxGeometry(...size),mat(color,.72,.08));o.position.set(...pos);o.rotation.set(...rot);o.castShadow=true;o.receiveShadow=true;root.add(o);return o;
   }
@@ -164,30 +185,52 @@ import { OutputPass } from "https://esm.sh/three@0.180.0/examples/jsm/postproces
     lastQualityCheck=now;
   }
   function ensure(canvas,width,height,theme) {
-    if(!renderer||lastCanvas!==canvas){renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;lastCanvas=canvas;cameraCurrent=null;}
+    const palette=theme||app.eventTheme?.palette||{bg:"#070b15",key:"#d9e7ff",fill:"#8cb8ff",rim:"#f1d3ad"};
+    const themeKey=[palette.bg,palette.key,palette.fill,palette.rim].join("|");
+    if(!renderer||lastCanvas!==canvas){
+      if(renderer&&lastCanvas){
+        try{composer?.dispose?.();renderer.dispose?.();}catch(_){/* ignore */}
+      }
+      composer=null;bloomPass=null;scene=null;stageRoot=null;actorRoot=null;cameraCurrent=null;environmentTexture=null;lastThemeKey="";
+      if(ringSurfaceTexture){try{ringSurfaceTexture.dispose();}catch(_){/* ignore */}ringSurfaceTexture=null;}
+      renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});
+      renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+      lastCanvas=canvas;
+    }
     updateQuality(performance.now());
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.matchMedia("(pointer: coarse)").matches?1.25:2)*quality);renderer.setSize(width,height,false);
     setupEnvironment();
-    const palette=theme||app.eventTheme?.palette||{bg:"#070b15",key:"#d9e7ff",fill:"#8cb8ff",rim:"#f1d3ad"};
-    scene=new THREE.Scene();scene.background=new THREE.Color(palette.bg||"#070b15");scene.fog=new THREE.Fog(palette.bg||"#070b15",8,18);scene.environment=environmentTexture;root=new THREE.Group();scene.add(root);
-    scene.add(new THREE.HemisphereLight(palette.key||"#d9e7ff",palette.rim||"#2a1b12",1.7));
-    const key=new THREE.DirectionalLight(palette.key||"#ffe2bd",2.35);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(quality<.85?512:1024,quality<.85?512:1024);key.shadow.radius=4;key.shadow.camera.left=-6;key.shadow.camera.right=6;key.shadow.camera.top=6;key.shadow.camera.bottom=-6;scene.add(key);
-    const fill=new THREE.DirectionalLight(palette.fill||"#8cb8ff",1.15);fill.position.set(5,4,-4);scene.add(fill);
-    const rim=new THREE.DirectionalLight(palette.rim||"#f1d3ad",1.35);rim.position.set(2,5,-6);scene.add(rim);
-    const spotlight=new THREE.SpotLight(palette.key||"#ffe2bd",2.6,14,Math.PI/7,.55,.7);
-    spotlight.position.set(0,7,0);spotlight.target.position.set(0,.2,0);
-    scene.add(spotlight);scene.add(spotlight.target);
-    const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),mat("#101725",.92,.02));floor.rotation.x=-PI/2;floor.receiveShadow=true;scene.add(floor);
-    ring();camera=new THREE.PerspectiveCamera(40,width/height,.1,60);
-    if(!composer){
-      composer=new EffectComposer(renderer);
-      composer.addPass(new RenderPass(scene,camera));
-      bloomPass=new UnrealBloomPass(new THREE.Vector2(width,height),.10,.25,.82);
-      composer.addPass(bloomPass);
-      composer.addPass(new OutputPass());
+    if(!scene||lastThemeKey!==themeKey){
+      if(scene){clearGroup(stageRoot);clearGroup(actorRoot);}
+      scene=new THREE.Scene();scene.background=new THREE.Color(palette.bg||"#070b15");scene.fog=new THREE.Fog(palette.bg||"#070b15",8,18);scene.environment=environmentTexture;
+      stageRoot=new THREE.Group();scene.add(stageRoot);
+      actorRoot=new THREE.Group();scene.add(actorRoot);
+      root=stageRoot;
+      scene.add(new THREE.HemisphereLight(palette.key||"#d9e7ff",palette.rim||"#2a1b12",1.7));
+      const key=new THREE.DirectionalLight(palette.key||"#ffe2bd",2.35);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(quality<.85?512:1024,quality<.85?512:1024);key.shadow.radius=4;key.shadow.camera.left=-6;key.shadow.camera.right=6;key.shadow.camera.top=6;key.shadow.camera.bottom=-6;scene.add(key);
+      const fill=new THREE.DirectionalLight(palette.fill||"#8cb8ff",1.15);fill.position.set(5,4,-4);scene.add(fill);
+      const rim=new THREE.DirectionalLight(palette.rim||"#f1d3ad",1.35);rim.position.set(2,5,-6);scene.add(rim);
+      const spotlight=new THREE.SpotLight(palette.key||"#ffe2bd",2.6,14,Math.PI/7,.55,.7);
+      spotlight.position.set(0,7,0);spotlight.target.position.set(0,.2,0);
+      scene.add(spotlight);scene.add(spotlight.target);
+      const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),mat("#101725",.92,.02));floor.rotation.x=-PI/2;floor.receiveShadow=true;stageRoot.add(floor);
+      ring();
+      camera=new THREE.PerspectiveCamera(40,width/height,.1,60);
+      lastThemeKey=themeKey;
+      if(!composer){
+        composer=new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene,camera));
+        bloomPass=new UnrealBloomPass(new THREE.Vector2(width,height),.10,.25,.82);
+        composer.addPass(bloomPass);
+        composer.addPass(new OutputPass());
+      }else{
+        composer.passes[0].scene=scene;
+        composer.passes[0].camera=camera;
+      }
     }else{
-      composer.passes[0].scene=scene;
-      composer.passes[0].camera=camera;
+      camera.aspect=width/height;camera.updateProjectionMatrix();
+      if(composer?.passes?.[0]){composer.passes[0].scene=scene;composer.passes[0].camera=camera;}
     }
     composer.setSize(width,height);
     bloomPass.enabled=!window.matchMedia("(pointer: coarse)").matches&&quality>.82;
@@ -195,6 +238,8 @@ import { OutputPass } from "https://esm.sh/three@0.180.0/examples/jsm/postproces
   function renderSceneThree(canvas,width,height,type,progress,view={}) {
     const p=clamp(Number(progress)||0,0,1),sample=move.sampleMove(type,p),base=sample.cam||{},midX=(sample.att.x+sample.def.x)/2,midZ=(sample.att.z+sample.def.z)/2;
     ensure(canvas,width,height,view.theme||app.eventTheme?.palette);
+    clearGroup(actorRoot);
+    root=actorRoot;
     const imp=sample.impact,punch=imp?Math.sin(clamp(imp.progress,0,1)*PI)*.26*Math.min(1.5,imp.strength||1):0;
     const az=base.azimuth+Math.sin(p*PI)*.09+(Number(view.userYaw)||0),el=clamp(base.elevation+Math.sin(p*PI*2)*.014+(Number(view.userPitch)||0),.08,1.2),dist=Math.max(4.3,base.distance-.92-Math.sin(p*PI)*.34-punch);
     const target=new THREE.Vector3(clamp(midX*.44,-1.2,1.2),base.targetY-.04,clamp(midZ*.44,-.75,.75));
@@ -203,8 +248,9 @@ import { OutputPass } from "https://esm.sh/three@0.180.0/examples/jsm/postproces
     const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     cameraCurrent.lerp(targetPos,reduce?1:.085);
     camera.position.copy(cameraCurrent);camera.lookAt(target);
-    actor(sample.att,PALETTES.attacker,"move-att",sample.def);
-    actor(sample.def,PALETTES.defender,"move-def",sample.att);
+    const prefix=view.instanceId||"move";
+    actor(sample.att,PALETTES.attacker,`${prefix}-att`,sample.def);
+    actor(sample.def,PALETTES.defender,`${prefix}-def`,sample.att);
     app.rapierPhysics?.step();
     if(imp&&imp.progress>0&&imp.progress<1){const g=new THREE.BufferGeometry(),pts=[];for(let i=0;i<24;i++)pts.push((sample.att.x+sample.def.x)/2+(Math.random()-.5)*.8,(sample.att.y+sample.def.y)/2+(Math.random()-.5)*.8,(sample.att.z+sample.def.z)/2+(Math.random()-.5)*.8);g.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));root.add(new THREE.Points(g,new THREE.PointsMaterial({color:"#f2c14e",size:.04,transparent:true,opacity:.8})));}
     composer.render();return sample;

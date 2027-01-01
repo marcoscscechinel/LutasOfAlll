@@ -20,7 +20,9 @@
   }
 
   function lutImage(name) {
-    return data.wrestlerImages[name] || createFallbackSvg(name);
+    const fallback = createFallbackSvg(name);
+    const raw = data.wrestlerImages && data.wrestlerImages[name];
+    return typeof app.safeAssetUrl === "function" ? app.safeAssetUrl(raw, fallback) : (raw || fallback);
   }
 
   function lutImageFallbackAttr(name) {

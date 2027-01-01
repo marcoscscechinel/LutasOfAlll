@@ -87,7 +87,7 @@
 /* Overview links */
 .overview-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 12px;
 }
 
@@ -150,7 +150,7 @@
 /* KPI Strip */
 .stats-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 12px;
 }
 
@@ -286,7 +286,7 @@
   padding: 8px 13px;
   border-radius: 7px;
   font-size: 0.86rem;
-  min-width: 210px;
+  min-width: min(210px, 100%);
   outline: none;
 }
 

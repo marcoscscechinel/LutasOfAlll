@@ -36,7 +36,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: #070b14;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.035);
 }
 
@@ -46,6 +46,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px 12px;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
   background:
     linear-gradient(180deg, rgba(30, 40, 62, 0.65), rgba(9, 13, 23, 0.9));
   border-bottom: 1px solid #1b2437;
@@ -546,7 +547,7 @@
 
 .guide-matches {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 228px), 1fr));
   gap: 10px;
 }
 
@@ -650,13 +651,13 @@
 
 .guide-glossary-search {
   flex: 1 1 240px;
-  min-width: 200px;
+  min-width: 0;
   padding: 8px 12px;
 }
 
 .guide-glossary-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
   gap: 10px;
   align-items: start;
 }
@@ -810,7 +811,7 @@
   }
 
   .guide-matches {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
   }
 
   .guide-glossary-list {
