@@ -24,5 +24,5 @@ originais e são usados com atribuição no site.
 
 Os tipos de golpe sem GIF livre confirmado (`choke`, `punch`, `stomp` e
 `submission`) usam apenas previews animados locais em SVG, sem clipe externo.
-As referências enciclopédicos de cada tipo ficam em `src/js/data/media-gifs.js`
+As referências enciclopédicas de cada tipo ficam em `src/js/data/media-gifs.js`
 e apontam somente para artigos da Wikipédia em inglês verificados.

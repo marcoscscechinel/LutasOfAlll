@@ -301,6 +301,7 @@
     });
 
     renderAll();
+    if (typeof app.renderMoveCatalog === "function") app.renderMoveCatalog();
     if (typeof app.initHubFilters === "function") app.initHubFilters();
     applyView();
   }

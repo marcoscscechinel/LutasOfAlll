@@ -219,23 +219,52 @@
   }
 
   function moveGifInfo(move, kind) {
-    const gifs = app.MEDIA_GIFS || {};
     const name = String((move && move.name) || "");
     const anim = (move && move.animType) || "slam";
+    const banner = typeof app.createEventBannerSvg === "function"
+      ? app.createEventBannerSvg(name || "Golpe", `${kind || "Golpe"} • GIF não disponível`, "ple")
+      : "";
+
+    // Caminho principal: catálogo local com GIF verificado ou preview SVG animado.
+    if (typeof app.getMoveMediaInfo === "function") {
+      const info = app.getMoveMediaInfo(anim, name);
+      return {
+        src: info.src || banner,
+        fallback: info.fallback || banner,
+        hasGif: Boolean(info.hasGif),
+        mediaKind: info.kind || "preview",
+        credit: info.credit || null,
+        entry: info.entry || null
+      };
+    }
+
+    // Fallback para quando o catálogo ainda não foi carregado.
+    const gifs = app.MEDIA_GIFS || {};
     const byName = gifs.movesByName && Object.prototype.hasOwnProperty.call(gifs.movesByName, name)
       ? gifs.movesByName[name]
       : "";
     const raw = byName || (gifs.moves && gifs.moves[anim]) || "";
-    const fallback = typeof app.createEventBannerSvg === "function"
-      ? app.createEventBannerSvg(name || "Golpe", `${kind || "Golpe"} • GIF não disponível`, "ple")
-      : "";
     const src = typeof app.safeAssetUrl === "function" ? app.safeAssetUrl(raw, "") : String(raw || "");
-    return { src: src || fallback, fallback, hasGif: Boolean(src) };
+    return { src: src || banner, fallback: banner, hasGif: Boolean(src), mediaKind: src ? "gif" : "preview", credit: null, entry: null };
+  }
+
+  function moveCreditHtml(gif) {
+    const safeHref = (url) => (typeof app.safeExternalUrl === "function" ? app.safeExternalUrl(url) : url);
+    if (gif.credit && gif.credit.source) {
+      const author = gif.credit.author || "Wikimedia Commons";
+      const license = gif.credit.license || "Licença livre";
+      return `<span class="move-credit">GIF: <a href="${esc(safeHref(gif.credit.source))}" target="_blank" rel="noopener noreferrer">${esc(author)}</a> · ${esc(license)}</span>`;
+    }
+    return `<span class="move-credit move-credit-preview">Preview animado local em SVG</span>`;
   }
 
   function lutMoveCardHtml(move, kind) {
     const anim = move.animType || "slam";
     const gif = moveGifInfo(move, kind);
+    const altText = gif.hasGif ? `GIF real do golpe ${move.name}` : `Preview animado do golpe ${move.name}`;
+    const wikiHref = gif.entry && gif.entry.wiki
+      ? (typeof app.safeExternalUrl === "function" ? app.safeExternalUrl(gif.entry.wiki) : gif.entry.wiki)
+      : "";
     return `
       <article class="move-card" data-move-kind="${esc(kind)}">
         <div class="move-card-head">
@@ -244,10 +273,14 @@
         </div>
         ${move.alsoKnownAs ? `<p class="move-aka"><strong>Outros nomes na história da WWE:</strong> ${esc(move.alsoKnownAs)}</p>` : ""}
         <p class="move-history">${esc(move.history)}</p>
-        <div class="move-player" data-move-player data-move-anim="${esc(anim)}" data-move-name="${esc(move.name)}" data-move-kind="${esc(kind)}" data-move-gif="${gif.hasGif ? "url" : "fallback"}">
+        <div class="move-player" data-move-player data-move-anim="${esc(anim)}" data-move-name="${esc(move.name)}" data-move-kind="${esc(kind)}" data-move-gif="${gif.hasGif ? "url" : "preview"}">
           <div class="move-viewport">
-            <img class="move-gif" src="${esc(gif.src)}" data-fallback-src="${esc(gif.fallback)}" alt="GIF real do golpe ${esc(move.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            <img class="move-gif" src="${esc(gif.src)}" data-fallback-src="${esc(gif.fallback)}" alt="${esc(altText)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           </div>
+          <p class="move-media-caption">
+            ${moveCreditHtml(gif)}
+            ${wikiHref ? `<a class="move-wiki-link" href="${esc(wikiHref)}" target="_blank" rel="noopener noreferrer">Wikipédia ↗</a>` : ""}
+          </p>
         </div>
       </article>`;
   }
@@ -281,7 +314,7 @@
     }
     return `<div class="moves-intro">
         <p>Os nomes dos golpes são mantidos em inglês, como são conhecidos na WWE. As explicações e a história de cada golpe estão em português.</p>
-        <p>Cada card mostra um GIF real do golpe quando disponível. Se o GIF não carregar, aparece um cartão com o nome do golpe no lugar.</p>
+        <p>Quando existem GIFs livres verificados no Wikimedia Commons, o card mostra o GIF real do golpe; nos demais casos, exibe um preview animado em SVG criado para o painel. Se a mídia não carregar, surge um cartão com o nome do golpe.</p>
       </div>
       ${groups.join("")}`;
   }
@@ -642,6 +675,77 @@
     }
   }
 
+  /* ============================================================
+     Catálogo do hub: famílias de golpes com GIF verificado ou
+     preview SVG animado (dados em MOVE_CATALOG/media-gifs.js).
+     ============================================================ */
+  function moveCatalogMedia(id, entry) {
+    if (typeof app.getMoveMediaInfo === "function") return app.getMoveMediaInfo(id, entry.name);
+    const src = entry.gif && entry.gif.src ? entry.gif.src : "";
+    return {
+      src,
+      fallback: "",
+      hasGif: Boolean(src),
+      kind: entry.animationState || "preview",
+      credit: entry.gif || null
+    };
+  }
+
+  function moveCatalogCardHtml(id, entry) {
+    const media = moveCatalogMedia(id, entry);
+    const visual = media.src || media.fallback || "";
+    const stateIsGif = entry.animationState === "gif";
+    const stateLabel = stateIsGif ? "GIF livre verificado" : "Preview SVG animado";
+    const alt = stateIsGif ? `GIF do golpe ${entry.name}` : `Preview animado do golpe ${entry.name}`;
+    const safeHref = (url) => (typeof app.safeExternalUrl === "function" ? app.safeExternalUrl(url) : url);
+    const credit = media.credit || entry.gif || null;
+    const creditLink = credit && credit.source
+      ? `<a href="${esc(safeHref(credit.source))}" target="_blank" rel="noopener noreferrer">${esc(credit.author || "Wikimedia Commons")}</a>`
+      : "";
+    const creditText = credit
+      ? `${creditLink}${creditLink ? " · " : ""}${esc(credit.license || "Licença livre")}`
+      : "Animação local em SVG";
+    const wiki = entry.wiki
+      ? `<a class="hub-move-wiki" href="${esc(safeHref(entry.wiki))}" target="_blank" rel="noopener noreferrer">Wikipédia ↗</a>`
+      : "";
+
+    return `
+      <article class="hub-move-card" data-move-id="${esc(id)}" data-move-state="${esc(entry.animationState || "preview")}">
+        <div class="hub-move-media">
+          <img class="hub-move-visual" src="${esc(visual)}"${media.fallback ? ` data-fallback-src="${esc(media.fallback)}"` : ""} alt="${esc(alt)}" loading="lazy" decoding="async" width="320" height="240" referrerpolicy="no-referrer" />
+          <span class="hub-move-state ${stateIsGif ? "is-gif" : "is-preview"}">${esc(stateLabel)}</span>
+        </div>
+        <div class="hub-move-body">
+          <div class="hub-move-head">
+            <h3>${esc(entry.name)}</h3>
+            <span class="hub-move-category">${esc(entry.category)}</span>
+          </div>
+          <p class="hub-move-mechanics">${esc(entry.mechanics)}</p>
+          <div class="hub-move-foot">
+            <span class="hub-move-credit">${creditText}</span>
+            ${wiki}
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderMoveCatalog() {
+    const grid = document.getElementById("hub-moves-grid");
+    if (!grid) return;
+    const catalog = app.MOVE_CATALOG;
+    if (!catalog || !Array.isArray(catalog.order) || !catalog.entries) return;
+
+    const cards = catalog.order
+      .map((id) => {
+        const entry = catalog.entries[id];
+        return entry ? moveCatalogCardHtml(id, entry) : "";
+      })
+      .join("");
+
+    grid.innerHTML = cards;
+    grid.dataset.catalogCount = String(catalog.order.length);
+  }
+
   function openLutProfile(name) {
     window.location.href = `lutador.html?id=${encodeURIComponent(wrestlerSlug(name))}`;
   }
@@ -814,5 +918,5 @@
 
     restoreLutFiltersFromUrl();
   }
-  Object.assign(app, { esc, initLutadores, renderLutadores });
+  Object.assign(app, { esc, initLutadores, renderLutadores, renderMoveCatalog });
 })(window.WWEApp);
