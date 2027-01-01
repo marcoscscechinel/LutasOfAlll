@@ -489,7 +489,7 @@
       .map((chapter) => `<button type="button" data-lut-jump="lut-ch-${esc(chapter.title).replace(/[^A-Za-z0-9]+/g, "-")}">${esc(chapter.title)}</button>`)
       .join("");
     const backLink = document.body.dataset.page === "lutador"
-      ? '<a class="lut-back-inline" href="lutadores.html">← Voltar aos lutadores</a>'
+      ? ""
       : '<button type="button" class="lut-back-inline" data-lut-back>← Voltar aos resultados</button>';
 
     container.innerHTML = `

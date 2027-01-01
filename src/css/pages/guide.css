@@ -103,6 +103,16 @@
   background: #070b15;
 }
 
+.guide-stage[data-guide-gif="url"] .guide-viewport {
+  padding: 12px;
+}
+
+.guide-stage[data-guide-gif="url"] .guide-gif {
+  border-radius: var(--radius-sm);
+  background: #f3f5fa;
+  padding: 6px;
+}
+
 .guide-controls {
   display: flex;
   flex-wrap: wrap;

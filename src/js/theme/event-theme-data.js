@@ -32,36 +32,36 @@ export const eventTheme = {
     border: "rgba(216,181,106,.45)"
   },
   chamber: {
-    accent: "#6f86aa",
-    key: "#d5e5ff",
+    accent: "#38bdf8",
+    key: "#e0f2fe",
     fill: "#5878a8",
-    rim: "#9fc5ff",
+    rim: "#93c5fd",
     bg: "#080d18",
-    border: "rgba(111,134,170,.45)"
+    border: "rgba(56,189,248,.45)"
   },
   wrestlemania: {
-    accent: "#b88cff",
-    key: "#eadcff",
-    fill: "#6d91d8",
-    rim: "#d6b7ff",
-    bg: "#10081c",
-    border: "rgba(184,140,255,.45)"
+    accent: "#f59e0b",
+    key: "#fef3c7",
+    fill: "#b45309",
+    rim: "#fde68a",
+    bg: "#1c1306",
+    border: "rgba(245,158,11,.45)"
   },
   wrestlepalooza: {
-    accent: "#22c55e",
-    key: "#c9ffd8",
-    fill: "#3b82f6",
-    rim: "#71ef9a",
-    bg: "#07140c",
-    border: "rgba(34,197,94,.42)"
+    accent: "#a855f7",
+    key: "#f3e8ff",
+    fill: "#6d28d9",
+    rim: "#e9d5ff",
+    bg: "#140b1f",
+    border: "rgba(168,85,247,.45)"
   },
   survivor: {
-    accent: "#f97316",
-    key: "#ffd4ad",
-    fill: "#3b82f6",
-    rim: "#ff9a55",
-    bg: "#190d07",
-    border: "rgba(249,115,22,.45)"
+    accent: "#ef4444",
+    key: "#fee2e2",
+    fill: "#d97706",
+    rim: "#fbbf24",
+    bg: "#1b0a0c",
+    border: "rgba(239,68,68,.45)"
   },
   crown: {
     accent: "#eab308",

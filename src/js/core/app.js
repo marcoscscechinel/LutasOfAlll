@@ -44,7 +44,16 @@
     if (more) {
       const activeInMore = ["duplas", "grupos", "rivalidades"].includes(activePage);
       more.classList.toggle("active", activeInMore);
-      if (activeInMore) more.open = true;
+      const syncMoreNav = () => {
+        const mobileNav = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 720px)").matches;
+        if (mobileNav || activeInMore) more.open = true;
+        else more.open = false;
+      };
+      syncMoreNav();
+      if (typeof window.matchMedia === "function") {
+        const mq = window.matchMedia("(max-width: 720px)");
+        if (typeof mq.addEventListener === "function") mq.addEventListener("change", syncMoreNav);
+      }
     }
   }
 
@@ -219,6 +228,12 @@
       const fallback = image.dataset.fallbackSrc;
       delete image.dataset.fallbackSrc;
       image.src = fallback;
+      const movePlayer = image.closest("[data-move-gif]");
+      if (movePlayer) movePlayer.dataset.moveGif = "preview";
+      const catalogCard = image.closest("[data-move-state]");
+      if (catalogCard) catalogCard.dataset.moveState = "preview";
+      const guideStage = image.closest("[data-guide-gif]");
+      if (guideStage) guideStage.dataset.guideGif = "fallback";
     }, true);
     await loadLiveJson();
     await loadNews();

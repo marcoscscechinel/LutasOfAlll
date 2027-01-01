@@ -68,6 +68,31 @@ textarea:disabled {
   max-inline-size: 100%;
 }
 
+@media (max-width: 720px) {
+  .more-nav {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .more-nav summary {
+    display: none;
+  }
+
+  .more-nav-menu {
+    position: static;
+    display: flex;
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
 @media (max-width: 480px) {
   .news-week,
   .news-list,
@@ -146,18 +171,12 @@ textarea:disabled {
   }
 
   .more-nav {
-    width: 100%;
-  }
-
-  .more-nav summary {
-    width: 100%;
-    justify-content: center;
+    width: auto;
   }
 
   .more-nav-menu {
-    position: static;
-    width: 100%;
-    margin-top: 6px;
+    width: auto;
+    margin-top: 0;
   }
 }
 

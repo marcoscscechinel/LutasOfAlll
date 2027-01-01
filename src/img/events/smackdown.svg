@@ -21,7 +21,7 @@
   <rect x="44" y="42" width="7" height="366" rx="3" fill="#3b82f6"/>
   <rect x="44" y="42" width="712" height="366" rx="6" fill="none" stroke="#3b82f6" stroke-opacity="0.28" stroke-width="1.5"/>
   <text x="74" y="96" fill="#93c5fd" font-family="Arial Narrow, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4">WWE • TODA SEXTA-FEIRA</text>
-  <text x="74" y="218" fill="#f5f7fb" font-family="Arial Narrow, Impact, sans-serif" font-size="56" font-weight="800" letter-spacing="1">FRIDAY NIGHT SMACKDOWN</text>
+  <text x="74" y="218" fill="#f5f7fb" font-family="Arial Narrow, Impact, sans-serif" font-size="40" font-weight="800" letter-spacing="1">FRIDAY NIGHT SMACKDOWN</text>
   <text x="74" y="274" fill="#d0d6e2" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600">Marca Azul • Resumo da noite e resultados</text>
   <text x="74" y="314" fill="#93c5fd" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600">22:00 (Brasília)</text>
   <rect x="74" y="352" width="136" height="4" rx="2" fill="#3b82f6"/>

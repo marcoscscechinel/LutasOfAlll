@@ -41,43 +41,43 @@
 }
 
 [data-ple-theme="chamber"] {
-  --event-accent: #8fa8cf;
-  --event-accent-rgb: 143, 168, 207;
-  --event-key: #d5e5ff;
+  --event-accent: #38bdf8;
+  --event-accent-rgb: 56, 189, 248;
+  --event-key: #e0f2fe;
   --event-fill: #5878a8;
-  --event-rim: #9fc5ff;
+  --event-rim: #93c5fd;
   --event-bg: #080d18;
-  --event-border: rgba(111, 134, 170, .45);
+  --event-border: rgba(56, 189, 248, .45);
 }
 
 [data-ple-theme="wrestlemania"] {
-  --event-accent: #b88cff;
-  --event-accent-rgb: 184, 140, 255;
-  --event-key: #eadcff;
-  --event-fill: #6d91d8;
-  --event-rim: #d6b7ff;
-  --event-bg: #10081c;
-  --event-border: rgba(184, 140, 255, .45);
+  --event-accent: #f59e0b;
+  --event-accent-rgb: 245, 158, 11;
+  --event-key: #fef3c7;
+  --event-fill: #b45309;
+  --event-rim: #fde68a;
+  --event-bg: #1c1306;
+  --event-border: rgba(245, 158, 11, .45);
 }
 
 [data-ple-theme="wrestlepalooza"] {
-  --event-accent: #22c55e;
-  --event-accent-rgb: 34, 197, 94;
-  --event-key: #c9ffd8;
-  --event-fill: #3b82f6;
-  --event-rim: #71ef9a;
-  --event-bg: #07140c;
-  --event-border: rgba(34, 197, 94, .42);
+  --event-accent: #a855f7;
+  --event-accent-rgb: 168, 85, 247;
+  --event-key: #f3e8ff;
+  --event-fill: #6d28d9;
+  --event-rim: #e9d5ff;
+  --event-bg: #140b1f;
+  --event-border: rgba(168, 85, 247, .45);
 }
 
 [data-ple-theme="survivor"] {
-  --event-accent: #f97316;
-  --event-accent-rgb: 249, 115, 22;
-  --event-key: #ffd4ad;
-  --event-fill: #3b82f6;
-  --event-rim: #ff9a55;
-  --event-bg: #190d07;
-  --event-border: rgba(249, 115, 22, .45);
+  --event-accent: #ef4444;
+  --event-accent-rgb: 239, 68, 68;
+  --event-key: #fee2e2;
+  --event-fill: #d97706;
+  --event-rim: #fbbf24;
+  --event-bg: #1b0a0c;
+  --event-border: rgba(239, 68, 68, .45);
 }
 
 [data-ple-theme="crown"] {
@@ -114,8 +114,9 @@
   border-bottom-color: var(--event-accent, var(--gold));
 }
 
+/* O selo WWE mantém o vermelho da marca (contraste do wordmark branco);
+   a cor do evento aparece apenas no filete inferior. */
 .brand-mark {
-  background: var(--event-accent, #c8102e);
   border-bottom-color: var(--event-rim, var(--gold));
 }
 
@@ -144,11 +145,13 @@
   color: var(--event-accent, var(--gold));
 }
 
-.main-tab.active,
-.tab-btn.active {
+body[data-event-theme="raw"] .main-tab.active,
+body[data-event-theme="smackdown"] .main-tab.active,
+body[data-event-theme="raw"] .hub-brand-tabs .tab-btn.active,
+body[data-event-theme="smackdown"] .hub-brand-tabs .tab-btn.active {
   border-color: var(--event-accent, var(--gold));
   background: var(--event-accent, var(--gold));
-  color: #0c0f16;
+  color: #ffffff;
 }
 
 .more-nav {
@@ -158,14 +161,23 @@
 .more-nav summary {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
-  padding: 7px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
   color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
   list-style: none;
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.more-nav summary:hover {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .more-nav summary::-webkit-details-marker {

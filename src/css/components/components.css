@@ -110,6 +110,10 @@
 }
 
 .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
   color: var(--ink);
@@ -118,6 +122,7 @@
   padding: 6px 11px;
   border-radius: 6px;
   cursor: pointer;
+  text-decoration: none;
   transition: all 0.14s ease;
 }
 
@@ -125,6 +130,7 @@
   border-color: var(--gold);
   background: var(--gold-bg);
   color: var(--gold);
+  text-decoration: none;
 }
 
 /* Sub-block headers */
@@ -498,7 +504,7 @@
 }
 
 footer {
-  max-width: 1320px;
+  max-width: var(--content-max);
   margin: 0 auto;
   padding: 20px 20px 40px;
   color: var(--ink-muted);
