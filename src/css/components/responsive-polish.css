@@ -144,6 +144,35 @@ textarea:disabled {
     max-height: 280px;
     margin-top: 8px;
   }
+
+  .hub-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 22px;
+  }
+
+  .hub-hero-mark {
+    display: none;
+  }
+
+  .hub-hero h2 {
+    font-size: 2.15rem;
+  }
+
+  .more-nav {
+    width: 100%;
+  }
+
+  .more-nav summary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .more-nav-menu {
+    position: static;
+    width: 100%;
+    margin-top: 6px;
+  }
 }
 
 @media (pointer: coarse) {

@@ -30,13 +30,13 @@ const navigation = [
   ["ples", "PLEs", "ples.html"],
   ["lutas", "Lutas", "lutas.html"],
   ["lutadores", "Lutadores", "lutadores.html"],
-  ["duplas", "Duplas", "duplas.html"],
-  ["grupos", "Grupos", "grupos.html"],
-  ["rivalidades", "Rivalidades", "rivalidades.html"],
   ["guia", "Guia", "guia.html"]
-]
-  .map(([page, label, href]) => `        <a class="main-tab" data-page="${page}" href="${href}">${label}</a>`)
-  .join("\n");
+].map(([page, label, href]) => `        <a class="main-tab" data-page="${page}" href="${href}">${label}</a>`).join("\n")
+  + `\n        <details class="more-nav"><summary>Mais</summary><div class="more-nav-menu">
+          <a class="main-tab" data-page="duplas" href="duplas.html">Duplas</a>
+          <a class="main-tab" data-page="grupos" href="grupos.html">Grupos</a>
+          <a class="main-tab" data-page="rivalidades" href="rivalidades.html">Rivalidades</a>
+        </div></details>`;
 const changed = [];
 
 for (const page of pages) {
