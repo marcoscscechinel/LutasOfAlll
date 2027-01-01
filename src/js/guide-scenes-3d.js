@@ -104,8 +104,8 @@
         ctx.translate(center.x, center.y);
         ctx.scale(1, ry / rx);
         const g = ctx.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
-        g.addColorStop(0, "rgba(0,0,0,0.62)");
-        g.addColorStop(0.58, "rgba(0,0,0,0.26)");
+        g.addColorStop(0, "rgba(0,0,0,0.42)");
+        g.addColorStop(0.58, "rgba(0,0,0,0.18)");
         g.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -1818,12 +1818,14 @@
     const scene = SCENES[sceneId] || SCENES.singles;
     const p = clamp(Number(progress) || 0, 0, 1);
     const base = scene.cam || {};
+    const sway = Math.sin(p * TAU);
+    const dolly = smooth(clamp(Math.sin(p * PI), 0, 1));
     const cam = {
       azimuth: (base.azimuth != null ? base.azimuth : DEFAULT_CAM.azimuth)
-        + Math.sin(p * TAU) * (base.sway != null ? base.sway : DEFAULT_CAM.sway)
+        + sway * (base.sway != null ? base.sway : DEFAULT_CAM.sway)
         + (Number(view.userYaw) || 0),
       elevation: clamp((base.elevation != null ? base.elevation : DEFAULT_CAM.elevation) + (Number(view.userPitch) || 0), 0.08, 1.3),
-      distance: Math.max(4.2, (base.distance != null ? base.distance : DEFAULT_CAM.distance) + Math.sin(p * PI) * (base.dolly != null ? base.dolly : DEFAULT_CAM.dolly)),
+      distance: Math.max(4.2, (base.distance != null ? base.distance : DEFAULT_CAM.distance) + dolly * (base.dolly != null ? base.dolly : DEFAULT_CAM.dolly)),
       target: {
         x: base.x || 0,
         y: base.y != null ? base.y : DEFAULT_CAM.y,
@@ -1835,6 +1837,15 @@
     const project = (pt) => projectWithBasis(pt, basis, width, height);
 
     drawArenaBackground(ctx, width, height, p, { compact: false });
+
+    ctx.save();
+    const light = ctx.createRadialGradient(width * 0.47, height * 0.34, 0, width * 0.47, height * 0.34, Math.max(width, height) * 0.68);
+    light.addColorStop(0, "rgba(255,230,188,0.10)");
+    light.addColorStop(0.42, "rgba(126,154,190,0.045)");
+    light.addColorStop(1, "rgba(8,12,20,0)");
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, width, height);
+    ctx.restore();
 
     const queue = [];
     if (scene.arena !== false) {

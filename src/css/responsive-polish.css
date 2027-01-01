@@ -93,6 +93,29 @@ textarea:disabled {
   .guide-term-cat {
     text-align: left;
   }
+
+  .guide-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-btn {
+    width: 100%;
+  }
+
+  .guide-speed {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+
+  .guide-phases {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-phase-chip {
+    width: 100%;
+  }
 }
 
 @media (pointer: coarse) {

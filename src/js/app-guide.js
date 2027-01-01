@@ -82,6 +82,9 @@
     const now = typeof timestamp === "number" ? timestamp : Date.now();
     const dt = lastTs ? Math.min(0.06, Math.max(0, (now - lastTs) / 1000)) : 0;
     lastTs = now;
+    const cameraEase = prefersReducedMotion() ? 1 : Math.min(1, dt * 8.5);
+    state.cameraYaw += (state.cameraTargetYaw - state.cameraYaw) * cameraEase;
+    state.cameraPitch += (state.cameraTargetPitch - state.cameraPitch) * cameraEase;
     state.t += (dt * state.speed) / state.duration;
     if (state.t >= 1) state.t -= Math.floor(state.t);
     instance.draw();
@@ -144,6 +147,10 @@
       dragging: false,
       dragX: 0,
       dragY: 0,
+      cameraYaw: 0,
+      cameraPitch: 0,
+      cameraTargetYaw: 0,
+      cameraTargetPitch: 0,
       inView: true,
       lastSample: null,
       phaseIndex: -1,
@@ -215,8 +222,8 @@
       let sample;
       try {
         sample = guideScenes.renderGuideScene(ctx, width, height, state.sceneId, state.t, {
-          userYaw: state.userYaw,
-          userPitch: state.userPitch
+          userYaw: state.cameraYaw,
+          userPitch: state.cameraPitch
         });
       } catch (err) {
         if (dom.loadError && dom.loadError.hidden) {
@@ -300,6 +307,10 @@
       state.t = 0;
       state.userYaw = 0;
       state.userPitch = 0;
+      state.cameraYaw = 0;
+      state.cameraPitch = 0;
+      state.cameraTargetYaw = 0;
+      state.cameraTargetPitch = 0;
       draw();
     }
 
@@ -411,7 +422,7 @@
           : `${total} termos`;
       }
       if (!list.length) {
-        dom.glossaryList.innerHTML = `<p class="guide-empty">Nenhum termo encontrado${q ? ` para “${esc(q)}”` : ""}. Tente buscar por outro nome ou limpar o filtro de categoria.</p>`;
+        dom.glossaryList.innerHTML = `<p class="guide-empty">Não encontrei nenhum termo${q ? ` com “${esc(q)}”` : ""}. Tente outro nome ou limpe o filtro.</p>`;
         return;
       }
       const highlightTerm = normalize(q);
@@ -453,6 +464,10 @@
       state.t = 0;
       state.userYaw = 0;
       state.userPitch = 0;
+      state.cameraYaw = 0;
+      state.cameraPitch = 0;
+      state.cameraTargetYaw = 0;
+      state.cameraTargetPitch = 0;
       state.lastSample = null;
       state.phaseIndex = -1;
       state.playing = false;
@@ -588,8 +603,14 @@
       const dy = (event.clientY || 0) - state.dragY;
       state.dragX = event.clientX || 0;
       state.dragY = event.clientY || 0;
-      state.userYaw = clamp(state.userYaw + dx * 0.009, -1.25, 1.25);
-      state.userPitch = clamp(state.userPitch + dy * 0.006, -0.22, 0.62);
+      state.cameraTargetYaw = clamp(state.cameraTargetYaw + dx * 0.009, -1.25, 1.25);
+      state.cameraTargetPitch = clamp(state.cameraTargetPitch + dy * 0.006, -0.22, 0.62);
+      state.userYaw = state.cameraTargetYaw;
+      state.userPitch = state.cameraTargetPitch;
+      if (prefersReducedMotion()) {
+        state.cameraYaw = state.cameraTargetYaw;
+        state.cameraPitch = state.cameraTargetPitch;
+      }
       if (!state.playing) draw();
     });
     const endDrag = () => { state.dragging = false; };
@@ -599,6 +620,10 @@
     on(canvas, "dblclick", () => {
       state.userYaw = 0;
       state.userPitch = 0;
+      state.cameraYaw = 0;
+      state.cameraPitch = 0;
+      state.cameraTargetYaw = 0;
+      state.cameraTargetPitch = 0;
       draw();
     });
     on(canvas, "keydown", (event) => {

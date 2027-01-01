@@ -501,7 +501,7 @@ test("guia monta palco 3D, busca na URL, toca, pausa, navega, filtra e pesquisa 
   assert.match(ids["guide-glossary-list"].innerHTML, /guide-term highlighted/);
   search.value = "termo-que-nao-existe";
   search.dispatch("input", { target: search });
-  assert.match(ids["guide-glossary-list"].innerHTML, /Nenhum termo encontrado/);
+  assert.match(ids["guide-glossary-list"].innerHTML, /Não encontrei nenhum termo/);
   search.value = "";
   search.dispatch("input", { target: search });
   assert.equal(ids["guide-glossary-count"].textContent, "50 termos");
