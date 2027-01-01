@@ -8,7 +8,7 @@ import vm from "node:vm";
 const root = fileURLToPath(new URL("../", import.meta.url));
 
 async function loadMovesData() {
-  const code = await fs.readFile(path.join(root, "src", "js", "moves-data.js"), "utf8");
+  const code = await fs.readFile(path.join(root, "src", "js", "data", "moves-data.js"), "utf8");
   const app = {};
   vm.runInNewContext(code, { window: { WWEApp: app } }, { filename: "moves-data.js" });
   return app;

@@ -56,7 +56,7 @@ async function loadMoveStage() {
     },
     addEventListener() {}
   };
-  const code = await fs.readFile(path.join(root, "src", "js", "move-stage-3d.js"), "utf8");
+  const code = await fs.readFile(path.join(root, "src", "js", "3d", "move-stage-3d.js"), "utf8");
   vm.runInNewContext(code, { window: windowObj, console }, { filename: "move-stage-3d.js" });
 
   function advanceFrame(timestamp) {

@@ -8,7 +8,7 @@ import vm from "node:vm";
 const root = fileURLToPath(new URL("../", import.meta.url));
 
 async function loadNewsPt() {
-  const code = await fs.readFile(path.join(root, "src", "js", "news-pt.js"), "utf8");
+  const code = await fs.readFile(path.join(root, "src", "js", "data", "news-pt.js"), "utf8");
   const app = {};
   vm.runInNewContext(code, { window: { WWEApp: app } }, { filename: "news-pt.js" });
   return app;

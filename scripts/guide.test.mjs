@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const JS_ORDER = ["move-stage-3d.js", "guide-data.js", "guide-scenes-3d.js", "app-guide.js"];
+const JS_ORDER = ["3d/move-stage-3d.js", "data/guide-data.js", "3d/guide-scenes-3d.js", "pages/app-guide.js"];
 
 function makeContext() {
   const calls = [];

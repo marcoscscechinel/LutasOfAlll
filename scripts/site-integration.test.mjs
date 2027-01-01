@@ -159,7 +159,7 @@ test("app.js integra o guia e guide.css define o palco 16:9 e os componentes", a
   assert.ok(js.includes("initGuide"), "app.js deve inicializar o guia");
 
   const mainCss = await read("src/css/main.css");
-  assert.ok(mainCss.includes('@import url("./guide.css")'), "main.css deve importar guide.css");
+  assert.ok(mainCss.includes('@import url("./pages/guide.css")'), "main.css deve importar guide.css");
 
   const css = await read("src/css/pages/guide.css");
   for (const selector of [
@@ -204,7 +204,7 @@ test("CSS compartilhado define tokens e protege grids, foco e controles em telas
   for (const token of ["--content-max", "--page-gutter", "--space-4", "--focus-ring", "--display-font"]) {
     assert.ok(tokens.includes(token), `tokens.css: falta ${token}`);
   }
-  assert.ok(mainCss.includes('@import url("./responsive-polish.css")'), "main.css deve carregar os ajustes compartilhados");
+  assert.ok(mainCss.includes('@import url("./components/responsive-polish.css")'), "main.css deve carregar os ajustes compartilhados");
   assert.match(responsive, /\.news-week,[\s\S]*?minmax\(min\(100%,\s*19rem\),\s*1fr\)/);
   assert.match(responsive, /@media \(pointer:\s*coarse\)/, "alvos de toque devem ganhar mais área");
   assert.match(responsive, /textarea,\s*\[tabindex\]\):focus-visible/, "campos e controles focáveis precisam de foco visível");
