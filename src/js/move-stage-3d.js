@@ -88,13 +88,31 @@
   /* ---------------- Poses e esqueleto 3D ---------------- */
 
   const POSE_DEFAULTS = {
-    x: 0, y: 0.95, z: 0, yaw: PI / 2, tilt: 0, roll: 0,
+    x: 0, y: 0.95, z: 0, yaw: PI / 2, tilt: 0, roll: 0, floorY: 0,
     armL: [0.25, 0.28, 0.35], armR: [0.25, 0.28, 0.35],
     legL: [0.04, 0.09, 0.12], legR: [0.04, 0.09, 0.12]
+  };
+  const POSE_LIMBS = ["armL", "armR", "legL", "legR"];
+  const POSE_SCALARS = ["x", "y", "z", "yaw", "tilt", "roll", "floorY"];
+  const LIMB_LIMITS = {
+    arm: [[-1.2, 3.3], [-0.45, 1.55], [0, 3.05]],
+    leg: [[-1.5, 3.2], [-0.45, 1.25], [0, 3.05]]
   };
 
   function makePose(overrides = {}) {
     return Object.assign({}, POSE_DEFAULTS, overrides);
+  }
+
+  function clonePose(pose) {
+    const src = pose || {};
+    const out = makePose(src);
+    POSE_LIMBS.forEach((key) => {
+      const arr = Array.isArray(src[key]) ? src[key] : POSE_DEFAULTS[key];
+      out[key] = [Number(arr[0]) || 0, Number(arr[1]) || 0, Number(arr[2]) || 0];
+    });
+    out.floorY = Number.isFinite(Number(src.floorY)) ? Number(src.floorY) : 0;
+    if (src.motion) out.motion = src.motion;
+    return out;
   }
 
   function lerpPose(a, b, k) {
@@ -102,9 +120,236 @@
     return {
       x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), z: lerp(a.z, b.z, k),
       yaw: lerp(a.yaw, b.yaw, k), tilt: lerp(a.tilt, b.tilt, k), roll: lerp(a.roll, b.roll, k),
+      floorY: lerp(a.floorY || 0, b.floorY || 0, k),
       armL: mixArr(a.armL, b.armL), armR: mixArr(a.armR, b.armR),
       legL: mixArr(a.legL, b.legL), legR: mixArr(a.legR, b.legR)
     };
+  }
+
+  /* Hermite cúbico com tangentes de Catmull-Rom: o movimento atravessa os
+     keyframes com inércia em vez de parar e recomeçar em cada pose. */
+  function hermiteScalar(v0, v1, v2, v3, t0, t1, t2, t3, u, hasPrev, hasNext) {
+    const dt = t2 - t1;
+    const m1 = hasPrev ? ((v2 - v0) / Math.max(1e-6, t2 - t0)) * dt * 0.72 : 0;
+    const m2 = hasNext ? ((v3 - v1) / Math.max(1e-6, t3 - t1)) * dt * 0.72 : 0;
+    const u2 = u * u;
+    const u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * v1 + (u3 - 2 * u2 + u) * m1 + (-2 * u3 + 3 * u2) * v2 + (u3 - u2) * m2;
+  }
+
+  function samplePoseKeys(keys, p, getPose) {
+    if (!keys || !keys.length) return makePose();
+    const q = clamp(Number(p) || 0, 0, 1);
+    if (q <= keys[0].t) return clonePose(getPose(keys[0]));
+    const last = keys[keys.length - 1];
+    if (q >= last.t) return clonePose(getPose(last));
+    let i = 1;
+    while (i < keys.length - 1 && q > keys[i].t) i += 1;
+    const k0 = keys[i - 1];
+    const k1 = keys[i];
+    const kPrev = keys[i - 2] || null;
+    const kNext = keys[i + 1] || null;
+    const span = Math.max(1e-6, k1.t - k0.t);
+    const u = clamp((q - k0.t) / span, 0, 1);
+    const p0 = getPose(k0);
+    const p1 = getPose(k1);
+    const pPrev = kPrev ? getPose(kPrev) : null;
+    const pNext = kNext ? getPose(kNext) : null;
+    const t0 = kPrev ? kPrev.t : k0.t;
+    const t3 = kNext ? kNext.t : k1.t;
+    const hasPrev = Boolean(kPrev);
+    const hasNext = Boolean(kNext);
+    const out = makePose();
+    POSE_SCALARS.forEach((key) => {
+      const v1 = Number(p0[key]) || 0;
+      const v2 = Number(p1[key]) || 0;
+      const v0 = pPrev ? (Number(pPrev[key]) || 0) : v1;
+      const v3 = pNext ? (Number(pNext[key]) || 0) : v2;
+      let v = hermiteScalar(v0, v1, v2, v3, t0, k0.t, k1.t, t3, u, hasPrev, hasNext);
+      if (key === "y") {
+        v = clamp(v, Math.max(0.12, Math.min(v1, v2) - 0.05), Math.max(v1, v2) + 0.05);
+      } else if (key === "floorY") {
+        v = clamp(v, Math.min(v1, v2) - 0.02, Math.max(v1, v2) + 0.02);
+      }
+      out[key] = Number.isFinite(v) ? v : v1;
+    });
+    POSE_LIMBS.forEach((key) => {
+      const base = POSE_DEFAULTS[key];
+      const a = Array.isArray(p0[key]) ? p0[key] : base;
+      const b = Array.isArray(p1[key]) ? p1[key] : base;
+      const pa = pPrev && Array.isArray(pPrev[key]) ? pPrev[key] : a;
+      const pb = pNext && Array.isArray(pNext[key]) ? pNext[key] : b;
+      const limits = key.startsWith("arm") ? LIMB_LIMITS.arm : LIMB_LIMITS.leg;
+      out[key] = [0, 1, 2].map((j) => {
+        const v = hermiteScalar(Number(pa[j]) || 0, Number(a[j]) || 0, Number(b[j]) || 0, Number(pb[j]) || 0, t0, k0.t, k1.t, t3, u, hasPrev, hasNext);
+        return Number.isFinite(v) ? clamp(v, limits[j][0], limits[j][1]) : (Number(a[j]) || 0);
+      });
+    });
+    if (p0.motion || p1.motion) {
+      // metadados de movimento não são interpolados aqui
+    }
+    return out;
+  }
+
+  /* ============================================================
+     Física procedural dos lutadores
+     - Inércia de tronco e membros (arrasto, aceleração e frenagem)
+     - Passada procedural proporcional à velocidade no chão
+     - Física de voo (braços e joelhos reagindo a subida/queda)
+     - Compressão de aterrissagem e amortecimento ragdoll no chão
+     - Respiração/postura viva mesmo em poses paradas
+     ============================================================ */
+  function applyPosePhysics(rawPose, opts = {}) {
+    const pose = clonePose(rawPose);
+    delete pose.motion;
+    const samplePose = typeof opts.samplePose === "function" ? opts.samplePose : null;
+    if (!samplePose) return pose;
+    const p = clamp(Number(opts.p) || 0, 0, 1);
+    const duration = Math.max(0.5, Number(opts.duration) || 4);
+    const floorY = Number.isFinite(Number(opts.floorY)) ? Number(opts.floorY) : (Number.isFinite(pose.floorY) ? pose.floorY : 0);
+    const seed = Number(opts.seed) || 0;
+    const eps = Math.min(0.02, Math.max(0.0035, 0.055 / duration));
+    const pA = Math.max(0, p - eps);
+    const pB = Math.min(1, p + eps);
+    const pa = samplePose(pA);
+    const pb = samplePose(pB);
+    const spanTotal = Math.max(0.02, (pB - pA) * duration);
+    const half = Math.max(0.012, (p - pA) * duration);
+    const vx = clamp((pb.x - pa.x) / spanTotal, -9, 9);
+    const vy = clamp((pb.y - pa.y) / spanTotal, -12, 12);
+    const vz = clamp((pb.z - pa.z) / spanTotal, -9, 9);
+    const ax = clamp((pb.x - 2 * pose.x + pa.x) / (half * half), -24, 24);
+    const az = clamp((pb.z - 2 * pose.z + pa.z) / (half * half), -24, 24);
+    const speed = Math.hypot(vx, vz);
+    const height = pose.y - floorY;
+    const tiltAbs = Math.abs(pose.tilt);
+    const upright = (1 - smooth(clamp((tiltAbs - 0.62) / 0.55, 0, 1)))
+      * smooth(clamp((height - 0.40) / 0.22, 0, 1));
+    const time = p * duration;
+    const sinY = Math.sin(pose.yaw);
+    const cosY = Math.cos(pose.yaw);
+    const vForward = vx * sinY + vz * cosY;
+    const vRight = vx * cosY - vz * sinY;
+    const aForward = ax * sinY + az * cosY;
+    const aRight = ax * cosY - az * sinY;
+
+    // 1) Respiração e postura viva
+    const idle = upright * clamp(1 - speed / 1.8, 0, 1);
+    const breath = Math.sin(time * 2.35 + seed * 1.9);
+    const sway = Math.sin(time * 1.45 + seed * 2.7);
+    pose.tilt += breath * 0.012 * idle;
+    pose.roll += sway * 0.016 * idle;
+    pose.armL[0] += breath * 0.035 * idle;
+    pose.armR[0] += breath * 0.03 * idle;
+    pose.armL[1] += (0.5 + 0.5 * breath) * 0.035 * idle;
+    pose.armR[1] += (0.5 - 0.5 * breath) * 0.03 * idle;
+    pose.legL[2] += breath * 0.018 * idle;
+    pose.legR[2] += breath * 0.018 * idle;
+
+    // 2) Passada procedural para corrida, aproximação e troca de base
+    const airLift = smooth(clamp((height - 1.12) / 0.28, 0, 1));
+    const gait = upright * smooth(clamp((speed - 0.85) / 2.1, 0, 1)) * (1 - airLift);
+    let stridePhase = 0;
+    if (gait > 0.001) {
+      const cadence = 5.2 + Math.min(6.5, speed * 1.25);
+      stridePhase = time * cadence + seed * 1.3;
+      const stride = Math.sin(stridePhase);
+      const bendL = Math.max(0, Math.sin(stridePhase + 0.75));
+      const bendR = Math.max(0, Math.sin(stridePhase + PI + 0.75));
+      pose.legL[0] += stride * 0.56 * gait;
+      pose.legR[0] -= stride * 0.56 * gait;
+      pose.legL[2] += bendL * 0.62 * gait;
+      pose.legR[2] += bendR * 0.62 * gait;
+      pose.legL[1] += 0.03 * bendL * gait;
+      pose.legR[1] += 0.03 * bendR * gait;
+      pose.armL[0] -= stride * 0.42 * gait;
+      pose.armR[0] += stride * 0.42 * gait;
+      pose.armL[2] += bendR * 0.32 * gait;
+      pose.armR[2] += bendL * 0.32 * gait;
+      pose.y += Math.abs(Math.cos(stridePhase)) * 0.028 * gait;
+      pose.tilt += (0.075 + clamp(vForward * 0.012, -0.08, 0.12)) * gait;
+      pose.roll += -stride * 0.028 * gait;
+    }
+
+    // 3) Arrasto e inércia dos membros durante deslocamento e frenagem
+    if (upright > 0.001) {
+      const trail = clamp(vForward * 0.045, -0.34, 0.34) * upright;
+      pose.armL[0] -= trail * 0.55;
+      pose.armR[0] -= trail * 0.55;
+      pose.armL[1] += Math.abs(trail) * 0.26;
+      pose.armR[1] += Math.abs(trail) * 0.26;
+      const thrown = smooth(clamp((-aForward - 2.5) / 14, 0, 1)) * upright;
+      pose.armL[1] += thrown * 0.28;
+      pose.armR[1] += thrown * 0.28;
+      pose.tilt += clamp(aForward * 0.011, -0.16, 0.2) * upright;
+      pose.roll += clamp(-aRight * 0.012 - vRight * 0.018, -0.18, 0.18) * upright;
+      pose.legL[1] += clamp(vRight * 0.02, -0.1, 0.1) * upright;
+      pose.legR[1] -= clamp(vRight * 0.02, -0.1, 0.1) * upright;
+    }
+
+    // 4) Física no ar: membros reagem à subida e à queda
+    if (airLift > 0.001) {
+      const rise = clamp(vy / 5, -1, 1);
+      const fall = Math.max(0, -rise);
+      pose.armL[1] += (0.12 + fall * 0.22) * airLift;
+      pose.armR[1] += (0.12 + fall * 0.22) * airLift;
+      pose.armL[0] += (-rise * 0.1 + fall * 0.16) * airLift;
+      pose.armR[0] += (-rise * 0.1 + fall * 0.16) * airLift;
+      pose.legL[2] += (0.18 + Math.max(0, rise) * 0.22) * airLift;
+      pose.legR[2] += (0.14 + Math.max(0, rise) * 0.18) * airLift;
+      pose.tilt += clamp(-vy * 0.018, -0.1, 0.14) * airLift;
+    }
+
+    // 5) Compressão de aterrissagem (joelhos e tronco absorvem o peso)
+    if (upright > 0.001 && vy < -0.35) {
+      const near = smooth(clamp((1.0 - height) / 0.26, 0, 1));
+      const landing = upright * near * smooth(clamp((-vy - 0.3) / 3.4, 0, 1));
+      if (landing > 0.001) {
+        pose.y -= landing * 0.1;
+        pose.tilt += landing * 0.2;
+        pose.legL[2] += landing * 0.62;
+        pose.legR[2] += landing * 0.58;
+        pose.legL[0] += landing * 0.26;
+        pose.legR[0] += landing * 0.22;
+        pose.armL[1] += landing * 0.22;
+        pose.armR[1] += landing * 0.22;
+        pose.armL[0] -= landing * 0.15;
+        pose.armR[0] -= landing * 0.15;
+      }
+    }
+
+    // 6) Amortecimento ragdoll: corpo caído ainda quica e espalha os membros
+    const downed = 1 - upright;
+    if (downed > 0.2 && height < 0.55 && vy < -0.25) {
+      const slam = downed * smooth(clamp((-vy - 0.15) / 3.2, 0, 1)) * smooth(clamp((0.55 - height) / 0.25, 0, 1));
+      if (slam > 0.001) {
+        pose.y += slam * 0.05;
+        pose.armL[1] += slam * 0.28;
+        pose.armR[1] += slam * 0.24;
+        pose.legL[2] += slam * 0.22;
+        pose.legR[2] += slam * 0.18;
+        pose.legL[1] += slam * 0.12;
+        pose.legR[1] += slam * 0.12;
+        pose.roll += slam * 0.14;
+      }
+    }
+
+    // 7) Limites físicos e sanitização
+    pose.y = Math.max(floorY + 0.12, pose.y);
+    pose.tilt = clamp(pose.tilt, -PI * 1.6, PI * 1.6);
+    pose.roll = clamp(pose.roll, -1.4, 1.4);
+    POSE_LIMBS.forEach((key) => {
+      const limits = key.startsWith("arm") ? LIMB_LIMITS.arm : LIMB_LIMITS.leg;
+      pose[key] = [0, 1, 2].map((j) => {
+        const v = Number(pose[key][j]);
+        return Number.isFinite(v) ? clamp(v, limits[j][0], limits[j][1]) : POSE_DEFAULTS[key][j];
+      });
+    });
+    pose.motion = {
+      vx, vy, vz, speed, time, upright, airLift, gait,
+      stride: stridePhase, seed, ax, az, floorY
+    };
+    return pose;
   }
 
   function comboLimbDir(pitch, out, side) {
@@ -133,10 +378,24 @@
   function buildRig(pose) {
     const p = makePose(pose);
     const local = {};
+    const hy = BODY.headY;
+    const hr = BODY.headR;
     local.pelvis = vec(0, 0, 0);
     local.chest = vec(0, 0.44, 0);
     local.neck = vec(0, BODY.shoulderY + 0.08, 0);
-    local.head = vec(0, BODY.headY, 0);
+    local.head = vec(0, hy, 0);
+    // Pontos de modelagem do rosto (frente = +Z local)
+    local.headFront = vec(0, hy - 0.005, hr * 0.98);
+    local.headTop = vec(0, hy + hr * 0.92, 0);
+    local.eyeL = vec(-0.06, hy + 0.028, hr * 0.92);
+    local.eyeR = vec(0.06, hy + 0.028, hr * 0.92);
+    local.browL = vec(-0.066, hy + 0.062, hr * 0.88);
+    local.browR = vec(0.066, hy + 0.062, hr * 0.88);
+    local.nose = vec(0, hy - 0.016, hr * 1.08);
+    local.mouth = vec(0, hy - 0.078, hr * 0.96);
+    local.chin = vec(0, hy - hr * 0.86, 0.05);
+    local.earL = vec(-hr * 0.96, hy - 0.005, 0);
+    local.earR = vec(hr * 0.96, hy - 0.005, 0);
     local.shoulderL = vec(-BODY.shoulderX, BODY.shoulderY, 0);
     local.shoulderR = vec(BODY.shoulderX, BODY.shoulderY, 0);
     local.hipL = vec(-BODY.hipX, 0, 0);
@@ -147,6 +406,7 @@
       const upper = comboLimbDir(pitch, out, side * 0.55);
       const fore = comboLimbDir(pitch + elbow, out * 0.8, side * 0.2);
       local[key + "Elbow"] = add(local[origin], scale(upper, BODY.upperArm));
+      local[key + "Wrist"] = add(local[key + "Elbow"], scale(fore, BODY.forearm * 0.8));
       local[key + "Hand"] = add(local[key + "Elbow"], scale(fore, BODY.forearm));
     });
 
@@ -165,6 +425,11 @@
     const world = {};
     Object.keys(local).forEach((key) => { world[key] = transformBodyPoint(local[key], p); });
     world.ground = vec(p.x, 0.015, p.z);
+    world.meta = {
+      yaw: p.yaw, tilt: p.tilt, roll: p.roll,
+      floorY: p.floorY || 0, motion: p.motion || null,
+      seed: (p.motion && p.motion.seed) || 0
+    };
     return world;
   }
 
@@ -508,6 +773,10 @@
     return CHOREO_CACHE.get(key);
   }
 
+  function samplePoseField(keys, field, q) {
+    return samplePoseKeys(keys, q, (key) => key[field]);
+  }
+
   function sampleMove(type, progress) {
     const chor = getChoreography(type);
     const p = clamp(Number(progress) || 0, 0, 1);
@@ -515,11 +784,16 @@
     let idx = 0;
     while (idx < keys.length - 2 && p > keys[idx + 1].t) idx += 1;
     const a = keys[idx];
-    const b = keys[idx + 1] || a;
-    const local = b.t > a.t ? clamp((p - a.t) / (b.t - a.t), 0, 1) : 1;
-    const k = smooth(local);
-    const att = lerpPose(a.att, b.att, k);
-    const def = lerpPose(a.def, b.def, k);
+    const rawAtt = samplePoseField(keys, "att", p);
+    const rawDef = samplePoseField(keys, "def", p);
+    const att = applyPosePhysics(rawAtt, {
+      samplePose: (q) => samplePoseField(keys, "att", q),
+      p, duration: chor.duration, floorY: 0, seed: 1
+    });
+    const def = applyPosePhysics(rawDef, {
+      samplePose: (q) => samplePoseField(keys, "def", q),
+      p, duration: chor.duration, floorY: 0, seed: 2
+    });
     let impact = null;
     if (chor.impactAt != null && p >= chor.impactAt) {
       const seconds = (p - chor.impactAt) * chor.duration;
@@ -673,11 +947,12 @@
     });
   }
 
-  function pushCircle(queue, point, radius, fill, stroke = "rgba(3,6,12,0.65)", depthBias = 0) {
+  function pushCircle(queue, point, radius, fill, stroke = "rgba(3,6,12,0.65)", depthBias = 0, opts = {}) {
     if (!point) return;
     const light = typeof fill === "string" ? shade(fill, 0.38) : (fill.light || "#ffffff");
     const base = typeof fill === "string" ? fill : (fill.base || fill.dark || "#888888");
     const dark = typeof fill === "string" ? shade(fill, -0.52) : (fill.dark || "#222222");
+    const specular = opts.specular !== false;
     queue.push({
       depth: point.z + depthBias,
       draw(ctx) {
@@ -693,6 +968,22 @@
         ctx.strokeStyle = stroke;
         ctx.lineWidth = Math.max(1, r * 0.12);
         ctx.stroke();
+        if (specular && r > 2.4) {
+          const sx = point.x - r * 0.34;
+          const sy = point.y - r * 0.4;
+          const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 0.48);
+          sg.addColorStop(0, "rgba(255,255,255,0.5)");
+          sg.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.arc(sx, sy, r * 0.48, 0, TAU);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,232,196,0.28)";
+          ctx.lineWidth = Math.max(1, r * 0.1);
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, r * 0.84, PI * 0.06, PI * 0.42);
+          ctx.stroke();
+        }
       }
     });
   }
@@ -944,9 +1235,19 @@
     return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), z: lerp(a.z, b.z, t), scale: lerp(a.scale, b.scale, t) };
   }
 
-  function pushLimb(queue, a, b, radiusA, radiusB, color, depthBias = 0) {
+  /* Segmento de membro com volume: cápsula com bojo muscular (bulge),
+     gradiente de luz direcional, brilho especular, luz de recorte e contorno. */
+  function pushLimb(queue, a, b, radiusA, radiusB, color, depthBias = 0, opts = {}) {
     if (!a || !b) return;
     const depth = (a.z + b.z) / 2 + depthBias;
+    const bulge = Number.isFinite(opts.bulge) ? Math.max(0.85, Math.min(1.5, opts.bulge)) : 1;
+    const spec = Number.isFinite(opts.spec) ? opts.spec : 0.24;
+    const rim = opts.rim !== false;
+    const lightK = Number.isFinite(opts.light) ? opts.light : 0.4;
+    const darkK = Number.isFinite(opts.dark) ? opts.dark : 0.54;
+    const strokeAlpha = Number.isFinite(opts.strokeAlpha) ? opts.strokeAlpha : 0.62;
+    const strokeK = Number.isFinite(opts.strokeK) ? opts.strokeK : 0.14;
+    const shadow = opts.shadow !== false;
     queue.push({
       depth,
       draw(ctx) {
@@ -960,35 +1261,64 @@
         const nx = -uy;
         const ny = ux;
         const phi = Math.atan2(uy, ux);
-        ctx.beginPath();
-        ctx.moveTo(a.x + nx * ra, a.y + ny * ra);
-        ctx.lineTo(b.x + nx * rb, b.y + ny * rb);
-        ctx.arc(b.x, b.y, rb, phi + PI / 2, phi - PI / 2, true);
-        ctx.lineTo(a.x - nx * ra, a.y - ny * ra);
-        ctx.arc(a.x, a.y, ra, phi - PI / 2, phi + PI / 2, true);
-        ctx.closePath();
         const lightSide = (nx * -0.5 + ny * -0.86) >= 0 ? 1 : -1;
         const mx = (a.x + b.x) / 2;
         const my = (a.y + b.y) / 2;
         const r = Math.max(ra, rb);
+        const rc = ((ra + rb) / 2) * (2 * bulge - 1);
+        if (shadow && r > 2.2) {
+          ctx.save();
+          ctx.strokeStyle = "rgba(2,5,12,0.2)";
+          ctx.lineWidth = Math.max(1.4, r * 0.4);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(a.x - nx * lightSide * ra * 0.36, a.y - ny * lightSide * ra * 0.36);
+          ctx.quadraticCurveTo(mx - nx * lightSide * rc * 0.36, my - ny * lightSide * rc * 0.36, b.x - nx * lightSide * rb * 0.36, b.y - ny * lightSide * rb * 0.36);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.beginPath();
+        if (bulge > 1.001) {
+          ctx.moveTo(a.x + nx * ra, a.y + ny * ra);
+          ctx.quadraticCurveTo(mx + nx * rc, my + ny * rc, b.x + nx * rb, b.y + ny * rb);
+          ctx.arc(b.x, b.y, rb, phi + PI / 2, phi - PI / 2, true);
+          ctx.quadraticCurveTo(mx - nx * rc, my - ny * rc, a.x - nx * ra, a.y - ny * ra);
+          ctx.arc(a.x, a.y, ra, phi - PI / 2, phi + PI / 2, true);
+        } else {
+          ctx.moveTo(a.x + nx * ra, a.y + ny * ra);
+          ctx.lineTo(b.x + nx * rb, b.y + ny * rb);
+          ctx.arc(b.x, b.y, rb, phi + PI / 2, phi - PI / 2, true);
+          ctx.lineTo(a.x - nx * ra, a.y - ny * ra);
+          ctx.arc(a.x, a.y, ra, phi - PI / 2, phi + PI / 2, true);
+        }
+        ctx.closePath();
         const g = ctx.createLinearGradient(
           mx + nx * lightSide * r, my + ny * lightSide * r,
           mx - nx * lightSide * r, my - ny * lightSide * r
         );
-        g.addColorStop(0, shade(color, 0.36));
+        g.addColorStop(0, shade(color, lightK));
         g.addColorStop(0.42, color);
         g.addColorStop(0.85, shade(color, -0.34));
-        g.addColorStop(1, shade(color, -0.52));
+        g.addColorStop(1, shade(color, -darkK));
         ctx.fillStyle = g;
         ctx.fill();
-        ctx.strokeStyle = "rgba(2,4,9,0.62)";
-        ctx.lineWidth = Math.max(1, r * 0.15);
+        ctx.strokeStyle = `rgba(2,4,9,${strokeAlpha})`;
+        ctx.lineWidth = Math.max(1, r * strokeK);
         ctx.stroke();
-        if (r > 2.6) {
+        if (rim && r > 2.6) {
           ctx.beginPath();
-          ctx.moveTo(a.x + nx * lightSide * ra * 0.42, a.y + ny * lightSide * ra * 0.42);
-          ctx.lineTo(b.x + nx * lightSide * rb * 0.42, b.y + ny * lightSide * rb * 0.42);
-          ctx.strokeStyle = "rgba(255,255,255,0.2)";
+          ctx.moveTo(a.x - nx * lightSide * ra * 0.78, a.y - ny * lightSide * ra * 0.78);
+          ctx.lineTo(b.x - nx * lightSide * rb * 0.78, b.y - ny * lightSide * rb * 0.78);
+          ctx.strokeStyle = "rgba(255,236,206,0.24)";
+          ctx.lineWidth = Math.max(1, r * 0.11);
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
+        if (spec > 0.01 && r > 2.4) {
+          ctx.beginPath();
+          ctx.moveTo(a.x + nx * lightSide * ra * 0.44, a.y + ny * lightSide * ra * 0.44);
+          ctx.quadraticCurveTo(mx + nx * lightSide * rc * 0.5, my + ny * lightSide * rc * 0.5, b.x + nx * lightSide * rb * 0.44, b.y + ny * lightSide * rb * 0.44);
+          ctx.strokeStyle = `rgba(255,255,255,${0.16 + spec * 0.42})`;
           ctx.lineWidth = Math.max(1, r * 0.2);
           ctx.lineCap = "round";
           ctx.stroke();
@@ -1000,11 +1330,16 @@
   function addWrestler(queue, rig, palette, project) {
     const p = {};
     Object.keys(rig).forEach((key) => {
-      if (key !== "ground") p[key] = project(rig[key]);
+      if (key !== "ground" && key !== "meta") p[key] = project(rig[key]);
     });
     const pal = palette || PALETTES.attacker;
+    const meta = rig.meta || {};
+    const motion = meta.motion || null;
+    const time = motion ? motion.time : 0;
+    const speed = motion ? motion.speed : 0;
+    const seed = meta.seed || 0;
 
-    // Tronco (polígono 3D entre ombros e quadris, com leve curvatura atlética)
+    // Tronco (silhueta atlética em V, com peitoral, abdômen e iluminação de arena)
     const torsoPts = [p.shoulderL, p.shoulderR, p.hipR, p.hipL];
     if (torsoPts.every(Boolean)) {
       const depth = (p.shoulderL.z + p.shoulderR.z + p.hipR.z + p.hipL.z) / 4;
@@ -1012,178 +1347,579 @@
         depth,
         draw(ctx) {
           const shL = p.shoulderL, shR = p.shoulderR, hipR = p.hipR, hipL = p.hipL;
-          const ax = shR.x - shL.x;
-          const ay = shR.y - shL.y;
-          const alen = Math.hypot(ax, ay) || 1;
-          const ox = (ax / alen) * 2.6;
-          const oy = (ay / alen) * 2.6;
+          const shMid = { x: (shL.x + shR.x) / 2, y: (shL.y + shR.y) / 2 };
+          const hipMid = { x: (hipL.x + hipR.x) / 2, y: (hipL.y + hipR.y) / 2 };
+          const ax = shR.x - shL.x, ay = shR.y - shL.y;
+          const aLen = Math.hypot(ax, ay) || 1;
+          const rx = ax / aLen, ry = ay / aLen;
+          let vx = hipMid.x - shMid.x, vy = hipMid.y - shMid.y;
+          const vLen = Math.hypot(vx, vy) || 1;
+          vx /= vLen; vy /= vLen;
+          const shHalf = aLen / 2;
           const topY = Math.min(shL.y, shR.y);
           const bottomY = Math.max(hipL.y, hipR.y);
+          const pt = (t, side, w) => ({
+            x: lerp(shMid.x, hipMid.x, t) + rx * shHalf * w * side,
+            y: lerp(shMid.y, hipMid.y, t) + ry * shHalf * w * side
+          });
+          const chestR = pt(0.28, 1, 1.15), chestL = pt(0.28, -1, 1.15);
+          const waistR = pt(0.7, 1, 0.76), waistL = pt(0.7, -1, 0.76);
           const pathTorso = () => {
             ctx.beginPath();
             ctx.moveTo(shL.x, shL.y);
-            ctx.quadraticCurveTo((shL.x + shR.x) / 2, topY - 2.2, shR.x, shR.y);
-            const cR = { x: lerp(shR.x, hipR.x, 0.42) + ox, y: lerp(shR.y, hipR.y, 0.42) + oy };
-            ctx.quadraticCurveTo(cR.x, cR.y, hipR.x, hipR.y);
+            ctx.quadraticCurveTo(shMid.x, topY - shHalf * 0.16, shR.x, shR.y);
+            ctx.quadraticCurveTo(chestR.x, chestR.y, waistR.x, waistR.y);
+            ctx.quadraticCurveTo(
+              lerp(waistR.x, hipR.x, 0.5) + rx * shHalf * 0.05,
+              lerp(waistR.y, hipR.y, 0.5) + ry * shHalf * 0.05,
+              hipR.x, hipR.y
+            );
             ctx.lineTo(hipL.x, hipL.y);
-            const cL = { x: lerp(shL.x, hipL.x, 0.42) - ox, y: lerp(shL.y, hipL.y, 0.42) - oy };
-            ctx.quadraticCurveTo(cL.x, cL.y, shL.x, shL.y);
+            ctx.quadraticCurveTo(
+              lerp(waistL.x, hipL.x, 0.5) - rx * shHalf * 0.05,
+              lerp(waistL.y, hipL.y, 0.5) - ry * shHalf * 0.05,
+              waistL.x, waistL.y
+            );
+            ctx.quadraticCurveTo(chestL.x, chestL.y, shL.x, shL.y);
             ctx.closePath();
           };
           pathTorso();
-          const g = ctx.createLinearGradient(shL.x - 6, topY, hipR.x + 6, bottomY + 1);
-          g.addColorStop(0, shade(pal.gear, 0.22));
-          g.addColorStop(0.45, pal.gear);
-          g.addColorStop(1, pal.gearDark);
+          const g = ctx.createLinearGradient(
+            shL.x - rx * shHalf * 0.5 - vx * shHalf * 0.3, topY - shHalf * 0.2,
+            hipR.x + rx * shHalf * 0.6 + vx * shHalf * 0.2, bottomY + shHalf * 0.2
+          );
+          g.addColorStop(0, shade(pal.gear, 0.42));
+          g.addColorStop(0.32, pal.gear);
+          g.addColorStop(0.72, shade(pal.gear, -0.16));
+          g.addColorStop(1, shade(pal.gearDark, -0.12));
           ctx.fillStyle = g;
           ctx.fill();
-          if (pal.striped) {
-            ctx.save();
-            pathTorso();
-            ctx.clip();
-            for (const t of [0.34, 0.5, 0.66]) {
-              ctx.strokeStyle = "rgba(245,247,252,0.85)";
-              ctx.lineWidth = Math.max(2, Math.abs(ax) * 0.085);
-              ctx.beginPath();
-              ctx.moveTo(lerp(shL.x, shR.x, t), topY - 4);
-              ctx.lineTo(lerp(hipL.x, hipR.x, t), bottomY + 2);
-              ctx.stroke();
-            }
-            ctx.restore();
-          }
-          // Recorte do peito e iluminação lateral
-          ctx.strokeStyle = "rgba(2,4,9,0.32)";
-          ctx.lineWidth = Math.max(1.2, Math.abs(ax) * 0.022);
-          ctx.beginPath();
-          ctx.moveTo(lerp(shL.x, hipL.x, 0.36), lerp(shL.y, hipL.y, 0.36));
-          ctx.quadraticCurveTo((shL.x + shR.x + hipL.x + hipR.x) / 4, lerp(topY, bottomY, 0.44), lerp(shR.x, hipR.x, 0.36), lerp(shR.y, hipR.y, 0.36));
-          ctx.stroke();
-          ctx.strokeStyle = "rgba(255,255,255,0.16)";
-          ctx.lineWidth = Math.max(1.2, Math.abs(ax) * 0.03);
-          ctx.beginPath();
-          ctx.moveTo(lerp(shL.x, hipL.x, 0.12) + 1.5, lerp(shL.y, hipL.y, 0.12) + 1.5);
-          ctx.lineTo(lerp(shL.x, hipL.x, 0.82) + 1.5, lerp(shL.y, hipL.y, 0.82) + 1.5);
-          ctx.stroke();
-          // Barra de trim no peito (V)
-          ctx.strokeStyle = rgba(pal.trim, 0.85);
-          ctx.lineWidth = Math.max(1.4, Math.abs(ax) * 0.035);
-          ctx.beginPath();
-          ctx.moveTo(lerp(shL.x, shR.x, 0.1), lerp(shL.y, shR.y, 0.1) + Math.max(2, Math.abs(ay) * 0.08));
-          ctx.lineTo((shL.x + shR.x) / 2, lerp(topY, bottomY, 0.42));
-          ctx.lineTo(lerp(shR.x, shL.x, 0.1), lerp(shR.y, shL.y, 0.1) + Math.max(2, Math.abs(ay) * 0.08));
-          ctx.stroke();
+
+          ctx.save();
           pathTorso();
-          ctx.strokeStyle = "rgba(2,4,9,0.66)";
-          ctx.lineWidth = 2;
+          ctx.clip();
+          // Peitoral: dois volumes com brilho suave
+          [1, -1].forEach((side) => {
+            const pec = pt(0.24, side, 0.42);
+            const pg = ctx.createRadialGradient(pec.x - rx * shHalf * 0.12 * side, pec.y - shHalf * 0.2, shHalf * 0.04, pec.x, pec.y, shHalf * 0.66);
+            pg.addColorStop(0, `rgba(255,255,255,${side > 0 ? 0.2 : 0.15})`);
+            pg.addColorStop(0.6, "rgba(255,255,255,0.03)");
+            pg.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = pg;
+            ctx.beginPath();
+            ctx.arc(pec.x, pec.y, shHalf * 0.66, 0, TAU);
+            ctx.fill();
+          });
+          // Linha central do peito/abdômen
+          ctx.strokeStyle = "rgba(2,4,10,0.34)";
+          ctx.lineWidth = Math.max(1.1, shHalf * 0.05);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(lerp(shMid.x, hipMid.x, 0.1), lerp(shMid.y, hipMid.y, 0.1));
+          ctx.quadraticCurveTo(
+            lerp(shMid.x, hipMid.x, 0.44) + rx * shHalf * 0.02,
+            lerp(shMid.y, hipMid.y, 0.44) + ry * shHalf * 0.02,
+            lerp(shMid.x, hipMid.x, 0.8), lerp(shMid.y, hipMid.y, 0.8)
+          );
+          ctx.stroke();
+          // Definição do abdômen
+          [0.52, 0.64, 0.76].forEach((t) => {
+            const a = pt(t, 1, 0.42), b = pt(t, -1, 0.42);
+            ctx.strokeStyle = "rgba(2,5,12,0.2)";
+            ctx.lineWidth = Math.max(1, shHalf * 0.035);
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 + shHalf * 0.05, b.x, b.y);
+            ctx.stroke();
+          });
+          // Sombra ambiente em direção ao quadril
+          const ao = ctx.createLinearGradient(
+            lerp(shMid.x, hipMid.x, 0.5), lerp(shMid.y, hipMid.y, 0.5),
+            hipMid.x, hipMid.y
+          );
+          ao.addColorStop(0, "rgba(0,0,0,0)");
+          ao.addColorStop(1, "rgba(0,0,0,0.32)");
+          ctx.fillStyle = ao;
+          ctx.fillRect(topY - shHalf * 2, topY - shHalf * 2, Math.max(3000, aLen * 8), Math.max(3000, (bottomY - topY) * 6));
+          // Luz de recorte na lateral direita
+          const rimA = pt(0.12, 1, 1.02), rimB = pt(0.5, 1, 0.98), rimC = pt(0.82, 1, 0.82);
+          ctx.strokeStyle = "rgba(255,238,208,0.3)";
+          ctx.lineWidth = Math.max(1.2, shHalf * 0.07);
+          ctx.beginPath();
+          ctx.moveTo(rimA.x, rimA.y);
+          ctx.quadraticCurveTo(
+            lerp(rimA.x, rimB.x, 0.35) + rx * shHalf * 0.12,
+            lerp(rimA.y, rimB.y, 0.35) + ry * shHalf * 0.12,
+            rimB.x, rimB.y
+          );
+          ctx.quadraticCurveTo(
+            lerp(rimB.x, rimC.x, 0.5) + rx * shHalf * 0.04,
+            lerp(rimB.y, rimC.y, 0.5) + ry * shHalf * 0.04,
+            rimC.x, rimC.y
+          );
+          ctx.stroke();
+          // Brilho dos refletores no ombro esquerdo
+          const sheen = pt(0.06, -1, 0.55);
+          const sg = ctx.createRadialGradient(sheen.x, sheen.y, 1, sheen.x, sheen.y, shHalf * 0.7);
+          sg.addColorStop(0, "rgba(255,246,224,0.26)");
+          sg.addColorStop(1, "rgba(255,246,224,0)");
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.arc(sheen.x, sheen.y, shHalf * 0.7, 0, TAU);
+          ctx.fill();
+          if (pal.striped) {
+            [0.32, 0.44, 0.56, 0.68].forEach((t) => {
+              const topPt = { x: lerp(shL.x, shR.x, t), y: lerp(shL.y, shR.y, t) };
+              const botPt = { x: lerp(hipL.x, hipR.x, t), y: lerp(hipL.y, hipR.y, t) };
+              ctx.strokeStyle = "rgba(245,247,252,0.92)";
+              ctx.lineWidth = Math.max(2, aLen * 0.075);
+              ctx.beginPath();
+              ctx.moveTo(topPt.x, topPt.y - shHalf * 0.2);
+              ctx.lineTo(botPt.x, botPt.y + shHalf * 0.2);
+              ctx.stroke();
+            });
+          }
+          // Barra de trim no peito (V)
+          const trimA = pt(0.04, -1, 0.92), trimB = pt(0.04, 1, 0.92);
+          ctx.strokeStyle = rgba(pal.trim, 0.9);
+          ctx.lineWidth = Math.max(1.4, aLen * 0.05);
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+          ctx.moveTo(trimA.x, trimA.y);
+          ctx.lineTo(lerp(shMid.x, hipMid.x, 0.4), lerp(shMid.y, hipMid.y, 0.4));
+          ctx.lineTo(trimB.x, trimB.y);
+          ctx.stroke();
+          // Sombra de contato nos ombros e quadris
+          [p.shoulderL, p.shoulderR, p.hipL, p.hipR].forEach((joint) => {
+            if (!joint) return;
+            const jg = ctx.createRadialGradient(joint.x, joint.y, 1, joint.x, joint.y, shHalf * 0.42);
+            jg.addColorStop(0, "rgba(0,0,0,0.3)");
+            jg.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = jg;
+            ctx.beginPath();
+            ctx.arc(joint.x, joint.y, shHalf * 0.42, 0, TAU);
+            ctx.fill();
+          });
+          ctx.restore();
+          pathTorso();
+          ctx.strokeStyle = "rgba(2,4,9,0.72)";
+          ctx.lineWidth = Math.max(1.3, aLen * 0.035);
           ctx.stroke();
         }
       });
     }
 
     // Quadril / sunga e faixa de cintura
-    pushLimb(queue, p.hipL, p.hipR, 0.128, 0.128, pal.gearDark, -0.005);
-    pushLimb(queue, mixP(p.hipL, p.hipR, 0.18), mixP(p.hipL, p.hipR, 0.82), 0.048, 0.048, pal.trim, -0.02);
-
-    // Pescoço
-    pushLimb(queue, p.neck, p.head, 0.06, 0.056, pal.skin, -0.02);
-
-    // Cabeça
-    if (p.head) {
+    pushLimb(queue, p.hipL, p.hipR, 0.132, 0.132, pal.gearDark, -0.005, { bulge: 0.96, spec: 0.18, rim: false });
+    pushLimb(queue, mixP(p.hipL, p.hipR, 0.16), mixP(p.hipL, p.hipR, 0.84), 0.052, 0.052, pal.trim, -0.02, { bulge: 1, spec: 0.4, rim: false });
+    if (p.pelvis) {
       queue.push({
-        depth: p.head.z - 0.025,
+        depth: p.pelvis.z - 0.032,
         draw(ctx) {
-          const r = Math.max(5, BODY.headR * p.head.scale);
-          const hx = p.head.x;
-          const hy = p.head.y;
-          // Cabelo comprido atrás
-          if (pal.hairStyle === "long") {
-            ctx.fillStyle = pal.hair;
-            ctx.beginPath();
-            ctx.ellipse(hx, hy + r * 0.28, r * 0.98, r * 1.22, 0, 0, TAU);
-            ctx.fill();
-          }
-          const g = ctx.createRadialGradient(hx - r * 0.36, hy - r * 0.42, r * 0.08, hx, hy, r);
-          g.addColorStop(0, shade(pal.skin, 0.42));
-          g.addColorStop(0.55, pal.skin);
-          g.addColorStop(1, shade(pal.skin, -0.48));
+          const r = Math.max(1.6, 0.036 * p.pelvis.scale);
+          const g = ctx.createRadialGradient(p.pelvis.x - r * 0.3, p.pelvis.y - r * 0.32, r * 0.08, p.pelvis.x, p.pelvis.y, r);
+          g.addColorStop(0, "#fff3c8");
+          g.addColorStop(0.55, "#e0b040");
+          g.addColorStop(1, "#7a5210");
           ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(hx, hy, r, 0, TAU);
+          ctx.arc(p.pelvis.x, p.pelvis.y, r, 0, TAU);
           ctx.fill();
-          ctx.strokeStyle = "rgba(2,4,9,0.68)";
-          ctx.lineWidth = Math.max(1.2, r * 0.09);
+          ctx.strokeStyle = "rgba(24,14,4,0.6)";
+          ctx.lineWidth = Math.max(1, r * 0.18);
+          ctx.stroke();
+        }
+      });
+    }
+
+    // Trapézios e pescoço
+    if (p.neck && p.shoulderL && p.shoulderR) {
+      pushLimb(queue, p.neck, p.shoulderL, 0.05, 0.072, shade(pal.skin, -0.06), -0.014, { bulge: 0.94, spec: 0.14, rim: false });
+      pushLimb(queue, p.neck, p.shoulderR, 0.05, 0.072, shade(pal.skin, -0.14), -0.016, { bulge: 0.94, spec: 0.14, rim: false });
+    }
+    pushLimb(queue, p.neck, p.head, 0.064, 0.056, pal.skin, -0.02, { bulge: 0.92, spec: 0.12, rim: false });
+
+    // Cabeça modelada: crânio, cabelo, orelhas e rosto que acompanha a direção do olhar
+    if (p.head) {
+      const facing = p.headFront ? clamp((p.head.z - p.headFront.z) / 0.2, -1, 1) : 0.8;
+      // Em perfil (facing ~ 0) o rosto continua visível; só some quando a nuca está virada para a câmera.
+      const faceVis = smooth(clamp((facing + 0.42) / 0.55, 0, 1));
+      queue.push({
+        depth: p.head.z - 0.03,
+        draw(ctx) {
+          const r = Math.max(5, BODY.headR * p.head.scale * 1.06);
+          const hx = p.head.x;
+          const hy = p.head.y;
+          const hair = pal.hair;
+          const sway = Math.sin(time * 5.2 + seed * 1.7) * r * (0.03 + Math.min(0.09, speed * 0.02))
+            + clamp(speed * 0.022, 0, 0.12) * r;
+          const fdx = p.headFront ? p.headFront.x - hx : 0;
+          const fdy = p.headFront ? p.headFront.y - hy : 0;
+          const fMag = Math.hypot(fdx, fdy) || 0.0001;
+          const faceOff = clamp(fMag / Math.max(1, r), 0, 0.92);
+          const fux = faceOff > 0.04 ? fdx / fMag : 0;
+          const fuy = faceOff > 0.04 ? fdy / fMag : 0;
+          const clampToFace = (pt, k) => {
+            if (!pt) return null;
+            let dx = pt.x - hx, dy = pt.y - hy;
+            const d = Math.hypot(dx, dy);
+            const max = r * k;
+            if (d > max && d > 0.0001) { dx *= max / d; dy *= max / d; }
+            return { x: hx + dx, y: hy + dy };
+          };
+          const headPath = () => {
+            ctx.beginPath();
+            ctx.ellipse(hx, hy, r * 0.93, r * 1.05, 0, 0, TAU);
+          };          // Cabelo comprido por trás da cabeça e dos ombros
+          if (pal.hairStyle === "long") {
+            ctx.fillStyle = shade(hair, -0.28);
+            ctx.beginPath();
+            ctx.ellipse(hx + sway * 0.4, hy + r * 0.4, r * 1.02, r * 1.36, 0, 0, TAU);
+            ctx.fill();
+            const hg = ctx.createLinearGradient(hx - r, hy - r, hx + r, hy + r * 1.9);
+            hg.addColorStop(0, shade(hair, 0.3));
+            hg.addColorStop(0.45, hair);
+            hg.addColorStop(1, shade(hair, -0.42));
+            ctx.fillStyle = hg;
+            ctx.beginPath();
+            ctx.moveTo(hx - r * 1.0, hy - r * 0.1);
+            ctx.quadraticCurveTo(hx - r * 1.34 + sway, hy + r * 0.9, hx - r * 0.9 + sway, hy + r * 1.92);
+            ctx.quadraticCurveTo(hx - r * 0.34 + sway, hy + r * 1.46, hx, hy + r * 0.9);
+            ctx.quadraticCurveTo(hx + r * 0.34 + sway, hy + r * 1.46, hx + r * 0.9 + sway, hy + r * 1.92);
+            ctx.quadraticCurveTo(hx + r * 1.34 + sway, hy + r * 0.9, hx + r * 1.0, hy - r * 0.1);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,0.13)";
+            ctx.lineWidth = Math.max(1, r * 0.08);
+            ctx.beginPath();
+            ctx.moveTo(hx - r * 0.95 + sway * 0.5, hy + r * 0.3);
+            ctx.quadraticCurveTo(hx - r * 1.05 + sway, hy + r * 1.0, hx - r * 0.86 + sway, hy + r * 1.6);
+            ctx.stroke();
+          }
+          // Crânio
+          const g = ctx.createRadialGradient(hx - r * 0.38, hy - r * 0.44, r * 0.06, hx, hy + r * 0.12, r * 1.16);
+          g.addColorStop(0, shade(pal.skin, 0.46));
+          g.addColorStop(0.45, pal.skin);
+          g.addColorStop(0.84, shade(pal.skin, -0.28));
+          g.addColorStop(1, shade(pal.skin, -0.56));
+          ctx.fillStyle = g;
+          headPath();
+          ctx.fill();
+          ctx.strokeStyle = "rgba(2,4,9,0.7)";
+          ctx.lineWidth = Math.max(1.1, r * 0.085);
+          ctx.stroke();
+          // Luz de recorte inferior direita
+          ctx.strokeStyle = "rgba(255,234,204,0.34)";
+          ctx.lineWidth = Math.max(1, r * 0.09);
+          ctx.beginPath();
+          ctx.ellipse(hx, hy, r * 0.93, r * 1.05, 0, PI * 0.06, PI * 0.54);
           ctx.stroke();
           // Sombra do maxilar
-          const jaw = ctx.createRadialGradient(hx, hy + r * 0.55, r * 0.1, hx, hy + r * 0.55, r * 0.85);
-          jaw.addColorStop(0, "rgba(40,16,8,0.22)");
-          jaw.addColorStop(1, "rgba(40,16,8,0)");
+          const jaw = ctx.createRadialGradient(hx, hy + r * 0.62, r * 0.08, hx, hy + r * 0.62, r * 0.8);
+          jaw.addColorStop(0, "rgba(34,14,8,0.32)");
+          jaw.addColorStop(1, "rgba(34,14,8,0)");
           ctx.fillStyle = jaw;
           ctx.beginPath();
-          ctx.arc(hx, hy + r * 0.2, r * 0.82, 0.15 * PI, 0.85 * PI);
+          ctx.arc(hx, hy + r * 0.24, r * 0.8, 0.08 * PI, 0.92 * PI);
           ctx.fill();
-          // Cabelo (topo)
-          if (pal.hairStyle !== "bald") {
-            ctx.fillStyle = pal.hair;
+
+          // Rosto
+          if (faceVis > 0.05 && p.eyeL && p.eyeR) {
+            ctx.save();
+            headPath();
+            ctx.clip();
+            ctx.globalAlpha = faceVis;
+            const eyeL = clampToFace(p.eyeL, 0.78);
+            const eyeR = clampToFace(p.eyeR, 0.78);
+            const browL = clampToFace(p.browL, 0.84);
+            const browR = clampToFace(p.browR, 0.84);
+            const nose = clampToFace(p.nose, 0.94);
+            const mouth = clampToFace(p.mouth, 0.76);
+            const foreshorten = 0.42 + 0.58 * clamp(facing, 0, 1);
+            // sombra nas órbitas
+            [eyeL, eyeR].forEach((eye) => {
+              const og = ctx.createRadialGradient(eye.x, eye.y, 0.5, eye.x, eye.y, r * 0.3);
+              og.addColorStop(0, "rgba(40,16,8,0.3)");
+              og.addColorStop(1, "rgba(40,16,8,0)");
+              ctx.fillStyle = og;
+              ctx.beginPath();
+              ctx.arc(eye.x, eye.y, r * 0.3, 0, TAU);
+              ctx.fill();
+            });
+            // Sobrancelhas
+            ctx.strokeStyle = shade(hair, -0.1);
+            ctx.lineWidth = Math.max(1.2, r * 0.095);
+            ctx.lineCap = "round";
+            [[browL, -1], [browR, 1]].forEach(([brow, side]) => {
+              const bw = r * 0.16 * foreshorten;
+              ctx.beginPath();
+              ctx.moveTo(brow.x - bw, brow.y + r * 0.02 * side * 0.6);
+              ctx.quadraticCurveTo(brow.x, brow.y - r * 0.05, brow.x + bw, brow.y - r * 0.01 * side);
+              ctx.stroke();
+            });
+            // Olhos
+            [[eyeL, -1], [eyeR, 1]].forEach(([eye, side]) => {
+              const ew = r * 0.135 * foreshorten;
+              const eh = r * 0.088;
+              ctx.fillStyle = "rgba(250,246,240,0.94)";
+              ctx.beginPath();
+              ctx.ellipse(eye.x, eye.y, ew, eh, 0, 0, TAU);
+              ctx.fill();
+              ctx.strokeStyle = "rgba(34,16,10,0.7)";
+              ctx.lineWidth = Math.max(1, r * 0.05);
+              ctx.beginPath();
+              ctx.ellipse(eye.x, eye.y, ew, eh, 0, PI * 1.05, PI * 1.95);
+              ctx.stroke();
+              // pupila olhando para a câmera/lado
+              const look = clamp(facing, 0, 1) * 0.25 * side * -1;
+              ctx.fillStyle = "#24150e";
+              ctx.beginPath();
+              ctx.arc(eye.x + ew * look, eye.y + eh * 0.12, Math.max(0.9, eh * 0.82), 0, TAU);
+              ctx.fill();
+              ctx.fillStyle = "rgba(255,255,255,0.85)";
+              ctx.beginPath();
+              ctx.arc(eye.x + ew * look - eh * 0.3, eye.y - eh * 0.28, Math.max(0.5, eh * 0.26), 0, TAU);
+              ctx.fill();
+            });
+            // Nariz
+            const midEye = { x: (eyeL.x + eyeR.x) / 2, y: (eyeL.y + eyeR.y) / 2 };
+            ctx.strokeStyle = "rgba(74,32,14,0.42)";
+            ctx.lineWidth = Math.max(1, r * 0.07);
             ctx.beginPath();
-            ctx.arc(hx, hy - r * 0.06, r * 0.98, PI * 1.04, PI * 1.96);
-            if (pal.hairStyle === "long") {
-              ctx.quadraticCurveTo(hx + r * 0.7, hy - r * 0.02, hx + r * 0.88, hy + r * 0.52);
-              ctx.quadraticCurveTo(hx + r * 0.45, hy + r * 0.25, hx, hy - r * 0.22);
-              ctx.quadraticCurveTo(hx - r * 0.45, hy + r * 0.25, hx - r * 0.88, hy + r * 0.52);
-              ctx.quadraticCurveTo(hx - r * 0.7, hy - r * 0.02, hx - r * 0.98, hy - r * 0.06);
-            } else if (pal.hairStyle === "fade") {
-              ctx.quadraticCurveTo(hx, hy - r * 0.36, hx - r * 0.98, hy - r * 0.12);
-            } else {
-              ctx.quadraticCurveTo(hx, hy - r * 0.3, hx - r * 0.98, hy - r * 0.06);
-            }
-            ctx.fill();
-            // Brilho no cabelo
-            ctx.strokeStyle = "rgba(255,255,255,0.2)";
-            ctx.lineWidth = Math.max(1, r * 0.1);
-            ctx.beginPath();
-            ctx.arc(hx, hy - r * 0.06, r * 0.72, PI * 1.18, PI * 1.55);
+            ctx.moveTo(midEye.x + (nose.x - midEye.x) * 0.2, midEye.y + r * 0.06);
+            ctx.quadraticCurveTo(nose.x - r * 0.05 * foreshorten, nose.y - r * 0.03, nose.x, nose.y);
             ctx.stroke();
-          } else {
-            ctx.fillStyle = "rgba(255,255,255,0.16)";
+            ctx.fillStyle = "rgba(255,244,226,0.34)";
             ctx.beginPath();
-            ctx.arc(hx - r * 0.28, hy - r * 0.34, r * 0.3, 0, TAU);
+            ctx.ellipse(nose.x + r * 0.03 * foreshorten, nose.y - r * 0.03, r * 0.075, r * 0.05, 0, 0, TAU);
             ctx.fill();
+            // Boca
+            if (mouth) {
+              const mw = r * 0.17 * foreshorten;
+              ctx.strokeStyle = "rgba(74,24,16,0.72)";
+              ctx.lineWidth = Math.max(1.1, r * 0.075);
+              ctx.beginPath();
+              ctx.moveTo(mouth.x - mw, mouth.y + r * 0.015);
+              ctx.quadraticCurveTo(mouth.x, mouth.y + r * 0.065, mouth.x + mw, mouth.y - r * 0.005);
+              ctx.stroke();
+              ctx.strokeStyle = "rgba(255,214,196,0.28)";
+              ctx.lineWidth = Math.max(1, r * 0.06);
+              ctx.beginPath();
+              ctx.moveTo(mouth.x - mw * 0.55, mouth.y + r * 0.07);
+              ctx.quadraticCurveTo(mouth.x, mouth.y + r * 0.1, mouth.x + mw * 0.55, mouth.y + r * 0.055);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // Cabelo: setor que cobre topo e nuca, com a linha do cabelo voltada
+          // para o lado oposto ao rosto (de frente, três-quartos ou perfil)
+          if (pal.hairStyle !== "bald") {
+            const st = pal.hairStyle === "fade"
+              ? { half: 70, k: 0.78 }
+              : pal.hairStyle === "long"
+                ? { half: 88, k: 0.92 }
+                : { half: 78, k: 0.84 };
+            const upx = 0;
+            const upy = -1;
+            let cvx = upx - fux * faceOff * 1.08;
+            let cvy = upy - fuy * faceOff * 1.08;
+            const cvLen = Math.hypot(cvx, cvy) || 1;
+            cvx /= cvLen;
+            cvy /= cvLen;
+            const centerAngle = Math.atan2(cvy, cvx);
+            const half = (st.half + faceOff * 24) * PI / 180;
+            const a1 = centerAngle - half;
+            const a2 = centerAngle + half;
+            const rxE = r * 0.93;
+            const ryE = r * 1.05;
+            const p1x = hx + rxE * Math.cos(a1);
+            const p1y = hy + ryE * Math.sin(a1);
+            const p2x = hx + rxE * Math.cos(a2);
+            const p2y = hy + ryE * Math.sin(a2);
+            const ctrlX = hx + cvx * r * st.k;
+            const ctrlY = hy + cvy * r * st.k;
+            ctx.save();
+            headPath();
+            ctx.clip();
+            const hairGrad = ctx.createLinearGradient(hx - r * 0.9, hy - r, hx + r * 0.7, hy + r * 0.7);
+            hairGrad.addColorStop(0, shade(hair, 0.42));
+            hairGrad.addColorStop(0.38, hair);
+            hairGrad.addColorStop(1, shade(hair, -0.52));
+            ctx.fillStyle = hairGrad;
+            ctx.beginPath();
+            ctx.moveTo(p1x, p1y);
+            ctx.ellipse(hx, hy, rxE, ryE, 0, a1, a2, false);
+            ctx.quadraticCurveTo(ctrlX, ctrlY, p1x, p1y);
+            ctx.closePath();
+            ctx.fill();
+            // Luz no topo do cabelo
+            ctx.strokeStyle = "rgba(255,255,255,0.17)";
+            ctx.lineWidth = Math.max(1, r * 0.1);
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.ellipse(hx, hy, rxE * 0.78, ryE * 0.8, 0, centerAngle - half * 0.72, centerAngle + half * 0.72);
+            ctx.stroke();
+            // Mechas
+            ctx.strokeStyle = shade(hair, 0.26);
+            ctx.lineWidth = Math.max(1, r * 0.055);
+            for (let s = -1; s <= 1; s += 1) {
+              const ma = centerAngle + s * half * 0.42;
+              ctx.beginPath();
+              ctx.moveTo(hx + Math.cos(ma) * rxE * 0.95, hy + Math.sin(ma) * ryE * 0.95);
+              ctx.quadraticCurveTo(
+                hx + Math.cos(ma + s * 0.12) * rxE * 0.66,
+                hy + Math.sin(ma + s * 0.12) * ryE * 0.66,
+                hx + Math.cos(ma + s * 0.2) * rxE * 0.42,
+                hy + Math.sin(ma + s * 0.2) * ryE * 0.42
+              );
+              ctx.stroke();
+            }
+            // Linha do cabelo com volume
+            ctx.strokeStyle = shade(hair, 0.22);
+            ctx.lineWidth = Math.max(1, r * 0.085);
+            ctx.beginPath();
+            ctx.moveTo(p2x, p2y);
+            ctx.quadraticCurveTo(ctrlX, ctrlY, p1x, p1y);
+            ctx.stroke();
+            if (pal.hairStyle === "fade") {
+              // laterais em degradê suave junto à linha do cabelo
+              ctx.strokeStyle = "rgba(8,5,3,0.28)";
+              ctx.lineWidth = Math.max(1, r * 0.16);
+              ctx.beginPath();
+              ctx.moveTo(p2x, p2y);
+              ctx.quadraticCurveTo(ctrlX, ctrlY, p1x, p1y);
+              ctx.stroke();
+            }
+            ctx.restore();
+          } else {
+            // careca: brilho especular no topo
+            const hg2 = ctx.createRadialGradient(hx - r * 0.3, hy - r * 0.44, r * 0.04, hx - r * 0.3, hy - r * 0.44, r * 0.62);
+            hg2.addColorStop(0, "rgba(255,248,232,0.62)");
+            hg2.addColorStop(1, "rgba(255,248,232,0)");
+            ctx.fillStyle = hg2;
+            ctx.beginPath();
+            ctx.ellipse(hx - r * 0.28, hy - r * 0.44, r * 0.5, r * 0.3, -0.5, 0, TAU);
+            ctx.fill();
+          }
+          // Orelhas (aparecem nas laterais em visão frontal e no centro em perfil)
+          if (faceVis > 0.1 && p.earL && p.earR) {
+            const earOff = 0.3 * faceOff;
+            [p.earL, p.earR].forEach((ear) => {
+              if (!ear) return;
+              const ex = hx + (ear.x - hx) * 0.9 - fux * r * earOff;
+              const ey = hy + (ear.y - hy) * 0.9 + r * 0.03;
+              const eg = ctx.createRadialGradient(ex - r * 0.05, ey - r * 0.06, 1, ex, ey, r * 0.25);
+              eg.addColorStop(0, shade(pal.skin, 0.18));
+              eg.addColorStop(1, shade(pal.skin, -0.36));
+              ctx.fillStyle = eg;
+              ctx.beginPath();
+              ctx.ellipse(ex, ey, r * 0.155, r * 0.24, 0, 0, TAU);
+              ctx.fill();
+              ctx.strokeStyle = "rgba(2,4,9,0.5)";
+              ctx.lineWidth = Math.max(1, r * 0.06);
+              ctx.stroke();
+              ctx.strokeStyle = "rgba(70,30,14,0.5)";
+              ctx.lineWidth = Math.max(1, r * 0.05);
+              ctx.beginPath();
+              ctx.ellipse(ex, ey + r * 0.01, r * 0.075, r * 0.13, -0.2, PI * 0.9, PI * 2.1);
+              ctx.stroke();
+            });
+          }
+          // Cabelo comprido: mechas frontais emoldurando o rosto
+          if (pal.hairStyle === "long") {
+            [-1, 1].forEach((side) => {
+              const lockX = hx + side * r * (0.88 + 0.04 * Math.sin(time * 3.1 + side)) + sway * 0.4;
+              ctx.strokeStyle = side > 0 ? shade(hair, 0.22) : shade(hair, 0.1);
+              ctx.lineWidth = r * 0.3;
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              ctx.moveTo(hx + side * r * 0.74, hy - r * 0.36);
+              ctx.quadraticCurveTo(lockX + side * r * 0.26, hy + r * 0.46, lockX + side * r * 0.06, hy + r * 1.5);
+              ctx.stroke();
+            });
           }
         }
       });
     }
 
-    // Braços
+    // Braços com deltoide, bíceps, cotovelo, antebraço, fita e punho fechado
     ["L", "R"].forEach((side) => {
       const shoulder = p["shoulder" + side];
       const elbow = p["arm" + side + "Elbow"];
       const hand = p["arm" + side + "Hand"];
+      const wrist = p["arm" + side + "Wrist"] || mixP(elbow, hand, 0.8);
       if (!shoulder || !elbow || !hand) return;
-      pushCircle(queue, shoulder, 0.086, { light: shade(pal.gear, 0.25), base: pal.gear, dark: pal.gearDark }, "rgba(2,4,9,0.6)", 0.005);
-      pushLimb(queue, shoulder, elbow, 0.072, 0.06, pal.skin, -0.015);
-      pushCircle(queue, elbow, 0.058, { light: shade(pal.skin, 0.25), base: pal.skin, dark: shade(pal.skin, -0.45) }, "rgba(2,4,9,0.55)", -0.012);
-      pushLimb(queue, elbow, hand, 0.06, 0.047, pal.skin, -0.018);
-      pushLimb(queue, mixP(elbow, hand, 0.66), hand, 0.052, 0.05, pal.tape, -0.028);
-      pushCircle(queue, hand, 0.058, { light: shade(pal.skin, 0.28), base: pal.skin, dark: shade(pal.skin, -0.45) }, "rgba(2,4,9,0.55)", -0.03);
+      pushCircle(queue, shoulder, 0.096, { light: shade(pal.gear, 0.42), base: pal.gear, dark: pal.gearDark }, "rgba(2,4,9,0.62)", 0.005);
+      pushLimb(queue, shoulder, elbow, 0.08, 0.064, pal.skin, -0.012, { bulge: 1.22, spec: 0.26 });
+      pushCircle(queue, elbow, 0.062, { light: shade(pal.skin, 0.3), base: pal.skin, dark: shade(pal.skin, -0.48) }, "rgba(2,4,9,0.55)", -0.014);
+      pushLimb(queue, elbow, wrist, 0.06, 0.04, pal.skin, -0.016, { bulge: 1.14, spec: 0.22 });
+      pushLimb(queue, mixP(elbow, hand, 0.72), mixP(elbow, hand, 0.9), 0.05, 0.048, pal.tape, -0.026, { bulge: 1, spec: 0.36, rim: false });
+      // Punho fechado + polegar
+      const fDx = hand.x - elbow.x, fDy = hand.y - elbow.y;
+      const fLen = Math.hypot(fDx, fDy) || 1;
+      const fx = fDx / fLen, fy = fDy / fLen;
+      pushCircle(queue, hand, 0.06, { light: shade(pal.skin, 0.34), base: pal.skin, dark: shade(pal.skin, -0.46) }, "rgba(2,4,9,0.58)", -0.03);
+      const thumbPt = {
+        x: hand.x - fy * 0.046 * hand.scale - fx * 0.012 * hand.scale,
+        y: hand.y + fx * 0.046 * hand.scale - fy * 0.012 * hand.scale,
+        z: hand.z,
+        scale: hand.scale
+      };
+      pushCircle(queue, thumbPt, 0.038, { light: shade(pal.skin, 0.3), base: pal.skin, dark: shade(pal.skin, -0.46) }, "rgba(2,4,9,0.52)", -0.036, { specular: false });
+      queue.push({
+        depth: hand.z - 0.04,
+        draw(ctx) {
+          const r = Math.max(2, 0.06 * hand.scale);
+          if (r < 3.2) return;
+          ctx.strokeStyle = "rgba(40,18,8,0.34)";
+          ctx.lineWidth = Math.max(1, r * 0.14);
+          ctx.lineCap = "round";
+          for (let k = -1; k <= 1; k += 1) {
+            const ox = -fy * k * r * 0.42;
+            const oy = fx * k * r * 0.42;
+            ctx.beginPath();
+            ctx.moveTo(hand.x + ox + fx * r * 0.18, hand.y + oy + fy * r * 0.18);
+            ctx.lineTo(hand.x + ox - fx * r * 0.34, hand.y + oy - fy * r * 0.34);
+            ctx.stroke();
+          }
+          ctx.fillStyle = "rgba(255,240,220,0.24)";
+          ctx.beginPath();
+          ctx.ellipse(hand.x + fx * r * 0.2, hand.y + fy * r * 0.2, r * 0.34, r * 0.18, Math.atan2(fy, fx), 0, TAU);
+          ctx.fill();
+        }
+      });
     });
 
-    // Pernas, joelheiras e botas
+    // Pernas: coxa com quadríceps, calção, joelheira, panturrilha, bota e solado
     ["L", "R"].forEach((side) => {
       const hip = p["hip" + side];
       const knee = p["leg" + side + "Knee"];
       const ankle = p["leg" + side + "Ankle"];
       const toe = p["leg" + side + "Toe"];
       if (!hip || !knee || !ankle || !toe) return;
-      pushLimb(queue, hip, knee, 0.108, 0.086, pal.skin, -0.005);
-      pushLimb(queue, mixP(hip, knee, 0.8), mixP(knee, ankle, 0.16), 0.09, 0.082, pal.pads, -0.022);
-      pushCircle(queue, knee, 0.086, { light: shade(pal.pads, 0.3), base: pal.pads, dark: shade(pal.pads, -0.5) }, "rgba(2,4,9,0.55)", -0.026);
-      pushLimb(queue, knee, ankle, 0.084, 0.06, pal.skin, -0.008);
-      const bootTop = mixP(knee, ankle, 0.58);
-      pushLimb(queue, bootTop, ankle, 0.074, 0.066, pal.boots, -0.016);
-      pushLimb(queue, ankle, toe, 0.07, 0.052, pal.boots, -0.02);
-      pushCircle(queue, toe, 0.058, { light: shade(pal.boots, 0.32), base: pal.boots, dark: pal.bootsDark }, "rgba(2,4,9,0.6)", -0.024);
-      // Detalhe de cadarço / biqueira
-      pushLimb(queue, mixP(ankle, toe, 0.45), mixP(ankle, toe, 0.82), 0.052, 0.04, pal.trim, -0.03);
+      pushLimb(queue, hip, knee, 0.115, 0.084, pal.skin, -0.004, { bulge: 1.17, spec: 0.22 });
+      pushLimb(queue, hip, mixP(hip, knee, 0.34), 0.124, 0.108, pal.gearDark, -0.018, { bulge: 1.05, spec: 0.16, rim: false });
+      pushLimb(queue, mixP(hip, knee, 0.78), mixP(knee, ankle, 0.16), 0.092, 0.082, pal.pads, -0.022, { bulge: 1.02, spec: 0.3, rim: false });
+      pushCircle(queue, knee, 0.09, { light: shade(pal.pads, 0.36), base: pal.pads, dark: shade(pal.pads, -0.52) }, "rgba(2,4,9,0.58)", -0.024);
+      pushLimb(queue, mixP(knee, ankle, 0.12), mixP(knee, ankle, 0.24), 0.09, 0.08, pal.pads, -0.02, { bulge: 1, spec: 0.3, rim: false });
+      pushLimb(queue, knee, mixP(knee, ankle, 0.58), 0.082, 0.066, pal.skin, -0.006, { bulge: 1.2, spec: 0.22 });
+      const bootTop = mixP(knee, ankle, 0.54);
+      pushLimb(queue, bootTop, ankle, 0.075, 0.06, pal.boots, -0.016, { bulge: 1.05, spec: 0.32 });
+      // Detalhe de acabamento no cano da bota
+      pushLimb(queue, mixP(bootTop, ankle, 0.08), mixP(bootTop, ankle, 0.2), 0.076, 0.072, pal.trim, -0.024, { bulge: 1, spec: 0.2, rim: false });
+      // Pé e biqueira
+      pushLimb(queue, ankle, toe, 0.066, 0.05, pal.boots, -0.02, { bulge: 1.06, spec: 0.34 });
+      // Solado
+      pushLimb(
+        queue,
+        { x: ankle.x, y: ankle.y + 0.044 * ankle.scale, z: ankle.z - 0.004, scale: ankle.scale },
+        { x: toe.x, y: toe.y + 0.04 * toe.scale, z: toe.z - 0.004, scale: toe.scale },
+        0.03, 0.024, pal.bootsDark, -0.026, { bulge: 1, spec: 0, rim: false, dark: 0.3, strokeAlpha: 0.4 }
+      );
+      pushCircle(queue, toe, 0.052, { light: shade(pal.boots, 0.36), base: pal.boots, dark: pal.bootsDark }, "rgba(2,4,9,0.62)", -0.026);
+      // Faixa / cadarço
+      pushLimb(queue, mixP(ankle, toe, 0.42), mixP(ankle, toe, 0.78), 0.05, 0.036, pal.trim, -0.032, { bulge: 1, spec: 0.32, rim: false });
     });
   }
 
@@ -1197,15 +1933,44 @@
     const ry = Math.max(5, 0.21 * center.scale * spread);
     // Sombra de contato mais fechada, deslocada na direção da luz
     const core = project(vec(pelvis.x - 0.14, 0.014, pelvis.z - 0.08));
+    // Sombra direcional projetada no lonado (silhueta suave a partir dos membros)
+    const castParts = [];
+    const castSpec = [
+      ["head", 0.3], ["chest", 0.38], ["pelvis", 0.34],
+      ["shoulderL", 0.2], ["shoulderR", 0.2],
+      ["armLHand", 0.16], ["armRHand", 0.16],
+      ["legLKnee", 0.2], ["legRKnee", 0.2],
+      ["legLAnkle", 0.17], ["legRAnkle", 0.17]
+    ];
+    castSpec.forEach(([key, radius]) => {
+      const pt = rig[key];
+      if (!pt) return;
+      const h = Math.max(0, pt.y);
+      const gp = project(vec(pt.x + h * 0.3 + 0.04, 0.013, pt.z + h * 0.16 + 0.02));
+      if (!gp) return;
+      castParts.push({ x: gp.x, y: gp.y, r: Math.max(5, radius * gp.scale * (1.08 + h * 0.1)) });
+    });
     queue.push({
       depth: center.z + 0.55,
       draw(ctx) {
+        // 1) silhueta direcional
+        castParts.forEach((part) => {
+          const cg = ctx.createRadialGradient(part.x, part.y, part.r * 0.15, part.x, part.y, part.r);
+          cg.addColorStop(0, "rgba(0,0,0,0.14)");
+          cg.addColorStop(0.6, "rgba(0,0,0,0.06)");
+          cg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.arc(part.x, part.y, part.r, 0, TAU);
+          ctx.fill();
+        });
+        // 2) sombra de contato principal
         ctx.save();
         ctx.translate(center.x, center.y);
         ctx.scale(1, ry / rx);
         const gradient = ctx.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
-        gradient.addColorStop(0, "rgba(0,0,0,0.66)");
-        gradient.addColorStop(0.55, "rgba(0,0,0,0.3)");
+        gradient.addColorStop(0, "rgba(0,0,0,0.54)");
+        gradient.addColorStop(0.55, "rgba(0,0,0,0.24)");
         gradient.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = gradient;
         ctx.beginPath();
@@ -1548,10 +2313,12 @@
     const midZ = ((sample.att.z || 0) + (sample.def.z || 0)) / 2;
     const focusX = clamp(midX * 0.44, -1.2, 1.2);
     const focusZ = clamp(midZ * 0.44, -0.75, 0.75);
+    const imp = sample.impact;
+    const punch = imp ? Math.sin(clamp(imp.progress, 0, 1) * PI) * 0.26 * Math.min(1.5, imp.strength || 1) : 0;
     const cam = {
       azimuth: baseCam.azimuth + Math.sin(p * PI) * 0.09 + (Number(view.userYaw) || 0),
       elevation: clamp(baseCam.elevation + Math.sin(p * PI * 2) * 0.014 + (Number(view.userPitch) || 0), 0.08, 1.2),
-      distance: Math.max(4.7, baseCam.distance - 0.55 - Math.sin(p * PI) * 0.28),
+      distance: Math.max(4.3, baseCam.distance - 0.92 - Math.sin(p * PI) * 0.34 - punch),
       target: { x: focusX, y: baseCam.targetY - 0.04, z: focusZ },
       fov: 40
     };
@@ -1925,7 +2692,7 @@
   const sceneKit = {
     PI, TAU, clamp, lerp, smooth, vec, add, sub, scale, dot, cross, length, normalize,
     rotX, rotY, rotZ, cameraBasis, projectWithBasis, projectPoint,
-    makePose, lerpPose, buildRig,
+    makePose, clonePose, lerpPose, samplePoseKeys, applyPosePhysics, buildRig,
     shade, rgba, makePalette, PALETTES, RING,
     tracePolygon, pushBone, pushCircle, pushLimb, pushSphere: pushCircle, addBox, pushQuad3, mixP,
     addRing, addWrestler, addGroundShadow, addImpact, addArenaProps, drawArenaBackground
