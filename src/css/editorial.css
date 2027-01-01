@@ -1,17 +1,4 @@
-:root {
-  --radius: 6px;
-  --radius-sm: 5px;
-  --focus-ring: 0 0 0 3px rgba(240, 180, 41, 0.28);
-  --card-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.32);
-  --display-font: "Barlow Condensed", "Liberation Sans Narrow", "Arial Narrow", "Roboto Condensed", sans-serif;
-}
-
 body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 15.5px;
-  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -41,8 +28,8 @@ h3,
 }
 
 .topbar-inner {
-  max-width: 1440px;
-  padding: 12px 28px;
+  max-width: var(--content-max);
+  padding: 12px var(--page-gutter);
   gap: 18px 28px;
 }
 
@@ -81,7 +68,7 @@ h3,
   background: transparent;
   color: var(--ink-muted);
   font-size: 0.8rem;
-  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .main-tab:hover,
@@ -98,8 +85,8 @@ h3,
 }
 
 .container {
-  max-width: 1440px;
-  padding: 36px 28px 80px;
+  max-width: var(--content-max);
+  padding: var(--space-8) var(--page-gutter) var(--space-20);
   gap: 38px;
 }
 
@@ -607,8 +594,8 @@ h3,
 }
 
 footer {
-  max-width: 1440px;
-  padding: 20px 28px 36px;
+  max-width: var(--content-max);
+  padding: var(--space-5) var(--page-gutter) var(--space-8);
   border-top: 1px solid var(--border);
   color: var(--ink-muted);
   font-size: 0.78rem;
@@ -640,7 +627,7 @@ footer {
 
 @media (max-width: 720px) {
   .topbar-inner {
-    padding: 10px 16px 0;
+    padding: 10px var(--page-gutter) 0;
     gap: 8px;
   }
 
@@ -669,7 +656,7 @@ footer {
   .brand-title h1 { font-size: 1.42rem; }
 
   .container {
-    padding: 20px 16px 48px;
+    padding: 20px var(--page-gutter) 48px;
     gap: 26px;
   }
 
@@ -768,7 +755,7 @@ footer {
   }
 
   footer {
-    padding: 18px 16px 28px;
+    padding: 18px var(--page-gutter) 28px;
   }
 }
 
@@ -1882,5 +1869,6 @@ select:focus-visible,
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

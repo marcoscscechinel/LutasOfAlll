@@ -1,0 +1,114 @@
+/* Shared overflow, focus and touch-target safeguards for every page. */
+img,
+picture,
+video,
+canvas,
+svg {
+  max-inline-size: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-inline-size: 100%;
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.container > *,
+.topbar-inner > *,
+.section-title-group,
+.section-body,
+.controls > *,
+.news-agenda-item > *,
+.news-agenda-body,
+.guide-layout > *,
+.lut-hub > * {
+  min-inline-size: 0;
+}
+
+.news-week,
+.news-list,
+.news-agenda {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+.news-item-title,
+.news-week-title,
+.news-agenda-match,
+.guide-match-card strong,
+.guide-term-head h4,
+.ple-card-head h3,
+.match-side-names,
+.lut-id-text h3 {
+  overflow-wrap: anywhere;
+}
+
+.search-input,
+.select-input,
+.guide-glossary-search {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+@media (max-width: 480px) {
+  .news-week,
+  .news-list,
+  .news-agenda {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .news-agenda-item {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .news-agenda-date {
+    width: auto;
+  }
+
+  .guide-stage-head,
+  .guide-term-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .guide-term-cat {
+    text-align: left;
+  }
+}
+
+@media (pointer: coarse) {
+  .main-tab,
+  .btn-outline,
+  .tab-btn,
+  .toggle-btn,
+  .guide-btn,
+  .lut-dtab,
+  .guide-phase-chip,
+  .guide-term-chip {
+    min-height: 44px;
+  }
+
+  .guide-scrub,
+  .move-scrub {
+    min-height: 32px;
+  }
+}
