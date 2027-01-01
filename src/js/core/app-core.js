@@ -333,6 +333,198 @@ function openModal({ names, title, subtitle, sections }) {
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
 
+function createMovePreviewSvg(animType = "slam", label = "") {
+  const presets = {
+    spear: "strike", kick: "strike", punch: "strike", strike: "strike",
+    stomp: "stomp",
+    choke: "grapple", submission: "lock",
+    aerial: "aerial", splash: "aerial", senton: "aerial", moonsault: "aerial",
+    slam: "throw", driver: "throw", powerbomb: "throw", cutter: "throw", ddt: "throw", suplex: "throw"
+  };
+  const preset = presets[animType] || "throw";
+  const gold = "#dfb55d";
+  const blue = "#7fb2ff";
+  const head = "#f3f1ec";
+  const muted = "#8fa2c4";
+  const safe = (value) => String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+  const title = safe(label || animType || "Golpe");
+  const line = (x1, y1, x2, y2, color, width = 6) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+
+  const standing = (color, extra = "") => `
+    <circle cx="0" cy="-72" r="10" fill="${head}"/>
+    ${line(0, -62, 0, -26, color)}
+    ${line(0, -52, -16, -34, color, 5)}
+    ${line(0, -52, 16, -34, color, 5)}
+    ${line(0, -26, -14, 0, color)}
+    ${line(0, -26, 14, 0, color)}
+    ${extra}`;
+
+  const burst = (x, y, dur, at = "0.42", spread = 16) => `
+    <g opacity="0" stroke="${head}" stroke-width="3" stroke-linecap="round">
+      <line x1="${x}" y1="${y}" x2="${x - spread}" y2="${y - spread}" />
+      <line x1="${x + 4}" y1="${y}" x2="${x + 4 + spread}" y2="${y}" />
+      <line x1="${x}" y1="${y + 4}" x2="${x - spread}" y2="${y + 4 + spread}" />
+      <line x1="${x + 4}" y1="${y - spread}" x2="${x + 4 + spread}" y2="${y - spread}" />
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;${at};0.5;0.68;1" dur="${dur}s" repeatCount="indefinite"/>
+    </g>`;
+
+  let inner = "";
+  if (preset === "strike") {
+    inner = `
+      <g transform="translate(108 188)">
+        ${line(0, -26, -16, 0, gold)}
+        ${line(0, -26, 16, 0, gold)}
+        <circle cx="0" cy="-72" r="10" fill="${head}"/>
+        ${line(0, -62, 0, -26, gold)}
+        ${line(0, -52, -16, -34, gold, 5)}
+        <g>
+          ${line(0, -52, 64, -52, gold, 5)}
+          <circle cx="66" cy="-52" r="4" fill="${head}"/>
+          <animateTransform attributeName="transform" type="rotate" values="30 0 -52;-22 0 -52;-22 0 -52;30 0 -52" keyTimes="0;0.38;0.55;1" dur="1.8s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      <g transform="translate(204 188)">
+        <g>
+          ${standing(blue)}
+          <animateTransform attributeName="transform" type="rotate" values="0;0;-16;0;0" keyTimes="0;0.38;0.52;0.72;1" dur="1.8s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      ${burst(172, 112, 1.8)}`;
+  } else if (preset === "stomp") {
+    inner = `
+      <g transform="translate(212 184)" opacity="0.95">
+        ${line(-8, -12, -34, -22, blue)}
+        ${line(-8, -12, -34, -4, blue)}
+        ${line(-8, -12, 34, -12, blue)}
+        <circle cx="46" cy="-14" r="10" fill="${head}"/>
+        ${line(4, -14, 16, -30, blue, 5)}
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;2 -2;-2 0;0 0" keyTimes="0;0.42;0.5;0.6;1" dur="1.7s" repeatCount="indefinite"/>
+      </g>
+      <g transform="translate(112 188)">
+        <g>
+          <circle cx="0" cy="-72" r="10" fill="${head}"/>
+          ${line(0, -62, 0, -26, gold)}
+          ${line(0, -52, -16, -34, gold, 5)}
+          ${line(0, -52, 16, -34, gold, 5)}
+          ${line(0, -26, -12, 0, gold)}
+          <g>
+            ${line(0, -26, 44, -16, gold)}
+            <animateTransform attributeName="transform" type="rotate" values="20 0 -26;-28 0 -26;-28 0 -26;20 0 -26" keyTimes="0;0.3;0.46;1" dur="1.7s" repeatCount="indefinite"/>
+          </g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -30;0 0;0 0" keyTimes="0;0.3;0.46;1" dur="1.7s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      <ellipse cx="176" cy="178" rx="28" ry="7" fill="none" stroke="${gold}" stroke-width="3" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0;0.44;0.5;0.68;1" dur="1.7s" repeatCount="indefinite"/>
+        <animate attributeName="rx" values="10;10;30;42;42" keyTimes="0;0.44;0.5;0.68;1" dur="1.7s" repeatCount="indefinite"/>
+      </ellipse>`;
+  } else if (preset === "aerial") {
+    inner = `
+      <g transform="translate(212 184)" opacity="0.95">
+        ${line(-8, -12, -34, -22, blue)}
+        ${line(-8, -12, -34, -4, blue)}
+        ${line(-8, -12, 34, -12, blue)}
+        <circle cx="46" cy="-14" r="10" fill="${head}"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;2 -2;-2 0;0 0" keyTimes="0;0.48;0.56;0.66;1" dur="1.9s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <g transform="translate(104 124)">
+          ${standing(gold)}
+          <animateTransform attributeName="transform" type="rotate" values="0 104 188;0 104 188;-70 104 188;-95 104 188;0 104 188" keyTimes="0;0.2;0.5;0.68;1" dur="1.9s" repeatCount="indefinite"/>
+        </g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;14 -10;88 54;88 54;0 0" keyTimes="0;0.2;0.56;0.7;1" dur="1.9s" repeatCount="indefinite"/>
+      </g>
+      ${burst(178, 162, 1.9, "0.56", 14)}`;
+  } else if (preset === "grapple") {
+    inner = `
+      <g transform="translate(116 188)">
+        <g>
+          ${standing(gold)}
+          <animateTransform attributeName="transform" type="translate" values="0 0;2 -1;-2 0;0 0" keyTimes="0;0.33;0.66;1" dur="1.6s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      <g transform="translate(188 188)">
+        <g>
+          ${standing(blue, `<g>
+            ${line(0, -52, -30, -34, blue, 5)}
+            <animateTransform attributeName="transform" type="rotate" values="0 0 -52;0 0 -52;-30 0 -52;0 0 -52;0 0 -52" keyTimes="0;0.5;0.62;0.74;1" dur="1.6s" repeatCount="indefinite"/>
+          </g>`)}
+          <animateTransform attributeName="transform" type="rotate" values="0;6;0;6;0" keyTimes="0;0.25;0.5;0.75;1" dur="1.6s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      <g transform="translate(116 188)">
+        <g>
+          ${line(0, -52, 52, -58, gold, 5)}
+          ${line(52, -58, 86, -52, gold, 5)}
+          <animateTransform attributeName="transform" type="translate" values="0 0;2 -1;-2 0;0 0" keyTimes="0;0.33;0.66;1" dur="1.6s" repeatCount="indefinite"/>
+        </g>
+      </g>`;
+  } else if (preset === "lock") {
+    inner = `
+      <g transform="translate(184 184)">
+        ${line(-12, -10, -40, -22, blue)}
+        ${line(-12, -10, -40, -2, blue)}
+        ${line(-12, -10, 26, -10, blue)}
+        <circle cx="38" cy="-12" r="10" fill="${head}"/>
+        <g>
+          ${line(26, -10, 34, -30, blue, 5)}
+          <animateTransform attributeName="transform" type="rotate" values="0 26 -10;0 26 -10;-26 26 -10;0 26 -10;0 26 -10" keyTimes="0;0.45;0.58;0.72;1" dur="1.7s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      <g transform="translate(100 188)">
+        <g>
+          ${standing(gold)}
+          <animateTransform attributeName="transform" type="rotate" values="0;0;-15;0;0" keyTimes="0;0.25;0.6;0.85;1" dur="1.7s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      <g transform="translate(100 188)">
+        <g>
+          ${line(0, -46, 58, -36, gold, 5)}
+          ${line(58, -36, 92, -30, gold, 5)}
+          <animateTransform attributeName="transform" type="rotate" values="0 0 -46;0 0 -46;-15 0 -46;0 0 -46;0 0 -46" keyTimes="0;0.25;0.6;0.85;1" dur="1.7s" repeatCount="indefinite"/>
+        </g>
+      </g>`;
+  } else {
+    inner = `
+      <g transform="translate(92 188)">
+        <g>
+          ${standing(gold)}
+          <animateTransform attributeName="transform" type="rotate" values="0;0;18;4;0" keyTimes="0;0.3;0.62;0.78;1" dur="1.9s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      <g transform="translate(204 188)">
+        <g>
+          ${standing(blue)}
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-18 -34;34 -8;36 0;36 0;0 0" keyTimes="0;0.28;0.46;0.66;0.78;0.9;1" dur="1.9s" repeatCount="indefinite"/>
+          <animateTransform attributeName="transform" type="rotate" values="0;0;18;64;86;86;0" keyTimes="0;0.28;0.46;0.66;0.78;0.9;1" dur="1.9s" repeatCount="indefinite" additive="sum"/>
+        </g>
+      </g>
+      ${burst(206, 160, 1.9, "0.66", 14)}`;
+  }
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="${title} — preview animado local">
+    <title>${title} — preview animado local</title>
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111c33"/><stop offset="1" stop-color="#070b14"/></linearGradient>
+      <linearGradient id="mat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a2740"/><stop offset="0.5" stop-color="#2b3f66"/><stop offset="1" stop-color="#1a2740"/></linearGradient>
+    </defs>
+    <rect width="320" height="240" rx="14" fill="url(#bg)"/>
+    <g opacity="0.55" stroke="#2a3a5c" stroke-width="2">
+      <line x1="18" y1="34" x2="302" y2="34"/><line x1="18" y1="50" x2="302" y2="50"/><line x1="18" y1="66" x2="302" y2="66"/>
+    </g>
+    <rect x="16" y="188" width="288" height="10" rx="5" fill="url(#mat)"/>
+    <text x="16" y="24" fill="${gold}" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">${title.toUpperCase()}</text>
+    ${inner}
+    <text x="16" y="224" fill="${muted}" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">PREVIEW ANIMADO LOCAL</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
 Object.assign(app, {
   REFERENCE_DATE,
   appendWrestlerLinks,
@@ -341,6 +533,7 @@ Object.assign(app, {
   createAvatarStack,
   createEventBannerSvg,
   createFallbackSvg,
+  createMovePreviewSvg,
   data,
   daysSince,
   getBrandBadge,
