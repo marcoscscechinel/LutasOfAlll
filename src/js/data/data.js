@@ -1,5 +1,7 @@
 const DATA_UPDATED_AT = "2026-12-29";
 
+const STATUS_UPDATES = [];
+
 const WRESTLER_IMAGES = {
   "Angel": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Angel_Garza%2C_WrestleMania_XL.jpg/250px-Angel_Garza%2C_WrestleMania_XL.jpg",
   "Lash Legend": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Lash_Legend_at_San_Diego_Comic_Con_2026-2.jpg/960px-Lash_Legend_at_San_Diego_Comic_Con_2026-2.jpg",

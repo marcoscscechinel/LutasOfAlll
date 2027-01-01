@@ -1,5 +1,6 @@
 const FALLBACK_FIELDS = [
   ["DATA_UPDATED_AT", "updatedAt"],
+  ["STATUS_UPDATES", "statusUpdates"],
   ["WRESTLER_IMAGES", "wrestlerImages"],
   ["SHOW_IMAGES", "showImages"],
   ["CHAMPIONS", "champions"],
@@ -17,7 +18,7 @@ export const FALLBACK_CONSTANTS = FALLBACK_FIELDS.map(([name]) => name);
 
 export function renderFallbackData(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
-    throw new Error("data.json precisa ser um objeto para gerar src/js/data.js.");
+    throw new Error("data.json precisa ser um objeto para gerar src/js/data/data.js.");
   }
   return FALLBACK_FIELDS.map(([name, key]) => {
     if (!(key in data)) throw new Error(`data.json não contém "${key}" para gerar ${name}.`);

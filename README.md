@@ -8,7 +8,7 @@ Painel estático da WWE com campeões, elenco do Raw e SmackDown, notícias, lut
 - `noticias.html`, `campeoes.html`, `ples.html`, `lutas.html`, `lutadores.html`, `duplas.html`, `grupos.html`, `rivalidades.html` e `guia.html`: páginas das áreas do painel. O guia reúne glossário pesquisável e 21 tipos de combate com cenas 3D interativas (`guia.html?tipo=ladder` abre uma cena específica).
 - `lutador.html?id=<slug>`: perfil completo, por exemplo `lutador.html?id=sami-zayn`. A busca do elenco permanece disponível no perfil.
 
-Os perfis curados legados ficam em `src/js/profiles.js`; dossiês no formato `roster[].wiki` ficam em `data/data.json` e são renderizados nas mesmas sete áreas do perfil. Campos ainda sem confirmação de fonte são identificados como `[A CONFERIR]`/`revisaoPendente`, em vez de tratados como fatos.
+Os perfis curados legados ficam em `src/js/data/profiles.js`; dossiês no formato `roster[].wiki` ficam em `data/data.json` e são renderizados nas mesmas sete áreas do perfil. Campos ainda sem confirmação de fonte são identificados como `[A CONFERIR]`/`revisaoPendente`, em vez de tratados como fatos.
 
 ## Pastas do projeto
 
@@ -21,11 +21,11 @@ Os perfis curados legados ficam em `src/js/profiles.js`; dossiês no formato `ro
 
 O shell comum fica em `_site-templates/shell.html`; `_site-templates/pages/` guarda apenas o conteúdo exclusivo de cada página. Gere os HTML estáticos com `node scripts/build-pages.mjs`; use `--check` para encontrar páginas desatualizadas.
 
-Os scripts são clássicos e carregados em ordem pelo shell. `src/js/app-core.js` inicializa dados, estado compartilhado e utilitários; `app-shows.js`, `app-wrestlers.js`, `app-collections.js` e `app-news.js` renderizam suas áreas; `move-stage-3d.js`, `guide-data.js`, `guide-scenes-3d.js` e `app-guide.js` cuidam do player de golpes e do guia 3D; `app.js` conecta filtros e eventos pela API `window.WWEApp`.
+Os scripts são clássicos e carregados em ordem pelo shell. `src/js/core/app-core.js` inicializa dados, estado compartilhado e utilitários; `app-shows.js`, `app-wrestlers.js`, `app-collections.js` e `app-news.js` renderizam suas áreas; `move-stage-3d.js`, `guide-data.js`, `guide-scenes-3d.js` e `app-guide.js` cuidam do player de golpes e do guia 3D; `app.js` conecta filtros e eventos pela API `window.WWEApp`.
 
 Para testar localmente, abra um terminal na pasta do projeto e rode `python3 -m http.server 8000`; depois acesse `http://localhost:8000`.
 
-**Para pedir uma mudança pequena:** diga o caminho exato, por exemplo “altere só `src/css/editorial.css` para ajustar o título da página inicial” ou “corrija a coleta em `scripts/update-news.mjs`”. Assim não é necessário revisar o projeto inteiro.
+**Para pedir uma mudança pequena:** diga o caminho exato, por exemplo “altere só `src/css/pages/editorial.css` para ajustar o título da página inicial” ou “corrija a coleta em `scripts/update-news.mjs`”. Assim não é necessário revisar o projeto inteiro.
 
 ## Validação dos dados
 
@@ -39,7 +39,7 @@ Para registrar procedência sem preencher fatos não verificados, adicione em `r
 2. No GitHub, acesse **Settings → Pages**:
    - Para usar o deploy automatizado sem o aviso antigo, em **Build and deployment → Source**, escolha **GitHub Actions**.
    - O workflow [publish-pages.yml](.github/workflows/publish-pages.yml) gera o site com Jekyll e publica o artefato a cada push em `main`. Enquanto a origem continuar como branch, esse workflow pula o deploy e o Pages legado permanece ativo.
-3. Em **Settings → Actions → General → Workflow permissions**, marque **Read and write permissions** para permitir que o robô atualize `data/data.json`, `src/js/data.js` e `data/news.json`.
+3. Em **Settings → Actions → General → Workflow permissions**, marque **Read and write permissions** para permitir que o robô atualize `data/data.json`, `src/js/data/data.js` e `data/news.json`.
 4. O workflow [update-wwe.yml](.github/workflows/update-wwe.yml) roda automaticamente **toda terça-feira (pós-Raw) e sábado (pós-SmackDown)** às 07:00 (horário de Brasília), ou manualmente na aba **Actions → Atualizar dados WWE semanalmente → Run workflow**. O workflow [publish-pages.yml](.github/workflows/publish-pages.yml) também pode ser iniciado manualmente pela aba **Actions**.
 
 ## Atualização semanal: como funciona
@@ -59,7 +59,7 @@ São dois coletores independentes. Se um falhar, o outro continua e o commit lev
 
 | Script | O que atualiza | Fonte |
 | --- | --- | --- |
-| `scripts/update-wwe.mjs` | `data/data.json` e dados de fallback em `src/js/data.js`: resultados de Raw/SmackDown, arquivo de lutas antigas, datas ISO e transição de PLEs | RSS de Wrestling Inc./Fightful e Google Notícias; imagens via API da Wikipédia |
+| `scripts/update-wwe.mjs` | `data/data.json` e dados de fallback em `src/js/data/data.js`: resultados de Raw/SmackDown, arquivo de lutas antigas, datas ISO e transição de PLEs | RSS de Wrestling Inc./Fightful e Google Notícias; imagens via API da Wikipédia |
 | `scripts/update-news.mjs` | `data/news.json`: até 30 manchetes da semana, classificadas em Resultados / Eventos / Títulos / Notícias | Feeds listados em [.github/news-sources.json](.github/news-sources.json) |
 
 O coletor de resultados resolve links do Google Notícias para a página original e mantém os dados existentes se não encontrar resultados atuais ou não conseguir extrair placares; nesses casos, o workflow sinaliza falha em vez de reportar uma atualização concluída.

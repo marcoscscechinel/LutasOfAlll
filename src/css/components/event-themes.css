@@ -1,0 +1,49 @@
+.topbar {
+  border-bottom-color: var(--event-accent, var(--gold));
+}
+
+.brand-mark {
+  background: var(--event-accent, #c8102e);
+  border-bottom-color: var(--event-rim, var(--gold));
+}
+
+.hub-toolbar {
+  border-color: var(--event-border, var(--border));
+  background:
+    linear-gradient(145deg,
+      rgba(var(--event-accent-rgb, 166,176,196), .09),
+      rgba(59,130,246,.045));
+}
+
+.hub-kicker,
+.hub-search-results b {
+  color: var(--event-accent, var(--gold));
+}
+
+.home-now-card[data-ple-theme],
+.ple-card[data-ple-theme],
+.ple-hero[data-ple-theme] {
+  border-top-color: var(--event-accent, var(--ple));
+}
+
+.hub-status-card b,
+.home-now-stip,
+.guide-kicker {
+  color: var(--event-accent, var(--gold));
+}
+
+.main-tab.active,
+.tab-btn.active {
+  border-color: var(--event-accent, var(--gold));
+  background: var(--event-accent, var(--gold));
+  color: #0c0f16;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-tab,
+  .tab-btn,
+  .overview-card,
+  .home-now-card {
+    transition: none;
+  }
+}

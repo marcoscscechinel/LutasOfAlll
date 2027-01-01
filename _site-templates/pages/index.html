@@ -1,5 +1,22 @@
+<section class="hub-toolbar" aria-label="Filtros rápidos do hub WWE">
+    <div class="hub-toolbar-head">
+      <div><span class="hub-kicker">Hub Raw + SmackDown</span><h2>O que está acontecendo agora?</h2></div>
+      <button type="button" class="btn-outline hub-spoiler" id="hub-spoiler-toggle" aria-pressed="false">Spoiler-off: desligado</button>
+    </div>
+    <div class="hub-toolbar-controls">
+      <div class="hub-brand-tabs" role="group" aria-label="Filtrar por marca">
+        <button type="button" class="tab-btn active" data-hub-brand="all" aria-pressed="true">Todos</button>
+        <button type="button" class="tab-btn" data-hub-brand="raw" aria-pressed="false">Raw</button>
+        <button type="button" class="tab-btn" data-hub-brand="smackdown" aria-pressed="false">SmackDown</button>
+      </div>
+      <label class="hub-select-label"><span>Divisão</span><select id="hub-division" class="select-input"><option value="all">Todas</option><option value="mens">Masculina</option><option value="womens">Feminina</option><option value="tag">Duplas</option></select></label>
+      <label class="hub-search-label"><span>Busca rápida</span><input type="search" id="hub-search" class="search-input" placeholder="Lutador, título, rivalidade..." autocomplete="off" /></label>
+      <div class="hub-search-results" id="hub-search-results" hidden></div>
+    </div>
+    <p class="hub-toolbar-note">O spoiler-off esconde resultados e recaps na página inicial. Use a busca para encontrar áreas, títulos e histórias.</p>
+  </section>
 <section class="home-shows" id="home-shows" aria-label="Resumo da semana: Raw e SmackDown">
-  <article class="home-now-card home-now-raw" id="home-raw">
+  <article class="home-now-card home-now-raw" id="home-raw" data-hub-brand="raw" data-hub-division="all mens womens tag">
     <div class="home-now-head">
       <span class="badge badge-raw">Monday Night Raw</span>
       <span class="home-now-date">Carregando…</span>
@@ -7,7 +24,7 @@
     <h3>Resumo da noite</h3>
     <p class="home-now-sub">Consultando último episódio…</p>
   </article>
-  <article class="home-now-card home-now-sd" id="home-smackdown">
+  <article class="home-now-card home-now-sd" id="home-smackdown" data-hub-brand="smackdown" data-hub-division="all mens womens tag">
     <div class="home-now-head">
       <span class="badge badge-sd">Friday Night SmackDown</span>
       <span class="home-now-date">Carregando…</span>
@@ -15,6 +32,19 @@
     <h3>Resumo da noite</h3>
     <p class="home-now-sub">Consultando último episódio…</p>
   </article>
+</section>
+<section class="hub-beginner" aria-labelledby="hub-beginner-title">
+  <div class="section-banner theme-gold"><div class="section-title-group"><h2 id="hub-beginner-title">Começando agora? Leia isso primeiro.</h2><p>Raw e SmackDown têm identidade própria, mas também se cruzam em PLEs, trocas de marca e títulos compartilhados.</p></div></div>
+  <div class="hub-beginner-grid">
+    <article><h3>Raw x SmackDown</h3><p>Raw é exibido às segundas; SmackDown, às sextas. Cada marca tem elenco, títulos, histórias e autoridade própria. Cruzar marcas acontece em PLEs, trocas de marca ou aparições especiais.</p></article>
+    <article><h3>Show semanal x PLE</h3><p>Raw e SmackDown avançam as histórias semana a semana. PLEs são os grandes eventos do calendário, com mais promoção e mudanças importantes.</p></article>
+    <article><h3>Termos essenciais</h3><p>Promo é o discurso; heel é o vilão; face é o herói; DQ é desqualificação; GM é a autoridade que marca lutas e aplica regras.</p></article>
+    <article><h3>Lesões e retornos</h3><p>O cadastro separado está pronto. Enquanto não houver itens confirmados, acompanhe Notícias e confirme a fonte antes de tratar uma informação como fato.</p></article>
+  </div>
+</section>
+<section class="hub-status" aria-labelledby="hub-status-title">
+  <div class="section-banner theme-gold"><div class="section-title-group"><h2 id="hub-status-title">Lesões, retornos e mudanças de marca</h2><p>Cadastro separado para evitar rumor virar fato.</p></div></div>
+  <div id="hub-status-list" class="hub-status-list"></div>
 </section>
 <section class="home-editorial" id="home-editorial" aria-label="Próximo PLE e últimas notícias">
   <article class="home-now-card home-now-ple" id="home-next-ple">
@@ -38,15 +68,15 @@
       <div class="section-banner theme-gold">
         <div class="section-title-group"><h2 id="overview-title">Atalhos úteis</h2><p>Acesso rápido às áreas do painel.</p></div>
       </div>
-      <div class="section-body"><nav class="overview-grid" aria-label="Áreas do site"><a class="overview-card theme-ple" href="ples.html"><span>Calendário de PLEs</span><small>Próximos eventos e cards.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-matches" href="lutas.html"><span>Resultados e Lutas</span><small>Raw, SmackDown e arquivo.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-gold" href="campeoes.html"><span>Campeões</span><small>Cinturões e reinados atuais.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-roster" href="lutadores.html"><span>Elenco</span><small>Perfis, busca e filtros.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-stories" href="noticias.html"><span>Notícias</span><small>Manchetes e fontes.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-tags" href="duplas.html"><span>Duplas</span><small>Equipes em atividade.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-groups" href="grupos.html"><span>Grupos</span><small>Facções e alianças.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-feuds" href="rivalidades.html"><span>Rivalidades</span><small>Histórias e capítulos atuais.</small><b aria-hidden="true">→</b></a>
-<a class="overview-card theme-guide" href="guia.html"><span>Guia da WWE</span><small>Termos e tipos de combate em 3D.</small><b aria-hidden="true">→</b></a></nav></div>
+      <div class="section-body"><nav class="overview-grid" aria-label="Áreas do site">      <a class="overview-card theme-ple" href="ples.html" data-hub-brand="all" data-hub-division="all"><span>Calendário de PLEs</span><small>Próximos eventos e cards.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-matches" href="lutas.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Resultados e Lutas</span><small>Raw, SmackDown e arquivo.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-gold" href="campeoes.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Campeões</span><small>Cinturões e reinados atuais.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-roster" href="lutadores.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Elenco</span><small>Perfis, busca e filtros.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-stories" href="noticias.html" data-hub-brand="all" data-hub-division="all"><span>Notícias</span><small>Manchetes e fontes.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-tags" href="duplas.html" data-hub-brand="all" data-hub-division="tag"><span>Duplas</span><small>Equipes em atividade.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-groups" href="grupos.html" data-hub-brand="all" data-hub-division="all"><span>Grupos</span><small>Facções e alianças.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-feuds" href="rivalidades.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Rivalidades</span><small>Histórias e capítulos atuais.</small><b aria-hidden="true">→</b></a>
+<a class="overview-card theme-guide" href="guia.html" data-hub-brand="all" data-hub-division="all"><span>Guia da WWE</span><small>Termos e tipos de combate em 3D.</small><b aria-hidden="true">→</b></a></nav></div>
     </section>
 <section class="stats-strip" aria-label="Resumo geral">
       <div class="stat-card gold">

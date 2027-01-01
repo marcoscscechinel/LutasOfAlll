@@ -336,6 +336,11 @@
 
     // 7) Limites físicos e sanitização
     pose.y = Math.max(floorY + 0.12, pose.y);
+    pose.x = clamp(pose.x, -3.05, 3.05);
+    pose.z = clamp(pose.z, -2.12, 2.12);
+    pose.yaw = Math.atan2(Math.sin(pose.yaw), Math.cos(pose.yaw));
+    pose.roll *= 0.985;
+    pose.tilt = lerp(pose.tilt, 0, 0.012 * idle);
     pose.tilt = clamp(pose.tilt, -PI * 1.6, PI * 1.6);
     pose.roll = clamp(pose.roll, -1.4, 1.4);
     POSE_LIMBS.forEach((key) => {
@@ -794,6 +799,19 @@
       samplePose: (q) => samplePoseField(keys, "def", q),
       p, duration: chor.duration, floorY: 0, seed: 2
     });
+    const dx = att.x - def.x;
+    const dz = att.z - def.z;
+    const distance = Math.hypot(dx, dz);
+    const verticalOverlap = Math.abs(att.y - def.y) < 0.85;
+    if (verticalOverlap && distance < 0.22) {
+      const push = (0.22 - distance) * 0.5;
+      const nx = distance > 0.001 ? dx / distance : 1;
+      const nz = distance > 0.001 ? dz / distance : 0;
+      att.x = clamp(att.x + nx * push, -3.05, 3.05);
+      att.z = clamp(att.z + nz * push, -2.12, 2.12);
+      def.x = clamp(def.x - nx * push, -3.05, 3.05);
+      def.z = clamp(def.z - nz * push, -2.12, 2.12);
+    }
     let impact = null;
     if (chor.impactAt != null && p >= chor.impactAt) {
       const seconds = (p - chor.impactAt) * chor.duration;
@@ -2434,7 +2452,7 @@
   }
 
   function createMoveInstance(el, canvas) {
-    const ctx = canvas.getContext ? canvas.getContext("2d") : null;
+    let ctx = null, fallbackCanvas=null, fallbackCtx=null;
     const controls = {
       play: el.querySelector("[data-move-play]"),
       reset: el.querySelector("[data-move-reset]"),
@@ -2446,6 +2464,22 @@
     };
     let lastWidth = 0;
     let lastHeight = 0;
+
+    function ensureFallbackCanvas() {
+      if(fallbackCanvas)return;
+      fallbackCanvas=document.createElement("canvas");
+      fallbackCanvas.className="move-canvas move-fallback-canvas";
+      fallbackCanvas.setAttribute("aria-hidden","true");
+      fallbackCanvas.style.position="absolute";
+      fallbackCanvas.style.inset="0";
+      fallbackCanvas.style.width="100%";
+      fallbackCanvas.style.height="100%";
+      fallbackCanvas.style.zIndex="2";
+      fallbackCanvas.style.pointerEvents="none";
+      if(canvas.parentElement)canvas.parentElement.style.position="relative";
+      canvas.insertAdjacentElement("afterend",fallbackCanvas);
+      fallbackCtx=fallbackCanvas.getContext?fallbackCanvas.getContext("2d"):null;
+    }
 
     const state = {
       el, canvas, ctx, controls,
@@ -2490,17 +2524,46 @@
     }
 
     function draw() {
-      if (!ctx) {
-        updateHud();
-        return null;
+      const { width, height, dpr } = measure();
+      let sample;
+      if (app.moveStage3D.renderSceneThree) {
+        try {
+          sample = app.moveStage3D.renderSceneThree(canvas, width, height, state.type, state.t, {
+            userYaw: state.userYaw,
+            userPitch: state.userPitch
+          });
+        } catch (_) {
+          ensureFallbackCanvas();
+          if(!fallbackCtx)return null;
+          fallbackCanvas.width=canvas.width;
+          fallbackCanvas.height=canvas.height;
+          fallbackCtx.setTransform(dpr,0,0,dpr,0,0);
+          sample=renderScene(fallbackCtx,width,height,state.type,state.t,{
+            userYaw:state.userYaw,userPitch:state.userPitch
+          });
+        }
+      } else {
+        if (!ctx && canvas.getContext) ctx = canvas.getContext("2d");
+        if (!ctx) {
+          updateHud();
+          return null;
+        }
+        sample = renderScene(ctx, width, height, state.type, state.t, {
+          userYaw: state.userYaw,
+          userPitch: state.userPitch
+        });
       }
-      const { width, height } = measure();
-      const sample = renderScene(ctx, width, height, state.type, state.t, {
-        userYaw: state.userYaw,
-        userPitch: state.userPitch
-      });
       updateHud(sample);
       return sample;
+    }
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("wwe-rapier-failed", () => {
+        el.dataset.physicsFallback = "procedural";
+      });
+      document.addEventListener("wwe-rapier-ready", () => {
+        draw();
+      });
     }
 
     function updateHud(sample) {
@@ -2681,6 +2744,13 @@
   function destroyMoveStages() {
     for (const [el, inst] of instances) {
       releaseInstance(el, inst);
+    }
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("wwe-three-ready", (event) => {
+        if (event.detail?.module !== "move") return;
+        for (const inst of instances.values()) inst.draw();
+      });
     }
     instances.clear();
     if (rafId) {

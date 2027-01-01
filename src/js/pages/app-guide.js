@@ -33,6 +33,26 @@
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 
+  function humanizeGuideCopy(value) {
+    return String(value || "")
+      .replace(/\bface turn\b/gi, "virada para herói")
+      .replace(/\bheel turn\b/gi, "virada para vilão")
+      .replace(/\bmain event\b/gi, "luta principal")
+      .replace(/\bcount-out\b/gi, "contagem fora")
+      .replace(/\bsubmission\b/gi, "finalização")
+      .replace(/\bpinfall\b/gi, "cobertura")
+      .replace(/\bdisqualification\b/gi, "desqualificação")
+      .replace(/\bDQ\b/g, "desqualificação")
+      .replace(/\bstipulation\b/gi, "regra especial")
+      .replace(/\bhigh spot\b/gi, "momento arriscado")
+      .replace(/\bspot\b/gi, "momento preparado")
+      .replace(/\bbump\b/gi, "queda")
+      .replace(/\bbooking\b/gi, "planejamento")
+      .replace(/\bheel\b/gi, "vilão")
+      .replace(/\bface\b/gi, "herói")
+      .replace(/\bwork\b/gi, "roteiro");
+  }
+
   function formatSeconds(value) {
     return `${Math.max(0, value).toFixed(1).replace(".", ",")}s`;
   }
@@ -103,7 +123,7 @@
   function createGuideInstance(stage) {
     const canvas = stage.querySelector("canvas");
     if (!canvas) return null;
-    const ctx = canvas.getContext ? canvas.getContext("2d") : null;
+    let ctx = null, fallbackCanvas=null, fallbackCtx=null;
 
     const dom = {
       stage,
@@ -159,6 +179,21 @@
 
     const cleanups = [];
 
+    function ensureFallbackCanvas() {
+      if (fallbackCanvas) return;
+      fallbackCanvas=document.createElement("canvas");
+      fallbackCanvas.className="guide-canvas guide-fallback-canvas";
+      fallbackCanvas.setAttribute("aria-hidden","true");
+      fallbackCanvas.style.position="absolute";
+      fallbackCanvas.style.inset="0";
+      fallbackCanvas.style.width="100%";
+      fallbackCanvas.style.height="100%";
+      fallbackCanvas.style.zIndex="1";
+      fallbackCanvas.style.pointerEvents="none";
+      canvas.insertAdjacentElement("afterend",fallbackCanvas);
+      fallbackCtx=fallbackCanvas.getContext?fallbackCanvas.getContext("2d"):null;
+    }
+
     function on(target, type, handler, options) {
       if (!target || typeof target.addEventListener !== "function") return;
       target.addEventListener(type, handler, options);
@@ -200,7 +235,10 @@
       }
       width = clamp(width, 240, 1600);
       height = clamp(height, 150, 900);
-      const dpr = Math.min(2, (typeof window.devicePixelRatio === "number" && window.devicePixelRatio) || 1);
+      const coarsePointer = typeof window.matchMedia === "function"
+        && window.matchMedia("(pointer: coarse)").matches;
+      const deviceDpr = (typeof window.devicePixelRatio === "number" && window.devicePixelRatio) || 1;
+      const dpr = prefersReducedMotion() ? 1 : (coarsePointer ? Math.min(1.25, deviceDpr) : Math.min(2, deviceDpr));
       const pixelWidth = Math.round(width * dpr);
       const pixelHeight = Math.round(height * dpr);
       if (state.size.width !== width || state.size.height !== height
@@ -214,29 +252,69 @@
     }
 
     function draw() {
-      if (!ctx) {
-        updateHud();
-        return null;
-      }
-      const { width, height } = measure();
+      const { width, height, dpr } = measure();
       let sample;
       try {
-        sample = guideScenes.renderGuideScene(ctx, width, height, state.sceneId, state.t, {
-          userYaw: state.cameraYaw,
-          userPitch: state.cameraPitch
-        });
-      } catch (err) {
-        if (dom.loadError && dom.loadError.hidden) {
-          dom.loadError.hidden = false;
-          dom.loadError.textContent = "Não foi possível desenhar esta cena 3D neste navegador.";
+        if (guideScenes.renderGuideSceneThree) {
+          sample = guideScenes.renderGuideSceneThree(canvas, width, height, state.sceneId, state.t, {
+            userYaw: state.cameraYaw,
+            userPitch: state.cameraPitch,
+            theme: app.eventTheme?.palette
+          });
+        } else {
+          if (!ctx && canvas.getContext) ctx = canvas.getContext("2d");
+          if (!ctx) {
+            if (dom.loadError && dom.loadError.hidden) {
+              dom.loadError.hidden = false;
+              dom.loadError.textContent = "Cena 3D indisponível neste navegador. Use os botões de etapa e a linha do tempo para acompanhar.";
+            }
+            updateHud();
+            return null;
+          }
+          sample = guideScenes.renderGuideScene(ctx, width, height, state.sceneId, state.t, {
+            userYaw: state.cameraYaw,
+            userPitch: state.cameraPitch
+          });
         }
-        state.playing = false;
-        updateHud();
-        return null;
+      } catch (err) {
+        try {
+          ensureFallbackCanvas();
+          if (!fallbackCtx) throw err;
+          fallbackCanvas.width=canvas.width;
+          fallbackCanvas.height=canvas.height;
+          fallbackCtx.setTransform(dpr,0,0,dpr,0,0);
+          sample=guideScenes.renderGuideScene(fallbackCtx,width,height,state.sceneId,state.t,{
+            userYaw:state.cameraYaw,userPitch:state.cameraPitch
+          });
+          if(dom.loadError&&dom.loadError.hidden){
+            dom.loadError.hidden=false;
+            dom.loadError.textContent="WebGL indisponível; usando fallback 2D leve.";
+          }
+        } catch (_) {
+          if (dom.loadError && dom.loadError.hidden) {
+            dom.loadError.hidden = false;
+            dom.loadError.textContent = "Não foi possível desenhar esta cena 3D neste navegador.";
+          }
+          state.playing = false;
+          updateHud();
+          return null;
+        }
       }
       state.lastSample = sample;
       updateHud(sample);
       return sample;
+    }
+
+    if (doc) {
+      doc.addEventListener("wwe-rapier-failed", () => {
+        if (dom.loadError && dom.loadError.hidden) {
+          dom.loadError.hidden = false;
+          dom.loadError.textContent = "Física avançada indisponível; usando contenção procedural leve.";
+        }
+      });
+      doc.addEventListener("wwe-rapier-ready", () => {
+        draw();
+      });
     }
 
     function phaseIndexFor(sample) {
@@ -388,21 +466,21 @@
           <span class="guide-cat-badge" data-cat="${esc(item.category)}">${esc(catLabel)}</span>
           <h3>${esc(item.name)}</h3>
           ${item.aka ? `<p class="guide-detail-aka">Também conhecido como <b>${esc(item.aka)}</b></p>` : ""}
-          <p class="guide-detail-tagline">${esc(item.tagline)}</p>
+          <p class="guide-detail-tagline">${esc(humanizeGuideCopy(item.tagline))}</p>
         </div>
-        <p class="guide-detail-summary">${esc(item.summary)}</p>
+        <p class="guide-detail-summary">${esc(humanizeGuideCopy(item.summary))}</p>
         <div class="guide-detail-grid">
           <section class="guide-fact guide-fact-win">
             <h4>Como vencer</h4>
-            <p>${esc(item.howToWin)}</p>
+            <p>${esc(humanizeGuideCopy(item.howToWin))}</p>
           </section>
           <section class="guide-fact">
             <h4>Regras principais</h4>
-            <ul>${(item.rules || []).map((rule) => `<li>${esc(rule)}</li>`).join("")}</ul>
+            <ul>${(item.rules || []).map((rule) => `<li>${esc(humanizeGuideCopy(rule))}</li>`).join("")}</ul>
           </section>
           <section class="guide-fact guide-fact-trivia">
             <h4>Curiosidade</h4>
-            <p>${esc(item.trivia)}</p>
+            <p>${esc(humanizeGuideCopy(item.trivia))}</p>
           </section>
           ${terms ? `<section class="guide-fact guide-fact-terms">
             <h4>Termos ligados</h4>
@@ -435,8 +513,8 @@
             <span class="guide-term-cat" data-cat="${esc(item.category)}">${esc(catLabel)}</span>
           </div>
           ${item.aka ? `<p class="guide-term-aka">Também chamado de <b>${esc(item.aka)}</b></p>` : ""}
-          <p class="guide-term-def">${esc(item.definition)}</p>
-          ${item.example ? `<p class="guide-term-example"><b>Exemplo:</b> ${esc(item.example)}</p>` : ""}
+          <p class="guide-term-def">${esc(humanizeGuideCopy(item.definition))}</p>
+          ${item.example ? `<p class="guide-term-example"><b>Exemplo:</b> ${esc(humanizeGuideCopy(item.example))}</p>` : ""}
         </article>`;
       }).join("");
     }
@@ -489,6 +567,11 @@
       renderDetail();
       draw();
       if (opts.play !== false && !prefersReducedMotion()) play();
+      else if (opts.play !== false && prefersReducedMotion()) {
+        state.playing = false;
+        state.t = 0;
+        draw();
+      }
       if (opts.syncUrl !== false) syncUrl();
     }
 
@@ -725,6 +808,12 @@
     active = instance;
     app.guideController = instance;
     return instance;
+  }
+
+  if (doc) {
+    doc.addEventListener("wwe-three-ready", (event) => {
+      if (event.detail?.module === "guide" && active) active.draw();
+    });
   }
 
   function destroyGuide() {

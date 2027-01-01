@@ -253,6 +253,7 @@ test("fallback generator writes every constant with valid JavaScript", async () 
   const { renderFallbackData, FALLBACK_CONSTANTS } = await import("./lib/fallback-data.mjs");
   const source = renderFallbackData({
     updatedAt: "2026-12-16",
+    statusUpdates: [],
     wrestlerImages: {},
     showImages: {},
     champions: [],

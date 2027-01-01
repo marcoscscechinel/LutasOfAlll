@@ -4,6 +4,7 @@
   "type": "object",
   "required": [
     "updatedAt",
+    "statusUpdates",
     "wrestlerImages",
     "champions",
     "roster",
@@ -17,6 +18,21 @@
   ],
   "properties": {
     "updatedAt": { "type": "string", "format": "date" },
+    "statusUpdates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "status", "brand", "date", "source"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["lesao", "retorno", "mudanca-de-marca"] },
+          "status": { "enum": ["confirmado", "a-conferir"] },
+          "brand": { "enum": ["raw", "smackdown", "interbrand"] },
+          "date": { "type": "string", "format": "date" },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "wrestlerImages": {
       "type": "object",
       "additionalProperties": { "type": "string", "format": "uri" }

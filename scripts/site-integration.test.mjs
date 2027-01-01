@@ -15,9 +15,9 @@ test("shell e páginas geradas carregam news-pt.js antes de app-news.js", async 
 
   for (const file of sources) {
     const html = await read(file);
-    const newsPt = html.indexOf('src="src/js/news-pt.js"');
-    const appNews = html.indexOf('src="src/js/app-news.js"');
-    const appCore = html.indexOf('src="src/js/app-core.js"');
+    const newsPt = html.indexOf('src="src/js/data/news-pt.js"');
+    const appNews = html.indexOf('src="src/js/pages/app-news.js"');
+    const appCore = html.indexOf('src="src/js/core/app-core.js"');
 
     assert.ok(appCore >= 0, `${file}: falta app-core.js`);
     assert.ok(newsPt >= 0, `${file}: falta news-pt.js`);
@@ -31,10 +31,10 @@ test("shell e páginas geradas carregam move-stage-3d.js depois de moves-data.js
 
   for (const file of sources) {
     const html = await read(file);
-    const movesData = html.indexOf('src="src/js/moves-data.js"');
-    const stage = html.indexOf('src="src/js/move-stage-3d.js"');
-    const profile = html.indexOf('src="src/js/wrestlers-profile.js"');
-    const appWrestlers = html.indexOf('src="src/js/app-wrestlers.js"');
+    const movesData = html.indexOf('src="src/js/data/moves-data.js"');
+    const stage = html.indexOf('src="src/js/3d/move-stage-3d.js"');
+    const profile = html.indexOf('src="src/js/pages/wrestlers-profile.js"');
+    const appWrestlers = html.indexOf('src="src/js/pages/app-wrestlers.js"');
 
     assert.ok(movesData >= 0, `${file}: falta moves-data.js`);
     assert.ok(stage >= 0, `${file}: falta move-stage-3d.js`);
@@ -45,7 +45,7 @@ test("shell e páginas geradas carregam move-stage-3d.js depois de moves-data.js
 });
 
 test("editorial.css substitui a animação 2D antiga pelos estilos do player 3D", async () => {
-  const css = await read("src/css/editorial.css");
+  const css = await read("src/css/pages/editorial.css");
 
   for (const obsolete of [".move-stage", ".move-figure", ".move-ring-mat", ".move-attacker", ".move-defender", ".move-impact"]) {
     assert.equal(css.includes(obsolete), false, `CSS antigo ainda presente: ${obsolete}`);
@@ -76,7 +76,7 @@ test("editorial.css substitui a animação 2D antiga pelos estilos do player 3D"
 });
 
 test("app-wrestlers usa o player 3D e não mantém handlers delegados do palco 2D", async () => {
-  const js = await read("src/js/app-wrestlers.js");
+  const js = await read("src/js/pages/app-wrestlers.js");
 
   assert.ok(js.includes("mountMoves(container)"), "renderizações devem chamar mountMoves(container)");
   assert.ok((js.match(/mountMoves\(container\)/g) || []).length >= 2, "detalhe e perfil devem montar os players");
@@ -92,12 +92,12 @@ test("guia.html e o shell carregam os scripts do guia depois de move-stage-3d.js
 
   for (const file of sources) {
     const html = await read(file);
-    const stage = html.indexOf('src="src/js/move-stage-3d.js"');
-    const guideData = html.indexOf('src="src/js/guide-data.js"');
-    const guideScenes = html.indexOf('src="src/js/guide-scenes-3d.js"');
-    const appGuide = html.indexOf('src="src/js/app-guide.js"');
-    const appJs = html.indexOf('src="src/js/app.js"');
-    const appWrestlers = html.indexOf('src="src/js/app-wrestlers.js"');
+    const stage = html.indexOf('src="src/js/3d/move-stage-3d.js"');
+    const guideData = html.indexOf('src="src/js/data/guide-data.js"');
+    const guideScenes = html.indexOf('src="src/js/3d/guide-scenes-3d.js"');
+    const appGuide = html.indexOf('src="src/js/pages/app-guide.js"');
+    const appJs = html.indexOf('src="src/js/core/app.js"');
+    const appWrestlers = html.indexOf('src="src/js/pages/app-wrestlers.js"');
 
     assert.ok(stage >= 0, `${file}: falta move-stage-3d.js`);
     assert.ok(guideData >= 0, `${file}: falta guide-data.js`);
@@ -154,14 +154,14 @@ test("página do guia tem palco 3D, catálogo, glossário e navegação em todas
 });
 
 test("app.js integra o guia e guide.css define o palco 16:9 e os componentes", async () => {
-  const js = await read("src/js/app.js");
+  const js = await read("src/js/core/app.js");
   assert.ok(js.includes('guia: "Guia"'), "breadcrumb do guia deve estar mapeado");
   assert.ok(js.includes("initGuide"), "app.js deve inicializar o guia");
 
   const mainCss = await read("src/css/main.css");
   assert.ok(mainCss.includes('@import url("./guide.css")'), "main.css deve importar guide.css");
 
-  const css = await read("src/css/guide.css");
+  const css = await read("src/css/pages/guide.css");
   for (const selector of [
     ".guide-layout",
     ".guide-stage",
@@ -197,9 +197,9 @@ test("app.js integra o guia e guide.css define o palco 16:9 e os componentes", a
 });
 
 test("CSS compartilhado define tokens e protege grids, foco e controles em telas pequenas", async () => {
-  const tokens = await read("src/css/tokens.css");
+  const tokens = await read("src/css/base/tokens.css");
   const mainCss = await read("src/css/main.css");
-  const responsive = await read("src/css/responsive-polish.css");
+  const responsive = await read("src/css/components/responsive-polish.css");
 
   for (const token of ["--content-max", "--page-gutter", "--space-4", "--focus-ring", "--display-font"]) {
     assert.ok(tokens.includes(token), `tokens.css: falta ${token}`);

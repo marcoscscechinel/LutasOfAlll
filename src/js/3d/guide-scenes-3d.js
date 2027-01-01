@@ -699,8 +699,8 @@
         { t: 0.92, pose: crouch(1.6, 0.82, -PI * 0.62, { y: 0.76, armR: [2.3, 0.4, 0.6] }) },
         { t: 1, pose: crouch(1.6, 0.82, -PI * 0.62, { y: 0.8, armR: [1.9, 0.4, 0.6] }) }
       ], p);
-      h.actor(def, PALETTES.defender);
-      h.actor(atk, PALETTES.attacker);
+      h.actor(def, PALETTES.defender, { lookAt: atk });
+      h.actor(atk, PALETTES.attacker, { lookAt: def });
       h.ref(refP);
       h.impact(1.05, 0.98, 0, (p - 0.71) / 0.34, 1);
     }
@@ -1857,6 +1857,7 @@
     }
 
     let actorCount = 0;
+    const actorPositions = [];
     let impactShake = null;
     const helpers = {
       queue, project, p,
@@ -1874,6 +1875,24 @@
             seed: opts.seed != null ? opts.seed : actorCount
           });
         }
+        const overlap = actorPositions.find((other) => {
+          const dx = live.x - other.x;
+          const dz = live.z - other.z;
+          return Math.hypot(dx, dz) < 0.18 && Math.abs(live.y - other.y) < 0.85;
+        });
+        if (overlap) {
+          const dx = live.x - overlap.x;
+          const dz = live.z - overlap.z;
+          const distance = Math.hypot(dx, dz);
+          const nx = distance > 0.001 ? dx / distance : (actorCount % 2 ? 1 : -1);
+          const nz = distance > 0.001 ? dz / distance : 0;
+          const push = (0.18 - distance) * 0.5;
+          live = Object.assign({}, live, {
+            x: clamp(live.x + nx * push, -3.05, 3.05),
+            z: clamp(live.z + nz * push, -2.12, 2.12)
+          });
+        }
+        actorPositions.push({ x: live.x, y: live.y, z: live.z });
         const rig = buildRig(live);
         addPersonShadow(queue, project, live, floorY, opts.shadowScale || 1);
         addWrestler(queue, rig, palette || PALETTES.attacker, project);
@@ -1952,6 +1971,7 @@
     getGuideScene,
     sceneIds: () => Object.keys(SCENES),
     hasScene: (id) => Boolean(SCENES[id]),
+    scenes: SCENES,
     sampleGuideScene(sceneId, progress) {
       const scene = SCENES[sceneId] || SCENES.singles;
       const p = clamp(Number(progress) || 0, 0, 1);

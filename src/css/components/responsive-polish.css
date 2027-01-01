@@ -116,6 +116,34 @@ textarea:disabled {
   .guide-phase-chip {
     width: 100%;
   }
+
+  .hub-toolbar,
+  .hub-beginner {
+    padding: 14px;
+  }
+
+  .hub-toolbar-controls,
+  .hub-toolbar-head {
+    align-items: stretch;
+  }
+
+  .hub-brand-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .hub-beginner-grid {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .hub-search-results {
+    position: static;
+    width: 100%;
+    max-height: 280px;
+    margin-top: 8px;
+  }
 }
 
 @media (pointer: coarse) {

@@ -4,8 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111317" />
+  <meta name="description" content="Hub WWE de Raw e SmackDown com resultados, campeões, elenco, PLEs, rivalidades e guia para iniciantes." />
+  <meta property="og:title" content="Duplas — Painel de Tudo WWE" />
+  <meta property="og:description" content="Acompanhe Raw, SmackDown, títulos, PLEs e aprenda o universo da WWE." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
   <title>Duplas — Painel de Tudo WWE</title>
-  <link rel="icon" href="data:," />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23c8102e'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='28' font-weight='800' fill='white'%3EWWE%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="src/css/main.css" />
 </head>
 <body data-page="duplas">
@@ -67,21 +72,25 @@
       <div id="modal-body"></div>
     </div>
   </div>
-  <script src="src/js/data.js"></script>
-  <script src="src/js/profiles.js"></script>
-  <script src="src/js/app-core.js"></script>
-  <script src="src/js/news-pt.js"></script>
-  <script src="src/js/app-shows.js"></script>
-  <script src="src/js/wrestlers-filters.js"></script>
-  <script src="src/js/moves-data.js"></script>
-  <script src="src/js/move-stage-3d.js"></script>
-  <script src="src/js/guide-data.js"></script>
-  <script src="src/js/guide-scenes-3d.js"></script>
-  <script src="src/js/app-guide.js"></script>
-  <script src="src/js/wrestlers-profile.js"></script>
-  <script src="src/js/app-wrestlers.js"></script>
-  <script src="src/js/app-collections.js"></script>
-  <script src="src/js/app-news.js"></script>
-  <script src="src/js/app.js"></script>
+  <script src="src/js/data/data.js"></script>
+  <script src="src/js/data/profiles.js"></script>
+  <script src="src/js/core/app-core.js"></script>
+  <script src="src/js/data/news-pt.js"></script>
+  <script src="src/js/pages/app-shows.js"></script>
+  <script src="src/js/pages/wrestlers-filters.js"></script>
+  <script src="src/js/data/moves-data.js"></script>
+  <script src="src/js/3d/move-stage-3d.js"></script>
+  <script type="module" src="src/js/3d/move-stage-three.js"></script>
+  <script type="module" src="src/js/3d/rapier-physics.js"></script>
+  <script src="src/js/data/guide-data.js"></script>
+  <script src="src/js/3d/guide-scenes-3d.js"></script>
+  <script src="src/js/pages/app-guide.js"></script>
+  <script src="src/js/pages/wrestlers-profile.js"></script>
+  <script src="src/js/pages/app-wrestlers.js"></script>
+  <script src="src/js/pages/app-collections.js"></script>
+  <script src="src/js/pages/app-news.js"></script>
+  <script src="src/js/hub/hub-search.js"></script>
+  <script src="src/js/core/app.js"></script>
+  <script type="module" src="src/js/theme/event-theme.js"></script>
 </body>
 </html>

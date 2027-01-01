@@ -1444,6 +1444,186 @@ select:focus-visible,
   border-top: 3px solid var(--sd);
 }
 
+.hub-toolbar,
+.hub-beginner {
+  position: relative;
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(239,68,68,.07), rgba(59,130,246,.07));
+}
+
+.hub-toolbar-head,
+.hub-toolbar-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hub-kicker {
+  color: var(--gold);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.hub-toolbar h2 {
+  font-size: 1.55rem;
+  margin-top: 2px;
+}
+
+.hub-brand-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hub-select-label,
+.hub-search-label {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-muted);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.hub-search-label {
+  flex: 1 1 240px;
+}
+
+.hub-search-results {
+  position: absolute;
+  z-index: 20;
+  right: 18px;
+  top: 92px;
+  width: min(440px, calc(100% - 36px));
+  max-height: 360px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #111722;
+  box-shadow: 0 12px 28px rgba(0,0,0,.38);
+}
+
+.hub-search-results a {
+  display: grid;
+  gap: 2px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hub-search-results a:hover,
+.hub-search-results a:focus-visible {
+  background: var(--surface-hover);
+}
+
+.hub-search-results b {
+  color: var(--gold);
+  font-size: .68rem;
+  text-transform: uppercase;
+}
+
+.hub-search-results span {
+  overflow-wrap: anywhere;
+}
+
+.hub-toolbar-note {
+  margin-top: 10px;
+  color: var(--ink-muted);
+  font-size: .82rem;
+}
+
+.hub-beginner-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+}
+
+.hub-beginner-grid article {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.hub-beginner-grid h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.hub-beginner-grid p {
+  color: var(--ink-muted);
+  font-size: .86rem;
+}
+
+.hub-status {
+  margin-bottom: 16px;
+}
+
+.hub-status-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 14px;
+}
+
+.hub-status-card,
+.hub-status-empty {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.hub-status-card b {
+  color: var(--gold);
+  font-size: .68rem;
+  text-transform: uppercase;
+}
+
+.hub-status-card h3 {
+  margin: 4px 0;
+}
+
+.hub-status-card p,
+.hub-status-card small,
+.hub-status-empty {
+  color: var(--ink-muted);
+  font-size: .84rem;
+}
+
+body.spoiler-off .home-now-list,
+body.spoiler-off .home-news-list {
+  display: none;
+}
+
+body.spoiler-off .home-now-card > :not(.home-now-head) {
+  display: none;
+}
+
+body.spoiler-off .home-now-card .home-now-date {
+  display: none;
+}
+
+body.spoiler-off .home-now-card::after {
+  content: "Resultados ocultos pelo spoiler-off.";
+  display: block;
+  margin-top: auto;
+  padding: 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-size: .82rem;
+}
+
 .home-show-stip {
   font-size: 0.78rem;
   color: var(--ink-muted);
@@ -1484,45 +1664,9 @@ select:focus-visible,
 
 /* Temática própria por evento PLE */
 [data-ple-theme] {
-  --ple-accent: var(--ple);
-  --ple-tint: var(--ple-bg);
-  --ple-tint-border: var(--ple-border);
-}
-
-[data-ple-theme="rumble"] {
-  --ple-accent: #2563eb;
-  --ple-tint: rgba(37, 99, 235, 0.14);
-  --ple-tint-border: rgba(37, 99, 235, 0.42);
-}
-
-[data-ple-theme="chamber"] {
-  --ple-accent: #38bdf8;
-  --ple-tint: rgba(56, 189, 248, 0.12);
-  --ple-tint-border: rgba(56, 189, 248, 0.38);
-}
-
-[data-ple-theme="wrestlemania"] {
-  --ple-accent: #f59e0b;
-  --ple-tint: rgba(245, 158, 11, 0.14);
-  --ple-tint-border: rgba(245, 158, 11, 0.42);
-}
-
-[data-ple-theme="wrestlepalooza"] {
-  --ple-accent: #a855f7;
-  --ple-tint: rgba(168, 85, 247, 0.14);
-  --ple-tint-border: rgba(168, 85, 247, 0.4);
-}
-
-[data-ple-theme="survivor"] {
-  --ple-accent: #dc2626;
-  --ple-tint: rgba(220, 38, 38, 0.14);
-  --ple-tint-border: rgba(220, 38, 38, 0.4);
-}
-
-[data-ple-theme="crown"] {
-  --ple-accent: #eab308;
-  --ple-tint: rgba(234, 179, 8, 0.14);
-  --ple-tint-border: rgba(234, 179, 8, 0.42);
+  --ple-accent: var(--event-accent, var(--ple));
+  --ple-tint: color-mix(in srgb, var(--ple-accent) 14%, transparent);
+  --ple-tint-border: var(--event-border, var(--ple-border));
 }
 
 .ple-card[data-ple-theme],

@@ -314,7 +314,7 @@
         <span class="home-now-date">${esc(shortShowDate(latestDate))}</span>
       </div>
       <h3>${esc(sameNight[0].showName || showTitle)}</h3>
-      <p class="home-now-sub">Resumo da noite • histórias, gimmicks e desdobramentos</p>
+      <p class="home-now-sub">Recap da noite • resultados, histórias e desdobramentos</p>
       <ul class="home-now-list">${rowsHtml}</ul>
       <a class="home-now-link" href="lutas.html">Ver resultados e lutas da noite (${sameNight.length}) →</a>`;
   }
@@ -349,6 +349,7 @@
           <p class="home-now-sub">Consulte os eventos anteriores no calendário.</p>
           <a class="home-now-link" href="ples.html">Ver calendário →</a>`;
       } else {
+        pleCard.removeAttribute("data-ple-theme");
         if (nextPle.theme) pleCard.dataset.pleTheme = nextPle.theme;
         const diff = daysUntilIso(nextPle.dateIso);
         const countdown = diff === null
@@ -449,8 +450,24 @@
     }
 
     renderHomeNow();
+    renderStatusUpdates();
     renderNewsList();
     renderNewsAgenda();
+  }
+
+  function renderStatusUpdates() {
+    const container = document.getElementById("hub-status-list");
+    if (!container) return;
+    const items = (data.statusUpdates || []).filter((item) => item && item.name);
+    if (!items.length) {
+      container.innerHTML = `<p class="hub-status-empty">Nenhuma lesão, retorno ou mudança de marca confirmado no cadastro atual. Acompanhe Notícias e confirme a fonte antes de tratar uma informação como fato.</p>`;
+      return;
+    }
+    container.innerHTML = items.slice(0, 6).map((item) => {
+      const label = item.type === "lesao" ? "Lesão" : item.type === "retorno" ? "Retorno" : "Mudança de marca";
+      const brand = item.brand === "raw" ? "Raw" : item.brand === "smackdown" ? "SmackDown" : "Interbrand";
+      return `<article class="hub-status-card"><b>${esc(label)}</b><h3>${esc(item.name)}</h3><p>${esc(item.status === "confirmado" ? "Confirmado" : "A conferir")} • ${esc(brand)} • ${esc(item.date)}</p><small>Fonte: ${esc(item.source)}</small></article>`;
+    }).join("");
   }
 
   async function loadNews() {

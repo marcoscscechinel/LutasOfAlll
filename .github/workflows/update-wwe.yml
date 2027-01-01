@@ -46,12 +46,12 @@ jobs:
 
       - name: Publicar alterações dos dados
         run: |
-          if git diff --quiet -- data/data.json data/news.json src/js/data.js; then
+          if git diff --quiet -- data/data.json data/news.json src/js/data/data.js; then
             echo "Nenhuma alteração nos dados ou notícias."
           else
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/data.json data/news.json src/js/data.js
+            git add data/data.json data/news.json src/js/data/data.js
             git commit -m "chore: atualizar dados WWE e notícias ($(date +'%Y-%m-%d'))"
             if ! git pull --rebase origin main; then
               git rebase --abort || true

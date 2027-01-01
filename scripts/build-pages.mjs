@@ -72,12 +72,12 @@ for (const page of pages) {
 }
 
 const data = await readJsonFile(path.join(root, "data", "data.json"));
-const fallbackPath = path.join(root, "src", "js", "data.js");
+const fallbackPath = path.join(root, "src", "js", "data", "data.js");
 const fallbackText = renderFallbackData(data);
 const currentFallback = fs.existsSync(fallbackPath) ? normalizeEol(fs.readFileSync(fallbackPath, "utf8")) : "";
 if (currentFallback !== normalizeEol(fallbackText)) {
   if (checkOnly) {
-    changed.push("src/js/data.js");
+    changed.push("src/js/data/data.js");
   } else {
     await atomicWriteText(fallbackPath, fallbackText);
   }
@@ -87,7 +87,7 @@ if (checkOnly && changed.length) {
   console.error(`Generated files are out of date: ${changed.join(", ")}`);
   process.exitCode = 1;
 } else if (checkOnly) {
-  console.log(`All ${pages.length} generated pages and src/js/data.js are current.`);
+  console.log(`All ${pages.length} generated pages and src/js/data/data.js are current.`);
 } else {
-  console.log(`Generated ${pages.length} static pages and src/js/data.js.`);
+  console.log(`Generated ${pages.length} static pages and src/js/data/data.js.`);
 }

@@ -4,6 +4,7 @@ const REFERENCE_DATE = new Date();
 
 const data = {
     updatedAt: typeof DATA_UPDATED_AT !== "undefined" ? DATA_UPDATED_AT : "2026-12-09",
+    statusUpdates: typeof STATUS_UPDATES !== "undefined" ? STATUS_UPDATES : [],
     wrestlerImages: typeof WRESTLER_IMAGES !== "undefined" ? WRESTLER_IMAGES : {},
     showImages: typeof SHOW_IMAGES !== "undefined" ? SHOW_IMAGES : {
       raw: "src/img/events/raw.svg",

@@ -7,7 +7,7 @@ import { assertValidData, validateData } from "./validate-data.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_PATH = path.join(ROOT, "data", "data.json");
-const DATA_JS_PATH = path.join(ROOT, "src", "js", "data.js");
+const DATA_JS_PATH = path.join(ROOT, "src", "js", "data", "data.js");
 const SCHEMA_PATH = path.join(ROOT, "data", "data.schema.json");
 const USER_AGENT = "PainelDeTudoBot/1.0 (GitHub Actions)";
 const REQUEST_TIMEOUT_MS = 15_000;
