@@ -46,8 +46,9 @@
       more.classList.toggle("active", activeInMore);
       const syncMoreNav = () => {
         const mobileNav = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 720px)").matches;
-        if (mobileNav || activeInMore) more.open = true;
-        else more.open = false;
+        // Mobile: o menu vira trilha inline e fica expandido.
+        // Desktop: nunca abrir sozinho; o <details> abre só no clique do usuário.
+        more.open = mobileNav;
       };
       syncMoreNav();
       if (typeof window.matchMedia === "function") {

@@ -33,3 +33,6 @@ tmp/
 
 # Dependências (caso use Node localmente)
 node_modules/
+
+# Artefatos de ferramentas de design/IA
+.kombai/
