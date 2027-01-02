@@ -1,31 +1,122 @@
 # WWE Central
 
-Painel estático da WWE com campeões, elenco do Raw e SmackDown, notícias, lutas, PLEs, duplas, grupos, rivalidades e um guia ilustrado em 3D. Cada área principal tem uma página própria; os dados são compartilhados entre as páginas e continuam sendo atualizados pelo GitHub Actions.
+Painel estático em português da WWE com campeões, elenco do Raw e SmackDown, notícias traduzidas para PT-BR, lutas, PLEs, duplas, grupos, rivalidades, catálogo de golpes e guia ilustrado com GIFs locais livres. Cada área principal tem uma página própria; os dados são compartilhados entre as páginas e atualizados automaticamente pelo GitHub Actions.
 
-## Páginas
+- **Repositório:** [marcoscscechinel/LutasOfAlll](https://github.com/marcoscscechinel/LutasOfAlll)
+- **Site estático:** gerado a partir de `_site-templates/` para a raiz do repositório (com `.nojekyll` para servir assets sem interferência do Jekyll).
 
-- `index.html`: visão geral.
-- `noticias.html`, `campeoes.html`, `ples.html`, `lutas.html`, `lutadores.html`, `duplas.html`, `grupos.html`, `rivalidades.html` e `guia.html`: páginas das áreas do painel. O guia reúne glossário pesquisável e 21 tipos de combate com cenas 3D interativas (`guia.html?tipo=ladder` abre uma cena específica).
-- `lutador.html?id=<slug>`: perfil completo, por exemplo `lutador.html?id=sami-zayn`. A busca do elenco permanece disponível no perfil.
+---
 
-Os perfis curados legados ficam em `src/js/data/profiles.js`; dossiês no formato `roster[].wiki` ficam em `data/data.json` e são renderizados nas mesmas sete áreas do perfil. Campos ainda sem confirmação de fonte são identificados como `[A CONFERIR]`/`revisaoPendente`, em vez de tratados como fatos.
+## Status atual do site (verificado em 01/01/2027)
 
-## Pastas do projeto
+| Verificação | Resultado |
+| --- | --- |
+| Build das páginas (`npm run check`) | **OK** — 12 páginas geradas e `src/js/data/data.js` sincronizados |
+| Validação de dados (`npm run validate`) | **OK** — `data/data.json` válido (85 perfis com 7 seções e datas verificadas) |
+| Testes automatizados (`npm test`) | **OK** — 59/59 testes passando (`0` falhas) |
+| Última atualização de `data/data.json` | `2027-01-02` |
+| Ambiente testado localmente | Node.js `v26.15.0` (Actions usa Node.js 24) |
 
-- `src/js/`: dados de fallback e scripts do site separados por área.
-- `src/css/`: estilos base, componentes, páginas e tema editorial; `main.css` importa tudo.
-- `data/`: `data.json`, `news.json` e o esquema que valida os dados.
-- `scripts/`: coletores, testes, gerador de páginas, validador e escrita segura dos arquivos.
-- `.github/workflows/`: publicação do Pages e atualização agendada.
-- `_site-templates/`: estrutura e conteúdo de origem das páginas; os HTML finais ficam na raiz para manter as rotas simples.
+### Volume atual de dados e mídia
 
-O shell comum fica em `_site-templates/shell.html`; `_site-templates/pages/` guarda apenas o conteúdo exclusivo de cada página. Gere os HTML estáticos com `node scripts/build-pages.mjs`; use `--check` para encontrar páginas desatualizadas.
+| Item | Quantidade |
+| --- | --- |
+| Elenco (`roster`) | 85 lutadores (com 7 seções de wiki por perfil) |
+| Imagens de lutadores (`wrestlerImages`) | 93 entradas |
+| Campeões (`champions`) | 11 |
+| PLEs (`ples`) | 6 |
+| Duplas (`tagTeams`) | 12 |
+| Grupos (`groups`) | 7 |
+| Rivalidades (`feuds`) | 5 |
+| Lutas semanais (`weeklyMatches`) | 9 |
+| Histórico de lutas (`matchHistory`) | 26 |
+| Manchetes (`data/news.json`) | 30 |
+| Tipos de golpe no catálogo (`MEDIA_GIFS`) | 17 golpes |
+| Cenas no guia de combates (`guide-data.js`) | 21 cenas |
+| GIFs locais (`src/img/gifs/`) | 13 arquivos + `CREDITS.md` |
+| Artes SVG de eventos (`src/img/events/`) | 8 arquivos |
 
-Os scripts são clássicos e carregados em ordem pelo shell. `src/js/core/app-core.js` inicializa dados, estado compartilhado e utilitários; `app-shows.js`, `app-wrestlers.js`, `app-collections.js` e `app-news.js` renderizam suas áreas; `move-stage-3d.js`, `guide-data.js`, `guide-scenes-3d.js` e `app-guide.js` cuidam do player de golpes e do guia 3D; `app.js` conecta filtros e eventos pela API `window.WWEApp`.
+---
 
-Para testar localmente, abra um terminal na pasta do projeto e rode `python3 -m http.server 8000`; depois acesse `http://localhost:8000`.
+## O que foi feito (resumo da evolução do projeto)
+
+- **Migração do guia de 3D/canvas para GIFs locais livres:** removidos os antigos scripts/estilos 2D/3D (`move-stage-3d.js`, `guide-scenes-3d.js`). O palco do guia e os cards de golpe agora usam `src/js/data/media-gifs.js` e os GIFs locais em `src/img/gifs/` (com créditos em `src/img/gifs/CREDITS.md`), sanitização de URL, fallback seguro e proporção natural.
+- **Catálogo de golpes no hub inicial:** adicionada a seção `#hub-moves` no `index.html` com 17 tipos de golpe, categoria, mecânica, estado, referência, crédito e links.
+- **Tradução e normalização de notícias em PT-BR:** criado `src/js/data/news-pt.js` (carregado antes de `app-news.js`) para exibir notícias em inglês vindas dos feeds em português, sem corromper acentos nem textos já em PT-BR.
+- **Páginas de detalhe e temas por evento:** adicionada a página `ple.html?id=<slug>`, sincronização de título/tema e visual temático por evento/PLE (`src/css/components/event-themes.css`, `src/js/theme/event-theme-data.js`, `src/js/theme/event-theme.js` e artes em `src/img/events/*.svg`).
+- **Modularização do JavaScript e CSS:** separação do hub (`src/js/hub/`), filtros/perfil de lutadores (`src/js/pages/wrestlers-*.js`), fallback de notícias (`src/js/data/news-fallback.js`) e refinamento responsivo compartilhado (`src/css/components/responsive-polish.css`).
+- **Publicação estática segura:** adicionado `.nojekyll` na raiz e mantida a escrita atômica de JSON com validação de schema e proteção contra BOM/UTF-8 inválido.
+- **Cobertura de testes automatizados:** 11 arquivos `scripts/*.test.mjs` cobrindo escrita atômica, fallback de dados, guia, GIFs, catálogo de golpes, dados de movimentos, tradução de notícias, temas de PLE, integração do site, coletor de notícias e coletor semanal WWE.
+
+---
+
+## Páginas geradas (12 HTML)
+
+Todas as páginas são geradas por `node scripts/build-pages.mjs` a partir de `_site-templates/shell.html` e `_site-templates/pages/`:
+
+- `index.html`: hub inicial com visão geral, destaques e catálogo de golpes (`#hub-moves`).
+- `noticias.html`: resumo da última Raw/SmackDown, próximo PLE e manchetes traduzidas para PT-BR.
+- `campeoes.html`: campeões e títulos atuais.
+- `ples.html`: lista de Premium Live Events (próximos e realizados).
+- `ple.html?id=<slug>`: página de detalhe de um PLE com tema visual próprio.
+- `lutas.html`: resultados semanais e histórico de lutas.
+- `lutadores.html`: elenco com filtros por show/categoria.
+- `lutador.html?id=<slug>`: perfil completo (ex.: `lutador.html?id=sami-zayn`), dossiê em 7 áreas e golpes com GIF/preview.
+- `duplas.html`: duplas cadastradas.
+- `grupos.html`: grupos/factions.
+- `rivalidades.html`: rivalidades em andamento.
+- `guia.html`: glossário pesquisável e 21 tipos de combate em GIF (`guia.html?tipo=ladder` abre uma cena específica).
+
+Os perfis curados legados ficam em `src/js/data/profiles.js`; os dossiês no formato `roster[].wiki` ficam em `data/data.json` e são renderizados nas mesmas sete áreas do perfil. Campos ainda sem confirmação de fonte são identificados como `[A CONFERIR]`/`revisaoPendente`, em vez de tratados como fatos.
+
+---
+
+## Estrutura de pastas
+
+- `_site-templates/`: `shell.html` comum e conteúdo individual em `_site-templates/pages/`.
+- `data/`: `data.json`, `news.json` e `data.schema.json`.
+- `scripts/`:
+  - `build-pages.mjs`: gera as 12 páginas HTML e verifica sincronia (`--check`).
+  - `validate-data.mjs`: valida `data/data.json` contra schema, 7 campos da wiki, datas ISO e URLs.
+  - `update-wwe.mjs` e `update-news.mjs`: coletores independentes para o GitHub Actions.
+  - `lib/`: utilitários compartilhados (`atomic-json.mjs`, `fallback-data.mjs`).
+  - `*.test.mjs`: suíte de 11 arquivos de testes (`59` testes no total).
+- `src/css/`: `main.css` (entrada), `base/` (`tokens.css`, `layout.css`), `components/` (`components.css`, `event-themes.css`, `responsive-polish.css`) e `pages/` (`editorial.css`, `guide.css`, `news.css`, `roster.css`).
+- `src/img/`:
+  - `events/`: 8 SVGs de eventos/shows.
+  - `gifs/`: 13 GIFs livres de golpes + `CREDITS.md`.
+- `src/js/`:
+  - `core/`: `app-core.js` e `app.js` (conecta filtros e eventos em `window.WWEApp`).
+  - `data/`: `data.js`, `guide-data.js`, `media-gifs.js`, `moves-data.js`, `news-fallback.js`, `news-pt.js`, `profiles.js`.
+  - `hub/`: `hub-filters.js`, `hub-search.js`.
+  - `pages/`: `app-collections.js`, `app-guide.js`, `app-news.js`, `app-shows.js`, `app-wrestlers.js`, `wrestlers-filters.js`, `wrestlers-profile.js`.
+  - `theme/`: `event-theme-data.js`, `event-theme.js`.
+- `.github/`: `news-sources.json` e workflows `publish-pages.yml` / `update-wwe.yml`.
+
+Os scripts são clássicos e carregados em ordem pelo shell (`news-pt.js` antes de `app-news.js`; `media-gifs.js` depois de `moves-data.js` e antes de `app-wrestlers.js` / `app-guide.js`).
+
+---
+
+## Comandos do projeto
+
+```bash
+npm run build     # gera as 12 páginas HTML a partir de _site-templates/
+npm run check     # verifica se os HTML gerados e data.js estão sincronizados
+npm run validate  # valida data/data.json (schema, 7 seções, datas e URLs)
+npm test          # executa os 59 testes automatizados (node --test)
+```
+
+Para testar o site localmente:
+
+```bash
+python3 -m http.server 8000
+```
+
+Depois acesse `http://localhost:8000`.
 
 **Para pedir uma mudança pequena:** diga o caminho exato, por exemplo “altere só `src/css/pages/editorial.css` para ajustar o título da página inicial” ou “corrija a coleta em `scripts/update-news.mjs`”. Assim não é necessário revisar o projeto inteiro.
+
+---
 
 ## Validação dos dados
 
@@ -33,14 +124,18 @@ Para testar localmente, abra um terminal na pasta do projeto e rode `python3 -m 
 
 Para registrar procedência sem preencher fatos não verificados, adicione em `roster[].wiki.fontes` itens com `nome`, `url`, `consultadoEm` (data ISO) e, opcionalmente, `secao`. Registre apenas fontes realmente consultadas.
 
+---
+
 ## Como publicar no GitHub Pages (com atualização automática)
 
-1. Crie um repositório no GitHub e envie os arquivos desta pasta (o `.gitignore` já protege arquivos pessoais, chaves, `.env`, configurações de editor e arquivos temporários do sistema).
+1. Envie os arquivos desta pasta para o repositório no GitHub (o `.gitignore` já protege arquivos pessoais, chaves, `.env`, configurações de editor e arquivos temporários do sistema).
 2. No GitHub, acesse **Settings → Pages**:
-   - Para usar o deploy automatizado sem o aviso antigo, em **Build and deployment → Source**, escolha **GitHub Actions**.
-   - O workflow [publish-pages.yml](.github/workflows/publish-pages.yml) gera o site com Jekyll e publica o artefato a cada push em `main`. Enquanto a origem continuar como branch, esse workflow pula o deploy e o Pages legado permanece ativo.
+   - Para usar o deploy automatizado, em **Build and deployment → Source**, escolha **GitHub Actions**.
+   - O workflow [publish-pages.yml](.github/workflows/publish-pages.yml) publica o artefato a cada push em `main` (e também pode ser disparado manualmente pela aba **Actions**). Enquanto a origem continuar como branch, esse workflow pula o deploy e o Pages legado permanece ativo.
 3. Em **Settings → Actions → General → Workflow permissions**, marque **Read and write permissions** para permitir que o robô atualize `data/data.json`, `src/js/data/data.js` e `data/news.json`.
-4. O workflow [update-wwe.yml](.github/workflows/update-wwe.yml) roda automaticamente **toda terça-feira (pós-Raw) e sábado (pós-SmackDown)** às 07:00 (horário de Brasília), ou manualmente na aba **Actions → Atualizar dados WWE semanalmente → Run workflow**. O workflow [publish-pages.yml](.github/workflows/publish-pages.yml) também pode ser iniciado manualmente pela aba **Actions**.
+4. O workflow [update-wwe.yml](.github/workflows/update-wwe.yml) roda automaticamente **toda terça-feira (pós-Raw) e sábado (pós-SmackDown)** às 07:00 (horário de Brasília), ou manualmente na aba **Actions → Atualizar dados WWE semanalmente → Run workflow**.
+
+---
 
 ## Atualização semanal: como funciona
 
@@ -59,10 +154,10 @@ São dois coletores independentes. Se um falhar, o outro continua e o commit lev
 
 | Script | O que atualiza | Fonte |
 | --- | --- | --- |
-| `scripts/update-wwe.mjs` | `data/data.json` e dados de fallback em `src/js/data/data.js`: resultados de Raw/SmackDown, arquivo de lutas antigas, datas ISO e transição de PLEs | RSS de Wrestling Inc./Fightful e Google Notícias; imagens via API da Wikipédia |
+| `scripts/update-wwe.mjs` | `data/data.json` e fallback em `src/js/data/data.js`: resultados de Raw/SmackDown, arquivo de lutas antigas, datas ISO e transição de PLEs | RSS de Wrestling Inc./Fightful e Google Notícias; imagens via API da Wikipédia |
 | `scripts/update-news.mjs` | `data/news.json`: até 30 manchetes da semana, classificadas em Resultados / Eventos / Títulos / Notícias | Feeds listados em [.github/news-sources.json](.github/news-sources.json) |
 
-O coletor de resultados resolve links do Google Notícias para a página original e mantém os dados existentes se não encontrar resultados atuais ou não conseguir extrair placares; nesses casos, o workflow sinaliza falha em vez de reportar uma atualização concluída.
+Cada JSON é validado antes de ser gravado por substituição atômica; arquivo parcial, inválido ou com BOM não substitui os dados atuais. O push automático usa `git pull --rebase` e nunca força a atualização de `main`. Se todos os feeds estiverem indisponíveis (ou não houver manchetes válidas), `data/news.json` é preservado.
 
 ### Fontes de notícias
 
@@ -75,45 +170,35 @@ As fontes ficam em [.github/news-sources.json](.github/news-sources.json) — d�
 | POST Wrestling (`postwrestling.com/feed/`) | funciona |
 | Fightful, CageSideSeats, WWE.com, 411Mania, Reddit, F4W | não respondem (connection reset, 404, 403 ou redirect) |
 
-Para mudar o recorte, edite a URL do Google Notícias. Exemplos de busca:
-
-- Só eventos: `q=(WrestleMania OR "Royal Rumble" OR "Crown Jewel") when:8d`
-- Um lutador: `q="Roman Reigns" when:14d`
-- Só trocas de título: `q=WWE "novo campeão" when:7d`
-
 Ajustes possíveis no mesmo arquivo:
 
-- `windowDays`: janela em dias (padrão 8, cobre a semana com folga).
-- `maxItems`: quantas manchetes guardar (padrão 30).
-- `excludeTitlePattern`: regex aplicada ao título para descartar o que não é WWE. Hoje descarta AEW, NJPW, Stardom, CMLL e Impact.
+- `windowDays`: janela em dias (padrão `8`, cobre a semana com folga).
+- `maxItems`: quantas manchetes guardar (padrão `30`).
+- `excludeTitlePattern`: regex aplicada ao título para descartar o que não é WWE (hoje descarta AEW, NJPW, Stardom, CMLL e Impact).
 
-### Rodar manualmente
-
-Precisa de Node.js 24 (a versão usada no Actions):
+### Rodar os coletores manualmente
 
 ```bash
 node scripts/update-wwe.mjs
 node scripts/update-news.mjs
 ```
 
-O resultado aparece na aba **Notícias** do site: resumo da última Raw e do último SmackDown, próximo PLE, manchetes com fonte e data, e a agenda de lutas. A parte de resumo e agenda é calculada direto de `data/data.json`, então a aba continua útil mesmo antes da primeira coleta.
+---
 
 ## Opções de atualização (comparativo)
 
 | Abordagem | Custo | Precisa de chave | O que cobre | Quando vale |
 | --- | --- | --- | --- | --- |
 | **RSS + Google Notícias** (implementado) | zero | não | manchetes, resultados, eventos | padrão atual: sem manutenção e sem custo |
-| **API da Wikipédia/Wikidata** | zero | não | trocas de título, plantel, datas de reinado | complementar; é o caminho para automatizar a tabela de campeões |
+| **API da Wikipédia/Wikidata** | zero | não | trocas de título, plantel, datas de reinado | complementar; caminho para automatizar campeões |
 | **API paga de notícias** (NewsAPI, Bing News, GNews) | pago por volume | sim (secret no GitHub) | manchetes com metadados mais limpos (sem redirect do Google) | se precisar de busca mais precisa ou histórico |
-| **Resumo com IA** (OpenAI/Anthropic + secret) | por token | sim | transformar os RSS em 3–5 parágrafos em português | se quiser um texto corrido do "resumo da semana" em vez de manchetes |
-| **Curadoria manual** | tempo humano | não | o que você escolher | para conteúdo editorial em que a precisão importa mais que a frequência |
-
-Cada JSON é validado antes de ser gravado por substituição atômica; arquivo parcial, inválido ou com BOM não toma o lugar dos dados atuais. Se um coletor falhar, o outro ainda roda, os dados bons existentes são mantidos e a execução informa a falha no log. O push automático usa `git pull --rebase` e nunca força a atualização de `main`. Se todos os feeds estiverem indisponíveis (ou não houver manchetes válidas), `data/news.json` é preservado.
+| **Resumo com IA** (OpenAI/Anthropic + secret) | por token | sim | transformar os RSS em 3–5 parágrafos em português | se quiser resumo corrido em vez de manchetes |
+| **Curadoria manual** | tempo humano | não | o que você escolher | conteúdo editorial que exige precisão máxima |
 
 ### Limites conhecidos da coleta automática
 
-- Os links do Google Notícias são redirecionamentos (`news.google.com/rss/articles/...`), não a URL final do veículo. Para guardar a URL limpa seria necessário seguir cada redirect ou trocar por uma API paga.
-- Classificação por palavra-chave: uma matéria com "champion" no título cai em **Títulos** mesmo sendo opinião. Falsos positivos são esperados.
-- O feed do Wrestling Inc. mistura AEW e WWE; o `excludeTitlePattern` corta o que dá para detectar pelo título.
-- Títulos em inglês aparecem ao lado dos em português porque duas das três fontes são em inglês.
-- `data/data.json` só é regravado quando algo muda; `data/news.json` é reescrito quando há manchetes válidas (a janela é móvel).
+- Os links do Google Notícias são redirecionamentos (`news.google.com/rss/articles/...`), não a URL final do veículo.
+- Classificação por palavra-chave pode gerar falsos positivos (ex.: uma opinião com "champion" cai em **Títulos**).
+- O feed do Wrestling Inc. mistura AEW e WWE; o `excludeTitlePattern` filtra pelo título.
+- Algumas manchetes vêm originalmente em inglês, sendo tratadas em tempo de exibição por `src/js/data/news-pt.js`.
+- `data/data.json` só é regravado quando algo muda; `data/news.json` é reescrito quando há manchetes válidas (janela móvel).
