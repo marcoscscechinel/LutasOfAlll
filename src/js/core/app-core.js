@@ -21,8 +21,16 @@ const data = {
     groups: typeof GROUPS !== "undefined" ? GROUPS : []
   };
 
+const fallbackNews = (typeof window !== "undefined" && window.NEWS_FALLBACK && Array.isArray(window.NEWS_FALLBACK.items))
+  ? {
+      generatedAt: window.NEWS_FALLBACK.generatedAt || null,
+      items: window.NEWS_FALLBACK.items,
+      sources: Array.isArray(window.NEWS_FALLBACK.sources) ? window.NEWS_FALLBACK.sources : [],
+      counts: window.NEWS_FALLBACK.counts || { total: window.NEWS_FALLBACK.items.length }
+    }
+  : { generatedAt: null, items: [], sources: [], counts: { total: 0 } };
 const store = {
-    news: { generatedAt: null, items: [], sources: [], counts: { total: 0 } }
+    news: fallbackNews
   };
 
 const state = {

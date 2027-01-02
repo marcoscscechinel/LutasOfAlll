@@ -1,4 +1,4 @@
-const DATA_UPDATED_AT = "2026-12-29";
+const DATA_UPDATED_AT = "2027-01-02";
 
 const STATUS_UPDATES = [];
 
@@ -12145,17 +12145,66 @@ const WEEKLY_MATCHES = [
   {
     "show": "raw",
     "showName": "Monday Night Raw",
-    "date": "22/12/2026",
-    "stipulation": "Pós-luta • Lynch vs. Perez",
+    "date": "28/12/2026",
+    "stipulation": "Luta da Semana",
     "winners": [
-      "Raquel Rodriguez"
+      "Raquel Rodriguez",
+      "This week",
+      "Sol Ruca"
     ],
     "losers": [
-      "Becky Lynch"
+      "Becky Lynch",
+      "Rodriguez with a Sol Snatcher"
     ],
-    "winnerLabel": "Raquel Rodriguez (ataque pós-luta)",
-    "loserLabel": "Becky Lynch",
-    "summary": "Após o combate entre Becky Lynch e Roxanne Perez, Raquel Rodriguez invadiu o ringue para atacar Becky, tentando puxar Roxanne para o ataque. Becky conseguiu escapar, deixando Roxanne visivelmente frustrada antes de Raquel ajudá-la a sair do ringue."
+    "winnerLabel": "This week, Sol Ruca and Raquel Rodriguez squared off in a singles match. Ruca",
+    "loserLabel": "Rodriguez with a Sol Snatcher, but had a assistance from Becky Lynch",
+    "summary": "This week, Sol Ruca e Raquel Rodriguez squared off in a singles match. Ruca venceu Rodriguez with a Sol Snatcher, but had a assistance from Becky Lynch. Rodriguez took the protective cover off of the ring post. She was going to toss Ruca into it, but Lynch put the cover back on. This distracted Rodriguez e allowed Ruca to get the win."
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "28/12/2026",
+    "stipulation": "Luta pelo Título",
+    "winners": [
+      "The 946"
+    ],
+    "losers": [
+      "Penta",
+      "Je'Von Evans"
+    ],
+    "winnerLabel": "The 946",
+    "loserLabel": "Penta and Je'Von Evans",
+    "summary": "The 946 venceu Penta e Je'Von Evans para conquistar o WWE World Tag Team Championships"
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "28/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Sol Ruca"
+    ],
+    "losers": [
+      "Raquel Rodriguez"
+    ],
+    "winnerLabel": "Sol Ruca",
+    "loserLabel": "Raquel Rodriguez",
+    "summary": "Sol Ruca venceu Raquel Rodriguez"
+  },
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "28/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Joe Hendry"
+    ],
+    "losers": [
+      "Ethan Page"
+    ],
+    "winnerLabel": "Joe Hendry",
+    "loserLabel": "Ethan Page",
+    "summary": "Joe Hendry venceu Ethan Page"
   },
   {
     "show": "smackdown",
@@ -12164,7 +12213,6 @@ const WEEKLY_MATCHES = [
     "stipulation": "Luta da Semana",
     "winners": [
       "Trick Williams",
-      "Cody Rhodes",
       "Kevin Owens"
     ],
     "losers": [
@@ -12173,9 +12221,39 @@ const WEEKLY_MATCHES = [
       "Johnny Gargano",
       "Baron Corbin"
     ],
-    "winnerLabel": "Cody Rhodes, Finn Balor, Kevin Owens, Trick Williams, and The Street Profits",
-    "loserLabel": "Gunther, Damian Priest, Johnny Gargano, Baron Corbin, and the War Raiders",
-    "summary": "Cody Rhodes, Finn Balor, Kevin Owens, Trick Williams, e The Street Profits venceu Gunther, Damian Priest, Johnny Gargano, Baron Corbin, e os War Raiders"
+    "winnerLabel": "Rhodes, Kevin Owens, The Street Profits, Trick Williams, and Finn Balor",
+    "loserLabel": "Johnny Gargano, Gunther, War Raiders, Baron Corbin, and Damian Priest",
+    "summary": "Rhodes, Kevin Owens, The Street Profits, Trick Williams, e Finn Balor venceu Johnny Gargano, Gunther, War Raiders, Baron Corbin, e Damian Priest"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "26/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Paxley"
+    ],
+    "losers": [
+      "Jax"
+    ],
+    "winnerLabel": "Paxley",
+    "loserLabel": "Jax",
+    "summary": "Paxley venceu Jax"
+  },
+  {
+    "show": "smackdown",
+    "showName": "Friday Night SmackDown",
+    "date": "26/12/2026",
+    "stipulation": "Luta da Semana",
+    "winners": [
+      "Danhausen"
+    ],
+    "losers": [
+      "Ricky Saints"
+    ],
+    "winnerLabel": "Danhausen",
+    "loserLabel": "Ricky Saints",
+    "summary": "Danhausen venceu Ricky Saints"
   },
   {
     "show": "smackdown",
@@ -12198,33 +12276,34 @@ const WEEKLY_MATCHES = [
     "date": "26/12/2026",
     "stipulation": "Luta da Semana",
     "winners": [
-      "Tiffany Stratton"
+      "The Miz",
+      "Kit Wilson"
     ],
     "losers": [
-      "Paige"
+      "up the Minihausens"
     ],
-    "winnerLabel": "Tiffany Stratton",
-    "loserLabel": "Paige",
-    "summary": "Tiffany Stratton venceu Paige em luta sem título em jogo"
-  },
-  {
-    "show": "smackdown",
-    "showName": "Friday Night SmackDown",
-    "date": "26/12/2026",
-    "stipulation": "Luta da Semana",
-    "winners": [
-      "Danhausen"
-    ],
-    "losers": [
-      "Ricky Saints"
-    ],
-    "winnerLabel": "Danhausen",
-    "loserLabel": "Ricky Saints",
-    "summary": "Danhausen venceu Ricky Saints em uma Street Fight especial de fim de ano"
+    "winnerLabel": "The Miz and Kit Wilson rushed the ring and",
+    "loserLabel": "up the Minihausens, only",
+    "summary": "The Miz e Kit Wilson rushed the ring e beat up the Minihausens, only to be met with a holiday surprise. Otis, dressed as a snowman, e Tazawa, as a nutcracker, came to their aid. Saints grabbed a candy cane kendo stick to force them out of the ring, before Danhausen slipped back into the ring with the referee."
   }
 ];
 
 const MATCH_HISTORY = [
+  {
+    "show": "raw",
+    "showName": "Monday Night Raw",
+    "date": "22/12/2026",
+    "stipulation": "Pós-luta • Lynch vs. Perez",
+    "winners": [
+      "Raquel Rodriguez"
+    ],
+    "losers": [
+      "Becky Lynch"
+    ],
+    "winnerLabel": "Raquel Rodriguez (ataque pós-luta)",
+    "loserLabel": "Becky Lynch",
+    "summary": "Após o combate entre Becky Lynch e Roxanne Perez, Raquel Rodriguez invadiu o ringue para atacar Becky, tentando puxar Roxanne para o ataque. Becky conseguiu escapar, deixando Roxanne visivelmente frustrada antes de Raquel ajudá-la a sair do ringue."
+  },
   {
     "show": "smackdown",
     "showName": "Friday Night SmackDown",

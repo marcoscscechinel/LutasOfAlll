@@ -83,6 +83,18 @@ if (currentFallback !== normalizeEol(fallbackText)) {
   }
 }
 
+const newsData = await readJsonFile(path.join(root, "data", "news.json"));
+const newsFallbackPath = path.join(root, "src", "js", "data", "news-fallback.js");
+const newsFallbackText = `/* Gerado automaticamente por scripts/build-pages.mjs a partir de data/news.json */\nwindow.NEWS_FALLBACK = ${JSON.stringify(newsData, null, 2)};\n`;
+const currentNewsFallback = fs.existsSync(newsFallbackPath) ? normalizeEol(fs.readFileSync(newsFallbackPath, "utf8")) : "";
+if (currentNewsFallback !== normalizeEol(newsFallbackText)) {
+  if (checkOnly) {
+    changed.push("src/js/data/news-fallback.js");
+  } else {
+    await atomicWriteText(newsFallbackPath, newsFallbackText);
+  }
+}
+
 if (checkOnly && changed.length) {
   console.error(`Generated files are out of date: ${changed.join(", ")}`);
   process.exitCode = 1;
