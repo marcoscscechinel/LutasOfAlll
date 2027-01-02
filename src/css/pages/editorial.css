@@ -168,10 +168,10 @@ h3,
 .home-lead-summary {
   max-width: 66ch;
   margin: 0;
-  color: #d3d0c9;
-  font-family: Georgia, "Times New Roman", serif;
+  color: #d3d7e0;
+  font-family: var(--body-font);
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.68;
 }
 
 .home-lead-meta {
@@ -461,10 +461,10 @@ h3,
 .lut-rel p,
 .lut-article .lut-chapter p {
   max-width: 74ch;
-  color: #dedbd4;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1rem;
-  line-height: 1.82;
+  color: #d7dbe4;
+  font-family: var(--body-font);
+  font-size: 0.98rem;
+  line-height: 1.75;
 }
 
 .lut-chapter p + p,
@@ -1473,9 +1473,10 @@ select:focus-visible,
 .hub-hero h2 {
   max-width: 760px;
   margin-top: var(--space-2);
-  font-size: var(--type-h1);
-  line-height: .96;
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  line-height: 1.04;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .hub-toolbar h2,
@@ -2146,8 +2147,10 @@ body.spoiler-off .home-now-card::after {
 }
 
 .hub-move-card[data-move-state="gif"] .hub-move-visual {
-  background: #f3f5fa;
-  padding: 6px;
+  background: transparent;
+  padding: 4px;
+  filter: grayscale(1) contrast(1.55) invert(1) brightness(1.08);
+  mix-blend-mode: screen;
 }
 
 .hub-move-state {
@@ -2273,5 +2276,457 @@ body.spoiler-off .home-now-card::after {
 
   .hub-move-visual {
     max-height: 190px;
+  }
+}
+
+
+/* ============================================================
+   Hub Esportivo Editorial — Upgrades visuais (2027)
+   ============================================================ */
+
+/* Hero visual: card pôster do próximo PLE */
+.hub-hero {
+  grid-template-columns: minmax(0, 1.2fr) minmax(270px, 0.8fr);
+  align-items: center;
+  min-height: 290px;
+  padding: clamp(22px, 4vw, 48px);
+  background:
+    radial-gradient(620px 260px at 8% 0%, rgba(239, 68, 68, 0.16), transparent 60%),
+    radial-gradient(520px 260px at 95% 100%, rgba(59, 130, 246, 0.15), transparent 62%),
+    linear-gradient(145deg, #131824, #090c13);
+}
+
+.hub-hero-ple-cta {
+  border-color: var(--gold-border);
+  background: var(--gold-bg);
+  color: var(--gold);
+}
+
+.hub-hero-visual {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.hub-hero-ple-card,
+.hub-hero-ple-skeleton {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--event-border, var(--gold-border));
+  border-top: 3px solid var(--event-accent, var(--gold));
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(20, 25, 36, 0.94), rgba(9, 12, 19, 0.98));
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hub-hero-ple-card:hover,
+.hub-hero-ple-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
+}
+
+.hub-hero-ple-skeleton {
+  padding: 28px 22px;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.hub-hero-ple-skeleton strong {
+  font-family: var(--display-font);
+  font-size: 2.6rem;
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+}
+
+.hub-hero-ple-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #070b15;
+  border-bottom: 1px solid var(--border);
+}
+
+.hub-hero-ple-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hub-hero-ple-count {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 180, 41, 0.55);
+  background: rgba(7, 11, 21, 0.86);
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.hub-hero-ple-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 16px 15px;
+}
+
+.hub-hero-ple-meta strong {
+  font-family: var(--display-font);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.06;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.hub-hero-ple-meta small {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+/* Vitrine visual de Campeões */
+.home-champs {
+  display: grid;
+  gap: 14px;
+}
+
+.home-champs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-champs-head h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.home-champs-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.home-champ-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #171e2c, #0f141f);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.home-champ-card.is-raw { border-top-color: var(--raw); }
+.home-champ-card.is-sd { border-top-color: var(--sd); }
+
+.home-champ-card:hover,
+.home-champ-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gold-border);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.home-champ-photo {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(240, 180, 41, 0.12), transparent 68%),
+    #0a0e17;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-champ-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.home-champ-initials {
+  font-family: var(--display-font);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.home-champ-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 11px 12px;
+}
+
+.home-champ-brand {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.home-champ-card.is-raw .home-champ-brand { color: #fca5a5; }
+.home-champ-card.is-sd .home-champ-brand { color: #93c5fd; }
+
+.home-champ-info h3 {
+  font-size: 1.08rem;
+  line-height: 1.06;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.home-champ-info small {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+/* Prancheta técnica: Golpe em destaque + catálogo expansível */
+.hub-moves-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hub-moves-head h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  line-height: 1.06;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.hub-moves-head p {
+  max-width: 62ch;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  margin-top: 4px;
+}
+
+.hub-move-spotlight {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.05fr);
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(155deg, #151c29, #0c1019);
+}
+
+.hub-spotlight-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  padding: 20px;
+  border-right: 1px solid var(--border);
+  background-color: #070b15;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(240, 180, 41, 0.14), transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+.hub-spotlight-visual {
+  display: block;
+  max-width: 100%;
+  max-height: 230px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.hub-spotlight-stage.is-gif .hub-spotlight-visual {
+  filter: grayscale(1) contrast(1.55) invert(1) brightness(1.08);
+  mix-blend-mode: screen;
+}
+
+.hub-spotlight-index {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(7, 11, 21, 0.8);
+  color: var(--ink-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.hub-spotlight-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.hub-spotlight-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub-spotlight-mode {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.hub-spotlight-copy h3 {
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  line-height: 1.04;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.hub-spotlight-copy p {
+  max-width: 54ch;
+  color: #cdd5e3;
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.hub-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.hub-spotlight-link {
+  margin-left: auto;
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hub-spotlight-link:hover,
+.hub-spotlight-link:focus-visible {
+  text-decoration: underline;
+}
+
+.hub-moves-all {
+  margin-top: 4px;
+}
+
+.hub-moves-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.hub-moves-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.hub-moves-toggle::before {
+  content: "+";
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.hub-moves-all[open] .hub-moves-toggle::before {
+  content: "−";
+}
+
+.hub-moves-toggle:hover {
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+.hub-moves-all[open] .hub-moves-grid {
+  margin-top: 14px;
+}
+
+.hub-moves-all[open] .hub-moves-note {
+  margin-top: 12px;
+}
+
+/* Diagrama SVG "Como a WWE funciona" */
+.hub-flow-diagram {
+  padding: 16px 18px 4px;
+}
+
+.hub-flow-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Responsividade dos novos blocos */
+@media (max-width: 1120px) {
+  .home-champs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .hub-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-move-spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-spotlight-stage {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    min-height: 210px;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-champs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .hub-spotlight-link {
+    margin-left: 0;
+    width: 100%;
   }
 }

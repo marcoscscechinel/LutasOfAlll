@@ -729,6 +729,56 @@
       </article>`;
   }
 
+  function renderMoveSpotlight(index = 0) {
+    const spotlight = document.getElementById("hub-move-spotlight");
+    if (!spotlight) return;
+    const catalog = app.MOVE_CATALOG;
+    if (!catalog || !Array.isArray(catalog.order) || !catalog.entries || !catalog.order.length) return;
+
+    const total = catalog.order.length;
+    const safeIdx = ((index % total) + total) % total;
+    const id = catalog.order[safeIdx];
+    const entry = catalog.entries[id];
+    if (!entry) return;
+
+    const media = moveCatalogMedia(id, entry);
+    const visual = media.src || media.fallback || "";
+    const stateIsGif = entry.animationState === "gif";
+    const alt = stateIsGif ? `Demonstração do golpe ${entry.name}` : `Esquema animado do golpe ${entry.name}`;
+    const safeHref = (url) => (typeof app.safeExternalUrl === "function" ? app.safeExternalUrl(url) : url);
+    const wiki = entry.wiki
+      ? `<a class="hub-spotlight-link" href="${esc(safeHref(entry.wiki))}" target="_blank" rel="noopener noreferrer">Ler na Wikipédia ↗</a>`
+      : "";
+
+    spotlight.innerHTML = `
+      <div class="hub-spotlight-stage ${stateIsGif ? "is-gif" : "is-preview"}">
+        <img class="hub-spotlight-visual" src="${esc(visual)}"${media.fallback ? ` data-fallback-src="${esc(media.fallback)}"` : ""} alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+        <span class="hub-spotlight-index">${safeIdx + 1} / ${total}</span>
+      </div>
+      <div class="hub-spotlight-copy">
+        <div class="hub-spotlight-tags">
+          <span class="hub-move-category">${esc(entry.category)}</span>
+          <span class="hub-spotlight-mode">${stateIsGif ? "Animação em lona escura" : "Esquema vetorial"}</span>
+        </div>
+        <h3>${esc(entry.name)}</h3>
+        <p>${esc(entry.mechanics)}</p>
+        <div class="hub-spotlight-actions">
+          <button type="button" class="btn-outline" data-spotlight-step="-1" aria-label="Golpe anterior">← Anterior</button>
+          <button type="button" class="btn-outline" data-spotlight-step="1" aria-label="Próximo golpe">Próximo →</button>
+          ${wiki}
+        </div>
+      </div>`;
+
+    spotlight.dataset.moveIndex = String(safeIdx);
+    spotlight.onclick = (event) => {
+      const btn = event.target.closest("[data-spotlight-step]");
+      if (!btn) return;
+      const delta = Number(btn.dataset.spotlightStep) || 1;
+      const current = Number(spotlight.dataset.moveIndex) || 0;
+      renderMoveSpotlight(current + delta);
+    };
+  }
+
   function renderMoveCatalog() {
     const grid = document.getElementById("hub-moves-grid");
     if (!grid) return;
@@ -744,6 +794,7 @@
 
     grid.innerHTML = cards;
     grid.dataset.catalogCount = String(catalog.order.length);
+    renderMoveSpotlight(0);
   }
 
   function openLutProfile(name) {

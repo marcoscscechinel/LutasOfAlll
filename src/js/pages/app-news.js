@@ -349,10 +349,72 @@
     renderHomeShowCard(sdCard, "smackdown", "Friday Night SmackDown", "badge badge-sd");
 
     const todayIso = REFERENCE_DATE.toISOString().slice(0, 10);
+    const nextPle = findNextPle(todayIso);
+
+    const heroPle = document.getElementById("hub-hero-ple");
+    if (heroPle) {
+      if (!nextPle) {
+        heroPle.innerHTML = `
+          <div class="hub-hero-ple-skeleton">
+            <span class="hub-kicker">RAW × SMACKDOWN</span>
+            <strong>WWE</strong>
+            <small>Consulte o calendário de PLEs</small>
+          </div>`;
+      } else {
+        const diff = daysUntilIso(nextPle.dateIso);
+        const countdown = diff === null
+          ? "Data a confirmar"
+          : diff === 0
+            ? "É hoje"
+            : diff === 1
+              ? "Falta 1 dia"
+              : `Faltam ${diff} dias`;
+        const cover = pleCoverImage(nextPle);
+        heroPle.innerHTML = `
+          <a class="hub-hero-ple-card" href="ple.html?id=${encodeURIComponent(pleSlug(nextPle))}"${nextPle.theme ? ` data-ple-theme="${esc(nextPle.theme)}"` : ""}>
+            <div class="hub-hero-ple-art">
+              <img src="${esc(cover.src)}" data-fallback-src="${esc(cover.fallback)}" alt="${esc(nextPle.name)}" loading="eager" />
+              <span class="hub-hero-ple-count">${esc(countdown)}</span>
+            </div>
+            <div class="hub-hero-ple-meta">
+              <span class="hub-kicker">Próximo PLE</span>
+              <strong>${esc(nextPle.name)}</strong>
+              <small>${esc(nextPle.date)}${nextPle.location ? ` • ${esc(nextPle.location)}` : ""}</small>
+            </div>
+          </a>`;
+      }
+    }
+
+    const champsGrid = document.getElementById("home-champions-grid");
+    if (champsGrid) {
+      const champions = (data.champions || [])
+        .filter((c) => c && Array.isArray(c.holders) && c.holders.length === 1)
+        .slice(0, 6);
+      champsGrid.innerHTML = champions.map((c) => {
+        const holder = c.holders[0];
+        const imgMap = data.wrestlerImages || {};
+        const photo = safeAssetUrl(imgMap[holder] || "", "");
+        const fallback = typeof app.createAvatarFallback === "function" ? app.createAvatarFallback(holder) : "";
+        const brandKey = String(c.brand || "").toLowerCase();
+        const brandLabel = brandKey === "raw" ? "Raw" : brandKey === "smackdown" ? "SmackDown" : "WWE";
+        const brandClass = brandKey === "raw" ? "is-raw" : brandKey === "smackdown" ? "is-sd" : "is-cross";
+        const profileUrl = `lutador.html?id=${encodeURIComponent(wrestlerSlug(holder))}`;
+        const visualHtml = photo
+          ? `<img src="${esc(photo)}"${fallback ? ` data-fallback-src="${esc(fallback)}"` : ""} alt="${esc(holder)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
+          : `<span class="home-champ-initials" aria-hidden="true">${esc(holder.split(/\s+/).map((p) => p[0]).slice(0, 2).join(""))}</span>`;
+        return `
+          <a class="home-champ-card ${brandClass}" href="${esc(profileUrl)}" data-hub-brand="${esc(brandKey || "all")}" data-hub-division="all mens womens">
+            <div class="home-champ-photo">${visualHtml}</div>
+            <div class="home-champ-info">
+              <span class="home-champ-brand">${esc(brandLabel)}</span>
+              <h3>${esc(holder)}</h3>
+              <small>${esc(c.title)}</small>
+            </div>
+          </a>`;
+      }).join("");
+    }
 
     if (pleCard) {
-      const nextPle = findNextPle(todayIso);
-
       if (!nextPle) {
         pleCard.removeAttribute("data-ple-theme");
         pleCard.innerHTML = `

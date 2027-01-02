@@ -11,6 +11,9 @@
   <meta name="twitter:card" content="summary" />
   <title>Tudo — Painel de Tudo WWE</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23c8102e'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='28' font-weight='800' fill='white'%3EWWE%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="src/css/main.css" />
 </head>
 <body data-page="all">
@@ -21,7 +24,7 @@
         <div class="brand-mark">WWE</div>
         <div class="brand-title">
           <h1>Painel de Tudo</h1>
-          <p>Campeões, PLEs, Lutas, Lutadores, Duplas, Grupos, Rivalidades e Guia da WWE em páginas independentes</p>
+          <p>Raw • SmackDown • PLEs</p>
         </div>
       </div>
       <nav class="main-tabs" id="main-tabs" aria-label="Navegação do Painel de Tudo">
@@ -44,38 +47,49 @@
     <nav class="breadcrumb" id="breadcrumb" aria-label="Trilha de navegação" hidden></nav>
     <section class="hub-hero" aria-labelledby="hub-hero-title">
       <div class="hub-hero-copy">
-        <span class="hub-kicker">WWE • Raw + SmackDown</span>
+        <span class="hub-kicker">Hub Esportivo • WWE</span>
         <h2 id="hub-hero-title">O que mudou desde a última visita?</h2>
-        <p>Raw, SmackDown, títulos, PLEs e rivalidades em um painel rápido. Escolha a marca ou vá direto ao próximo evento.</p>
+        <p>Resultados da semana, campeões em destaque e o próximo grande evento em um só lugar — sem ruído.</p>
         <div class="hub-hero-actions">
           <a class="btn-outline hub-hero-raw" href="index.html?brand=raw">Ver Raw</a>
           <a class="btn-outline hub-hero-sd" href="index.html?brand=smackdown">Ver SmackDown</a>
-          <a class="btn-outline" href="ples.html">Próximos PLEs</a>
+          <a class="btn-outline hub-hero-ple-cta" href="ples.html">Calendário de PLEs →</a>
         </div>
       </div>
-      <div class="hub-hero-mark" aria-hidden="true">
-        <span>RAW</span>
-        <b>+</b>
-        <span>SD</span>
+      <div class="hub-hero-visual" id="hub-hero-ple" aria-label="Destaque do próximo evento WWE">
+        <div class="hub-hero-ple-skeleton">
+          <span class="hub-kicker">Próximo evento</span>
+          <strong>RAW × SD</strong>
+          <small>Carregando calendário…</small>
+        </div>
       </div>
     </section>
+
     <section class="hub-toolbar" aria-label="Filtros rápidos do hub WWE">
-        <div class="hub-toolbar-head">
-          <div><span class="hub-kicker">Hub Raw + SmackDown</span><h2>O que está acontecendo agora?</h2></div>
-          <button type="button" class="btn-outline hub-spoiler" id="hub-spoiler-toggle" aria-pressed="false">Spoiler-off: desligado</button>
+      <div class="hub-toolbar-controls">
+        <div class="hub-brand-tabs" role="group" aria-label="Filtrar por marca">
+          <button type="button" class="tab-btn active" data-hub-brand="all" aria-pressed="true">Todos</button>
+          <button type="button" class="tab-btn" data-hub-brand="raw" aria-pressed="false">Raw</button>
+          <button type="button" class="tab-btn" data-hub-brand="smackdown" aria-pressed="false">SmackDown</button>
         </div>
-        <div class="hub-toolbar-controls">
-          <div class="hub-brand-tabs" role="group" aria-label="Filtrar por marca">
-            <button type="button" class="tab-btn active" data-hub-brand="all" aria-pressed="true">Todos</button>
-            <button type="button" class="tab-btn" data-hub-brand="raw" aria-pressed="false">Raw</button>
-            <button type="button" class="tab-btn" data-hub-brand="smackdown" aria-pressed="false">SmackDown</button>
-          </div>
-          <label class="hub-select-label"><span>Divisão</span><select id="hub-division" class="select-input"><option value="all">Todas</option><option value="mens">Masculina</option><option value="womens">Feminina</option><option value="tag">Duplas</option></select></label>
-          <label class="hub-search-label"><span>Busca rápida</span><input type="search" id="hub-search" class="search-input" placeholder="Lutador, título, rivalidade..." autocomplete="off" /></label>
-          <div class="hub-search-results" id="hub-search-results" hidden></div>
-        </div>
-        <p class="hub-toolbar-note">O spoiler-off esconde resultados e recaps na página inicial. Use a busca para encontrar áreas, títulos e histórias.</p>
-      </section>
+        <label class="hub-select-label">
+          <span>Divisão</span>
+          <select id="hub-division" class="select-input">
+            <option value="all">Todas</option>
+            <option value="mens">Masculina</option>
+            <option value="womens">Feminina</option>
+            <option value="tag">Duplas</option>
+          </select>
+        </label>
+        <label class="hub-search-label">
+          <span>Busca rápida</span>
+          <input type="search" id="hub-search" class="search-input" placeholder="Lutador, título, rivalidade..." autocomplete="off" />
+        </label>
+        <button type="button" class="btn-outline hub-spoiler" id="hub-spoiler-toggle" aria-pressed="false">Spoiler-off: desligado</button>
+        <div class="hub-search-results" id="hub-search-results" hidden></div>
+      </div>
+    </section>
+
     <section class="home-shows" id="home-shows" aria-label="Resumo da semana: Raw e SmackDown">
       <article class="home-now-card home-now-raw" id="home-raw" data-hub-brand="raw" data-hub-division="all mens womens tag">
         <div class="home-now-head">
@@ -94,6 +108,18 @@
         <p class="home-now-sub">Consultando último episódio…</p>
       </article>
     </section>
+
+    <section class="home-champs" id="home-champions" aria-labelledby="home-champions-title">
+      <div class="home-champs-head">
+        <div>
+          <span class="hub-kicker">Quem manda no ringue</span>
+          <h2 id="home-champions-title">Campeões atuais</h2>
+        </div>
+        <a class="home-now-link" href="campeoes.html">Ver todos os cinturões →</a>
+      </div>
+      <div class="home-champs-grid" id="home-champions-grid" aria-live="polite"></div>
+    </section>
+
     <section class="home-editorial" id="home-editorial" aria-label="Próximo PLE e últimas notícias">
       <article class="home-now-card home-now-ple" id="home-next-ple">
         <div class="home-now-head">
@@ -112,77 +138,111 @@
         <p class="home-now-sub">Carregando manchetes…</p>
       </article>
     </section>
+
     <section class="hub-moves" id="hub-moves" aria-labelledby="hub-moves-title">
+      <div class="hub-moves-head">
+        <div>
+          <span class="hub-kicker">Catálogo de golpes</span>
+          <h2 id="hub-moves-title">Golpe em destaque</h2>
+          <p>Entenda a mecânica dos principais golpes em modo de transmissão — ou abra o catálogo completo abaixo.</p>
+        </div>
+        <a class="btn-outline" href="guia.html">Abrir Guia completo →</a>
+      </div>
+      <div class="hub-move-spotlight" id="hub-move-spotlight" aria-live="polite"></div>
+      <details class="hub-moves-all">
+        <summary class="hub-moves-toggle">Explorar catálogo completo (17 golpes)</summary>
+        <div class="hub-moves-grid" id="hub-moves-grid" aria-live="polite">
+          <p class="hub-moves-loading">Carregando catálogo de golpes…</p>
+        </div>
+        <p class="hub-moves-note">Referências enciclopédicas da Wikipédia em inglês; animações atribuídas por autor e licença no <a href="https://commons.wikimedia.org/wiki/Category:Stick_figure_animations_of_professional_wrestling_moves" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</p>
+      </details>
+    </section>
+
+    <section class="hub-beginner" aria-labelledby="hub-beginner-title">
       <div class="section-banner theme-gold">
         <div class="section-title-group">
-          <span class="hub-kicker">Catálogo de golpes</span>
-          <h2 id="hub-moves-title">Os golpes do ringue, em GIF e preview animado</h2>
-          <p>17 famílias de movimentos com categoria, mecânica e estado da animação. GIFs livres verificados no Wikimedia Commons; os demais tipos usam preview SVG animado feito para o painel.</p>
+          <span class="hub-kicker">Novo por aqui?</span>
+          <h2 id="hub-beginner-title">Como a WWE funciona</h2>
+          <p>Dois shows semanais independentes que se encontram nos grandes eventos do calendário.</p>
         </div>
       </div>
-      <div class="hub-moves-grid" id="hub-moves-grid" aria-live="polite">
-        <p class="hub-moves-loading">Carregando catálogo de golpes…</p>
+      <div class="hub-flow-diagram" aria-label="Diagrama: Raw às segundas e SmackDown às sextas convergem para os PLEs do mês">
+        <svg viewBox="0 0 820 156" role="img" aria-label="Raw (segunda) e SmackDown (sexta) alimentam os PLEs mensais">
+          <defs>
+            <linearGradient id="rawLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#f0b429" stop-opacity="0.9" />
+            </linearGradient>
+            <linearGradient id="sdLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#f0b429" stop-opacity="0.9" />
+            </linearGradient>
+          </defs>
+          <path d="M235 46 C310 46, 325 78, 395 78" fill="none" stroke="url(#rawLine)" stroke-width="2.5" stroke-dasharray="6 4" />
+          <path d="M235 112 C310 112, 325 78, 395 78" fill="none" stroke="url(#sdLine)" stroke-width="2.5" stroke-dasharray="6 4" />
+          <path d="M585 78 L630 78" fill="none" stroke="#f0b429" stroke-width="2.5" />
+          <rect x="16" y="18" width="220" height="54" rx="8" fill="#1b1116" stroke="#ef4444" stroke-opacity="0.65" stroke-width="1.5" />
+          <text x="34" y="42" fill="#fca5a5" font-size="11" font-weight="700" letter-spacing="1.4" font-family="Inter, sans-serif">SEGUNDA-FEIRA</text>
+          <text x="34" y="61" fill="#ffffff" font-size="18" font-weight="800" font-family="Barlow Condensed, Arial Narrow, sans-serif">MONDAY NIGHT RAW</text>
+          <rect x="16" y="84" width="220" height="54" rx="8" fill="#0d172a" stroke="#3b82f6" stroke-opacity="0.65" stroke-width="1.5" />
+          <text x="34" y="108" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="1.4" font-family="Inter, sans-serif">SEXTA-FEIRA</text>
+          <text x="34" y="127" fill="#ffffff" font-size="18" font-weight="800" font-family="Barlow Condensed, Arial Narrow, sans-serif">FRIDAY NIGHT SMACKDOWN</text>
+          <rect x="395" y="40" width="190" height="76" rx="10" fill="#1a1710" stroke="#f0b429" stroke-opacity="0.8" stroke-width="1.75" />
+          <text x="490" y="68" text-anchor="middle" fill="#f0b429" font-size="11" font-weight="700" letter-spacing="1.6" font-family="Inter, sans-serif">ENCONTRO MENSAL</text>
+          <text x="490" y="92" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" font-family="Barlow Condensed, Arial Narrow, sans-serif">PLE • BIG SHOW</text>
+          <rect x="630" y="46" width="174" height="64" rx="8" fill="#141924" stroke="#2a3346" stroke-width="1.5" />
+          <text x="717" y="72" text-anchor="middle" fill="#a6b0c4" font-size="11" font-weight="700" letter-spacing="1.2" font-family="Inter, sans-serif">CONSEQUÊNCIA</text>
+          <text x="717" y="94" text-anchor="middle" fill="#f1f3f8" font-size="16" font-weight="800" font-family="Barlow Condensed, Arial Narrow, sans-serif">TÍTULOS &amp; RIVALIDADES</text>
+        </svg>
       </div>
-      <p class="hub-moves-note">As referências enciclopédicas apontam para a Wikipédia em inglês, e cada GIF exibe autor e licença. Confira a <a href="https://commons.wikimedia.org/wiki/Category:Stick_figure_animations_of_professional_wrestling_moves" target="_blank" rel="noopener noreferrer">categoria no Wikimedia Commons</a>.</p>
-    </section>
-    <section class="hub-beginner" aria-labelledby="hub-beginner-title">
-      <div class="section-banner theme-gold"><div class="section-title-group"><h2 id="hub-beginner-title">Começando agora? Leia isso primeiro.</h2><p>Raw e SmackDown têm identidade própria, mas também se cruzam em PLEs, trocas de marca e títulos compartilhados.</p></div></div>
       <div class="hub-beginner-grid">
-        <article><h3>Raw x SmackDown</h3><p>Raw é exibido às segundas; SmackDown, às sextas. Cada marca tem elenco, títulos, histórias e autoridade própria. Cruzar marcas acontece em PLEs, trocas de marca ou aparições especiais.</p></article>
-        <article><h3>Show semanal x PLE</h3><p>Raw e SmackDown avançam as histórias semana a semana. PLEs são os grandes eventos do calendário, com mais promoção e mudanças importantes.</p></article>
-        <article><h3>Termos essenciais</h3><p>Promo é o discurso; heel é o vilão; face é o herói; DQ é desqualificação; GM é a autoridade que marca lutas e aplica regras.</p></article>
-        <article><h3>Lesões e retornos</h3><p>O cadastro separado está pronto. Enquanto não houver itens confirmados, acompanhe Notícias e confirme a fonte antes de tratar uma informação como fato.</p></article>
+        <article><h3>Raw × SmackDown</h3><p>Cada marca tem elenco, cinturões e autoridade própria. Os cruzamentos acontecem nos PLEs, em trocas de marca ou aparições especiais.</p></article>
+        <article><h3>Show semanal × PLE</h3><p>Os shows de segunda e sexta constroem as histórias; os PLEs encerram capítulos e concentram as maiores trocas de título.</p></article>
+        <article><h3>Termos essenciais</h3><p><b>Promo</b> é o discurso; <b>heel</b> é o vilão; <b>face</b> é o herói; <b>DQ</b> é desqualificação; <b>GM</b> é quem comanda o show.</p></article>
+        <article><h3>Fontes verificadas</h3><p>Lesões, retornos e mudanças de marca ficam separados abaixo para evitar que rumor vire fato.</p></article>
       </div>
     </section>
+
     <section class="hub-status" aria-labelledby="hub-status-title">
-      <div class="section-banner theme-gold"><div class="section-title-group"><h2 id="hub-status-title">Lesões, retornos e mudanças de marca</h2><p>Cadastro separado para evitar rumor virar fato.</p></div></div>
+      <div class="section-banner theme-gold">
+        <div class="section-title-group">
+          <h2 id="hub-status-title">Lesões, retornos e mudanças de marca</h2>
+          <p>Cadastro separado para evitar rumor virar fato.</p>
+        </div>
+      </div>
       <div id="hub-status-list" class="hub-status-list"></div>
     </section>
+
     <section class="section overview-section" aria-labelledby="overview-title">
-          <div class="section-banner theme-gold">
-            <div class="section-title-group"><h2 id="overview-title">Atalhos úteis</h2><p>Acesso rápido às áreas do painel.</p></div>
-          </div>
-          <div class="section-body"><nav class="overview-grid" aria-label="Áreas do site">      <a class="overview-card theme-ple" href="ples.html" data-hub-brand="all" data-hub-division="all"><span>Calendário de PLEs</span><small>Próximos eventos e cards.</small><b aria-hidden="true">→</b></a>
-    <a class="overview-card theme-matches" href="lutas.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Resultados e Lutas</span><small>Raw, SmackDown e arquivo.</small><b aria-hidden="true">→</b></a>
-    <a class="overview-card theme-gold" href="campeoes.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Campeões</span><small>Cinturões e reinados atuais.</small><b aria-hidden="true">→</b></a>
-    <a class="overview-card theme-roster" href="lutadores.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Elenco</span><small>Perfis, busca e filtros.</small><b aria-hidden="true">→</b></a>
-    <a class="overview-card theme-stories" href="noticias.html" data-hub-brand="all" data-hub-division="all"><span>Notícias</span><small>Manchetes e fontes.</small><b aria-hidden="true">→</b></a>
-    <a class="overview-card theme-tags" href="duplas.html" data-hub-brand="all" data-hub-division="tag"><span>Duplas</span><small>Equipes em atividade.</small><b aria-hidden="true">→</b></a>
-    <a class="overview-card theme-groups" href="grupos.html" data-hub-brand="all" data-hub-division="all"><span>Grupos</span><small>Facções e alianças.</small><b aria-hidden="true">→</b></a>
-    <a class="overview-card theme-feuds" href="rivalidades.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Rivalidades</span><small>Histórias e capítulos atuais.</small><b aria-hidden="true">→</b></a>
-    <a class="overview-card theme-guide" href="guia.html" data-hub-brand="all" data-hub-division="all"><span>Guia da WWE</span><small>Termos, golpes e tipos de combate.</small><b aria-hidden="true">→</b></a></nav></div>
-        </section>
+      <div class="section-banner theme-gold">
+        <div class="section-title-group">
+          <h2 id="overview-title">Explorar áreas</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <nav class="overview-grid" aria-label="Áreas do site">
+          <a class="overview-card theme-ple" href="ples.html" data-hub-brand="all" data-hub-division="all"><span>PLEs</span><small>Próximos eventos e cards.</small><b aria-hidden="true">→</b></a>
+          <a class="overview-card theme-matches" href="lutas.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Lutas</span><small>Raw, SmackDown e arquivo.</small><b aria-hidden="true">→</b></a>
+          <a class="overview-card theme-gold" href="campeoes.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Campeões</span><small>Cinturões e reinados.</small><b aria-hidden="true">→</b></a>
+          <a class="overview-card theme-roster" href="lutadores.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Elenco</span><small>Perfis, busca e filtros.</small><b aria-hidden="true">→</b></a>
+          <a class="overview-card theme-stories" href="noticias.html" data-hub-brand="all" data-hub-division="all"><span>Notícias</span><small>Manchetes e fontes.</small><b aria-hidden="true">→</b></a>
+          <a class="overview-card theme-tags" href="duplas.html" data-hub-brand="all" data-hub-division="tag"><span>Duplas</span><small>Equipes em atividade.</small><b aria-hidden="true">→</b></a>
+          <a class="overview-card theme-groups" href="grupos.html" data-hub-brand="all" data-hub-division="all"><span>Grupos</span><small>Facções e alianças.</small><b aria-hidden="true">→</b></a>
+          <a class="overview-card theme-feuds" href="rivalidades.html" data-hub-brand="all" data-hub-division="all mens womens tag"><span>Rivalidades</span><small>Histórias atuais.</small><b aria-hidden="true">→</b></a>
+          <a class="overview-card theme-guide" href="guia.html" data-hub-brand="all" data-hub-division="all"><span>Guia da WWE</span><small>Termos, golpes e combates.</small><b aria-hidden="true">→</b></a>
+        </nav>
+      </div>
+    </section>
+
     <section class="stats-strip" aria-label="Resumo geral">
-          <div class="stat-card gold">
-            <div class="stat-label">Campeões</div>
-            <div class="stat-value" id="stat-champions">0</div>
-          </div>
-          <div class="stat-card ple">
-            <div class="stat-label">PLEs</div>
-            <div class="stat-value" id="stat-ples">0</div>
-          </div>
-          <div class="stat-card future">
-            <div class="stat-label">Lutas Futuras</div>
-            <div class="stat-value" id="stat-upcoming">0</div>
-            <div class="stat-hint" id="stat-upcoming-hint"></div>
-          </div>
-          <div class="stat-card raw">
-            <div class="stat-label">Elenco Raw</div>
-            <div class="stat-value" id="stat-raw">0</div>
-          </div>
-          <div class="stat-card sd">
-            <div class="stat-label">Elenco SmackDown</div>
-            <div class="stat-value" id="stat-sd">0</div>
-          </div>
-          <div class="stat-card tag">
-            <div class="stat-label">Duplas</div>
-            <div class="stat-value" id="stat-tags">0</div>
-          </div>
-          <div class="stat-card group">
-            <div class="stat-label">Grupos</div>
-            <div class="stat-value" id="stat-groups">0</div>
-          </div>
-        </section>
+      <div class="stat-card gold"><div class="stat-label">Campeões</div><div class="stat-value" id="stat-champions">0</div></div>
+      <div class="stat-card ple"><div class="stat-label">PLEs</div><div class="stat-value" id="stat-ples">0</div></div>
+      <div class="stat-card future"><div class="stat-label">Lutas Futuras</div><div class="stat-value" id="stat-upcoming">0</div><div class="stat-hint" id="stat-upcoming-hint"></div></div>
+      <div class="stat-card raw"><div class="stat-label">Elenco Raw</div><div class="stat-value" id="stat-raw">0</div></div>
+      <div class="stat-card sd"><div class="stat-label">Elenco SmackDown</div><div class="stat-value" id="stat-sd">0</div></div>
+      <div class="stat-card tag"><div class="stat-label">Duplas</div><div class="stat-value" id="stat-tags">0</div></div>
+      <div class="stat-card group"><div class="stat-label">Grupos</div><div class="stat-value" id="stat-groups">0</div></div>
+    </section>
   </main>
   <footer>
     <span>Painel de Tudo • WWE • páginas independentes</span>
