@@ -1,0 +1,83 @@
+Ô£ö atomic JSON write leaves existing data untouched when validation fails (7.8062ms)
+Ô£ö JSON reader rejects BOM and malformed JSON with file context (0.456ms)
+Ô£ö JSON reader rejects invalid UTF-8 bytes (2.8314ms)
+Ô£ö src/js/data/data.js matches data.json and exposes every dashboard constant (27.1535ms)
+Ô£ö fallback validation rejects a file missing dashboard constants (0.7787ms)
+Ô£ö guide-data mant├®m ids, categorias, termos e cenas consistentes em PT-BR (14.2055ms)
+Ô£ö guia monta palco em GIF, busca na URL, navega, filtra e pesquisa o gloss├írio (17.9538ms)
+Ô£ö guia usa URL de GIF sanitizada, cai no fallback em URL inv├ílida e avisa em erro de imagem (8.4056ms)
+Ô£ö guia cai no primeiro tipo quando a URL ├® inv├ílida (6.6494ms)
+Ô£ö guia sem palco na p├ígina n├úo quebra a inicializa├º├úo (5.9928ms)
+Ô£ö MEDIA_GIFS cobre os 17 tipos de golpe e as 21 cenas do guia (9.663ms)
+Ô£ö URLs de GIF aceitam http(s) e caminho local, mas rejeitam esquemas perigosos (4.4903ms)
+Ô£ö cards de golpes usam GIF com fallback e n├úo mant├¬m canvas/controles 3D (1.4046ms)
+Ô£ö cat├ílogo local tem os 17 golpes com categoria, mec├ónica, estado e refer├¬ncia (16.8846ms)
+Ô£ö getMoveMediaInfo respeita override por nome e faz fallback seguro (4.1803ms)
+Ô£ö hub inicial tem a se├º├úo #hub-moves no template e no index gerado (1.9586ms)
+Ô£ö renderMoveCatalog monta 17 cards com m├¡dia, cr├®dito e links (10.9579ms)
+Ô£ö cards de lutador usam o cat├ílogo e exibem legenda de atribui├º├úo/preview (2.5179ms)
+Ô£ö cobre todos os lutadores do elenco com finishers, signatures e hist├│rico em PT-BR (16.0504ms)
+Ô£ö getWrestlerMoves devolve c├│pias normalizadas e mant├®m o fallback (2.7143ms)
+Ô£ö inferAnimType classifica golpes conhecidos e cai em slam como padr├úo (2.0137ms)
+Ô£ö toda not├¡cia em ingl├¬s de data/news.json ├® exibida em PT-BR (20.8739ms)
+Ô£ö not├¡cias que j├í est├úo em portugu├¬s passam intactas (1.4928ms)
+Ô£ö traduz a manchete de luta de trios e varia├º├Áes futuras (1.3104ms)
+Ô£ö regras de fallback traduzem vocabul├írio comum de not├¡cias de wrestling (1.7025ms)
+Ô£ö tradu├º├Áes de fallback n├úo corrompem palavras portuguesas com acento (1.2312ms)
+Ô£ö detecta ingl├¬s, normaliza chaves e usa o mapa de resumos (1.0163ms)
+Ô£ö URLs de not├¡cias e imagens s├úo sanitizadas sem bloquear assets locais (5.6747ms)
+Ô£ö PLEs s├úo ordenados de forma est├ível: pr├│ximos asc, realizados desc e desempate por nome (9.4173ms)
+Ô£ö p├íginas de lutador/PLE sincronizam t├¡tulo e tema por card usa dados locais (2.8344ms)
+Ô£ö shell e p├íginas geradas carregam news-pt.js antes de app-news.js (12.8104ms)
+Ô£ö shell e p├íginas geradas carregam media-gifs.js depois de moves-data.js e antes de app-wrestlers.js, sem scripts 3D (5.927ms)
+Ô£ö editorial.css define o player de GIF com propor├º├úo natural e remove estilos 2D/3D (1.1671ms)
+Ô£ö guia.html e o shell carregam media-gifs, guide-data e app-guide antes de app.js, sem scripts 3D (1.928ms)
+Ô£ö p├ígina do guia tem palco em GIF, cat├ílogo, gloss├írio e navega├º├úo em todas as p├íginas (5.2432ms)
+Ô£ö app-guide usa GIF sem canvas/3D e guide.css define palco com propor├º├úo natural (1.7061ms)
+Ô£ö CSS compartilhado define tokens e protege grids, foco e controles em telas pequenas (0.6913ms)
+[erro] Unavailable: network unavailable
+[ok] Wrestling Inc.: 1 itens
+Ô£ö news collector includes recent results and tolerates a failed secondary source (2.3398ms)
+[erro] Unavailable: network unavailable
+Ô£ö news updater preserves news.json when every feed is unavailable (5.4409ms)
+[ok] Empty: 0 itens
+Ô£ö news updater does not replace existing news with an empty result (4.1303ms)
+Ô£ö feed parser decodes astral numeric entities without breaking characters (0.5714ms)
+Ô£ö news validation rejects URLs with embedded credentials (0.3789ms)
+[ok] Untrusted: 1 itens
+Ô£ö news updater preserves existing JSON when generated entries fail validation (4.2202ms)
+[erro] POST Wrestling: timeout
+[ok] Wrestling Inc.: 1 itens
+news.json atualizado com 2 manchetes.
+Ô£ö news updater preserves recent items from a failed source when another source succeeds (4.754ms)
+Feed fetch skipped (https://www.wrestlinginc.com/feed/): network unavailable
+Feed fetch skipped (https://www.fightful.com/wrestling/rss.xml): network unavailable
+Feed fetch skipped (https://news.google.com/rss/search?q=WWE+Raw+results+when%3A7d&hl=en-US&gl=US&ceid=US:en): network unavailable
+Feed fetch skipped (https://news.google.com/rss/search?q=WWE+SmackDown+results+when%3A7d&hl=en-US&gl=US&ceid=US:en): network unavailable
+Parsed 2 Monday Night Raw results from "WWE Raw 12/14/26 Results W/ Live Updates".
+Feed fetch skipped (https://www.fightful.com/wrestling/rss.xml): HTTP 404
+No match results extracted from "WWE Raw Results 12/14/26" (https://example.test/raw-results).
+Feed fetch skipped (https://www.fightful.com/wrestling/rss.xml): HTTP 404
+Ô£ö fetchJson parses response text once and sets a timeout (1.1037ms)
+Ô£ö fetchJson reports malformed JSON without rereading the response (0.4097ms)
+Ô£ö weekly result detection accepts a date between show and results (0.2092ms)
+Ô£ö updater surfaces total feed outage and tolerates one available feed (0.6374ms)
+Ô£ö weekly updater fetches the result article when the RSS body only has a summary (15.8496ms)
+Ô£ö result parser extracts outcomes from article paragraphs and tables (1.1961ms)
+Ô£ö result parser ignores unrelated recaps and deduplicates social embeds (1.1238ms)
+Ô£ö result parser retains unlisted teammates beside known roster members (1.1343ms)
+Ô£ö HTML entity decoding handles numeric, hex and double-encoded punctuation (0.1414ms)
+Ô£ö result parser decodes numeric entities in match labels (5.0915ms)
+Ô£ö Google News RSS links resolve to the original publisher article (0.3628ms)
+Ô£ö updater fails visibly when result articles cannot be parsed (0.3546ms)
+Ô£ö Portuguese match dates get ISO values and expired matches are removed (0.6659ms)
+Ô£ö data.js array sync keeps the rest of the fallback file intact (0.1567ms)
+Ô£ö fallback generator writes every constant with valid JavaScript (0.8107ms)
+Ôä╣ tests 59
+Ôä╣ suites 0
+Ôä╣ pass 59
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 240.3717

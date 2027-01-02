@@ -1,0 +1,15 @@
+Ô£ö shell e p├íginas geradas carregam news-pt.js antes de app-news.js (18.79ms)
+Ô£ö shell e p├íginas geradas carregam media-gifs.js depois de moves-data.js e antes de app-wrestlers.js, sem scripts 3D (5.8262ms)
+Ô£ö editorial.css define o player de GIF com propor├º├úo natural e remove estilos 2D/3D (1.3574ms)
+Ô£ö guia.html e o shell carregam media-gifs, guide-data e app-guide antes de app.js, sem scripts 3D (2.1003ms)
+Ô£ö p├ígina do guia tem palco em GIF, cat├ílogo, gloss├írio e navega├º├úo em todas as p├íginas (5.1087ms)
+Ô£ö app-guide usa GIF sem canvas/3D e guide.css define palco com propor├º├úo natural (1.6785ms)
+Ô£ö CSS compartilhado define tokens e protege grids, foco e controles em telas pequenas (0.8568ms)
+Ôä╣ tests 7
+Ôä╣ suites 0
+Ôä╣ pass 7
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 90.5286

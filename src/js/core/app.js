@@ -136,6 +136,9 @@
       current.textContent = label;
       nav.appendChild(current);
       setPageTitle(label);
+
+      const pleHeading = document.getElementById("ple-heading");
+      if (pleHeading && currentPle) pleHeading.textContent = currentPle.name;
     } else {
       const current = document.createElement("span");
       current.setAttribute("aria-current", "page");
