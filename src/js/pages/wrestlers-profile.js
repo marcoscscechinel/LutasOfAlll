@@ -2,7 +2,6 @@
   const { brandShort, data, daysSince, lutGroupsOf } = app;
 
   const LUT_FACTS = typeof WRESTLER_FACTS !== "undefined" ? WRESTLER_FACTS : {};
-  const LUT_PROFILES = typeof WRESTLER_PROFILES !== "undefined" ? WRESTLER_PROFILES : {};
   const PROFILE_DATA_PENDING = "Não consta no cadastro atual; verificar em fonte oficial.";
 
   function lutCurrentReign(name) {
@@ -67,7 +66,7 @@
         what: item.evento,
         event: item.revisaoPendente ? "A CONFERIR" : ""
       }))
-    } : LUT_PROFILES[name] || {};
+    } : {};
 
     facts.ringName = facts.ringName || name;
     facts.realName = facts.realName || PROFILE_DATA_PENDING;

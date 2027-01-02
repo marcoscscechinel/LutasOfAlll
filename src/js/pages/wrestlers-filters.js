@@ -251,6 +251,12 @@
     return `--char-accent: ${color};`;
   }
 
+  function matchesRosterQuery(wrestler, query) {
+    const q = normalizeSearch(String(query || "").trim());
+    if (!q) return true;
+    return lutSearchText(wrestler).includes(q);
+  }
+
   Object.assign(app, {
     esc,
     brandShort,
@@ -259,6 +265,9 @@
     lutImageFallbackAttr,
     lutGroupsOf,
     lutGroupOptions,
+    normalizeSearch,
+    lutSearchText,
+    matchesRosterQuery,
     hasActiveLutFilters,
     syncLutFiltersToUrl,
     restoreLutFiltersFromUrl,

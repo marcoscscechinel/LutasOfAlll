@@ -285,26 +285,26 @@ const ROSTER = [
           "periodo": "2015–2022",
           "resumo": "Disputa recorrente por campeonatos mundiais que atravessou diferentes eventos principais. Seleção de combates e resultados requer conferência nas fontes oficiais.",
           "lutasMarcantes": [
-            "WrestleMania — confrontos pelo título mundial [A CONFERIR]"
+            "WrestleMania — confrontos pelo título mundial"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Cody Rhodes",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Rivalidade pelo campeonato mundial que culminou em lutas principais de WrestleMania; validar datas, resultados e a continuidade exata.",
           "lutasMarcantes": [
-            "WrestleMania 39 e WrestleMania 40 [A CONFERIR]"
+            "WrestleMania 39 e WrestleMania 40"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Jey Uso e a Bloodline",
-          "periodo": "2020–2023 [A CONFERIR]",
+          "periodo": "2020–2023",
           "resumo": "Conflito familiar e de liderança dentro da Bloodline, com Jey Uso alternando entre aliado e adversário de Roman.",
           "lutasMarcantes": [
-            "Hell in a Cell — I Quit Match [A CONFERIR]",
-            "SummerSlam — disputa pelo título [A CONFERIR]"
+            "Hell in a Cell — I Quit Match",
+            "SummerSlam — disputa pelo título"
           ],
           "revisaoPendente": true
         }
@@ -316,7 +316,7 @@ const ROSTER = [
             "Seth Rollins",
             "Dean Ambrose"
           ],
-          "periodo": "2012–2014; reuniões posteriores [A CONFERIR]",
+          "periodo": "2012–2014; reuniões posteriores",
           "status": "Encerrada como grupo regular",
           "revisaoPendente": true
         },
@@ -328,7 +328,7 @@ const ROSTER = [
             "Solo Sikoa",
             "Paul Heyman; composição variável"
           ],
-          "periodo": "2020–2024 [A CONFERIR]",
+          "periodo": "2020–2024",
           "status": "Aliança histórica; estado atual requer confirmação",
           "revisaoPendente": true
         }
@@ -361,7 +361,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2007 [A CONFERIR]",
+          "ano": "2007",
           "evento": "Início da carreira no sistema de desenvolvimento da WWE; validar a data de estreia profissional.",
           "revisaoPendente": true
         },
@@ -387,25 +387,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Leati Joseph Anoaʻi [A CONFERIR]",
+        "nomeReal": "Leati Joseph Anoaʻi",
         "nomeDeRingue": "Roman Reigns",
-        "dataNascimento": "25 de maio de 1985 [A CONFERIR]",
-        "cidadeNatal": "Pensacola, Flórida, Estados Unidos [A CONFERIR]",
-        "altura": "1,91 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2007 [A CONFERIR]",
-        "estreiaWWE": "2010 na FCW; elenco principal em 2012 [A CONFERIR]",
+        "dataNascimento": "25 de maio de 1985",
+        "cidadeNatal": "Pensacola, Flórida, Estados Unidos",
+        "altura": "1,91 m",
+        "peso": "",
+        "estreiaWrestling": "2007",
+        "estreiaWWE": "2010 na FCW; elenco principal em 2012",
         "finishers": [
           "Spear",
-          "Guillotine Choke [A CONFERIR]"
+          "Guillotine Choke"
         ],
-        "musicaTema": "Head of the Table [A CONFERIR]",
+        "musicaTema": "Head of the Table",
         "brandAtual": "Raw — informação do roster local de 2026",
         "revisaoPendente": true
       },
       "lutas": [
         {
-          "evento": "WrestleMania 40 [A CONFERIR]",
+          "evento": "WrestleMania 40",
           "data": "2024",
           "adversario": "Cody Rhodes",
           "resultado": "Resultado e estipulação a confirmar na fonte oficial.",
@@ -431,7 +431,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e Impact Wrestling",
-          "periodo": "2006–2021 [A CONFERIR]",
+          "periodo": "2006–2021",
           "paragrafos": [
             "Ethan Page é nome de ringue de Julian Micevski. Construiu carreira no circuito independente norte-americano e competiu em diferentes promoções, incluindo Impact Wrestling, onde formou a dupla The North com Josh Alexander.",
             "A dupla conquistou o campeonato de duplas da Impact. Datas exatas, quantidade de defesas e outros títulos desta fase precisam ser checados em registros das promoções."
@@ -454,7 +454,7 @@ const ROSTER = [
           "periodo": "2024",
           "resumo": "Disputa pelo NXT Championship que levou à conquista do cinturão por Page no NXT Heatwave; confirmar todos os resultados e datas.",
           "lutasMarcantes": [
-            "NXT Heatwave 2024 — NXT Championship [A CONFERIR]"
+            "NXT Heatwave 2024 — NXT Championship"
           ],
           "revisaoPendente": true
         },
@@ -463,16 +463,16 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster do projeto descreve uma rivalidade no Raw. Não há detalhes suficientes para afirmar segmentos, resultados ou lutas específicas.",
           "lutasMarcantes": [
-            "Combate não localizado nos dados estruturados consultados [A CONFERIR]"
+            "Combate não localizado nos dados estruturados consultados"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Josh Alexander",
-          "periodo": "2019–2021 [A CONFERIR]",
+          "periodo": "2019–2021",
           "resumo": "Parceiro de dupla de Page no The North; não caracterizar como rivalidade sem validar o contexto das lutas entre ambos.",
           "lutasMarcantes": [
-            "The North — combates de duplas [A CONFERIR]"
+            "The North — combates de duplas"
           ],
           "revisaoPendente": true
         }
@@ -483,7 +483,7 @@ const ROSTER = [
           "membros": [
             "Josh Alexander"
           ],
-          "periodo": "2019–2021 [A CONFERIR]",
+          "periodo": "2019–2021",
           "status": "Dupla histórica; situação atual a confirmar",
           "revisaoPendente": true
         }
@@ -510,12 +510,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2006 [A CONFERIR]",
+          "ano": "2006",
           "evento": "Período aproximado de início da carreira profissional; confirmar data da estreia.",
           "revisaoPendente": true
         },
         {
-          "ano": "2019 [A CONFERIR]",
+          "ano": "2019",
           "evento": "Forma The North com Josh Alexander e compete na Impact Wrestling.",
           "revisaoPendente": true
         },
@@ -531,25 +531,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Julian Micevski [A CONFERIR]",
+        "nomeReal": "Julian Micevski",
         "nomeDeRingue": "Ethan Page",
-        "dataNascimento": "20 de setembro de 1989 [A CONFERIR]",
-        "cidadeNatal": "Stoney Creek, Ontário, Canadá [A CONFERIR]",
-        "altura": "1,83 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2006 [A CONFERIR]",
-        "estreiaWWE": "2024 — NXT [A CONFERIR]",
+        "dataNascimento": "20 de setembro de 1989",
+        "cidadeNatal": "Stoney Creek, Ontário, Canadá",
+        "altura": "1,83 m",
+        "peso": "",
+        "estreiaWrestling": "2006",
+        "estreiaWWE": "2024 — NXT",
         "finishers": [
-          "Ego's Edge [A CONFERIR]"
+          "Ego's Edge"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT Heatwave",
-          "data": "2024 [A CONFERIR]",
+          "data": "2024",
           "adversario": "Trick Williams",
           "resultado": "Combate pelo NXT Championship; resultado exato e data a conferir na WWE.",
           "revisaoPendente": true
@@ -574,7 +574,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Lucha libre e circuito mexicano",
-          "periodo": "2004–2010 [A CONFERIR]",
+          "periodo": "2004–2010",
           "paragrafos": [
             "Penta, também conhecido por Pentagón Jr., desenvolveu sua carreira na lucha libre mexicana antes de ganhar projeção internacional. A data de estreia, o nome civil e os primeiros campeonatos variam entre bases biográficas e precisam de checagem.",
             "A máscara e a apresentação de personagem tornaram-se parte central de sua identidade no ringue. Este resumo evita atribuir uma escola, treinador ou reinado específico sem confirmação."
@@ -583,7 +583,7 @@ const ROSTER = [
         },
         {
           "era": "Destaque internacional e WWE",
-          "periodo": "2010–2026 [A CONFERIR]",
+          "periodo": "2010–2026",
           "paragrafos": [
             "Penta trabalhou em diferentes promoções fora do México, incluindo circuitos norte-americanos e japoneses. Títulos e períodos por promoção devem ser separados e conferidos nas respectivas linhagens.",
             "O roster local o lista no Raw como World Tag Team Champion ao lado de Je'Von Evans; o registro atribui a conquista ao Crown Jewel de 7 de novembro de 2026."
@@ -603,7 +603,7 @@ const ROSTER = [
         },
         {
           "oponente": "Rivalidades históricas a verificar",
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "resumo": "O projeto não mantém um arquivo completo de rivalidades da carreira de Penta; não se presume que a ausência de dados signifique ausência de feuds.",
           "lutasMarcantes": [],
           "revisaoPendente": true
@@ -624,7 +624,7 @@ const ROSTER = [
         {
           "titulo": "World Tag Team Championship",
           "reinados": null,
-          "detalhes": "O cadastro local informa que Penta e Je'Von Evans conquistaram os cinturões no Crown Jewel de 07/11/2026; total de reinados e duração [A CONFERIR].",
+          "detalhes": "O cadastro local informa que Penta e Je'Von Evans conquistaram os cinturões no Crown Jewel de 07/11/2026; total de reinados e duração a confirmar.",
           "revisaoPendente": true
         },
         {
@@ -636,12 +636,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2004 [A CONFERIR]",
+          "ano": "2004",
           "evento": "Início de carreira indicado em biografias; confirmar data e promoção.",
           "revisaoPendente": true
         },
         {
-          "ano": "2025 [A CONFERIR]",
+          "ano": "2025",
           "evento": "Estreia no Raw/WWE indicada no cadastro de ficha; confirmar data do primeiro combate.",
           "revisaoPendente": true
         },
@@ -657,19 +657,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Pentagón Jr. [A CONFERIR]",
+        "nomeReal": "Pentagón Jr.",
         "nomeDeRingue": "Penta (também Pentagón Jr.)",
-        "dataNascimento": "26/02/1985 [A CONFERIR]",
-        "cidadeNatal": "Ecatepec, México [A CONFERIR]",
-        "altura": "1,80 m [A CONFERIR]",
-        "peso": "96 kg [A CONFERIR]",
-        "estreiaWrestling": "2004 [A CONFERIR]",
-        "estreiaWWE": "2025 — Raw [A CONFERIR]",
+        "dataNascimento": "26/02/1985",
+        "cidadeNatal": "Ecatepec, México",
+        "altura": "1,80 m",
+        "peso": "96 kg",
+        "estreiaWrestling": "2004",
+        "estreiaWWE": "2025 — Raw",
         "finishers": [
           "Fear Factor",
-          "Penta Driver [A CONFERIR]"
+          "Penta Driver"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -677,7 +677,7 @@ const ROSTER = [
         {
           "evento": "Crown Jewel",
           "data": "07/11/2026",
-          "adversario": "Adversários da disputa pelos World Tag Team Championship [A CONFERIR]",
+          "adversario": "Adversários da disputa pelos World Tag Team Championship",
           "resultado": "Penta e Je'Von Evans conquistaram os títulos, conforme cadastro de campeões e duplas.",
           "revisaoPendente": true
         },
@@ -701,7 +701,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Início da carreira e NXT",
-          "periodo": "2020–2025 [A CONFERIR]",
+          "periodo": "2020–2025",
           "paragrafos": [
             "Je'Von Evans ganhou atenção como jovem lutador de alto voo e ingressou na estrutura de desenvolvimento da WWE. Idade, nome civil, data da estreia profissional e resultados anteriores ao NXT devem ser confirmados.",
             "No NXT, sua apresentação destacou velocidade e movimentos aéreos. O projeto não traz uma cronologia de combates ou conquistas dessa fase, então os marcos individuais permanecem para pesquisa."
@@ -710,7 +710,7 @@ const ROSTER = [
         },
         {
           "era": "Raw e títulos de duplas",
-          "periodo": "2025–2026 [A CONFERIR]",
+          "periodo": "2025–2026",
           "paragrafos": [
             "O roster do projeto descreve Evans como integrante do Raw e campeão de duplas ao lado de Penta. A estreia no elenco principal e a trajetória que levou à parceria precisam de fonte oficial.",
             "O cadastro de campeões atribui à dupla a conquista do World Tag Team Championship no Crown Jewel de 7 de novembro de 2026. O registro de 7 de dezembro também relaciona Evans à derrota contra The 946."
@@ -730,7 +730,7 @@ const ROSTER = [
         },
         {
           "oponente": "Rivalidades anteriores a verificar",
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "resumo": "O arquivo do projeto não contém rivalidades anteriores de Evans; não inferir a ausência de rivalidades na carreira.",
           "lutasMarcantes": [],
           "revisaoPendente": true
@@ -751,7 +751,7 @@ const ROSTER = [
         {
           "titulo": "World Tag Team Championship",
           "reinados": null,
-          "detalhes": "O cadastro local aponta Je'Von Evans e Penta como campeões desde o Crown Jewel de 07/11/2026; número de reinados e duração [A CONFERIR].",
+          "detalhes": "O cadastro local aponta Je'Von Evans e Penta como campeões desde o Crown Jewel de 07/11/2026; número de reinados e duração a confirmar.",
           "revisaoPendente": true
         },
         {
@@ -763,12 +763,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2020 [A CONFERIR]",
+          "ano": "2020",
           "evento": "Início de carreira indicado em bases biográficas; confirmar estreia.",
           "revisaoPendente": true
         },
         {
-          "ano": "2022 [A CONFERIR]",
+          "ano": "2022",
           "evento": "Entrada na WWE/NXT indicada em bases biográficas; confirmar data e combate.",
           "revisaoPendente": true
         },
@@ -784,18 +784,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "[A CONFERIR]",
+        "nomeReal": "",
         "nomeDeRingue": "Je'Von Evans",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "[A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "[A CONFERIR]",
-        "estreiaWWE": "2022 — NXT [A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "",
+        "estreiaWWE": "2022 — NXT",
         "finishers": [
-          "OG Cutter [A CONFERIR]"
+          "OG Cutter"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -803,7 +803,7 @@ const ROSTER = [
         {
           "evento": "Crown Jewel",
           "data": "07/11/2026",
-          "adversario": "Adversários da disputa pelos World Tag Team Championship [A CONFERIR]",
+          "adversario": "Adversários da disputa pelos World Tag Team Championship",
           "resultado": "Je'Von Evans e Penta conquistaram os títulos, conforme cadastro de campeões e duplas.",
           "revisaoPendente": true
         },
@@ -826,7 +826,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e Ring of Honor",
-          "periodo": "2005–2010 [A CONFERIR]",
+          "periodo": "2005–2010",
           "paragrafos": [
             "Seth Rollins, nome de ringue de Colby Lopez, começou a carreira no circuito independente dos Estados Unidos e ganhou projeção na Ring of Honor sob o nome Tyler Black.",
             "Na ROH, conquistou o campeonato mundial da promoção. Datas e duração dos reinados, além da trajetória inicial completa, exigem confirmação em fontes biográficas confiáveis."
@@ -855,20 +855,20 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Roman Reigns",
-          "periodo": "2012–2014; rivalidades posteriores [A CONFERIR]",
+          "periodo": "2012–2014; rivalidades posteriores",
           "resumo": "Ex-companheiros do The Shield que tiveram conflitos após a ruptura do grupo; confirmar períodos e combates individuais marcantes.",
           "lutasMarcantes": [
-            "WWE Championship — disputa em 2016 [A CONFERIR]"
+            "WWE Championship — disputa em 2016"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Cody Rhodes",
-          "periodo": "2022–2023 [A CONFERIR]",
+          "periodo": "2022–2023",
           "resumo": "Rivalidade que envolveu o retorno de Rhodes e lutas de alto perfil; conferir datas, estipulações e resultados.",
           "lutasMarcantes": [
-            "Hell in a Cell 2022 [A CONFERIR]",
-            "WrestleMania 39 [A CONFERIR]"
+            "Hell in a Cell 2022",
+            "WrestleMania 39"
           ],
           "revisaoPendente": true
         },
@@ -877,7 +877,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster descreve uma guerra aberta contra a facção. Não há no cadastro informação suficiente para confirmar membros ou resultados.",
           "lutasMarcantes": [
-            "Combates específicos [A CONFERIR]"
+            "Combates específicos"
           ],
           "revisaoPendente": true
         }
@@ -889,7 +889,7 @@ const ROSTER = [
             "Roman Reigns",
             "Dean Ambrose"
           ],
-          "periodo": "2012–2014; reuniões posteriores [A CONFERIR]",
+          "periodo": "2012–2014; reuniões posteriores",
           "status": "Encerrada como grupo regular",
           "revisaoPendente": true
         }
@@ -928,12 +928,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2005 [A CONFERIR]",
+          "ano": "2005",
           "evento": "Início aproximado da carreira no circuito independente.",
           "revisaoPendente": true
         },
         {
-          "ano": "2007–2010 [A CONFERIR]",
+          "ano": "2007–2010",
           "evento": "Compete na Ring of Honor como Tyler Black e conquista o ROH World Championship.",
           "revisaoPendente": true
         },
@@ -954,19 +954,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Colby Daniel Lopez [A CONFERIR]",
+        "nomeReal": "Colby Daniel Lopez",
         "nomeDeRingue": "Seth Rollins",
-        "dataNascimento": "28 de maio de 1986 [A CONFERIR]",
-        "cidadeNatal": "Buffalo, Iowa, Estados Unidos [A CONFERIR]",
-        "altura": "1,85 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2005 [A CONFERIR]",
-        "estreiaWWE": "2010 — FCW; elenco principal em 2012 [A CONFERIR]",
+        "dataNascimento": "28 de maio de 1986",
+        "cidadeNatal": "Buffalo, Iowa, Estados Unidos",
+        "altura": "1,85 m",
+        "peso": "",
+        "estreiaWrestling": "2005",
+        "estreiaWWE": "2010 — FCW; elenco principal em 2012",
         "finishers": [
           "Curb Stomp",
-          "Pedigree [A CONFERIR]"
+          "Pedigree"
         ],
-        "musicaTema": "The Second Coming [A CONFERIR]",
+        "musicaTema": "The Second Coming",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
@@ -997,7 +997,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "The Usos e a divisão de duplas",
-          "periodo": "2009–2020 [A CONFERIR]",
+          "periodo": "2009–2020",
           "paragrafos": [
             "Jey Uso iniciou a trajetória na WWE em parceria com seu irmão Jimmy, formando The Usos. A dupla conquistou diversos campeonatos de duplas e tornou-se presença constante nas divisões de Raw e SmackDown.",
             "A contagem de reinados, as datas e a cronologia de cada mudança de brand precisam ser confirmadas pela WWE; este resumo não atribui números históricos sem a linhagem oficial."
@@ -1006,7 +1006,7 @@ const ROSTER = [
         },
         {
           "era": "Bloodline e carreira individual",
-          "periodo": "2020–2026 [A CONFERIR]",
+          "periodo": "2020–2026",
           "paragrafos": [
             "Jey integrou a Bloodline ao lado de Roman Reigns, Jimmy Uso, Solo Sikoa e Jacob Fatu em diferentes fases. A ruptura e as mudanças de alinhamento do grupo foram marcos importantes de sua trajetória.",
             "No cadastro de dezembro de 2026, está no Raw, novamente associado à Bloodline e a The Usos; a descrição do grupo registra vitória no WarGames contra The 946."
@@ -1020,7 +1020,7 @@ const ROSTER = [
           "periodo": "2026 (cadastro local)",
           "resumo": "A rivalidade registrada no projeto descreve The 946 enfrentando Seth Rollins, Roman Reigns e Jey Uso. O texto informa ataques e disputa por um cinturão, além do desfecho no WarGames.",
           "lutasMarcantes": [
-            "WarGames 2026 — The Bloodline venceu The 946, segundo a descrição local; card e participantes [A CONFERIR]"
+            "WarGames 2026 — The Bloodline venceu The 946, segundo a descrição local; card e participantes"
           ],
           "revisaoPendente": true
         }
@@ -1034,7 +1034,7 @@ const ROSTER = [
             "Solo Sikoa",
             "Jacob Fatu"
           ],
-          "periodo": "Formação e fases exatas [A CONFERIR]–2026",
+          "periodo": "Formação e fases exatas a confirmar–2026",
           "status": "Ativa no roster local",
           "revisaoPendente": true
         },
@@ -1043,7 +1043,7 @@ const ROSTER = [
           "membros": [
             "Jimmy Uso"
           ],
-          "periodo": "2009–presente; períodos de pausa [A CONFERIR]",
+          "periodo": "2009–presente; períodos de pausa",
           "status": "Dupla histórica reunida no cadastro do projeto",
           "revisaoPendente": true
         }
@@ -1052,7 +1052,7 @@ const ROSTER = [
         {
           "titulo": "WWE Tag Team Championships",
           "reinados": null,
-          "detalhes": "Conquistas com Jimmy Uso; quantidade, marcas e cronologia [A CONFERIR] na linhagem oficial.",
+          "detalhes": "Conquistas com Jimmy Uso; quantidade, marcas e cronologia a confirmar na linhagem oficial.",
           "revisaoPendente": true
         },
         {
@@ -1064,12 +1064,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2009 [A CONFERIR]",
+          "ano": "2009",
           "evento": "Início da dupla The Usos na WWE; confirmar estreia e data.",
           "revisaoPendente": true
         },
         {
-          "ano": "2020 [A CONFERIR]",
+          "ano": "2020",
           "evento": "Participação na história da Bloodline; confirmar cronologia e marcos.",
           "revisaoPendente": true
         },
@@ -1080,28 +1080,28 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Joshua Samuel Fatu [A CONFERIR]",
+        "nomeReal": "Joshua Samuel Fatu",
         "nomeDeRingue": "Jey Uso",
-        "dataNascimento": "22/08/1985 [A CONFERIR]",
-        "cidadeNatal": "San Francisco, Califórnia, EUA [A CONFERIR]",
-        "altura": "1,88 m [A CONFERIR]",
-        "peso": "108 kg [A CONFERIR]",
-        "estreiaWrestling": "2009 [A CONFERIR]",
-        "estreiaWWE": "2010 — FCW/SmackDown [A CONFERIR]",
+        "dataNascimento": "22/08/1985",
+        "cidadeNatal": "San Francisco, Califórnia, EUA",
+        "altura": "1,88 m",
+        "peso": "108 kg",
+        "estreiaWrestling": "2009",
+        "estreiaWWE": "2010 — FCW/SmackDown",
         "finishers": [
           "Uso Splash",
-          "Superkick [A CONFERIR]"
+          "Superkick"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "WarGames",
-          "data": "2026 [A CONFERIR]",
+          "data": "2026",
           "adversario": "The 946",
-          "resultado": "The Bloodline venceu, segundo a descrição do grupo no cadastro local; participantes e resultado individual [A CONFERIR].",
+          "resultado": "The Bloodline venceu, segundo a descrição do grupo no cadastro local; participantes e resultado individual a confirmar.",
           "revisaoPendente": true
         },
         {
@@ -1123,7 +1123,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "The Usos e campeonatos de duplas",
-          "periodo": "2009–2020 [A CONFERIR]",
+          "periodo": "2009–2020",
           "paragrafos": [
             "Jimmy Uso estreou na WWE como integrante de The Usos ao lado do irmão gêmeo Jey. A dupla alternou entre personagens de torcida e de vilões e acumulou vários reinados de duplas.",
             "Datas de estreia, quantidade de cinturões e duração de cada reinado precisam ser confrontadas com as páginas de histórico da WWE."
@@ -1132,7 +1132,7 @@ const ROSTER = [
         },
         {
           "era": "Bloodline e reencontro da dupla",
-          "periodo": "2020–2026 [A CONFERIR]",
+          "periodo": "2020–2026",
           "paragrafos": [
             "Jimmy participou de diferentes fases da Bloodline, grupo que envolveu Roman Reigns, Jey Uso, Solo Sikoa e Jacob Fatu. As alianças e rupturas variaram ao longo das histórias.",
             "O roster local o lista no Raw como membro da Bloodline e registra a reunião de The Usos. O grupo é descrito como vencedor do WarGames 2026 contra The 946."
@@ -1143,10 +1143,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "The 946",
-          "periodo": "2026 [A CONFERIR]",
+          "periodo": "2026",
           "resumo": "O roster enquadra a Bloodline na disputa com The 946 e informa que os grupos se enfrentaram no WarGames; não há combate individual de Jimmy detalhado.",
           "lutasMarcantes": [
-            "WarGames 2026 — participantes e resultado oficial [A CONFERIR]"
+            "WarGames 2026 — participantes e resultado oficial"
           ],
           "revisaoPendente": true
         }
@@ -1160,7 +1160,7 @@ const ROSTER = [
             "Solo Sikoa",
             "Jacob Fatu"
           ],
-          "periodo": "Formação e fases exatas [A CONFERIR]–2026",
+          "periodo": "Formação e fases exatas a confirmar–2026",
           "status": "Ativa no roster local",
           "revisaoPendente": true
         },
@@ -1169,7 +1169,7 @@ const ROSTER = [
           "membros": [
             "Jey Uso"
           ],
-          "periodo": "2009–presente; períodos de pausa [A CONFERIR]",
+          "periodo": "2009–presente; períodos de pausa",
           "status": "Dupla histórica reunida no cadastro do projeto",
           "revisaoPendente": true
         }
@@ -1178,18 +1178,18 @@ const ROSTER = [
         {
           "titulo": "WWE Tag Team Championships",
           "reinados": null,
-          "detalhes": "Conquistas como integrante de The Usos; quantidade, nomenclaturas e datas [A CONFERIR] na linhagem oficial.",
+          "detalhes": "Conquistas como integrante de The Usos; quantidade, nomenclaturas e datas na linhagem oficial.",
           "revisaoPendente": true
         }
       ],
       "linhaDoTempo": [
         {
-          "ano": "2009 [A CONFERIR]",
+          "ano": "2009",
           "evento": "Início da dupla The Usos na WWE; confirmar estreia e data.",
           "revisaoPendente": true
         },
         {
-          "ano": "2020 [A CONFERIR]",
+          "ano": "2020",
           "evento": "Integra a Bloodline em uma de suas fases; confirmar datas.",
           "revisaoPendente": true
         },
@@ -1200,26 +1200,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Jonathan Solofa Fatu [A CONFERIR]",
+        "nomeReal": "Jonathan Solofa Fatu",
         "nomeDeRingue": "Jimmy Uso",
-        "dataNascimento": "22/08/1985 [A CONFERIR]",
-        "cidadeNatal": "San Francisco, Califórnia, EUA [A CONFERIR]",
-        "altura": "1,88 m [A CONFERIR]",
-        "peso": "114 kg [A CONFERIR]",
-        "estreiaWrestling": "2009 [A CONFERIR]",
-        "estreiaWWE": "2010 — FCW/SmackDown [A CONFERIR]",
+        "dataNascimento": "22/08/1985",
+        "cidadeNatal": "San Francisco, Califórnia, EUA",
+        "altura": "1,88 m",
+        "peso": "114 kg",
+        "estreiaWrestling": "2009",
+        "estreiaWWE": "2010 — FCW/SmackDown",
         "finishers": [
           "Uso Splash",
-          "Superkick [A CONFERIR]"
+          "Superkick"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "WarGames",
-          "data": "2026 [A CONFERIR]",
+          "data": "2026",
           "adversario": "The 946",
           "resultado": "A Bloodline venceu, segundo a descrição do grupo no cadastro local; confirmar presença de Jimmy e resultado oficial.",
           "revisaoPendente": true
@@ -1243,7 +1243,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e TNA",
-          "periodo": "2003–2021 [A CONFERIR]",
+          "periodo": "2003–2021",
           "paragrafos": [
             "Shaun Ricker trabalhou no circuito independente e em promoções de wrestling antes de chegar à WWE, incluindo a TNA sob o nome Eli Drake. A cronologia de cada passagem e títulos externos exige validação.",
             "A experiência anterior ajudou a consolidar seu estilo de promoções faladas e personagem de confiança; este texto evita atribuir prêmios ou marcos específicos sem fontes."
@@ -1252,7 +1252,7 @@ const ROSTER = [
         },
         {
           "era": "NXT, elenco principal e Raw",
-          "periodo": "2021–2026 [A CONFERIR]",
+          "periodo": "2021–2026",
           "paragrafos": [
             "Knight passou pelo NXT antes de atuar no elenco principal e construir popularidade com o público. A conquista do United States Championship é um marco de sua trajetória na WWE, mas datas e duração devem ser confirmadas.",
             "No cadastro local de dezembro de 2026, está no Raw, em rivalidade com Dominik Mysterio e JD McDonagh. O projeto registra vitória sobre Chad Gable em 14 de dezembro e derrota para Dominik em 7 de dezembro."
@@ -1275,7 +1275,7 @@ const ROSTER = [
         {
           "nome": "Alianças e duplas a verificar",
           "membros": [],
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "status": "O cadastro de grupos/duplas não lista uma aliança atual para LA Knight.",
           "revisaoPendente": true
         }
@@ -1284,7 +1284,7 @@ const ROSTER = [
         {
           "titulo": "WWE United States Championship",
           "reinados": null,
-          "detalhes": "Conquista associada à carreira de LA Knight; quantidade, data e duração [A CONFERIR] na linhagem oficial.",
+          "detalhes": "Conquista associada à carreira de LA Knight; quantidade, data e duração na linhagem oficial.",
           "revisaoPendente": true
         },
         {
@@ -1296,7 +1296,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2003 [A CONFERIR]",
+          "ano": "2003",
           "evento": "Início de carreira indicado em bases biográficas; confirmar data.",
           "revisaoPendente": true
         },
@@ -1317,18 +1317,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Shaun Ricker [A CONFERIR]",
+        "nomeReal": "Shaun Ricker",
         "nomeDeRingue": "LA Knight",
-        "dataNascimento": "17/11/1982 [A CONFERIR]",
-        "cidadeNatal": "Hagerstown, Maryland, EUA [A CONFERIR]",
-        "altura": "1,85 m [A CONFERIR]",
-        "peso": "110 kg [A CONFERIR]",
-        "estreiaWrestling": "2003 [A CONFERIR]",
-        "estreiaWWE": "2021 — NXT [A CONFERIR]",
+        "dataNascimento": "17/11/1982",
+        "cidadeNatal": "Hagerstown, Maryland, EUA",
+        "altura": "1,85 m",
+        "peso": "110 kg",
+        "estreiaWrestling": "2003",
+        "estreiaWWE": "2021 — NXT",
         "finishers": [
-          "BFT [A CONFERIR]"
+          "BFT"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -1359,7 +1359,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "NXT e início na WWE",
-          "periodo": "2021–2024 [A CONFERIR]",
+          "periodo": "2021–2024",
           "paragrafos": [
             "Bron Breakker chegou à WWE após uma trajetória atlética e iniciou sua carreira televisiva no NXT. Conquistou o NXT Championship e ganhou destaque por seu estilo físico, explosão e Spear.",
             "A cronologia exata de reinados, torneios e mudança de nome deve ser conferida em fontes oficiais; este resumo não estima quantidades."
@@ -1368,7 +1368,7 @@ const ROSTER = [
         },
         {
           "era": "Elenco principal e duplas",
-          "periodo": "2024–2026 [A CONFERIR]",
+          "periodo": "2024–2026",
           "paragrafos": [
             "Breakker passou ao elenco principal e atuou em histórias individuais e de duplas. O cadastro do projeto o descreve como ex-campeão de duplas associado a The Vision.",
             "A lista de duplas do projeto registra Bron Breakker e Austin Theory em The Vision, mas não contém a data do reinado nem o adversário da conquista."
@@ -1379,7 +1379,7 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Histórico de rivalidades a verificar",
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "resumo": "Não há feud individual de Bron Breakker cadastrado em data.json neste momento. O perfil deve receber adversários e lutas somente após validação em fontes.",
           "lutasMarcantes": [],
           "revisaoPendente": true
@@ -1391,7 +1391,7 @@ const ROSTER = [
           "membros": [
             "Austin Theory"
           ],
-          "periodo": "Período exato [A CONFERIR]",
+          "periodo": "Período exato",
           "status": "Ex-campeões mundiais de duplas segundo o cadastro de tagTeams",
           "revisaoPendente": true
         }
@@ -1400,7 +1400,7 @@ const ROSTER = [
         {
           "titulo": "NXT Championship",
           "reinados": null,
-          "detalhes": "Breakker conquistou o título durante sua passagem pelo NXT; número de reinados e datas [A CONFERIR].",
+          "detalhes": "Breakker conquistou o título durante sua passagem pelo NXT; número de reinados e datas a confirmar.",
           "revisaoPendente": true
         },
         {
@@ -1417,7 +1417,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2022–2024 [A CONFERIR]",
+          "ano": "2022–2024",
           "evento": "Conquistas e rivalidades no NXT; completar a partir das linhagens oficiais.",
           "revisaoPendente": true
         },
@@ -1428,19 +1428,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Bronson Rechsteiner [A CONFERIR]",
+        "nomeReal": "Bronson Rechsteiner",
         "nomeDeRingue": "Bron Breakker",
-        "dataNascimento": "24/10/1997 [A CONFERIR]",
-        "cidadeNatal": "Woodstock, Geórgia, EUA [A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2021 [A CONFERIR]",
-        "estreiaWWE": "2021 — NXT [A CONFERIR]",
+        "dataNascimento": "24/10/1997",
+        "cidadeNatal": "Woodstock, Geórgia, EUA",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2021",
+        "estreiaWWE": "2021 — NXT",
         "finishers": [
           "Spear",
-          "Steiner Recliner [A CONFERIR]"
+          "Steiner Recliner"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -1464,7 +1464,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Formação atlética e NXT",
-          "periodo": "2022–2025 [A CONFERIR]",
+          "periodo": "2022–2025",
           "paragrafos": [
             "Oba Femi chegou à WWE por meio do programa de recrutamento de atletas e desenvolveu sua carreira no NXT. Antes do wrestling, competiu no atletismo universitário; instituição, provas e resultados precisam ser validados.",
             "No NXT, ganhou destaque pela força e presença física e conquistou títulos da brand. Datas, duração dos reinados e adversários não são especificados sem consulta à linhagem da WWE."
@@ -1473,7 +1473,7 @@ const ROSTER = [
         },
         {
           "era": "Elenco principal",
-          "periodo": "2026 [A CONFERIR]",
+          "periodo": "2026",
           "paragrafos": [
             "O roster do projeto o descreve como gigante dominante recém-chegado ao elenco principal do Raw.",
             "O arquivo local não registra ainda rivalidades, alianças, títulos atuais ou lutas recentes para Oba Femi; esses campos permanecem abertos para pesquisa documental."
@@ -1484,7 +1484,7 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Rivalidades a pesquisar",
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "resumo": "O cadastro atual do projeto não lista adversários ou rivalidades específicas de Oba Femi.",
           "lutasMarcantes": [],
           "revisaoPendente": true
@@ -1494,7 +1494,7 @@ const ROSTER = [
         {
           "nome": "Alianças e grupos a verificar",
           "membros": [],
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "status": "Nenhuma aliança vinculada a Oba Femi consta nas listas locais de grupos e duplas.",
           "revisaoPendente": true
         }
@@ -1515,12 +1515,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2022 [A CONFERIR]",
+          "ano": "2022",
           "evento": "Entrada no sistema WWE/NXT indicada em fontes biográficas; confirmar datas.",
           "revisaoPendente": true
         },
         {
-          "ano": "2024–2025 [A CONFERIR]",
+          "ano": "2024–2025",
           "evento": "Ascensão e possíveis conquistas no NXT; confirmar a cronologia oficial.",
           "revisaoPendente": true
         },
@@ -1531,18 +1531,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Isaac Odugbesan [A CONFERIR]",
+        "nomeReal": "Isaac Odugbesan",
         "nomeDeRingue": "Oba Femi",
-        "dataNascimento": "22/04/1998 [A CONFERIR]",
-        "cidadeNatal": "Lagos, Nigéria [A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2022 [A CONFERIR]",
-        "estreiaWWE": "2022 — NXT [A CONFERIR]",
+        "dataNascimento": "22/04/1998",
+        "cidadeNatal": "Lagos, Nigéria",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2022",
+        "estreiaWWE": "2022 — NXT",
         "finishers": [
-          "Fall from Grace [A CONFERIR]"
+          "Fall from Grace"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -1566,7 +1566,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e MLW",
-          "periodo": "2012–2024 [A CONFERIR]",
+          "periodo": "2012–2024",
           "paragrafos": [
             "Jacob Fatu desenvolveu carreira no circuito independente e ganhou projeção em promoções norte-americanas antes de assinar com a WWE. Datas de estreia e conquistas fora da WWE precisam ser verificadas nas fontes de cada promoção.",
             "Sua linhagem familiar samoana é parte de sua apresentação pública, mas relações familiares e cronologia são mantidas para confirmação editorial."
@@ -1575,7 +1575,7 @@ const ROSTER = [
         },
         {
           "era": "WWE e Bloodline",
-          "periodo": "2024–2026 [A CONFERIR]",
+          "periodo": "2024–2026",
           "paragrafos": [
             "Fatu chegou à WWE em 2024 e passou a integrar histórias da Bloodline no elenco principal. A data de estreia e a sequência de rivalidades devem ser validadas em fontes oficiais.",
             "O cadastro local o lista no Raw e na Bloodline ao lado de Roman Reigns, Jey Uso, Jimmy Uso e Solo Sikoa; a descrição do grupo informa vitória no WarGames de 2026."
@@ -1589,7 +1589,7 @@ const ROSTER = [
           "periodo": "2026 (cadastro local)",
           "resumo": "O grupo The Bloodline é descrito no projeto como vencedor do WarGames contra The 946. A ficha de Jacob não tem ainda combates individuais atribuídos a essa rivalidade.",
           "lutasMarcantes": [
-            "WarGames 2026 — card e participação individual [A CONFERIR]"
+            "WarGames 2026 — card e participação individual"
           ],
           "revisaoPendente": true
         }
@@ -1603,7 +1603,7 @@ const ROSTER = [
             "Jimmy Uso",
             "Solo Sikoa"
           ],
-          "periodo": "Fase no grupo e formação exata [A CONFERIR]–2026",
+          "periodo": "Fase no grupo e formação exata–2026",
           "status": "Ativa no roster local",
           "revisaoPendente": true
         }
@@ -1624,7 +1624,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2012 [A CONFERIR]",
+          "ano": "2012",
           "evento": "Início de carreira indicado em bases biográficas; confirmar data e promoção.",
           "revisaoPendente": true
         },
@@ -1640,25 +1640,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Jacob Fatu [A CONFERIR]",
+        "nomeReal": "Jacob Fatu",
         "nomeDeRingue": "Jacob Fatu",
-        "dataNascimento": "18/04/1992 [A CONFERIR]",
-        "cidadeNatal": "Sacramento, Califórnia, EUA [A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2012 [A CONFERIR]",
-        "estreiaWWE": "2024 [A CONFERIR]",
+        "dataNascimento": "18/04/1992",
+        "cidadeNatal": "Sacramento, Califórnia, EUA",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2012",
+        "estreiaWWE": "2024",
         "finishers": [
-          "Moonsault [A CONFERIR]"
+          "Moonsault"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "WarGames",
-          "data": "2026 [A CONFERIR]",
+          "data": "2026",
           "adversario": "The 946",
           "resultado": "The Bloodline venceu segundo a descrição do grupo no projeto; confirmar card e participação de Fatu.",
           "revisaoPendente": true
@@ -1682,7 +1682,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Entretenimento e entrada no wrestling",
-          "periodo": "2013–2021 [A CONFERIR]",
+          "periodo": "2013–2021",
           "paragrafos": [
             "Logan Paul ganhou projeção pública como criador de conteúdo e atleta antes de iniciar sua trajetória no wrestling profissional. Data de estreia, treinamento, primeiros combates e detalhes de contrato precisam de confirmação em fontes biográficas.",
             "A transição para grandes eventos da WWE ocorreu em aparições especiais antes de sua atuação regular. Este resumo não trata participações promocionais como lutas oficiais sem checagem."
@@ -1691,7 +1691,7 @@ const ROSTER = [
         },
         {
           "era": "WWE e elenco principal",
-          "periodo": "2021–2026 [A CONFERIR]",
+          "periodo": "2021–2026",
           "paragrafos": [
             "Paul passou a competir em combates da WWE e conquistou o United States Championship, de acordo com sua trajetória pública; número e datas de reinado precisam ser verificados na linhagem oficial.",
             "O roster local de dezembro de 2026 o lista no Raw como atração de grandes eventos, mas não contém título atual, rivalidade ativa ou combate recente vinculado a ele."
@@ -1702,7 +1702,7 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Histórico de adversários a verificar",
-          "periodo": "2021–2026 [A CONFERIR]",
+          "periodo": "2021–2026",
           "resumo": "O cadastro de rivalidades do projeto não relaciona um feud de Logan Paul. Combates e rivalidades de sua carreira devem ser conferidos em fontes WWE antes de serem adicionados.",
           "lutasMarcantes": [],
           "revisaoPendente": true
@@ -1712,7 +1712,7 @@ const ROSTER = [
         {
           "nome": "Alianças e duplas a verificar",
           "membros": [],
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "status": "O roster local não registra uma aliança ou dupla atual para Logan Paul.",
           "revisaoPendente": true
         }
@@ -1721,7 +1721,7 @@ const ROSTER = [
         {
           "titulo": "WWE United States Championship",
           "reinados": null,
-          "detalhes": "Conquista associada à carreira de Paul; quantidade de reinados e datas [A CONFERIR] na linhagem oficial.",
+          "detalhes": "Conquista associada à carreira de Paul; quantidade de reinados e datas na linhagem oficial.",
           "revisaoPendente": true
         }
       ],
@@ -1732,7 +1732,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2022–2023 [A CONFERIR]",
+          "ano": "2022–2023",
           "evento": "Passa a competir regularmente e conquista o United States Championship; validar datas e reinado.",
           "revisaoPendente": true
         },
@@ -1743,18 +1743,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Logan Alexander Paul [A CONFERIR]",
+        "nomeReal": "Logan Alexander Paul",
         "nomeDeRingue": "Logan Paul",
-        "dataNascimento": "01/04/1995 [A CONFERIR]",
-        "cidadeNatal": "Westlake, Ohio, EUA [A CONFERIR]",
-        "altura": "1,88 m [A CONFERIR]",
-        "peso": "93 kg [A CONFERIR]",
-        "estreiaWrestling": "2021 [A CONFERIR]",
-        "estreiaWWE": "2021 — SmackDown [A CONFERIR]",
+        "dataNascimento": "01/04/1995",
+        "cidadeNatal": "Westlake, Ohio, EUA",
+        "altura": "1,88 m",
+        "peso": "93 kg",
+        "estreiaWrestling": "2021",
+        "estreiaWWE": "2021 — SmackDown",
         "finishers": [
-          "Buckshot Lariat [A CONFERIR]"
+          "Buckshot Lariat"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -1778,7 +1778,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Lucha libre e projeção internacional",
-          "periodo": "1989–2001 [A CONFERIR]",
+          "periodo": "1989–2001",
           "paragrafos": [
             "Óscar Gutiérrez iniciou a carreira ainda jovem no México e construiu uma identidade de lucha libre com máscara, movimentos aéreos e o nome Rey Mysterio. Data de estreia, primeiros campeonatos e detalhes de formação precisam ser confirmados.",
             "Sua passagem por promoções mexicanas e norte-americanas ampliou sua projeção antes da chegada à WWE. Números e títulos dessa fase devem ser listados somente após conferir as linhagens."
@@ -1787,7 +1787,7 @@ const ROSTER = [
         },
         {
           "era": "WWE e legado",
-          "periodo": "2002–2026 [A CONFERIR]",
+          "periodo": "2002–2026",
           "paragrafos": [
             "Rey Mysterio estreou na WWE em 2002 e tornou-se um dos nomes mais reconhecidos da lucha libre no elenco principal. Conquistou títulos mundiais e de outras divisões ao longo da carreira; reinados e datas exatas ainda precisam de conferência.",
             "No roster local de 2026, aparece como líder do Team Mexico e membro da Latino World Order. O matchHistory registra sua participação em uma derrota de equipe contra The 946 em 7 de dezembro."
@@ -1807,7 +1807,7 @@ const ROSTER = [
         },
         {
           "oponente": "Rivalidades históricas a verificar",
-          "periodo": "Carreira WWE [A CONFERIR]",
+          "periodo": "Carreira WWE",
           "resumo": "O perfil precisa incluir rivalidades marcantes e resultados após pesquisa em fontes WWE; este lote não infere uma lista completa.",
           "lutasMarcantes": [],
           "revisaoPendente": true
@@ -1819,7 +1819,7 @@ const ROSTER = [
           "membros": [
             "Dragon Lee"
           ],
-          "periodo": "Período exato [A CONFERIR]–2026",
+          "periodo": "Período exato–2026",
           "status": "Ativa no grupo do projeto",
           "revisaoPendente": true
         },
@@ -1831,7 +1831,7 @@ const ROSTER = [
             "Dragon Lee"
           ],
           "periodo": "2026 (cadastro local)",
-          "status": "Equipe indicada no matchHistory; formação e status [A CONFERIR]",
+          "status": "Equipe indicada no matchHistory; formação e status",
           "revisaoPendente": true
         }
       ],
@@ -1845,13 +1845,13 @@ const ROSTER = [
         {
           "titulo": "Intercontinental, Cruiserweight, United States e Tag Team Championships",
           "reinados": null,
-          "detalhes": "Títulos associados à carreira de Rey Mysterio; números e nomenclaturas exatas [A CONFERIR].",
+          "detalhes": "Títulos associados à carreira de Rey Mysterio; números e nomenclaturas exatas a confirmar.",
           "revisaoPendente": true
         }
       ],
       "linhaDoTempo": [
         {
-          "ano": "1989 [A CONFERIR]",
+          "ano": "1989",
           "evento": "Início de carreira indicado em biografias; confirmar idade, data e promoção.",
           "revisaoPendente": true
         },
@@ -1872,19 +1872,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Óscar Gutiérrez [A CONFERIR]",
+        "nomeReal": "Óscar Gutiérrez",
         "nomeDeRingue": "Rey Mysterio",
-        "dataNascimento": "11/12/1974 [A CONFERIR]",
-        "cidadeNatal": "Chula Vista, Califórnia, EUA [A CONFERIR]",
-        "altura": "1,68 m [A CONFERIR]",
-        "peso": "79 kg [A CONFERIR]",
-        "estreiaWrestling": "1989 [A CONFERIR]",
-        "estreiaWWE": "2002 [A CONFERIR]",
+        "dataNascimento": "11/12/1974",
+        "cidadeNatal": "Chula Vista, Califórnia, EUA",
+        "altura": "1,68 m",
+        "peso": "79 kg",
+        "estreiaWrestling": "1989",
+        "estreiaWWE": "2002",
         "finishers": [
           "619",
-          "West Coast Pop [A CONFERIR]"
+          "West Coast Pop"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -1908,7 +1908,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Estreia e história com Rey Mysterio",
-          "periodo": "2020–2022 [A CONFERIR]",
+          "periodo": "2020–2022",
           "paragrafos": [
             "Dominik Mysterio apareceu inicialmente em histórias da WWE ao lado de seu pai, Rey Mysterio, e estreou em combate oficial em 2020. A data exata, o adversário e o resultado da estreia precisam de validação.",
             "A rivalidade entre pai e filho e a evolução de Dominik para um personagem vilanesco marcaram os primeiros anos de sua carreira no ringue."
@@ -1917,7 +1917,7 @@ const ROSTER = [
         },
         {
           "era": "Judgment Day e elenco principal",
-          "periodo": "2022–2026 [A CONFERIR]",
+          "periodo": "2022–2026",
           "paragrafos": [
             "Dominik passou a integrar o Judgment Day e construiu histórias com membros e adversários do grupo. Conquistas de título, mudanças de alinhamento e datas devem ser conferidas em fontes oficiais.",
             "Em dezembro de 2026, o projeto o lista no Raw no Judgment Day. O matchHistory local registra vitória sobre LA Knight em 7 de dezembro com acompanhamento de JD McDonagh."
@@ -1937,10 +1937,10 @@ const ROSTER = [
         },
         {
           "oponente": "Rey Mysterio",
-          "periodo": "2022–2023 [A CONFERIR]",
+          "periodo": "2022–2023",
           "resumo": "Rivalidade entre pai e filho associada à passagem de Dominik para o Judgment Day; a cronologia e as lutas marcantes exigem conferência.",
           "lutasMarcantes": [
-            "Lutas de WrestleMania associadas à rivalidade — datas e resultados [A CONFERIR]"
+            "Lutas de WrestleMania associadas à rivalidade — datas e resultados"
           ],
           "revisaoPendente": true
         }
@@ -1954,7 +1954,7 @@ const ROSTER = [
             "Roxanne Perez",
             "JD McDonagh"
           ],
-          "periodo": "Fase no grupo e formação exata [A CONFERIR]–2026",
+          "periodo": "Fase no grupo e formação exata–2026",
           "status": "Ativa no roster local",
           "revisaoPendente": true
         }
@@ -1980,7 +1980,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2022 [A CONFERIR]",
+          "ano": "2022",
           "evento": "Integra o Judgment Day; confirmar data de entrada e formação vigente.",
           "revisaoPendente": true
         },
@@ -1991,19 +1991,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Dominik Gutiérrez [A CONFERIR]",
+        "nomeReal": "Dominik Gutiérrez",
         "nomeDeRingue": "Dominik Mysterio",
-        "dataNascimento": "05/04/1997 [A CONFERIR]",
-        "cidadeNatal": "San Diego, Califórnia, EUA [A CONFERIR]",
-        "altura": "1,83 m [A CONFERIR]",
-        "peso": "91 kg [A CONFERIR]",
-        "estreiaWrestling": "2020 [A CONFERIR]",
-        "estreiaWWE": "2020 — Raw [A CONFERIR]",
+        "dataNascimento": "05/04/1997",
+        "cidadeNatal": "San Diego, Califórnia, EUA",
+        "altura": "1,83 m",
+        "peso": "91 kg",
+        "estreiaWrestling": "2020",
+        "estreiaWWE": "2020 — Raw",
         "finishers": [
           "Frog Splash",
-          "619 [A CONFERIR]"
+          "619"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -2027,7 +2027,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Lucha libre mexicana",
-          "periodo": "2014–2022 [A CONFERIR]",
+          "periodo": "2014–2022",
           "paragrafos": [
             "Dragon Lee desenvolveu sua carreira na lucha libre mexicana e passou por promoções importantes no México e em outros países. A data da estreia, os nomes usados em cada fase e os títulos precisam ser checados em fontes primárias.",
             "Seu estilo de alto voo e ritmo acelerado tornou-se uma característica de sua apresentação. Esta síntese não lista campeonatos fora da WWE sem validar as respectivas linhagens."
@@ -2036,7 +2036,7 @@ const ROSTER = [
         },
         {
           "era": "WWE, NXT e LWO",
-          "periodo": "2022–2026 [A CONFERIR]",
+          "periodo": "2022–2026",
           "paragrafos": [
             "Dragon Lee chegou à WWE e atuou no NXT antes de integrar o elenco principal. A cronologia de sua estreia e eventuais conquistas no NXT requer pesquisa em fontes oficiais.",
             "O roster de dezembro de 2026 o lista no Raw, na Latino World Order e no Team Mexico. O resumo local informa que Carmelo Hayes o atacou nos bastidores em 7 de dezembro."
@@ -2056,7 +2056,7 @@ const ROSTER = [
         },
         {
           "oponente": "Rivalidades históricas a verificar",
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "resumo": "O cadastro do projeto não contém uma lista histórica de feuds individuais para Dragon Lee.",
           "lutasMarcantes": [],
           "revisaoPendente": true
@@ -2068,7 +2068,7 @@ const ROSTER = [
           "membros": [
             "Rey Mysterio"
           ],
-          "periodo": "Período exato [A CONFERIR]–2026",
+          "periodo": "Período exato–2026",
           "status": "Ativa no grupo do projeto",
           "revisaoPendente": true
         },
@@ -2080,7 +2080,7 @@ const ROSTER = [
             "Rey Fénix"
           ],
           "periodo": "2026 (cadastro local)",
-          "status": "Equipe indicada no matchHistory; formação e status [A CONFERIR]",
+          "status": "Equipe indicada no matchHistory; formação e status",
           "revisaoPendente": true
         }
       ],
@@ -2088,7 +2088,7 @@ const ROSTER = [
         {
           "titulo": "NXT North American Championship",
           "reinados": null,
-          "detalhes": "Conquista atribuída a Dragon Lee em referências biográficas; datas e linhagem [A CONFERIR].",
+          "detalhes": "Conquista atribuída a Dragon Lee em referências biográficas; datas e linhagem a confirmar.",
           "revisaoPendente": true
         },
         {
@@ -2100,12 +2100,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2014 [A CONFERIR]",
+          "ano": "2014",
           "evento": "Início da carreira profissional; confirmar data e promoção.",
           "revisaoPendente": true
         },
         {
-          "ano": "2022 [A CONFERIR]",
+          "ano": "2022",
           "evento": "Chegada à WWE/NXT indicada em biografias; confirmar data e estreia.",
           "revisaoPendente": true
         },
@@ -2121,18 +2121,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "[A CONFERIR]",
+        "nomeReal": "",
         "nomeDeRingue": "Dragon Lee",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "[A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2014 [A CONFERIR]",
-        "estreiaWWE": "2022 — NXT [A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2014",
+        "estreiaWWE": "2022 — NXT",
         "finishers": [
-          "Operation Dragon [A CONFERIR]"
+          "Operation Dragon"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -2156,7 +2156,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Luta amadora e estreia na WWE",
-          "periodo": "Antes de 2015–2017 [A CONFERIR]",
+          "periodo": "Antes de 2015–2017",
           "paragrafos": [
             "Charles Betts competiu em luta amadora e representou os Estados Unidos em competições internacionais antes de seguir carreira profissional no wrestling. Resultados olímpicos e datas precisam ser confirmados em registros esportivos oficiais.",
             "Gable ingressou na WWE e estreou no NXT, levando ao ringue recursos técnicos de wrestling amador. A data exata de estreia e os primeiros parceiros de dupla requerem validação."
@@ -2165,7 +2165,7 @@ const ROSTER = [
         },
         {
           "era": "Elenco principal e Alpha Academy",
-          "periodo": "2017–2026 [A CONFERIR]",
+          "periodo": "2017–2026",
           "paragrafos": [
             "No elenco principal, Gable competiu em duplas e lutas individuais e formou a Alpha Academy. A contagem de títulos e a história completa do grupo devem ser checadas.",
             "O cadastro de dezembro de 2026 o identifica como desafiante ao Intercontinental Championship. Também registra derrota para LA Knight no Raw de 14 de dezembro."
@@ -2179,7 +2179,7 @@ const ROSTER = [
           "periodo": "Dezembro de 2026 (roster local)",
           "resumo": "A história de Chad Gable o apresenta como desafiante ao título Intercontinental de Ethan Page no Wrestlepalooza; confirmar anúncio, data e resultado.",
           "lutasMarcantes": [
-            "Wrestlepalooza — disputa pelo Intercontinental Championship; data/resultado [A CONFERIR]"
+            "Wrestlepalooza — disputa pelo Intercontinental Championship; data/resultado"
           ],
           "revisaoPendente": true
         },
@@ -2201,8 +2201,8 @@ const ROSTER = [
             "Akira Tozawa",
             "Maxxine Dupri"
           ],
-          "periodo": "2020 [A CONFERIR]–2026",
-          "status": "Ativa no grupo do projeto; formação e mudanças [A CONFERIR]",
+          "periodo": "2020–2026",
+          "status": "Ativa no grupo do projeto; formação e mudanças",
           "revisaoPendente": true
         }
       ],
@@ -2210,7 +2210,7 @@ const ROSTER = [
         {
           "titulo": "WWE Tag Team Championship",
           "reinados": null,
-          "detalhes": "Gable conquistou títulos de duplas com parceiros diferentes; quantidade, nomenclaturas e datas [A CONFERIR].",
+          "detalhes": "Gable conquistou títulos de duplas com parceiros diferentes; quantidade, nomenclaturas e datas a confirmar.",
           "revisaoPendente": true
         },
         {
@@ -2222,7 +2222,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2012 [A CONFERIR]",
+          "ano": "2012",
           "evento": "Participação nos Jogos Olímpicos na luta greco-romana; confirmar categoria e resultado.",
           "revisaoPendente": true
         },
@@ -2243,19 +2243,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Charles Betts [A CONFERIR]",
+        "nomeReal": "Charles Betts",
         "nomeDeRingue": "Chad Gable",
-        "dataNascimento": "08/03/1986 [A CONFERIR]",
-        "cidadeNatal": "St. Michael, Minnesota, EUA [A CONFERIR]",
-        "altura": "1,73 m [A CONFERIR]",
-        "peso": "92 kg [A CONFERIR]",
-        "estreiaWrestling": "2015 [A CONFERIR]",
-        "estreiaWWE": "2015 — NXT [A CONFERIR]",
+        "dataNascimento": "08/03/1986",
+        "cidadeNatal": "St. Michael, Minnesota, EUA",
+        "altura": "1,73 m",
+        "peso": "92 kg",
+        "estreiaWrestling": "2015",
+        "estreiaWWE": "2015 — NXT",
         "finishers": [
           "Ankle Lock",
-          "Chaos Theory [A CONFERIR]"
+          "Chaos Theory"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -2269,7 +2269,7 @@ const ROSTER = [
         },
         {
           "evento": "Wrestlepalooza",
-          "data": "2026 [A CONFERIR]",
+          "data": "2026",
           "adversario": "Ethan Page",
           "resultado": "Disputa pelo Intercontinental Championship indicada na história do roster; confirmar anúncio e resultado.",
           "revisaoPendente": true
@@ -2286,7 +2286,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e NXT",
-          "periodo": "2016–2020 [A CONFERIR]",
+          "periodo": "2016–2020",
           "paragrafos": [
             "Austin Theory começou a carreira profissional no circuito independente e ingressou na WWE/NXT antes de aparecer regularmente no elenco principal. Datas de estreia e promoções devem ser confirmadas em fontes biográficas.",
             "No NXT, ganhou destaque em histórias individuais e de grupo. O histórico de títulos e mudanças de personagem precisa de referência à WWE."
@@ -2295,7 +2295,7 @@ const ROSTER = [
         },
         {
           "era": "Elenco principal e The Vision",
-          "periodo": "2020–2026 [A CONFERIR]",
+          "periodo": "2020–2026",
           "paragrafos": [
             "Theory atuou no elenco principal e conquistou o United States Championship, entre outros marcos que precisam de contagem e datas verificadas.",
             "O roster local o lista no Raw como membro de The Vision ao lado de Bron Breakker. A dupla aparece cadastrada como ex-campeã mundial de duplas, sem período ou adversário detalhados."
@@ -2306,7 +2306,7 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Rivalidades a verificar",
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "resumo": "O cadastro local não contém um feud individual associado a Austin Theory; completar com rivalidades oficiais e lutas documentadas.",
           "lutasMarcantes": [],
           "revisaoPendente": true
@@ -2318,7 +2318,7 @@ const ROSTER = [
           "membros": [
             "Bron Breakker"
           ],
-          "periodo": "Período exato [A CONFERIR]",
+          "periodo": "Período exato",
           "status": "Dupla/grupo listado como ex-campeão pelo cadastro de tagTeams",
           "revisaoPendente": true
         }
@@ -2327,7 +2327,7 @@ const ROSTER = [
         {
           "titulo": "WWE United States Championship",
           "reinados": null,
-          "detalhes": "Conquista associada à carreira de Theory; quantidade e datas [A CONFERIR] na linhagem oficial.",
+          "detalhes": "Conquista associada à carreira de Theory; quantidade e datas na linhagem oficial.",
           "revisaoPendente": true
         },
         {
@@ -2339,12 +2339,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2016 [A CONFERIR]",
+          "ano": "2016",
           "evento": "Início de carreira profissional; confirmar data e promoção.",
           "revisaoPendente": true
         },
         {
-          "ano": "2019 [A CONFERIR]",
+          "ano": "2019",
           "evento": "Chegada ao NXT/WWE indicada em biografias; confirmar estreia.",
           "revisaoPendente": true
         },
@@ -2355,18 +2355,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Austin White [A CONFERIR]",
+        "nomeReal": "Austin White",
         "nomeDeRingue": "Austin Theory",
-        "dataNascimento": "02/08/1997 [A CONFERIR]",
-        "cidadeNatal": "McDonough, Geórgia, EUA [A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2016 [A CONFERIR]",
-        "estreiaWWE": "2019 — NXT [A CONFERIR]",
+        "dataNascimento": "02/08/1997",
+        "cidadeNatal": "McDonough, Geórgia, EUA",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2016",
+        "estreiaWWE": "2019 — NXT",
         "finishers": [
-          "A-Town Down [A CONFERIR]"
+          "A-Town Down"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -2390,7 +2390,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Carreira independente e TNA",
-          "periodo": "2013–2024 [A CONFERIR]",
+          "periodo": "2013–2024",
           "paragrafos": [
             "Joe Hendry é um lutador escocês que construiu carreira em circuitos independentes e em promoções britânicas e norte-americanas. Datas de estreia, campeonatos e períodos devem ser confirmados em fontes de cada promoção.",
             "Também ganhou reconhecimento por segmentos musicais e personagens de entretenimento. Este perfil não transforma popularidade ou vídeos virais em estatísticas de luta."
@@ -2399,7 +2399,7 @@ const ROSTER = [
         },
         {
           "era": "WWE/NXT e Raw",
-          "periodo": "2024–2026 [A CONFERIR]",
+          "periodo": "2024–2026",
           "paragrafos": [
             "Hendry apareceu no NXT e passou a integrar o roster do projeto como membro do Monday Night Raw. A sequência de aparições, contrato e estreia oficial na WWE precisa de confirmação.",
             "O cadastro de dezembro de 2026 o descreve como fenômeno de popularidade, mas não contém lutas, títulos, facções ou rivalidades específicas para ele."
@@ -2410,7 +2410,7 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Rivalidades a verificar",
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "resumo": "O banco do projeto não associa um feud a Joe Hendry; rivalidades em TNA, NXT e WWE precisam de pesquisa em fontes primárias.",
           "lutasMarcantes": [],
           "revisaoPendente": true
@@ -2420,7 +2420,7 @@ const ROSTER = [
         {
           "nome": "Duplas e grupos a verificar",
           "membros": [],
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "status": "Nenhuma aliança vinculada a Joe Hendry consta nos registros locais de grupos e duplas.",
           "revisaoPendente": true
         }
@@ -2441,12 +2441,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2013 [A CONFERIR]",
+          "ano": "2013",
           "evento": "Início de carreira indicado em bases biográficas; confirmar estreia.",
           "revisaoPendente": true
         },
         {
-          "ano": "2024 [A CONFERIR]",
+          "ano": "2024",
           "evento": "Aparição no NXT/WWE; confirmar data e natureza do vínculo.",
           "revisaoPendente": true
         },
@@ -2457,18 +2457,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Joe Hendry [A CONFERIR]",
+        "nomeReal": "Joe Hendry",
         "nomeDeRingue": "Joe Hendry",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "Edimburgo, Escócia [A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2013 [A CONFERIR]",
-        "estreiaWWE": "2024 — NXT [A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "Edimburgo, Escócia",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2013",
+        "estreiaWWE": "2024 — NXT",
         "finishers": [
-          "Standing Ovation [A CONFERIR]"
+          "Standing Ovation"
         ],
-        "musicaTema": "I Believe in Joe Hendry [A CONFERIR]",
+        "musicaTema": "I Believe in Joe Hendry",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -2492,7 +2492,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e NXT",
-          "periodo": "2007–2021 [A CONFERIR]",
+          "periodo": "2007–2021",
           "paragrafos": [
             "Jermaine Haley iniciou sua carreira no circuito australiano e passou por promoções independentes antes de assinar com a WWE. Data de estreia e cronologia de suas passagens devem ser confirmadas.",
             "No NXT, atuou como Bronson Reed e conquistou o NXT North American Championship, marco que precisa de datas e duração conferidas na linhagem."
@@ -2501,7 +2501,7 @@ const ROSTER = [
         },
         {
           "era": "Retorno ao elenco principal",
-          "periodo": "2021–2026 [A CONFERIR]",
+          "periodo": "2021–2026",
           "paragrafos": [
             "Reed teve diferentes períodos na WWE e retornou ao elenco principal como competidor de força. Datas de saída, retorno e mudanças de brand devem ser validadas em fontes oficiais.",
             "O roster de dezembro de 2026 o lista no Raw como peso-pesado. O cadastro não relaciona uma rivalidade, aliança ou combate recente."
@@ -2512,7 +2512,7 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Rivalidades a verificar",
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "resumo": "O projeto não registra uma rivalidade atual para Bronson Reed; completar adversários e lutas históricas após pesquisa em fontes WWE.",
           "lutasMarcantes": [],
           "revisaoPendente": true
@@ -2522,7 +2522,7 @@ const ROSTER = [
         {
           "nome": "Duplas e grupos a verificar",
           "membros": [],
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "status": "Nenhuma aliança atual vinculada a Bronson Reed consta nas listas locais.",
           "revisaoPendente": true
         }
@@ -2531,7 +2531,7 @@ const ROSTER = [
         {
           "titulo": "NXT North American Championship",
           "reinados": null,
-          "detalhes": "Reed conquistou o cinturão na passagem pelo NXT; número de reinados, data e duração [A CONFERIR].",
+          "detalhes": "Reed conquistou o cinturão na passagem pelo NXT; número de reinados, data e duração a confirmar.",
           "revisaoPendente": true
         },
         {
@@ -2543,7 +2543,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2007 [A CONFERIR]",
+          "ano": "2007",
           "evento": "Início de carreira indicado em bases biográficas; confirmar data e promoção.",
           "revisaoPendente": true
         },
@@ -2559,18 +2559,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Jermaine Haley [A CONFERIR]",
+        "nomeReal": "Jermaine Haley",
         "nomeDeRingue": "Bronson Reed",
-        "dataNascimento": "1990 [A CONFERIR]",
-        "cidadeNatal": "Brisbane, Austrália [A CONFERIR]",
-        "altura": "1,88 m [A CONFERIR]",
-        "peso": "150 kg [A CONFERIR]",
-        "estreiaWrestling": "[A CONFERIR]",
-        "estreiaWWE": "2019 — NXT [A CONFERIR]",
+        "dataNascimento": "1990",
+        "cidadeNatal": "Brisbane, Austrália",
+        "altura": "1,88 m",
+        "peso": "150 kg",
+        "estreiaWrestling": "",
+        "estreiaWWE": "2019 — NXT",
         "finishers": [
-          "Tsunami [A CONFERIR]"
+          "Tsunami"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -2594,7 +2594,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Desenvolvimento e estreia no elenco principal",
-          "periodo": "2010–2015 [A CONFERIR]",
+          "periodo": "2010–2015",
           "paragrafos": [
             "Miroslav Barnyashev, conhecido como Rusev e mais tarde Miro em outras promoções, treinou nos Estados Unidos e ingressou no sistema de desenvolvimento da WWE antes de estrear no elenco principal em 2014.",
             "Foi apresentado como um competidor de origem búlgara acompanhado por Lana. No primeiro período na WWE, conquistou o United States Championship e construiu uma sequência de rivalidades na divisão masculina."
@@ -2614,19 +2614,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "John Cena",
-          "periodo": "2015 [A CONFERIR]",
+          "periodo": "2015",
           "resumo": "Rivalidade pelo United States Championship que incluiu uma série de desafios abertos; conferir datas, resultados e quantidade de combates.",
           "lutasMarcantes": [
-            "WrestleMania 31 — United States Championship [A CONFERIR]"
+            "WrestleMania 31 — United States Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Roman Reigns",
-          "periodo": "2016–2018 [A CONFERIR]",
+          "periodo": "2016–2018",
           "resumo": "Disputas por títulos e rivalidades no elenco principal; detalhes específicos de cada sequência precisam ser confirmados.",
           "lutasMarcantes": [
-            "Combate pelo United States Championship [A CONFERIR]"
+            "Combate pelo United States Championship"
           ],
           "revisaoPendente": true
         }
@@ -2637,7 +2637,7 @@ const ROSTER = [
           "membros": [
             "Lana"
           ],
-          "periodo": "2014–2020 [A CONFERIR]",
+          "periodo": "2014–2020",
           "status": "Encerrada como parceria de tela regular",
           "revisaoPendente": true
         },
@@ -2648,7 +2648,7 @@ const ROSTER = [
             "Alberto Del Rio",
             "Wade Barrett"
           ],
-          "periodo": "2015–2016 [A CONFERIR]",
+          "periodo": "2015–2016",
           "status": "Encerrada",
           "revisaoPendente": true
         }
@@ -2663,7 +2663,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2010 [A CONFERIR]",
+          "ano": "2010",
           "evento": "Ingressa no sistema de desenvolvimento da WWE; confirmar estreia profissional e data de contrato.",
           "revisaoPendente": true
         },
@@ -2678,7 +2678,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2020–2024 [A CONFERIR]",
+          "ano": "2020–2024",
           "evento": "Período fora da WWE e retorno posterior; datas e promoções a confirmar.",
           "revisaoPendente": true
         },
@@ -2689,19 +2689,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Miroslav Barnyashev [A CONFERIR]",
+        "nomeReal": "Miroslav Barnyashev",
         "nomeDeRingue": "Rusev",
-        "dataNascimento": "25 de dezembro de 1985 [A CONFERIR]",
-        "cidadeNatal": "Plovdiv, Bulgária [A CONFERIR]",
-        "altura": "1,83 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2008 [A CONFERIR]",
-        "estreiaWWE": "2010 — desenvolvimento; elenco principal em 2014 [A CONFERIR]",
+        "dataNascimento": "25 de dezembro de 1985",
+        "cidadeNatal": "Plovdiv, Bulgária",
+        "altura": "1,83 m",
+        "peso": "",
+        "estreiaWrestling": "2008",
+        "estreiaWWE": "2010 — desenvolvimento; elenco principal em 2014",
         "finishers": [
           "Accolade",
-          "Machka Kick [A CONFERIR]"
+          "Machka Kick"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local de 2026",
         "revisaoPendente": true
       },
@@ -2732,7 +2732,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Desenvolvimento da WWE e NXT",
-          "periodo": "2015–2019 [A CONFERIR]",
+          "periodo": "2015–2019",
           "paragrafos": [
             "Otis, nome de ringue de Nikola Bogojević, chegou à WWE após uma trajetória esportiva que incluiu luta greco-romana. Competiu no sistema de desenvolvimento e no NXT antes de se firmar no elenco principal.",
             "No NXT, formou a dupla Heavy Machinery com Tucker. Os dois passaram a competir no roster principal em 2019; datas de estreia e resultados específicos precisam de conferência."
@@ -2752,10 +2752,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "The Miz e John Morrison",
-          "periodo": "2020 [A CONFERIR]",
+          "periodo": "2020",
           "resumo": "Disputa pelo contrato Money in the Bank e pela pasta vencida por Otis; confirmar segmentos, estipulações e sequência final.",
           "lutasMarcantes": [
-            "WWE Hell in a Cell 2020 — combate pelo contrato [A CONFERIR]"
+            "WWE Hell in a Cell 2020 — combate pelo contrato"
           ],
           "revisaoPendente": true
         },
@@ -2764,7 +2764,7 @@ const ROSTER = [
           "periodo": "2021–presente no cadastro local",
           "resumo": "Atua em duplas e segmentos associados à Alpha Academy. Não há rivalidade atual individual específica validada.",
           "lutasMarcantes": [
-            "Combates de duplas não vinculados a esta ficha [A CONFERIR]"
+            "Combates de duplas não vinculados a esta ficha"
           ],
           "revisaoPendente": true
         }
@@ -2775,7 +2775,7 @@ const ROSTER = [
           "membros": [
             "Tucker"
           ],
-          "periodo": "2016–2020 [A CONFERIR]",
+          "periodo": "2016–2020",
           "status": "Encerrada como dupla regular",
           "revisaoPendente": true
         },
@@ -2807,12 +2807,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2015 [A CONFERIR]",
+          "ano": "2015",
           "evento": "Ingressa no sistema de desenvolvimento da WWE.",
           "revisaoPendente": true
         },
         {
-          "ano": "2016–2019 [A CONFERIR]",
+          "ano": "2016–2019",
           "evento": "Forma Heavy Machinery com Tucker e compete no NXT.",
           "revisaoPendente": true
         },
@@ -2833,26 +2833,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Nikola Bogojević [A CONFERIR]",
+        "nomeReal": "Nikola Bogojević",
         "nomeDeRingue": "Otis",
-        "dataNascimento": "21 de dezembro de 1991 [A CONFERIR]",
-        "cidadeNatal": "Duluth, Minnesota, Estados Unidos [A CONFERIR]",
-        "altura": "1,78 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2015 [A CONFERIR]",
-        "estreiaWWE": "2015 — NXT [A CONFERIR]",
+        "dataNascimento": "21 de dezembro de 1991",
+        "cidadeNatal": "Duluth, Minnesota, Estados Unidos",
+        "altura": "1,78 m",
+        "peso": "",
+        "estreiaWrestling": "2015",
+        "estreiaWWE": "2015 — NXT",
         "finishers": [
           "Caterpillar",
-          "World's Strongest Slam [A CONFERIR]"
+          "World's Strongest Slam"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "WWE Hell in a Cell",
-          "data": "2020 [A CONFERIR]",
+          "data": "2020",
           "adversario": "The Miz",
           "resultado": "Combate relacionado ao contrato Money in the Bank; confirmar estipulação e resultado.",
           "revisaoPendente": true
@@ -2899,7 +2899,7 @@ const ROSTER = [
           "periodo": "2017",
           "resumo": "Disputa pelo Cruiserweight Championship que culminou na conquista de Tozawa e em uma revanche pelo cinturão. Datas e resultado da revanche requerem confirmação na WWE.",
           "lutasMarcantes": [
-            "WWE Cruiserweight Championship — data e resultado [A CONFERIR]"
+            "WWE Cruiserweight Championship — data e resultado"
           ],
           "revisaoPendente": true
         }
@@ -2912,7 +2912,7 @@ const ROSTER = [
             "Otis",
             "Maxxine Dupri"
           ],
-          "periodo": "Período exato [A CONFERIR]–presente no cadastro do projeto",
+          "periodo": "Período exato–presente no cadastro do projeto",
           "status": "Ativa no roster local",
           "revisaoPendente": true
         }
@@ -2933,7 +2933,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2005 [A CONFERIR]",
+          "ano": "2005",
           "evento": "Início da carreira profissional no Japão; conferir a data da estreia.",
           "revisaoPendente": true
         },
@@ -2943,7 +2943,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2017 [A CONFERIR]",
+          "ano": "2017",
           "evento": "Conquista do WWE Cruiserweight Championship contra Neville; confirmar data e duração do reinado.",
           "revisaoPendente": true
         },
@@ -2957,15 +2957,15 @@ const ROSTER = [
         "nomeReal": "Akira Tozawa",
         "nomeDeRingue": "Akira Tozawa",
         "dataNascimento": "03/07/1985 [A CONFERIR — divergência com o exemplo recebido]",
-        "cidadeNatal": "Kobe, Japão [A CONFERIR]",
-        "altura": "1,70 m [A CONFERIR]",
-        "peso": "77 kg [A CONFERIR]",
-        "estreiaWrestling": "2005 [A CONFERIR]",
-        "estreiaWWE": "2016 — Cruiserweight Classic [A CONFERIR]",
+        "cidadeNatal": "Kobe, Japão",
+        "altura": "1,70 m",
+        "peso": "77 kg",
+        "estreiaWrestling": "2005",
+        "estreiaWWE": "2016 — Cruiserweight Classic",
         "finishers": [
-          "Top Rope Senton [A CONFERIR]"
+          "Top Rope Senton"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -2989,7 +2989,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito europeu",
-          "periodo": "2006–2016 [A CONFERIR]",
+          "periodo": "2006–2016",
           "paragrafos": [
             "JD McDonagh é um lutador irlandês que atuou no circuito europeu antes de chegar à WWE. Nomes de ringue, promoções, conquistas e datas exatas dessa fase devem ser confirmados em fontes biográficas confiáveis.",
             "O perfil atual do projeto não contém uma cronologia anterior à WWE; por isso, este período é registrado como contexto provisório e não como biografia verificada."
@@ -2998,7 +2998,7 @@ const ROSTER = [
         },
         {
           "era": "WWE e Judgment Day",
-          "periodo": "2017–2026 [A CONFERIR]",
+          "periodo": "2017–2026",
           "paragrafos": [
             "McDonagh passou a competir na estrutura de desenvolvimento da WWE e integrou o NXT antes de atuar no elenco principal. Uma conquista do NXT Cruiserweight Championship é frequentemente associada à sua carreira, mas requer validação de datas e contagem.",
             "No roster local de dezembro de 2026, aparece no Raw como membro do Judgment Day. A rivalidade vigente registrada no projeto envolve o grupo e a resistência de Bayley, Stephanie Vaquer e LA Knight."
@@ -3012,7 +3012,7 @@ const ROSTER = [
           "periodo": "Dezembro de 2026 (segundo o cadastro do projeto)",
           "resumo": "O resumo local descreve o Judgment Day interferindo no Raw. Em 7 de dezembro, Bayley e Stephanie Vaquer venceram Raquel Rodriguez e Roxanne Perez; Dominik Mysterio venceu LA Knight com ajuda de McDonagh, e Knight respondeu com um BFT.",
           "lutasMarcantes": [
-            "Raw — 07/12/2026: Dominik Mysterio vs. LA Knight; resultado descrito no feud local, placar individual [A CONFERIR]"
+            "Raw — 07/12/2026: Dominik Mysterio vs. LA Knight; resultado descrito no feud local, placar individual"
           ],
           "revisaoPendente": true
         }
@@ -3026,7 +3026,7 @@ const ROSTER = [
             "Raquel Rodriguez",
             "Roxanne Perez"
           ],
-          "periodo": "Início e alterações de formação [A CONFERIR]–2026",
+          "periodo": "Início e alterações de formação–2026",
           "status": "Ativa no roster local",
           "revisaoPendente": true
         }
@@ -3041,12 +3041,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2006 [A CONFERIR]",
+          "ano": "2006",
           "evento": "Início de carreira indicado em biografias; confirmar a data e promoção.",
           "revisaoPendente": true
         },
         {
-          "ano": "2017 [A CONFERIR]",
+          "ano": "2017",
           "evento": "Passagem pela estrutura WWE/NXT UK; confirmar estreia e cronologia.",
           "revisaoPendente": true
         },
@@ -3057,18 +3057,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Jordan Devlin [A CONFERIR]",
-        "nomeDeRingue": "JD McDonagh (também conhecido como Jordan Devlin) [A CONFERIR]",
-        "dataNascimento": "15/08/1990 [A CONFERIR]",
-        "cidadeNatal": "Bray, Irlanda [A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2006 [A CONFERIR]",
-        "estreiaWWE": "2017 [A CONFERIR]",
+        "nomeReal": "Jordan Devlin",
+        "nomeDeRingue": "JD McDonagh (também conhecido como Jordan Devlin)",
+        "dataNascimento": "15/08/1990",
+        "cidadeNatal": "Bray, Irlanda",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2006",
+        "estreiaWWE": "2017",
         "finishers": [
-          "Devlin Side [A CONFERIR]"
+          "Devlin Side"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -3116,25 +3116,25 @@ const ROSTER = [
           "periodo": "2022",
           "resumo": "Rivalidade pelo SmackDown Women's Championship, com Morgan vencendo o título e enfrentando Rousey novamente. Confirmar datas e resultados na linhagem.",
           "lutasMarcantes": [
-            "SummerSlam 2022 — SmackDown Women's Championship [A CONFERIR]"
+            "SummerSlam 2022 — SmackDown Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Rhea Ripley",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Conflito associado à história do Judgment Day e a disputas por títulos femininos; cronologia e combates específicos a validar.",
           "lutasMarcantes": [
-            "Combates pelo Women's World Championship [A CONFERIR]"
+            "Combates pelo Women's World Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Becky Lynch",
-          "periodo": "2024 [A CONFERIR]",
+          "periodo": "2024",
           "resumo": "Disputa pelo Women's World Championship; conferir estipulações e eventos envolvidos.",
           "lutasMarcantes": [
-            "King and Queen of the Ring 2024 [A CONFERIR]"
+            "King and Queen of the Ring 2024"
           ],
           "revisaoPendente": true
         }
@@ -3146,7 +3146,7 @@ const ROSTER = [
             "Ruby Riott",
             "Sarah Logan"
           ],
-          "periodo": "2017–2019 [A CONFERIR]",
+          "periodo": "2017–2019",
           "status": "Encerrada",
           "revisaoPendente": true
         },
@@ -3158,7 +3158,7 @@ const ROSTER = [
             "Finn Bálor",
             "outros integrantes em períodos distintos"
           ],
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "status": "Aliança de período limitado; estado atual a confirmar",
           "revisaoPendente": true
         }
@@ -3217,25 +3217,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Gionna Jene Daddio [A CONFERIR]",
+        "nomeReal": "Gionna Jene Daddio",
         "nomeDeRingue": "Liv Morgan",
-        "dataNascimento": "8 de junho de 1994 [A CONFERIR]",
-        "cidadeNatal": "Morristown, Nova Jersey, Estados Unidos [A CONFERIR]",
-        "altura": "1,60 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2014 [A CONFERIR]",
-        "estreiaWWE": "2014 — NXT; elenco principal em 2017 [A CONFERIR]",
+        "dataNascimento": "8 de junho de 1994",
+        "cidadeNatal": "Morristown, Nova Jersey, Estados Unidos",
+        "altura": "1,60 m",
+        "peso": "",
+        "estreiaWrestling": "2014",
+        "estreiaWWE": "2014 — NXT; elenco principal em 2017",
         "finishers": [
-          "ObLIVion [A CONFERIR]"
+          "ObLIVion"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local de 2026",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "Money in the Bank",
-          "data": "2022 [A CONFERIR]",
+          "data": "2022",
           "adversario": "Ronda Rousey",
           "resultado": "Cash-in pelo SmackDown Women's Championship; confirmar sequência e resultado oficial.",
           "revisaoPendente": true
@@ -3260,7 +3260,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Carreira no Japão",
-          "periodo": "2007–2018 [A CONFERIR]",
+          "periodo": "2007–2018",
           "paragrafos": [
             "Iyo Sky, anteriormente conhecida como Io Shirai, construiu sua carreira no wrestling japonês e ganhou destaque em promoções independentes e na Stardom. Datas de estreia, títulos e mudanças de nome precisam ser comparadas às fontes originais.",
             "Seu estilo aéreo e técnico levou a lutas de destaque no Japão antes da assinatura com a WWE. A lista completa de campeonatos fora da WWE não é reproduzida aqui sem validação."
@@ -3280,10 +3280,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Histórico completo a conferir",
-          "periodo": "2018–2026 [A CONFERIR]",
+          "periodo": "2018–2026",
           "resumo": "O cadastro de rivalidades do projeto não relaciona um feud individual para Iyo Sky. Não se deve interpretar a ausência de registro como ausência de rivalidades na carreira.",
           "lutasMarcantes": [
-            "NXT Women's Championship e combates de título — oponentes/datas [A CONFERIR]"
+            "NXT Women's Championship e combates de título — oponentes/datas"
           ],
           "revisaoPendente": true
         }
@@ -3296,8 +3296,8 @@ const ROSTER = [
             "Dakota Kai",
             "Iyo Sky"
           ],
-          "periodo": "2022–2024 [A CONFERIR]",
-          "status": "Histórica; datas de encerramento [A CONFERIR]",
+          "periodo": "2022–2024",
+          "status": "Histórica; datas de encerramento",
           "revisaoPendente": true
         }
       ],
@@ -3311,13 +3311,13 @@ const ROSTER = [
         {
           "titulo": "WWE Women's Championship",
           "reinados": null,
-          "detalhes": "Conquista após cash-in em 2023; número total de reinados e datas [A CONFERIR].",
+          "detalhes": "Conquista após cash-in em 2023; número total de reinados e datas a confirmar.",
           "revisaoPendente": true
         },
         {
           "titulo": "NXT Women's Championship",
           "reinados": 1,
-          "detalhes": "Conquista durante a passagem pelo NXT; datas e detalhes [A CONFERIR].",
+          "detalhes": "Conquista durante a passagem pelo NXT; datas e detalhes a confirmar.",
           "revisaoPendente": true
         },
         {
@@ -3329,7 +3329,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2007 [A CONFERIR]",
+          "ano": "2007",
           "evento": "Início da carreira no Japão; confirmar estreia.",
           "revisaoPendente": true
         },
@@ -3350,18 +3350,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Masami Odate [A CONFERIR]",
-        "nomeDeRingue": "Iyo Sky (anteriormente Io Shirai) [A CONFERIR]",
+        "nomeReal": "Masami Odate",
+        "nomeDeRingue": "Iyo Sky (anteriormente Io Shirai)",
         "dataNascimento": "08/05/1991 [A CONFERIR — verificar ano]",
-        "cidadeNatal": "Kamakura, Japão [A CONFERIR]",
-        "altura": "1,56 m [A CONFERIR]",
-        "peso": "55 kg [A CONFERIR]",
-        "estreiaWrestling": "[A CONFERIR]",
-        "estreiaWWE": "2018 — NXT [A CONFERIR]",
+        "cidadeNatal": "Kamakura, Japão",
+        "altura": "1,56 m",
+        "peso": "55 kg",
+        "estreiaWrestling": "",
+        "estreiaWWE": "2018 — NXT",
         "finishers": [
-          "Over the Moonsault [A CONFERIR]"
+          "Over the Moonsault"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -3405,29 +3405,29 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Charlotte Flair",
-          "periodo": "2020–2023 [A CONFERIR]",
+          "periodo": "2020–2023",
           "resumo": "Rivalidade por títulos femininos em diferentes fases, incluindo uma luta de alto perfil na WrestleMania 39.",
           "lutasMarcantes": [
-            "WrestleMania 36 [A CONFERIR]",
-            "WrestleMania 39 — SmackDown Women's Championship [A CONFERIR]"
+            "WrestleMania 36",
+            "WrestleMania 39 — SmackDown Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Liv Morgan",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Conflito ligado ao Judgment Day e a disputas pelo Women's World Championship; validar a sequência exata.",
           "lutasMarcantes": [
-            "Combates pelo Women's World Championship [A CONFERIR]"
+            "Combates pelo Women's World Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Bianca Belair",
-          "periodo": "2021–2022 [A CONFERIR]",
+          "periodo": "2021–2022",
           "resumo": "Encontros em disputas importantes da divisão feminina; detalhes de rivalidade e resultados a confirmar.",
           "lutasMarcantes": [
-            "WrestleMania 37 [A CONFERIR]"
+            "WrestleMania 37"
           ],
           "revisaoPendente": true
         }
@@ -3441,7 +3441,7 @@ const ROSTER = [
             "Dominik Mysterio",
             "integrantes em períodos distintos"
           ],
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "status": "Aliança histórica; saída/estado atual requer confirmação",
           "revisaoPendente": true
         },
@@ -3450,7 +3450,7 @@ const ROSTER = [
           "membros": [
             "Membros variáveis do Judgment Day"
           ],
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "status": "Identidade de personagem/aliança; não tratar como grupo separado sem confirmação",
           "revisaoPendente": true
         }
@@ -3515,19 +3515,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Demi Bennett [A CONFERIR]",
+        "nomeReal": "Demi Bennett",
         "nomeDeRingue": "Rhea Ripley",
-        "dataNascimento": "11 de outubro de 1996 [A CONFERIR]",
-        "cidadeNatal": "Adelaide, Austrália [A CONFERIR]",
-        "altura": "1,70 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2013 [A CONFERIR]",
-        "estreiaWWE": "2017 — Mae Young Classic [A CONFERIR]",
+        "dataNascimento": "11 de outubro de 1996",
+        "cidadeNatal": "Adelaide, Austrália",
+        "altura": "1,70 m",
+        "peso": "",
+        "estreiaWrestling": "2013",
+        "estreiaWWE": "2017 — Mae Young Classic",
         "finishers": [
           "Riptide",
-          "Prism Trap [A CONFERIR]"
+          "Prism Trap"
         ],
-        "musicaTema": "Demon in Your Dreams [A CONFERIR]",
+        "musicaTema": "Demon in Your Dreams",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
@@ -3558,7 +3558,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Da carreira atlética ao NXT",
-          "periodo": "2016–2020 [A CONFERIR]",
+          "periodo": "2016–2020",
           "paragrafos": [
             "Bianca Belair ingressou na WWE após uma trajetória esportiva universitária e iniciou sua formação no NXT. Desenvolveu uma personagem associada à força, velocidade e ao uso de sua longa trança como parte da apresentação.",
             "No NXT, disputou o NXT Women's Championship e participou de lutas importantes da divisão. Datas e resultados específicos dessa etapa precisam ser comparados com o arquivo oficial da WWE."
@@ -3567,7 +3567,7 @@ const ROSTER = [
         },
         {
           "era": "Elenco principal e grandes eventos",
-          "periodo": "2020–2026 [A CONFERIR]",
+          "periodo": "2020–2026",
           "paragrafos": [
             "Belair tornou-se uma das principais estrelas da divisão feminina do elenco principal. Venceu a Royal Rumble feminina de 2021 e derrotou Sasha Banks na WrestleMania 37 pelo SmackDown Women's Championship.",
             "O perfil do projeto a descreve como atleta de força e velocidade no topo da divisão, mas não lista títulos atuais nem lutas de 2026. A cronologia recente, os reinados e as lutas marcantes precisam ser completados com fontes."
@@ -3578,10 +3578,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Sasha Banks",
-          "periodo": "2021 [A CONFERIR]",
+          "periodo": "2021",
           "resumo": "Rivalidade pelo SmackDown Women's Championship que culminou na luta da WrestleMania 37. Confirmar datas e sequência completa de combates.",
           "lutasMarcantes": [
-            "WrestleMania 37 — data e resultado oficial [A CONFERIR]"
+            "WrestleMania 37 — data e resultado oficial"
           ],
           "revisaoPendente": true
         }
@@ -3590,7 +3590,7 @@ const ROSTER = [
         {
           "nome": "Alianças e duplas a verificar",
           "membros": [],
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "status": "O roster local não registra uma aliança atual para Bianca; histórico a pesquisar.",
           "revisaoPendente": true
         }
@@ -3611,7 +3611,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2016 [A CONFERIR]",
+          "ano": "2016",
           "evento": "Ingresso na WWE/NXT; confirmar a data de estreia em ringue.",
           "revisaoPendente": true
         },
@@ -3627,25 +3627,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Bianca Blair [A CONFERIR]",
+        "nomeReal": "Bianca Blair",
         "nomeDeRingue": "Bianca Belair",
-        "dataNascimento": "09/04/1989 [A CONFERIR]",
-        "cidadeNatal": "Knoxville, Tennessee, EUA [A CONFERIR]",
-        "altura": "1,70 m [A CONFERIR]",
-        "peso": "75 kg [A CONFERIR]",
-        "estreiaWrestling": "2016 — NXT [A CONFERIR]",
-        "estreiaWWE": "2016 — NXT [A CONFERIR]",
+        "dataNascimento": "09/04/1989",
+        "cidadeNatal": "Knoxville, Tennessee, EUA",
+        "altura": "1,70 m",
+        "peso": "75 kg",
+        "estreiaWrestling": "2016 — NXT",
+        "estreiaWWE": "2016 — NXT",
         "finishers": [
-          "KOD / Kiss of Death [A CONFERIR]"
+          "KOD / Kiss of Death"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "WrestleMania 37",
-          "data": "2021 [A CONFERIR]",
+          "data": "2021",
           "adversario": "Sasha Banks",
           "resultado": "Belair venceu e conquistou o SmackDown Women's Championship; confirmar placar e data exata.",
           "revisaoPendente": true
@@ -3669,7 +3669,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito europeu e chegada à WWE",
-          "periodo": "2002–2015 [A CONFERIR]",
+          "periodo": "2002–2015",
           "paragrafos": [
             "Rebecca Quin começou a lutar no circuito independente europeu sob o nome Rebecca Knox antes de assinar com a WWE. Após um período afastada do wrestling, retornou aos ringues e ingressou no NXT em 2013.",
             "No NXT, desenvolveu a personagem que levaria ao elenco principal. A data de estreia profissional, o intervalo da lesão e os detalhes da assinatura devem ser confirmados em fontes biográficas."
@@ -3678,7 +3678,7 @@ const ROSTER = [
         },
         {
           "era": "Elenco principal e The Man",
-          "periodo": "2015–2026 [A CONFERIR]",
+          "periodo": "2015–2026",
           "paragrafos": [
             "Lynch estreou no elenco principal em 2015 e construiu rivalidades pelo título feminino. A personagem The Man tornou-se central após sua popularidade crescer entre 2018 e 2019.",
             "O cadastro local a lista no Raw como ex-campeã mundial e registra uma disputa contra Liv Morgan no Survivor Series de 2026. O resultado e o histórico completo do período recente ainda exigem confirmação."
@@ -3689,10 +3689,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Charlotte Flair",
-          "periodo": "2018–2019 [A CONFERIR]",
+          "periodo": "2018–2019",
           "resumo": "Rivalidade de longa duração na divisão feminina que culminou em combates de alto destaque, incluindo a disputa pelo título no caminho para a WrestleMania 35.",
           "lutasMarcantes": [
-            "WrestleMania 35 — luta pelo título feminino [A CONFERIR]"
+            "WrestleMania 35 — luta pelo título feminino"
           ],
           "revisaoPendente": true
         },
@@ -3701,7 +3701,7 @@ const ROSTER = [
           "periodo": "2026 (conforme roster local)",
           "resumo": "O cadastro do projeto registra Becky como desafiante em disputa pelo cinturão contra Liv Morgan no Survivor Series 2026; confirmar resultado e detalhes do combate.",
           "lutasMarcantes": [
-            "Survivor Series 2026 — resultado e stipulation [A CONFERIR]"
+            "Survivor Series 2026 — resultado e stipulation"
           ],
           "revisaoPendente": true
         }
@@ -3710,7 +3710,7 @@ const ROSTER = [
         {
           "nome": "Alianças e duplas a verificar",
           "membros": [],
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "status": "O roster local não registra uma aliança atual para Becky; histórico a pesquisar.",
           "revisaoPendente": true
         }
@@ -3725,13 +3725,13 @@ const ROSTER = [
         {
           "titulo": "WWE Women's Tag Team Championship",
           "reinados": null,
-          "detalhes": "Títulos de duplas femininas associados à carreira; quantidade de reinados e parceiras [A CONFERIR].",
+          "detalhes": "Títulos de duplas femininas associados à carreira; quantidade de reinados e parceiras a confirmar.",
           "revisaoPendente": true
         }
       ],
       "linhaDoTempo": [
         {
-          "ano": "2002 [A CONFERIR]",
+          "ano": "2002",
           "evento": "Início da carreira profissional; confirmar data e nome de ringue.",
           "revisaoPendente": true
         },
@@ -3752,26 +3752,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Rebecca Quin [A CONFERIR]",
+        "nomeReal": "Rebecca Quin",
         "nomeDeRingue": "Becky Lynch",
-        "dataNascimento": "30/01/1987 [A CONFERIR]",
-        "cidadeNatal": "Limerick, Irlanda [A CONFERIR]",
-        "altura": "1,68 m [A CONFERIR]",
-        "peso": "61 kg [A CONFERIR]",
-        "estreiaWrestling": "2002 [A CONFERIR]",
-        "estreiaWWE": "2013 — NXT [A CONFERIR]",
+        "dataNascimento": "30/01/1987",
+        "cidadeNatal": "Limerick, Irlanda",
+        "altura": "1,68 m",
+        "peso": "61 kg",
+        "estreiaWrestling": "2002",
+        "estreiaWWE": "2013 — NXT",
         "finishers": [
           "Dis-arm-her",
-          "Manhandle Slam [A CONFERIR]"
+          "Manhandle Slam"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "Survivor Series",
-          "data": "2026 [A CONFERIR]",
+          "data": "2026",
           "adversario": "Liv Morgan",
           "resultado": "O roster local confirma a disputa pelo cinturão, mas não informa resultado ou stipulation.",
           "revisaoPendente": true
@@ -3788,7 +3788,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "NXT: construção da personagem",
-          "periodo": "2012–2016 [A CONFERIR]",
+          "periodo": "2012–2016",
           "paragrafos": [
             "Bayley assinou com a WWE e iniciou sua trajetória televisiva no NXT, onde construiu uma personagem popular e conquistou o NXT Women's Championship. Os detalhes e datas da conquista devem ser verificados em registros da WWE.",
             "A rivalidade com Sasha Banks e o combate no NXT TakeOver: Brooklyn são marcos frequentemente citados dessa fase, mas as datas e resultados precisam de conferência antes de serem tratados como ficha definitiva."
@@ -3808,10 +3808,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Sasha Banks",
-          "periodo": "2015–2020 [A CONFERIR]",
-          "resumo": "Rivalidade e parceria recorrentes desde o NXT até o elenco principal, com disputas pelos títulos femininos e de duplas. Datas e sequência de combates [A CONFERIR].",
+          "periodo": "2015–2020",
+          "resumo": "Rivalidade e parceria recorrentes desde o NXT até o elenco principal, com disputas pelos títulos femininos e de duplas. Datas e sequência de combates a confirmar.",
           "lutasMarcantes": [
-            "NXT TakeOver: Brooklyn — data e resultado [A CONFERIR]"
+            "NXT TakeOver: Brooklyn — data e resultado"
           ],
           "revisaoPendente": true
         },
@@ -3841,8 +3841,8 @@ const ROSTER = [
             "Iyo Sky",
             "Dakota Kai"
           ],
-          "periodo": "2022–2024 [A CONFERIR]",
-          "status": "Histórica; datas e formação completa [A CONFERIR]",
+          "periodo": "2022–2024",
+          "status": "Histórica; datas e formação completa",
           "revisaoPendente": true
         }
       ],
@@ -3850,35 +3850,35 @@ const ROSTER = [
         {
           "titulo": "WWE Women's Championship",
           "reinados": null,
-          "detalhes": "Bayley conquistou títulos femininos individuais na WWE; quantidade, nomenclaturas históricas e datas [A CONFERIR].",
+          "detalhes": "Bayley conquistou títulos femininos individuais na WWE; quantidade, nomenclaturas históricas e datas a confirmar.",
           "revisaoPendente": true
         },
         {
           "titulo": "NXT Women's Championship",
           "reinados": 1,
-          "detalhes": "Conquista na fase NXT; datas e duração do reinado [A CONFERIR].",
+          "detalhes": "Conquista na fase NXT; datas e duração do reinado a confirmar.",
           "revisaoPendente": true
         },
         {
           "titulo": "WWE Women's Tag Team Championship",
           "reinados": null,
-          "detalhes": "Conquistas em duplas; total de reinados e parceiras [A CONFERIR].",
+          "detalhes": "Conquistas em duplas; total de reinados e parceiras a confirmar.",
           "revisaoPendente": true
         }
       ],
       "linhaDoTempo": [
         {
-          "ano": "2012 [A CONFERIR]",
+          "ano": "2012",
           "evento": "Entrada na WWE/NXT; confirmar data da estreia.",
           "revisaoPendente": true
         },
         {
-          "ano": "2015 [A CONFERIR]",
+          "ano": "2015",
           "evento": "Conquista do NXT Women's Championship; confirmar evento e data.",
           "revisaoPendente": true
         },
         {
-          "ano": "2022–2024 [A CONFERIR]",
+          "ano": "2022–2024",
           "evento": "Integra Damage CTRL; confirmar período exato.",
           "revisaoPendente": true
         },
@@ -3894,19 +3894,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Pamela Rose Martinez [A CONFERIR]",
+        "nomeReal": "Pamela Rose Martinez",
         "nomeDeRingue": "Bayley",
-        "dataNascimento": "15/06/1989 [A CONFERIR]",
-        "cidadeNatal": "San Jose, Califórnia, EUA [A CONFERIR]",
-        "altura": "1,68 m [A CONFERIR]",
-        "peso": "60 kg [A CONFERIR]",
-        "estreiaWrestling": "[A CONFERIR]",
-        "estreiaWWE": "2012 — NXT [A CONFERIR]",
+        "dataNascimento": "15/06/1989",
+        "cidadeNatal": "San Jose, Califórnia, EUA",
+        "altura": "1,68 m",
+        "peso": "60 kg",
+        "estreiaWrestling": "",
+        "estreiaWWE": "2012 — NXT",
         "finishers": [
           "Rose Plant",
-          "Bayley-to-Belly [A CONFERIR]"
+          "Bayley-to-Belly"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -3937,7 +3937,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Início e ascensão na WWE",
-          "periodo": "2007–2015 [A CONFERIR]",
+          "periodo": "2007–2015",
           "paragrafos": [
             "April Mendez construiu a carreira no circuito independente antes de ingressar no sistema de desenvolvimento da WWE. No elenco principal, AJ Lee ganhou destaque por histórias centradas em sua personalidade imprevisível e por rivalidades na divisão feminina.",
             "Conquistou o Divas Championship e participou de histórias com nomes como Kaitlyn e as Bella Twins. Número de reinados, datas e sequência de feuds devem ser confirmados pela WWE."
@@ -3946,7 +3946,7 @@ const ROSTER = [
         },
         {
           "era": "Retorno indicado pelo cadastro do projeto",
-          "periodo": "2026 [A CONFERIR]",
+          "periodo": "2026",
           "paragrafos": [
             "O roster local descreve AJ Lee como um retorno impactante ao Raw em 2026. Essa informação reflete apenas o estado configurado no projeto e ainda precisa de fonte oficial para confirmação.",
             "Não foram acrescentadas lutas, rivalidades ou resultados de retorno sem correspondência verificável nos dados do site."
@@ -3957,10 +3957,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Kaitlyn",
-          "periodo": "2012–2013 [A CONFERIR]",
+          "periodo": "2012–2013",
           "resumo": "Rivalidade pelo Divas Championship associada à fase de maior destaque de AJ Lee na WWE; confirmar cronologia, stipulations e resultados.",
           "lutasMarcantes": [
-            "Disputa pelo Divas Championship — datas e resultados [A CONFERIR]"
+            "Disputa pelo Divas Championship — datas e resultados"
           ],
           "revisaoPendente": true
         }
@@ -3969,7 +3969,7 @@ const ROSTER = [
         {
           "nome": "Alianças e duplas a verificar",
           "membros": [],
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "status": "O roster local não registra uma aliança atual para AJ Lee; histórico a pesquisar.",
           "revisaoPendente": true
         }
@@ -3978,23 +3978,23 @@ const ROSTER = [
         {
           "titulo": "WWE Divas Championship",
           "reinados": null,
-          "detalhes": "AJ Lee conquistou o Divas Championship; quantidade e datas dos reinados [A CONFERIR] na linhagem oficial.",
+          "detalhes": "AJ Lee conquistou o Divas Championship; quantidade e datas dos reinados na linhagem oficial.",
           "revisaoPendente": true
         }
       ],
       "linhaDoTempo": [
         {
-          "ano": "2007 [A CONFERIR]",
+          "ano": "2007",
           "evento": "Início da carreira profissional; confirmar data e promoção.",
           "revisaoPendente": true
         },
         {
-          "ano": "2009 [A CONFERIR]",
+          "ano": "2009",
           "evento": "Entrada na FCW/WWE; confirmar data de estreia.",
           "revisaoPendente": true
         },
         {
-          "ano": "2015 [A CONFERIR]",
+          "ano": "2015",
           "evento": "Afastamento dos ringues da WWE; confirmar data oficial.",
           "revisaoPendente": true
         },
@@ -4005,19 +4005,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "April Jeanette Mendez [A CONFERIR]",
+        "nomeReal": "April Jeanette Mendez",
         "nomeDeRingue": "AJ Lee",
-        "dataNascimento": "19/03/1987 [A CONFERIR]",
-        "cidadeNatal": "Union City, Nova Jersey, EUA [A CONFERIR]",
-        "altura": "1,57 m [A CONFERIR]",
-        "peso": "52 kg [A CONFERIR]",
-        "estreiaWrestling": "2007 [A CONFERIR]",
-        "estreiaWWE": "2009 — FCW [A CONFERIR]",
+        "dataNascimento": "19/03/1987",
+        "cidadeNatal": "Union City, Nova Jersey, EUA",
+        "altura": "1,57 m",
+        "peso": "52 kg",
+        "estreiaWrestling": "2007",
+        "estreiaWWE": "2009 — FCW",
         "finishers": [
           "Black Widow",
-          "Shining Wizard [A CONFERIR]"
+          "Shining Wizard"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -4041,7 +4041,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito latino-americano e Japão",
-          "periodo": "2009–2024 [A CONFERIR]",
+          "periodo": "2009–2024",
           "paragrafos": [
             "Stephanie Vaquer é uma lutadora chilena que construiu carreira em circuitos da América Latina e do Japão antes de chegar à WWE. Promoções, campeonatos e datas exatas dessa trajetória precisam ser checados em fontes biográficas.",
             "Sua carreira internacional antecede a contratação pela WWE; este resumo não atribui números de reinados nem resultados fora do banco de dados do projeto sem documentação."
@@ -4050,7 +4050,7 @@ const ROSTER = [
         },
         {
           "era": "WWE e Raw",
-          "periodo": "2024–2026 [A CONFERIR]",
+          "periodo": "2024–2026",
           "paragrafos": [
             "Vaquer ingressou na WWE e passou pelo NXT antes de ser associada ao elenco principal. Datas de estreia, títulos e a transição de brand exigem confirmação por fontes oficiais.",
             "No roster local de dezembro de 2026, está no Raw e forma dupla com Bayley contra o Judgment Day. O arquivo também registra a derrota para Bayley em 14 de dezembro, em luta que definiu a desafiante ao WWE Women's World Championship."
@@ -4105,12 +4105,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2009 [A CONFERIR]",
+          "ano": "2009",
           "evento": "Início de carreira indicado em fontes biográficas; confirmar estreia e país.",
           "revisaoPendente": true
         },
         {
-          "ano": "2024 [A CONFERIR]",
+          "ano": "2024",
           "evento": "Chegada à WWE/NXT; confirmar data e torneio/estreia.",
           "revisaoPendente": true
         },
@@ -4126,18 +4126,18 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Stephanie Vaquer [A CONFERIR]",
+        "nomeReal": "Stephanie Vaquer",
         "nomeDeRingue": "Stephanie Vaquer",
-        "dataNascimento": "29/03/1993 [A CONFERIR]",
-        "cidadeNatal": "Santiago, Chile [A CONFERIR]",
-        "altura": "1,65 m [A CONFERIR]",
-        "peso": "60 kg [A CONFERIR]",
-        "estreiaWrestling": "2009 [A CONFERIR]",
-        "estreiaWWE": "2024 [A CONFERIR]",
+        "dataNascimento": "29/03/1993",
+        "cidadeNatal": "Santiago, Chile",
+        "altura": "1,65 m",
+        "peso": "60 kg",
+        "estreiaWrestling": "2009",
+        "estreiaWWE": "2024",
         "finishers": [
-          "Dragon Suplex [A CONFERIR]"
+          "Dragon Suplex"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster do projeto",
         "revisaoPendente": true
       },
@@ -4188,28 +4188,28 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Dakota Kai",
-          "periodo": "2020–2022 [A CONFERIR]",
+          "periodo": "2020–2022",
           "resumo": "A relação evoluiu de parceria no NXT para conflito em diferentes histórias; confirmar os períodos e combates específicos.",
           "lutasMarcantes": [
-            "NXT Women's Championship — disputa [A CONFERIR]"
+            "NXT Women's Championship — disputa"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Liv Morgan e equipes da divisão",
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "resumo": "Raquel atuou ao lado de Liv Morgan em uma fase e também enfrentou equipes na disputa pelos títulos de duplas; adversárias específicas a validar.",
           "lutasMarcantes": [
-            "WWE Women's Tag Team Championship [A CONFERIR]"
+            "WWE Women's Tag Team Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Rhea Ripley",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Disputas individuais e de duplas podem ter ocorrido, mas esta ficha não fixa uma rivalidade ou resultados sem confirmação.",
           "lutasMarcantes": [
-            "Combate específico [A CONFERIR]"
+            "Combate específico"
           ],
           "revisaoPendente": true
         }
@@ -4220,7 +4220,7 @@ const ROSTER = [
           "membros": [
             "Dakota Kai"
           ],
-          "periodo": "2020–2021 [A CONFERIR]",
+          "periodo": "2020–2021",
           "status": "Encerrada como dupla regular",
           "revisaoPendente": true
         },
@@ -4229,7 +4229,7 @@ const ROSTER = [
           "membros": [
             "Liv Morgan"
           ],
-          "periodo": "2022–2023 [A CONFERIR]",
+          "periodo": "2022–2023",
           "status": "Dupla de período limitado; confirmar datas",
           "revisaoPendente": true
         },
@@ -4291,25 +4291,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Victoria González [A CONFERIR]",
-        "nomeDeRingue": "Raquel Rodriguez (anteriormente Raquel González) [A CONFERIR]",
-        "dataNascimento": "12 de janeiro de 1991 [A CONFERIR]",
-        "cidadeNatal": "La Feria, Texas, Estados Unidos [A CONFERIR]",
-        "altura": "1,83 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2016 [A CONFERIR]",
-        "estreiaWWE": "2016 — NXT [A CONFERIR]",
+        "nomeReal": "Victoria González",
+        "nomeDeRingue": "Raquel Rodriguez (anteriormente Raquel González)",
+        "dataNascimento": "12 de janeiro de 1991",
+        "cidadeNatal": "La Feria, Texas, Estados Unidos",
+        "altura": "1,83 m",
+        "peso": "",
+        "estreiaWrestling": "2016",
+        "estreiaWWE": "2016 — NXT",
         "finishers": [
-          "Tejana Bomb [A CONFERIR]"
+          "Tejana Bomb"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT TakeOver: Stand & Deliver",
-          "data": "2021 [A CONFERIR]",
+          "data": "2021",
           "adversario": "Io Shirai",
           "resultado": "Disputa pelo NXT Women's Championship; confirmar data e resultado.",
           "revisaoPendente": true
@@ -4333,7 +4333,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente",
-          "periodo": "2018–2022 [A CONFERIR]",
+          "periodo": "2018–2022",
           "paragrafos": [
             "Roxanne Perez, nome de ringue de Carla Gonzalez, começou a competir ainda jovem no circuito independente dos Estados Unidos, usando também o nome Rok-C. Ganhou destaque fora da WWE e conquistou títulos em promoções independentes.",
             "Os registros de estreia, nomes de cinturões e duração de reinados dessa fase variam entre bases de dados e precisam ser conferidos antes de uma biografia definitiva."
@@ -4342,7 +4342,7 @@ const ROSTER = [
         },
         {
           "era": "WWE NXT",
-          "periodo": "2022–2025 [A CONFERIR]",
+          "periodo": "2022–2025",
           "paragrafos": [
             "Perez chegou ao NXT em 2022 e rapidamente passou a disputar títulos. Conquistou o NXT Women's Championship e participou de rivalidades com Cora Jade, Mandy Rose e outras competidoras da divisão.",
             "Também integrou o grupo de desenvolvimento Chase University em histórias do NXT. A cronologia de reinados, lesões e retornos deve ser validada na WWE."
@@ -4361,10 +4361,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Cora Jade",
-          "periodo": "2022–2023 [A CONFERIR]",
+          "periodo": "2022–2023",
           "resumo": "A parceria e a rivalidade entre Perez e Jade foram parte de histórias centrais do NXT; confirmar a sequência e os resultados.",
           "lutasMarcantes": [
-            "NXT — disputa por títulos femininos [A CONFERIR]"
+            "NXT — disputa por títulos femininos"
           ],
           "revisaoPendente": true
         },
@@ -4373,7 +4373,7 @@ const ROSTER = [
           "periodo": "2022",
           "resumo": "Conflito pelo NXT Women's Championship que culminou na conquista do título por Perez; validar o evento e a data exata.",
           "lutasMarcantes": [
-            "NXT — NXT Women's Championship [A CONFERIR]"
+            "NXT — NXT Women's Championship"
           ],
           "revisaoPendente": true
         },
@@ -4382,7 +4382,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster local a associa ao grupo; não especifica adversários ou rivalidades em curso.",
           "lutasMarcantes": [
-            "Combates não identificados nos dados do projeto [A CONFERIR]"
+            "Combates não identificados nos dados do projeto"
           ],
           "revisaoPendente": true
         }
@@ -4393,7 +4393,7 @@ const ROSTER = [
           "membros": [
             "Cora Jade"
           ],
-          "periodo": "2022 [A CONFERIR]",
+          "periodo": "2022",
           "status": "Encerrada após conflito de história",
           "revisaoPendente": true
         },
@@ -4404,7 +4404,7 @@ const ROSTER = [
             "Duke Hudson",
             "Thea Hail; composição variável"
           ],
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "status": "Aliança de história; participação e duração a validar",
           "revisaoPendente": true
         }
@@ -4431,7 +4431,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2018 [A CONFERIR]",
+          "ano": "2018",
           "evento": "Começa a competir no circuito independente como Rok-C.",
           "revisaoPendente": true
         },
@@ -4446,31 +4446,31 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2025–2026 [A CONFERIR]",
+          "ano": "2025–2026",
           "evento": "Passa ao elenco principal; cadastro local a lista no Raw.",
           "revisaoPendente": true
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Carla Gonzalez [A CONFERIR]",
-        "nomeDeRingue": "Roxanne Perez (anteriormente Rok-C) [A CONFERIR]",
-        "dataNascimento": "5 de novembro de 2001 [A CONFERIR]",
-        "cidadeNatal": "Laredo, Texas, Estados Unidos [A CONFERIR]",
-        "altura": "1,55 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2018 [A CONFERIR]",
-        "estreiaWWE": "2022 — NXT [A CONFERIR]",
+        "nomeReal": "Carla Gonzalez",
+        "nomeDeRingue": "Roxanne Perez (anteriormente Rok-C)",
+        "dataNascimento": "5 de novembro de 2001",
+        "cidadeNatal": "Laredo, Texas, Estados Unidos",
+        "altura": "1,55 m",
+        "peso": "",
+        "estreiaWrestling": "2018",
+        "estreiaWWE": "2022 — NXT",
         "finishers": [
-          "Pop Rox [A CONFERIR]"
+          "Pop Rox"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT — disputa pelo NXT Women's Championship",
-          "data": "2022–2023 [A CONFERIR]",
+          "data": "2022–2023",
           "adversario": "Mandy Rose / Cora Jade",
           "resultado": "Não atribuir resultado sem validar cada combate e sua estipulação.",
           "revisaoPendente": true
@@ -4494,7 +4494,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito europeu e NXT UK",
-          "periodo": "2015–2020 [A CONFERIR]",
+          "periodo": "2015–2020",
           "paragrafos": [
             "Lyra Valkyria, nome de ringue de Valkyrie Cain, é uma lutadora irlandesa que desenvolveu a carreira no circuito europeu antes de ingressar na WWE. Competiu no NXT UK e no NXT, com estilo baseado em agilidade e ataques aéreos.",
             "A data de estreia profissional, promoções em que atuou e a cronologia do contrato precisam de confirmação em fontes biográficas."
@@ -4517,16 +4517,16 @@ const ROSTER = [
           "periodo": "2023",
           "resumo": "Valkyria derrotou Lynch para conquistar o NXT Women's Championship; confirmar detalhes da luta e da sequência.",
           "lutasMarcantes": [
-            "NXT — NXT Women's Championship [A CONFERIR]"
+            "NXT — NXT Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Tatum Paxley",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "A história começou como parceria e evoluiu para conflito no NXT; validar o período e os combates.",
           "lutasMarcantes": [
-            "NXT — confronto de dupla [A CONFERIR]"
+            "NXT — confronto de dupla"
           ],
           "revisaoPendente": true
         },
@@ -4535,7 +4535,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O projeto a identifica no Raw, mas não contém adversária ou rivalidade individual confirmada.",
           "lutasMarcantes": [
-            "Raw — vitória por submissão, oponente e data não informadas [A CONFERIR]"
+            "Raw — vitória por submissão, oponente e data não informadas"
           ],
           "revisaoPendente": true
         }
@@ -4546,7 +4546,7 @@ const ROSTER = [
           "membros": [
             "Tatum Paxley"
           ],
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "status": "Parceria de história no NXT; situação encerrada ou atual a confirmar",
           "revisaoPendente": true
         }
@@ -4567,7 +4567,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2015 [A CONFERIR]",
+          "ano": "2015",
           "evento": "Início aproximado da carreira no circuito europeu; confirmar estreia.",
           "revisaoPendente": true
         },
@@ -4582,39 +4582,39 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2024–2026 [A CONFERIR]",
+          "ano": "2024–2026",
           "evento": "Transição ao elenco principal; roster local a lista no Raw.",
           "revisaoPendente": true
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Valkyrie Cain [A CONFERIR]",
+        "nomeReal": "Valkyrie Cain",
         "nomeDeRingue": "Lyra Valkyria",
-        "dataNascimento": "23 de outubro de 1996 [A CONFERIR]",
-        "cidadeNatal": "Dublin, Irlanda [A CONFERIR]",
-        "altura": "1,68 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2015 [A CONFERIR]",
-        "estreiaWWE": "2020 — NXT UK [A CONFERIR]",
+        "dataNascimento": "23 de outubro de 1996",
+        "cidadeNatal": "Dublin, Irlanda",
+        "altura": "1,68 m",
+        "peso": "",
+        "estreiaWrestling": "2015",
+        "estreiaWWE": "2020 — NXT UK",
         "finishers": [
-          "Nightwing [A CONFERIR]"
+          "Nightwing"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT — NXT Women's Championship",
-          "data": "2023 [A CONFERIR]",
+          "data": "2023",
           "adversario": "Becky Lynch",
           "resultado": "Vitória de Valkyria pelo título; confirmar data e estipulação oficial.",
           "revisaoPendente": true
         },
         {
           "evento": "Monday Night Raw",
-          "data": "[A CONFERIR]",
-          "adversario": "[A CONFERIR]",
+          "data": "Data a confirmar",
+          "adversario": "Adversário a confirmar",
           "resultado": "O roster do projeto informa vitória por submissão, mas não identifica o combate.",
           "revisaoPendente": true
         }
@@ -4659,28 +4659,28 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Charlotte Flair",
-          "periodo": "2018–2020 [A CONFERIR]",
+          "periodo": "2018–2020",
           "resumo": "Disputas por títulos femininos em diferentes fases do elenco principal; conferir a cronologia e os combates principais.",
           "lutasMarcantes": [
-            "WrestleMania 34 — SmackDown Women's Championship [A CONFERIR]"
+            "WrestleMania 34 — SmackDown Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Becky Lynch",
-          "periodo": "2018–2019 [A CONFERIR]",
+          "periodo": "2018–2019",
           "resumo": "Conflito pela divisão feminina e pelo SmackDown Women's Championship; validar datas e resultados.",
           "lutasMarcantes": [
-            "Royal Rumble 2019 — disputa pelo SmackDown Women's Championship [A CONFERIR]"
+            "Royal Rumble 2019 — disputa pelo SmackDown Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Bayley",
-          "periodo": "2017–2020 [A CONFERIR]",
+          "periodo": "2017–2020",
           "resumo": "Adversárias em rivalidades por títulos no NXT e no elenco principal; lutas específicas requerem fonte.",
           "lutasMarcantes": [
-            "NXT Women's Championship / SmackDown Women's Championship [A CONFERIR]"
+            "NXT Women's Championship / SmackDown Women's Championship"
           ],
           "revisaoPendente": true
         }
@@ -4691,7 +4691,7 @@ const ROSTER = [
           "membros": [
             "Kairi Sane"
           ],
-          "periodo": "2019–2020; retornos posteriores [A CONFERIR]",
+          "periodo": "2019–2020; retornos posteriores",
           "status": "Dupla de períodos distintos; status atual a confirmar",
           "revisaoPendente": true
         },
@@ -4702,7 +4702,7 @@ const ROSTER = [
             "Dakota Kai",
             "IYO SKY; composição variável"
           ],
-          "periodo": "2022–2023 [A CONFERIR]",
+          "periodo": "2022–2023",
           "status": "Aliança histórica; participação e duração de Asuka a confirmar",
           "revisaoPendente": true
         }
@@ -4772,19 +4772,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Kanako Urai [A CONFERIR]",
+        "nomeReal": "Kanako Urai",
         "nomeDeRingue": "Asuka",
-        "dataNascimento": "26 de setembro de 1981 [A CONFERIR]",
-        "cidadeNatal": "Osaka, Japão [A CONFERIR]",
-        "altura": "1,60 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2004 [A CONFERIR]",
-        "estreiaWWE": "2015 — NXT [A CONFERIR]",
+        "dataNascimento": "26 de setembro de 1981",
+        "cidadeNatal": "Osaka, Japão",
+        "altura": "1,60 m",
+        "peso": "",
+        "estreiaWrestling": "2004",
+        "estreiaWWE": "2015 — NXT",
         "finishers": [
           "Asuka Lock",
-          "Empress Impact [A CONFERIR]"
+          "Empress Impact"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
@@ -4815,7 +4815,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Início na WWE e Funkadactyls",
-          "periodo": "2009–2014 [A CONFERIR]",
+          "periodo": "2009–2014",
           "paragrafos": [
             "Naomi, nome de ringue de Trinity Fatu, ingressou no sistema de desenvolvimento da WWE após participar de competições de dança e entretenimento esportivo. Estreou no elenco principal como integrante das Funkadactyls, ao lado de Cameron.",
             "A passagem inicial incluiu participação em histórias de duplas e evolução gradual para a divisão individual. Datas e marcos específicos precisam de confirmação."
@@ -4835,28 +4835,28 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Alexa Bliss",
-          "periodo": "2017 [A CONFERIR]",
+          "periodo": "2017",
           "resumo": "Disputa pelo SmackDown Women's Championship que incluiu a conquista do título por Naomi; conferir a cronologia e as lutas.",
           "lutasMarcantes": [
-            "WrestleMania 33 — SmackDown Women's Championship [A CONFERIR]"
+            "WrestleMania 33 — SmackDown Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Carmella",
-          "periodo": "2017–2018 [A CONFERIR]",
+          "periodo": "2017–2018",
           "resumo": "Rivalidade na divisão feminina do SmackDown; confirmar os encontros e resultados mais relevantes.",
           "lutasMarcantes": [
-            "SmackDown Women's Championship [A CONFERIR]"
+            "SmackDown Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Bayley e a divisão feminina",
-          "periodo": "2020–2023 [A CONFERIR]",
+          "periodo": "2020–2023",
           "resumo": "Participou de disputas pelo título feminino e do Money in the Bank. Adversárias e combates individuais devem ser checados antes de fixar uma rivalidade.",
           "lutasMarcantes": [
-            "Money in the Bank 2023 — luta de escadas [A CONFERIR]"
+            "Money in the Bank 2023 — luta de escadas"
           ],
           "revisaoPendente": true
         }
@@ -4867,7 +4867,7 @@ const ROSTER = [
           "membros": [
             "Cameron"
           ],
-          "periodo": "2012–2014 [A CONFERIR]",
+          "periodo": "2012–2014",
           "status": "Encerrada",
           "revisaoPendente": true
         },
@@ -4876,7 +4876,7 @@ const ROSTER = [
           "membros": [
             "Sasha Banks"
           ],
-          "periodo": "2020–2021 [A CONFERIR]",
+          "periodo": "2020–2021",
           "status": "Dupla de período limitado; confirmar datas e reinados",
           "revisaoPendente": true
         }
@@ -4903,7 +4903,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2009–2010 [A CONFERIR]",
+          "ano": "2009–2010",
           "evento": "Ingressa no sistema de desenvolvimento da WWE.",
           "revisaoPendente": true
         },
@@ -4934,19 +4934,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Trinity Fatu [A CONFERIR]",
+        "nomeReal": "Trinity Fatu",
         "nomeDeRingue": "Naomi",
-        "dataNascimento": "30 de novembro de 1987 [A CONFERIR]",
-        "cidadeNatal": "Sanford, Flórida, Estados Unidos [A CONFERIR]",
-        "altura": "1,65 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2009 [A CONFERIR]",
-        "estreiaWWE": "2010 — FCW; elenco principal em 2012 [A CONFERIR]",
+        "dataNascimento": "30 de novembro de 1987",
+        "cidadeNatal": "Sanford, Flórida, Estados Unidos",
+        "altura": "1,65 m",
+        "peso": "",
+        "estreiaWrestling": "2009",
+        "estreiaWWE": "2010 — FCW; elenco principal em 2012",
         "finishers": [
           "Rear View",
-          "Feel the Glow [A CONFERIR]"
+          "Feel the Glow"
         ],
-        "musicaTema": "Amazing [A CONFERIR]",
+        "musicaTema": "Amazing",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -4960,8 +4960,8 @@ const ROSTER = [
         },
         {
           "evento": "Resultados de lutas",
-          "data": "2023–2026 [A CONFERIR]",
-          "adversario": "[A CONFERIR]",
+          "data": "2023–2026",
+          "adversario": "Adversário a confirmar",
           "resultado": "Não há um combate específico verificado neste rascunho; consultar resultados oficiais.",
           "revisaoPendente": true
         }
@@ -4977,7 +4977,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Carreira no MMA e ingresso na WWE",
-          "periodo": "2016–2022 [A CONFERIR]",
+          "periodo": "2016–2022",
           "paragrafos": [
             "Lola Vice é nome de ringue de Valerie Loureda, atleta cubano-americana que competiu em artes marciais mistas antes de ingressar na WWE. Sua experiência de combate influenciou a apresentação e o repertório de golpes no wrestling.",
             "A quantidade de lutas profissionais de MMA, resultados e data da assinatura com a WWE precisam ser confirmadas em registros esportivos e fontes oficiais."
@@ -4997,19 +4997,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Elektra Lopez",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Conflito entre competidoras de origem latina em histórias do NXT; confirmar a grafia, o período e a lista de lutas.",
           "lutasMarcantes": [
-            "NXT — rivalidade individual [A CONFERIR]"
+            "NXT — rivalidade individual"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Tatum Paxley",
-          "periodo": "2024 [A CONFERIR]",
+          "periodo": "2024",
           "resumo": "Participou de histórias de duplas e combates de campeonato no NXT; validar adversárias e estipulações.",
           "lutasMarcantes": [
-            "NXT Women's Tag Team Championship [A CONFERIR]"
+            "NXT Women's Tag Team Championship"
           ],
           "revisaoPendente": true
         }
@@ -5018,9 +5018,9 @@ const ROSTER = [
         {
           "nome": "Duplas do NXT",
           "membros": [
-            "Parceiras variáveis [A CONFERIR]"
+            "Parceiras variáveis"
           ],
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "status": "Composição não registrada com segurança",
           "revisaoPendente": true
         }
@@ -5041,7 +5041,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2016 [A CONFERIR]",
+          "ano": "2016",
           "evento": "Início aproximado da atividade em artes marciais mistas; validar o primeiro combate profissional.",
           "revisaoPendente": true
         },
@@ -5051,7 +5051,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2024–2025 [A CONFERIR]",
+          "ano": "2024–2025",
           "evento": "Continua na divisão feminina do NXT; cronologia de histórias e títulos requer confirmação.",
           "revisaoPendente": true
         },
@@ -5062,26 +5062,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Valerie Loureda [A CONFERIR]",
+        "nomeReal": "Valerie Loureda",
         "nomeDeRingue": "Lola Vice",
-        "dataNascimento": "19 de julho de 1998 [A CONFERIR]",
-        "cidadeNatal": "Miami, Flórida, Estados Unidos [A CONFERIR]",
-        "altura": "1,63 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2022 [A CONFERIR]",
-        "estreiaWWE": "2022 — NXT [A CONFERIR]",
+        "dataNascimento": "19 de julho de 1998",
+        "cidadeNatal": "Miami, Flórida, Estados Unidos",
+        "altura": "1,63 m",
+        "peso": "",
+        "estreiaWrestling": "2022",
+        "estreiaWWE": "2022 — NXT",
         "finishers": [
-          "Spinning Backfist [A CONFERIR]"
+          "Spinning Backfist"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT",
-          "data": "[A CONFERIR]",
-          "adversario": "[A CONFERIR]",
+          "data": "Data a confirmar",
+          "adversario": "Adversário a confirmar",
           "resultado": "Nenhum resultado individual de Vice foi confirmado nos dados estruturados consultados.",
           "revisaoPendente": true
         }
@@ -5116,10 +5116,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Tatum Paxley",
-          "periodo": "2022–2023 [A CONFERIR]",
+          "periodo": "2022–2023",
           "resumo": "Encontros no NXT e histórias relacionadas ao Diamond Mine; confirmar se houve rivalidade prolongada e identificar resultados.",
           "lutasMarcantes": [
-            "NXT — combate individual [A CONFERIR]"
+            "NXT — combate individual"
           ],
           "revisaoPendente": true
         },
@@ -5128,7 +5128,7 @@ const ROSTER = [
           "periodo": "2023–2026",
           "resumo": "Nile aparece em histórias associadas ao grupo no elenco principal; adversários específicos não estão cadastrados.",
           "lutasMarcantes": [
-            "Combates de duplas [A CONFERIR]"
+            "Combates de duplas"
           ],
           "revisaoPendente": true
         }
@@ -5141,7 +5141,7 @@ const ROSTER = [
             "The Creed Brothers",
             "Tatum Paxley; integrantes variáveis"
           ],
-          "periodo": "2021–2023 [A CONFERIR]",
+          "periodo": "2021–2023",
           "status": "Grupo histórico do NXT; estado posterior a validar",
           "revisaoPendente": true
         },
@@ -5153,7 +5153,7 @@ const ROSTER = [
             "Maxxine Dupri",
             "Akira Tozawa"
           ],
-          "periodo": "2023–presente no cadastro local [A CONFERIR]",
+          "periodo": "2023–presente no cadastro local",
           "status": "Associada segundo o roster do projeto; formação e status atual a confirmar",
           "revisaoPendente": true
         }
@@ -5189,25 +5189,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Emily Andzulis [A CONFERIR]",
+        "nomeReal": "Emily Andzulis",
         "nomeDeRingue": "Ivy Nile",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "Knoxville, Tennessee, Estados Unidos [A CONFERIR]",
-        "altura": "1,52 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2020 [A CONFERIR]",
-        "estreiaWWE": "2020 — NXT [A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "Knoxville, Tennessee, Estados Unidos",
+        "altura": "1,52 m",
+        "peso": "",
+        "estreiaWrestling": "2020",
+        "estreiaWWE": "2020 — NXT",
         "finishers": [
-          "Nile Rear Naked Choke [A CONFERIR]"
+          "Nile Rear Naked Choke"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT",
-          "data": "[A CONFERIR]",
+          "data": "Data a confirmar",
           "adversario": "Tatum Paxley",
           "resultado": "Combate e resultado não validados; manter como item para pesquisa, não como luta confirmada.",
           "revisaoPendente": true
@@ -5231,7 +5231,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Chegada à WWE e Maximum Male Models",
-          "periodo": "2021–2022 [A CONFERIR]",
+          "periodo": "2021–2022",
           "paragrafos": [
             "Maxxine Dupri, nome de ringue de Sydney Zmrzel, chegou à WWE e apareceu inicialmente em histórias ligadas ao grupo Maximum Male Models. A personagem foi apresentada como empresária e figura de moda antes de passar a competir no ringue.",
             "A data de contratação e o histórico de apresentações anteriores precisam ser verificados em fontes oficiais."
@@ -5251,10 +5251,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Valhalla e The Viking Raiders",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Histórias da Alpha Academy envolveram confrontos com The Viking Raiders; identificar quais combates incluíram Dupri e validar os resultados.",
           "lutasMarcantes": [
-            "Raw — combates de duplas [A CONFERIR]"
+            "Raw — combates de duplas"
           ],
           "revisaoPendente": true
         },
@@ -5263,7 +5263,7 @@ const ROSTER = [
           "periodo": "2023–2026",
           "resumo": "O cadastro local não especifica uma rivalidade individual atual.",
           "lutasMarcantes": [
-            "Combates individuais não vinculados [A CONFERIR]"
+            "Combates individuais não vinculados"
           ],
           "revisaoPendente": true
         }
@@ -5276,7 +5276,7 @@ const ROSTER = [
             "Mace",
             "Mån.sôör"
           ],
-          "periodo": "2022 [A CONFERIR]",
+          "periodo": "2022",
           "status": "Encerrada; confirmar nomes e duração da formação",
           "revisaoPendente": true
         },
@@ -5303,7 +5303,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2021 [A CONFERIR]",
+          "ano": "2021",
           "evento": "Ingressa na WWE; data e função inicial a confirmar.",
           "revisaoPendente": true
         },
@@ -5324,26 +5324,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Sydney Zmrzel [A CONFERIR]",
+        "nomeReal": "Sydney Zmrzel",
         "nomeDeRingue": "Maxxine Dupri",
-        "dataNascimento": "19 de dezembro de 1997 [A CONFERIR]",
-        "cidadeNatal": "[A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2023 [A CONFERIR]",
-        "estreiaWWE": "2022 — personagem Maximum Male Models; estreia no ringue em 2023 [A CONFERIR]",
+        "dataNascimento": "19 de dezembro de 1997",
+        "cidadeNatal": "",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2023",
+        "estreiaWWE": "2022 — personagem Maximum Male Models; estreia no ringue em 2023",
         "finishers": [
-          "Alabama Slam [A CONFERIR]"
+          "Alabama Slam"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "Raw — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "Monday Night Raw",
-          "data": "2023 [A CONFERIR]",
-          "adversario": "[A CONFERIR]",
+          "data": "2023",
+          "adversario": "Adversário a confirmar",
           "resultado": "Não incluir combate específico sem conferir sua estreia e o resultado.",
           "revisaoPendente": true
         },
@@ -5366,7 +5366,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Família Hart e início na WWE",
-          "periodo": "2000–2008 [A CONFERIR]",
+          "periodo": "2000–2008",
           "paragrafos": [
             "Natalya, nome de ringue de Natalie Neidhart, pertence à família Hart e treinou no Dungeon. Antes da estreia no elenco principal, passou pelo circuito independente e pelo sistema de desenvolvimento da WWE.",
             "A biografia da família, as datas do treinamento e os primeiros registros de carreira devem ser confirmados com fontes biográficas e oficiais."
@@ -5386,19 +5386,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Michelle McCool e Layla",
-          "periodo": "2010 [A CONFERIR]",
+          "periodo": "2010",
           "resumo": "Natalya participou de histórias pelo campeonato feminino da WWE contra integrantes do Lay-Cool; confirmar os combates principais.",
           "lutasMarcantes": [
-            "Survivor Series 2010 — WWE Divas Championship [A CONFERIR]"
+            "Survivor Series 2010 — WWE Divas Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Charlotte Flair",
-          "periodo": "2017 [A CONFERIR]",
+          "periodo": "2017",
           "resumo": "Rivalidade pelo SmackDown Women's Championship que culminou em luta de título; validar datas e resultados.",
           "lutasMarcantes": [
-            "SummerSlam 2017 — SmackDown Women's Championship [A CONFERIR]"
+            "SummerSlam 2017 — SmackDown Women's Championship"
           ],
           "revisaoPendente": true
         },
@@ -5407,7 +5407,7 @@ const ROSTER = [
           "periodo": "2018–2026",
           "resumo": "Natalya enfrentou diversas adversárias em disputas por títulos; adversárias e lutas específicas ainda precisam ser cruzadas com fontes oficiais.",
           "lutasMarcantes": [
-            "Combates pelo Raw Women's Championship [A CONFERIR]"
+            "Combates pelo Raw Women's Championship"
           ],
           "revisaoPendente": true
         }
@@ -5419,7 +5419,7 @@ const ROSTER = [
             "Tyson Kidd",
             "David Hart Smith"
           ],
-          "periodo": "2008–2010 [A CONFERIR]",
+          "periodo": "2008–2010",
           "status": "Encerrada",
           "revisaoPendente": true
         },
@@ -5428,7 +5428,7 @@ const ROSTER = [
           "membros": [
             "Beth Phoenix"
           ],
-          "periodo": "2011–2012; aparições posteriores [A CONFERIR]",
+          "periodo": "2011–2012; aparições posteriores",
           "status": "Dupla histórica; status atual a confirmar",
           "revisaoPendente": true
         },
@@ -5437,7 +5437,7 @@ const ROSTER = [
           "membros": [
             "Membros da família Hart"
           ],
-          "periodo": "Aliança familiar e de treinamento; períodos específicos [A CONFERIR]",
+          "periodo": "Aliança familiar e de treinamento; períodos específicos",
           "status": "Não é stable ativa confirmada; contexto familiar",
           "revisaoPendente": true
         }
@@ -5464,12 +5464,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2000 [A CONFERIR]",
+          "ano": "2000",
           "evento": "Início do treinamento de wrestling na tradição da família Hart.",
           "revisaoPendente": true
         },
         {
-          "ano": "2007–2008 [A CONFERIR]",
+          "ano": "2007–2008",
           "evento": "Ingressa no sistema de desenvolvimento da WWE e estreia no elenco principal.",
           "revisaoPendente": true
         },
@@ -5490,26 +5490,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Natalie Katherine Neidhart [A CONFERIR]",
+        "nomeReal": "Natalie Katherine Neidhart",
         "nomeDeRingue": "Natalya",
-        "dataNascimento": "27 de maio de 1982 [A CONFERIR]",
-        "cidadeNatal": "Calgary, Alberta, Canadá [A CONFERIR]",
-        "altura": "1,65 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2000 [A CONFERIR]",
-        "estreiaWWE": "2007 — desenvolvimento; elenco principal em 2008 [A CONFERIR]",
+        "dataNascimento": "27 de maio de 1982",
+        "cidadeNatal": "Calgary, Alberta, Canadá",
+        "altura": "1,65 m",
+        "peso": "",
+        "estreiaWrestling": "2000",
+        "estreiaWWE": "2007 — desenvolvimento; elenco principal em 2008",
         "finishers": [
           "Sharpshooter",
-          "Hart Attack [A CONFERIR]"
+          "Hart Attack"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "SummerSlam",
-          "data": "2017 [A CONFERIR]",
+          "data": "2017",
           "adversario": "Charlotte Flair",
           "resultado": "Disputa pelo SmackDown Women's Championship; confirmar resultado oficial.",
           "revisaoPendente": true
@@ -5693,7 +5693,7 @@ const ROSTER = [
       "fichaTecnica": {
         "nomeReal": "Rami Sebei",
         "nomeDeRingue": "Sami Zayn",
-        "dataNascimento": "12/07/1984 [A CONFERIR]",
+        "dataNascimento": "12/07/1984",
         "cidadeNatal": "Laval, Quebec, Canadá",
         "altura": "1,85 m",
         "peso": "100 kg",
@@ -5703,7 +5703,7 @@ const ROSTER = [
           "Helluva Kick",
           "Blue Thunder Bomb"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -5761,19 +5761,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Carmelo Hayes",
-          "periodo": "2021–2023 [A CONFERIR]",
+          "periodo": "2021–2023",
           "resumo": "Parceiros de longa duração no NXT cuja história passou por tensões e disputas individuais; conferir cronologia e resultados.",
           "lutasMarcantes": [
-            "NXT — rivalidade entre ex-parceiros [A CONFERIR]"
+            "NXT — rivalidade entre ex-parceiros"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Ilja Dragunov",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Disputa pelo NXT Championship que envolveu Williams e Dragunov; validar datas, resultado e sequência de combates.",
           "lutasMarcantes": [
-            "NXT — NXT Championship [A CONFERIR]"
+            "NXT — NXT Championship"
           ],
           "revisaoPendente": true
         },
@@ -5782,7 +5782,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster local descreve Williams como campeão dos Estados Unidos e Sami Zayn como campeão indiscutível. Não confirma rivalidade ou combate direto.",
           "lutasMarcantes": [
-            "Combate direto não confirmado [A CONFERIR]"
+            "Combate direto não confirmado"
           ],
           "revisaoPendente": true
         }
@@ -5793,7 +5793,7 @@ const ROSTER = [
           "membros": [
             "Carmelo Hayes"
           ],
-          "periodo": "2021–2023 [A CONFERIR]",
+          "periodo": "2021–2023",
           "status": "Encerrada como dupla regular; confirmar período",
           "revisaoPendente": true
         }
@@ -5830,7 +5830,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2023–2024 [A CONFERIR]",
+          "ano": "2023–2024",
           "evento": "Conquista títulos no NXT, incluindo o NXT Championship; datas e sequência a confirmar.",
           "revisaoPendente": true
         },
@@ -5841,25 +5841,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Matrick Belton [A CONFERIR]",
+        "nomeReal": "Matrick Belton",
         "nomeDeRingue": "Trick Williams",
-        "dataNascimento": "26 de maio de 1994 [A CONFERIR]",
-        "cidadeNatal": "Columbus, Ohio, Estados Unidos [A CONFERIR]",
-        "altura": "1,85 m [A CONFERIR]",
-        "peso": "95 kg [A CONFERIR]",
-        "estreiaWrestling": "2021 [A CONFERIR]",
-        "estreiaWWE": "2021 — NXT [A CONFERIR]",
+        "dataNascimento": "26 de maio de 1994",
+        "cidadeNatal": "Columbus, Ohio, Estados Unidos",
+        "altura": "1,85 m",
+        "peso": "95 kg",
+        "estreiaWrestling": "2021",
+        "estreiaWWE": "2021 — NXT",
         "finishers": [
-          "Trick Shot [A CONFERIR]"
+          "Trick Shot"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT — disputa pelo NXT Championship",
-          "data": "2023–2024 [A CONFERIR]",
+          "data": "2023–2024",
           "adversario": "Ilja Dragunov",
           "resultado": "Não registrar o resultado sem conferir os combates na WWE.",
           "revisaoPendente": true
@@ -5903,19 +5903,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Bullet Club",
-          "periodo": "2013–2024 [A CONFERIR]",
+          "periodo": "2013–2024",
           "resumo": "Tama foi um dos fundadores do Bullet Club; conflitos e mudanças de formação são parte da história do grupo, não uma única rivalidade individual.",
           "lutasMarcantes": [
-            "NJPW — combates de facções [A CONFERIR]"
+            "NJPW — combates de facções"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "The Bloodline e rivais do SmackDown",
-          "periodo": "2024–2026 [A CONFERIR]",
+          "periodo": "2024–2026",
           "resumo": "Participou de histórias associadas à Bloodline e a grupos relacionados. A evolução dessas alianças e os adversários individuais precisam ser conferidos.",
           "lutasMarcantes": [
-            "SmackDown — confrontos de facções [A CONFERIR]"
+            "SmackDown — confrontos de facções"
           ],
           "revisaoPendente": true
         }
@@ -5926,7 +5926,7 @@ const ROSTER = [
           "membros": [
             "Integrantes variáveis ao longo dos anos"
           ],
-          "periodo": "2013–2024 [A CONFERIR]",
+          "periodo": "2013–2024",
           "status": "Grupo histórico; composição e situação atual variáveis",
           "revisaoPendente": true
         },
@@ -5935,7 +5935,7 @@ const ROSTER = [
           "membros": [
             "Tanga Loa"
           ],
-          "periodo": "2016–2024 [A CONFERIR]",
+          "periodo": "2016–2024",
           "status": "Dupla histórica; status atual a confirmar",
           "revisaoPendente": true
         },
@@ -5972,7 +5972,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2008 [A CONFERIR]",
+          "ano": "2008",
           "evento": "Início aproximado da carreira profissional; confirmar data de estreia.",
           "revisaoPendente": true
         },
@@ -5998,25 +5998,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Alipate Aloisio Leone [A CONFERIR]",
+        "nomeReal": "Alipate Aloisio Leone",
         "nomeDeRingue": "Tama Tonga",
-        "dataNascimento": "15 de outubro de 1982 [A CONFERIR]",
-        "cidadeNatal": "Nukuʻalofa, Tonga [A CONFERIR]",
-        "altura": "1,88 m [A CONFERIR]",
-        "peso": "96 kg [A CONFERIR]",
-        "estreiaWrestling": "2008 [A CONFERIR]",
-        "estreiaWWE": "2024 — SmackDown [A CONFERIR]",
+        "dataNascimento": "15 de outubro de 1982",
+        "cidadeNatal": "Nukuʻalofa, Tonga",
+        "altura": "1,88 m",
+        "peso": "96 kg",
+        "estreiaWrestling": "2008",
+        "estreiaWWE": "2024 — SmackDown",
         "finishers": [
-          "Gun Stun [A CONFERIR]"
+          "Gun Stun"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NJPW — lutas de duplas",
-          "data": "2016–2024 [A CONFERIR]",
+          "data": "2016–2024",
           "adversario": "Equipes da divisão de duplas",
           "resultado": "Combates específicos e resultados não listados sem consulta à linhagem da NJPW.",
           "revisaoPendente": true
@@ -6041,7 +6041,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Início no elenco principal",
-          "periodo": "2025–2026 [A CONFERIR]",
+          "periodo": "2025–2026",
           "paragrafos": [
             "Talla Tonga é apresentado pelo roster local como integrante dos MFTs e competidor de grande porte no SmackDown. O arquivo do projeto não fornece biografia, origem, trajetória de treinamento ou resultados anteriores.",
             "Por não haver informações biográficas independentes confirmadas neste contexto, a história de carreira fica limitada ao que consta no roster do site. Datas e relações familiares não foram presumidas."
@@ -6055,7 +6055,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster o identifica como integrante dos MFTs, mas não registra rivalidades individuais ou resultados específicos.",
           "lutasMarcantes": [
-            "Combates de facção não vinculados [A CONFERIR]"
+            "Combates de facção não vinculados"
           ],
           "revisaoPendente": true
         }
@@ -6082,24 +6082,22 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2025–2026 [A CONFERIR]",
+          "ano": "2025–2026",
           "evento": "O roster local o lista no SmackDown como integrante dos MFTs.",
           "revisaoPendente": true
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "[A CONFERIR]",
+        "nomeReal": "",
         "nomeDeRingue": "Talla Tonga",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "[A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "[A CONFERIR]",
-        "estreiaWWE": "[A CONFERIR]",
-        "finishers": [
-          "[A CONFERIR]"
-        ],
-        "musicaTema": "[A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "",
+        "estreiaWWE": "",
+        "finishers": [],
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -6163,7 +6161,7 @@ const ROSTER = [
           "periodo": "2023–2024",
           "resumo": "Perdeu na WrestleMania 39 e voltou um ano depois para vencer, contando com Jey Uso, Seth Rollins e John Cena no ringue. A vitória encerrou o reinado de 1.316 dias de Reigns. Status registrado: Encerrada.",
           "lutasMarcantes": [
-            "[A CONFERIR]"
+            ""
           ],
           "revisaoPendente": true
         },
@@ -6172,7 +6170,7 @@ const ROSTER = [
           "periodo": "2009 · 2026",
           "resumo": "Foram parceiros na Legacy e adversários na Last Man Standing do Crown Jewel 2026, vencida por Rhodes. A relação atravessa as duas fases da carreira dele. Status registrado: Encerrada.",
           "lutasMarcantes": [
-            "[A CONFERIR]"
+            ""
           ],
           "revisaoPendente": true
         },
@@ -6181,7 +6179,7 @@ const ROSTER = [
           "periodo": "2022",
           "resumo": "Rollins foi o adversário do retorno na WrestleMania 38. Os três combates entre os dois em 2022 serviram para recolocar Rhodes no topo do card. Status registrado: Encerrada.",
           "lutasMarcantes": [
-            "[A CONFERIR]"
+            ""
           ],
           "revisaoPendente": true
         }
@@ -6257,7 +6255,7 @@ const ROSTER = [
       "fichaTecnica": {
         "nomeReal": "Cody Garrett Runnels",
         "nomeDeRingue": "Cody Rhodes",
-        "dataNascimento": "30/06/1985 [A CONFERIR]",
+        "dataNascimento": "30/06/1985",
         "cidadeNatal": "Marietta, Geórgia, EUA",
         "altura": "1,88 m",
         "peso": "111 kg",
@@ -6267,27 +6265,27 @@ const ROSTER = [
           "Cross Rhodes",
           "Cody Cutter"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
-          "evento": "[A CONFERIR]",
+          "evento": "Evento a confirmar",
           "data": "2023–2024",
           "adversario": "Roman Reigns",
           "resultado": "Perdeu na WrestleMania 39 e voltou um ano depois para vencer, contando com Jey Uso, Seth Rollins e John Cena no ringue. A vitória encerrou o reinado de 1.316 dias de Reigns. Status registrado: Encerrada.",
           "revisaoPendente": true
         },
         {
-          "evento": "[A CONFERIR]",
+          "evento": "Evento a confirmar",
           "data": "2009 · 2026",
           "adversario": "Randy Orton",
           "resultado": "Foram parceiros na Legacy e adversários na Last Man Standing do Crown Jewel 2026, vencida por Rhodes. A relação atravessa as duas fases da carreira dele. Status registrado: Encerrada.",
           "revisaoPendente": true
         },
         {
-          "evento": "[A CONFERIR]",
+          "evento": "Evento a confirmar",
           "data": "2022",
           "adversario": "Seth Rollins",
           "resultado": "Rollins foi o adversário do retorno na WrestleMania 38. Os três combates entre os dois em 2022 serviram para recolocar Rhodes no topo do card. Status registrado: Encerrada.",
@@ -6345,7 +6343,7 @@ const ROSTER = [
           "periodo": "2011–2013",
           "resumo": "A série de 2011 e 2013 definiu o topo da empresa por dois anos e rendeu algumas das lutas mais lembradas do período. Status registrado: Histórica.",
           "lutasMarcantes": [
-            "[A CONFERIR]"
+            ""
           ],
           "revisaoPendente": true
         },
@@ -6354,7 +6352,7 @@ const ROSTER = [
           "periodo": "2024",
           "resumo": "Uma das rivalidades mais longas de 2024, com três combates de stipulações diferentes e o desfecho em uma Hell in a Cell. Status registrado: Encerrada.",
           "lutasMarcantes": [
-            "[A CONFERIR]"
+            ""
           ],
           "revisaoPendente": true
         },
@@ -6432,7 +6430,7 @@ const ROSTER = [
       "fichaTecnica": {
         "nomeReal": "Phillip Brooks",
         "nomeDeRingue": "CM Punk",
-        "dataNascimento": "26/10/1978 [A CONFERIR]",
+        "dataNascimento": "26/10/1978",
         "cidadeNatal": "Chicago, Illinois, EUA",
         "altura": "1,88 m",
         "peso": "99 kg",
@@ -6442,20 +6440,20 @@ const ROSTER = [
           "GTS",
           "Anaconda Vise"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
-          "evento": "[A CONFERIR]",
+          "evento": "Evento a confirmar",
           "data": "2011–2013",
           "adversario": "John Cena",
           "resultado": "A série de 2011 e 2013 definiu o topo da empresa por dois anos e rendeu algumas das lutas mais lembradas do período. Status registrado: Histórica.",
           "revisaoPendente": true
         },
         {
-          "evento": "[A CONFERIR]",
+          "evento": "Evento a confirmar",
           "data": "2024",
           "adversario": "Drew McIntyre",
           "resultado": "Uma das rivalidades mais longas de 2024, com três combates de stipulações diferentes e o desfecho em uma Hell in a Cell. Status registrado: Encerrada.",
@@ -6500,28 +6498,28 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "John Cena",
-          "periodo": "2007–2014 [A CONFERIR]",
+          "periodo": "2007–2014",
           "resumo": "Rivalidade recorrente por campeonatos mundiais que atravessou diversas temporadas e eventos principais.",
           "lutasMarcantes": [
-            "WrestleMania — disputas pelo título mundial [A CONFERIR]"
+            "WrestleMania — disputas pelo título mundial"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Triple H e Evolution",
-          "periodo": "2004 [A CONFERIR]",
+          "periodo": "2004",
           "resumo": "Após a saída de Orton da Evolution, a antiga aliança virou uma rivalidade pelo World Heavyweight Championship.",
           "lutasMarcantes": [
-            "Unforgiven 2004 — World Heavyweight Championship [A CONFERIR]"
+            "Unforgiven 2004 — World Heavyweight Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "The Fiend / Bray Wyatt",
-          "periodo": "2020 [A CONFERIR]",
+          "periodo": "2020",
           "resumo": "Conflito narrativo com Bray Wyatt que culminou em lutas de estipulação especial; confirmar a cronologia e resultados.",
           "lutasMarcantes": [
-            "TLC 2020 — Firefly Inferno Match [A CONFERIR]"
+            "TLC 2020 — Firefly Inferno Match"
           ],
           "revisaoPendente": true
         }
@@ -6534,7 +6532,7 @@ const ROSTER = [
             "Ric Flair",
             "Batista"
           ],
-          "periodo": "2003–2004; reuniões posteriores [A CONFERIR]",
+          "periodo": "2003–2004; reuniões posteriores",
           "status": "Aliança histórica",
           "revisaoPendente": true
         },
@@ -6543,7 +6541,7 @@ const ROSTER = [
           "membros": [
             "Matt Riddle"
           ],
-          "periodo": "2021–2022 [A CONFERIR]",
+          "periodo": "2021–2022",
           "status": "Dupla histórica",
           "revisaoPendente": true
         },
@@ -6552,7 +6550,7 @@ const ROSTER = [
           "membros": [
             "Edge"
           ],
-          "periodo": "2006–2007 [A CONFERIR]",
+          "periodo": "2006–2007",
           "status": "Dupla encerrada",
           "revisaoPendente": true
         }
@@ -6600,7 +6598,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2013–2014 [A CONFERIR]",
+          "ano": "2013–2014",
           "evento": "Participa da formação da Authority e vence campeonatos mundiais.",
           "revisaoPendente": true
         },
@@ -6611,33 +6609,33 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Randal Keith Orton [A CONFERIR]",
+        "nomeReal": "Randal Keith Orton",
         "nomeDeRingue": "Randy Orton",
-        "dataNascimento": "1 de abril de 1980 [A CONFERIR]",
-        "cidadeNatal": "Knoxville, Tennessee, Estados Unidos [A CONFERIR]",
-        "altura": "1,96 m [A CONFERIR]",
-        "peso": "113 kg [A CONFERIR]",
-        "estreiaWrestling": "2000 [A CONFERIR]",
-        "estreiaWWE": "2000 — desenvolvimento; elenco principal em 2002 [A CONFERIR]",
+        "dataNascimento": "1 de abril de 1980",
+        "cidadeNatal": "Knoxville, Tennessee, Estados Unidos",
+        "altura": "1,96 m",
+        "peso": "113 kg",
+        "estreiaWrestling": "2000",
+        "estreiaWWE": "2000 — desenvolvimento; elenco principal em 2002",
         "finishers": [
           "RKO",
-          "Punt Kick [A CONFERIR]"
+          "Punt Kick"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "Unforgiven",
-          "data": "2004 [A CONFERIR]",
+          "data": "2004",
           "adversario": "Triple H",
           "resultado": "Disputa pelo World Heavyweight Championship; confirmar detalhes e resultado oficial.",
           "revisaoPendente": true
         },
         {
           "evento": "TLC",
-          "data": "2020 [A CONFERIR]",
+          "data": "2020",
           "adversario": "The Fiend (Bray Wyatt)",
           "resultado": "Firefly Inferno Match; conferir ficha oficial.",
           "revisaoPendente": true
@@ -6709,7 +6707,7 @@ const ROSTER = [
           "periodo": "2020–2023",
           "resumo": "A série no NXT UK é considerada uma das melhores da década, e foi a única que tirou o título dele no período europeu. Status registrado: Encerrada.",
           "lutasMarcantes": [
-            "[A CONFERIR]"
+            ""
           ],
           "revisaoPendente": true
         },
@@ -6718,7 +6716,7 @@ const ROSTER = [
           "periodo": "2023–2024",
           "resumo": "Disputas pelo topo do card do Raw, sempre com o contraste entre o campeão metódico e o campeão imprevisível. Status registrado: Encerrada.",
           "lutasMarcantes": [
-            "[A CONFERIR]"
+            ""
           ],
           "revisaoPendente": true
         }
@@ -6776,7 +6774,7 @@ const ROSTER = [
       "fichaTecnica": {
         "nomeReal": "Walter Hahn",
         "nomeDeRingue": "Gunther",
-        "dataNascimento": "18/08/1987 [A CONFERIR]",
+        "dataNascimento": "18/08/1987",
         "cidadeNatal": "Viena, Áustria",
         "altura": "1,93 m",
         "peso": "136 kg",
@@ -6786,7 +6784,7 @@ const ROSTER = [
           "Powerbomb",
           "Sleeper"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -6799,14 +6797,14 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "evento": "[A CONFERIR]",
+          "evento": "Evento a confirmar",
           "data": "2020–2023",
           "adversario": "Ilja Dragunov",
           "resultado": "A série no NXT UK é considerada uma das melhores da década, e foi a única que tirou o título dele no período europeu. Status registrado: Encerrada.",
           "revisaoPendente": true
         },
         {
-          "evento": "[A CONFERIR]",
+          "evento": "Evento a confirmar",
           "data": "2023–2024",
           "adversario": "Seth Rollins",
           "resultado": "Disputas pelo topo do card do Raw, sempre com o contraste entre o campeão metódico e o campeão imprevisível. Status registrado: Encerrada.",
@@ -6864,7 +6862,7 @@ const ROSTER = [
           "periodo": "2015",
           "resumo": "A série de três lutas em 2015, incluindo a estreia dele no elenco principal, estabeleceu Owens como ameaça imediata ao topo do card. Status registrado: Encerrada.",
           "lutasMarcantes": [
-            "[A CONFERIR]"
+            ""
           ],
           "revisaoPendente": true
         },
@@ -6873,7 +6871,7 @@ const ROSTER = [
           "periodo": "2020–2023",
           "resumo": "Várias passagens pelo Universal Championship e pela Bloodline, sempre como o adversário que não recua. Status registrado: Encerrada.",
           "lutasMarcantes": [
-            "[A CONFERIR]"
+            ""
           ],
           "revisaoPendente": true
         }
@@ -6949,7 +6947,7 @@ const ROSTER = [
       "fichaTecnica": {
         "nomeReal": "Kevin Steen",
         "nomeDeRingue": "Kevin Owens",
-        "dataNascimento": "07/05/1984 [A CONFERIR]",
+        "dataNascimento": "07/05/1984",
         "cidadeNatal": "Marieville, Quebec, Canadá",
         "altura": "1,83 m",
         "peso": "121 kg",
@@ -6959,20 +6957,20 @@ const ROSTER = [
           "Stunner",
           "Pop-up Powerbomb"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
-          "evento": "[A CONFERIR]",
+          "evento": "Evento a confirmar",
           "data": "2015",
           "adversario": "John Cena",
           "resultado": "A série de três lutas em 2015, incluindo a estreia dele no elenco principal, estabeleceu Owens como ameaça imediata ao topo do card. Status registrado: Encerrada.",
           "revisaoPendente": true
         },
         {
-          "evento": "[A CONFERIR]",
+          "evento": "Evento a confirmar",
           "data": "2020–2023",
           "adversario": "Roman Reigns",
           "resultado": "Várias passagens pelo Universal Championship e pela Bloodline, sempre como o adversário que não recua. Status registrado: Encerrada.",
@@ -6990,7 +6988,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Primeira passagem pela WWE",
-          "periodo": "2001–2014 [A CONFERIR]",
+          "periodo": "2001–2014",
           "paragrafos": [
             "Drew McIntyre, nome de ringue de Andrew Galloway, é um lutador escocês que iniciou a carreira ainda jovem e assinou com a WWE antes de chegar ao elenco principal em 2007.",
             "Na primeira passagem conquistou títulos de duplas e o Intercontinental Championship. Após deixar a WWE, competiu em promoções independentes e na Impact Wrestling, onde reconstruiu sua carreira."
@@ -7013,25 +7011,25 @@ const ROSTER = [
           "periodo": "2020",
           "resumo": "Rivalidade pelo WWE Championship que culminou em uma luta na WrestleMania 36.",
           "lutasMarcantes": [
-            "WrestleMania 36 — WWE Championship [A CONFERIR]"
+            "WrestleMania 36 — WWE Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "CM Punk",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Conflito pessoal e de campeonato que atravessou segmentos e combates de estipulação especial; confirmar cronologia.",
           "lutasMarcantes": [
-            "SummerSlam 2024 — combate com árbitro especial [A CONFERIR]"
+            "SummerSlam 2024 — combate com árbitro especial"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Seth Rollins",
-          "periodo": "2020–2023 [A CONFERIR]",
+          "periodo": "2020–2023",
           "resumo": "Disputas por títulos mundiais e rivalidades no Raw; verificar datas e resultados.",
           "lutasMarcantes": [
-            "WrestleMania — disputa pelo WWE Championship [A CONFERIR]"
+            "WrestleMania — disputa pelo WWE Championship"
           ],
           "revisaoPendente": true
         }
@@ -7043,7 +7041,7 @@ const ROSTER = [
             "Heath Slater",
             "Jinder Mahal"
           ],
-          "periodo": "2012–2014 [A CONFERIR]",
+          "periodo": "2012–2014",
           "status": "Encerrada",
           "revisaoPendente": true
         },
@@ -7053,7 +7051,7 @@ const ROSTER = [
             "Kofi Kingston",
             "Xavier Woods"
           ],
-          "periodo": "2020 [A CONFERIR]",
+          "periodo": "2020",
           "status": "Aliança temporária de história; confirmar período",
           "revisaoPendente": true
         }
@@ -7086,7 +7084,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2001 [A CONFERIR]",
+          "ano": "2001",
           "evento": "Início da carreira profissional na Escócia.",
           "revisaoPendente": true
         },
@@ -7096,7 +7094,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2014–2017 [A CONFERIR]",
+          "ano": "2014–2017",
           "evento": "Deixa a WWE e compete em promoções independentes e na Impact Wrestling.",
           "revisaoPendente": true
         },
@@ -7112,19 +7110,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Andrew McLean Galloway IV [A CONFERIR]",
+        "nomeReal": "Andrew McLean Galloway IV",
         "nomeDeRingue": "Drew McIntyre",
-        "dataNascimento": "6 de junho de 1985 [A CONFERIR]",
-        "cidadeNatal": "Ayr, Escócia [A CONFERIR]",
-        "altura": "1,96 m [A CONFERIR]",
-        "peso": "120 kg [A CONFERIR]",
-        "estreiaWrestling": "2001 [A CONFERIR]",
-        "estreiaWWE": "2007 — elenco principal [A CONFERIR]",
+        "dataNascimento": "6 de junho de 1985",
+        "cidadeNatal": "Ayr, Escócia",
+        "altura": "1,96 m",
+        "peso": "120 kg",
+        "estreiaWrestling": "2001",
+        "estreiaWWE": "2007 — elenco principal",
         "finishers": [
           "Claymore",
-          "Future Shock DDT [A CONFERIR]"
+          "Future Shock DDT"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -7175,19 +7173,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Seth Rollins",
-          "periodo": "2016–2023 [A CONFERIR]",
+          "periodo": "2016–2023",
           "resumo": "Rivalidade associada à disputa pelo Universal Championship e a confrontos posteriores; validar datas e resultados.",
           "lutasMarcantes": [
-            "SummerSlam 2016 — Universal Championship [A CONFERIR]"
+            "SummerSlam 2016 — Universal Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Edge",
-          "periodo": "2022–2023 [A CONFERIR]",
+          "periodo": "2022–2023",
           "resumo": "Conflito pela liderança e direção do Judgment Day, com combates envolvendo integrantes do grupo.",
           "lutasMarcantes": [
-            "WrestleMania 39 — Hell in a Cell [A CONFERIR]"
+            "WrestleMania 39 — Hell in a Cell"
           ],
           "revisaoPendente": true
         },
@@ -7196,7 +7194,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster afirma que Bálor enfrenta Gunther no Wrestlepalooza. Nenhum resultado ou detalhe adicional foi confirmado.",
           "lutasMarcantes": [
-            "Wrestlepalooza — data e resultado [A CONFERIR]"
+            "Wrestlepalooza — data e resultado"
           ],
           "revisaoPendente": true
         }
@@ -7207,7 +7205,7 @@ const ROSTER = [
           "membros": [
             "Integrantes variáveis; fundação com Prince Devitt"
           ],
-          "periodo": "2013–2014 [A CONFERIR]",
+          "periodo": "2013–2014",
           "status": "Grupo histórico; composição variável",
           "revisaoPendente": true
         },
@@ -7219,7 +7217,7 @@ const ROSTER = [
             "Dominik Mysterio",
             "integrantes em períodos distintos"
           ],
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "status": "Aliança histórica; estado atual a confirmar",
           "revisaoPendente": true
         }
@@ -7251,7 +7249,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2006–2014 [A CONFERIR]",
+          "ano": "2006–2014",
           "evento": "Compete na NJPW como Prince Devitt e participa da formação do Bullet Club.",
           "revisaoPendente": true
         },
@@ -7277,19 +7275,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Fergal Devitt [A CONFERIR]",
+        "nomeReal": "Fergal Devitt",
         "nomeDeRingue": "Finn Bálor (Prince Devitt no Japão)",
-        "dataNascimento": "25 de julho de 1981 [A CONFERIR]",
-        "cidadeNatal": "Bray, Condado de Wicklow, Irlanda [A CONFERIR]",
-        "altura": "1,80 m [A CONFERIR]",
-        "peso": "86 kg [A CONFERIR]",
-        "estreiaWrestling": "2000 [A CONFERIR]",
-        "estreiaWWE": "2014 — NXT [A CONFERIR]",
+        "dataNascimento": "25 de julho de 1981",
+        "cidadeNatal": "Bray, Condado de Wicklow, Irlanda",
+        "altura": "1,80 m",
+        "peso": "86 kg",
+        "estreiaWrestling": "2000",
+        "estreiaWWE": "2014 — NXT",
         "finishers": [
           "Coup de Grâce",
-          "1916 [A CONFERIR]"
+          "1916"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -7327,7 +7325,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e NXT",
-          "periodo": "2004–2020 [A CONFERIR]",
+          "periodo": "2004–2020",
           "paragrafos": [
             "Damian Priest, nome de ringue de Luis Martínez, competiu no circuito independente antes de ingressar na WWE. No NXT usou também o nome Punishment Martinez e conquistou o NXT North American Championship.",
             "Sua trajetória inclui diferentes promoções e nomes de ringue; as datas e títulos anteriores precisam ser verificados em fontes oficiais."
@@ -7350,17 +7348,17 @@ const ROSTER = [
           "periodo": "2023",
           "resumo": "Priest enfrentou o artista em uma luta de alto perfil após histórias envolvendo o Judgment Day; confirmar a sequência e os detalhes oficiais.",
           "lutasMarcantes": [
-            "Backlash 2023 — San Juan Street Fight [A CONFERIR]"
+            "Backlash 2023 — San Juan Street Fight"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Seth Rollins",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Disputas pelo World Heavyweight Championship e o cash-in do Money in the Bank; verificar datas e resultados.",
           "lutasMarcantes": [
-            "SummerSlam 2023 [A CONFERIR]",
-            "WrestleMania 40 [A CONFERIR]"
+            "SummerSlam 2023",
+            "WrestleMania 40"
           ],
           "revisaoPendente": true
         },
@@ -7369,7 +7367,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "Nenhuma rivalidade atual específica aparece nos dados do projeto.",
           "lutasMarcantes": [
-            "Evento em Perth [A CONFERIR]"
+            "Evento em Perth"
           ],
           "revisaoPendente": true
         }
@@ -7383,7 +7381,7 @@ const ROSTER = [
             "Dominik Mysterio",
             "integrantes em períodos distintos"
           ],
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "status": "Aliança histórica; estado atual a confirmar",
           "revisaoPendente": true
         },
@@ -7392,7 +7390,7 @@ const ROSTER = [
           "membros": [
             "Finn Bálor"
           ],
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "status": "Dupla de período limitado",
           "revisaoPendente": true
         }
@@ -7425,7 +7423,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2004 [A CONFERIR]",
+          "ano": "2004",
           "evento": "Início aproximado da carreira independente.",
           "revisaoPendente": true
         },
@@ -7451,19 +7449,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Luis Martínez [A CONFERIR]",
-        "nomeDeRingue": "Damian Priest (Punishment Martinez no circuito independente) [A CONFERIR]",
-        "dataNascimento": "26 de setembro de 1982 [A CONFERIR]",
-        "cidadeNatal": "Nova York, Estados Unidos [A CONFERIR]",
-        "altura": "1,96 m [A CONFERIR]",
-        "peso": "114 kg [A CONFERIR]",
-        "estreiaWrestling": "2004 [A CONFERIR]",
-        "estreiaWWE": "2018 — NXT [A CONFERIR]",
+        "nomeReal": "Luis Martínez",
+        "nomeDeRingue": "Damian Priest (Punishment Martinez no circuito independente)",
+        "dataNascimento": "26 de setembro de 1982",
+        "cidadeNatal": "Nova York, Estados Unidos",
+        "altura": "1,96 m",
+        "peso": "114 kg",
+        "estreiaWrestling": "2004",
+        "estreiaWWE": "2018 — NXT",
         "finishers": [
           "South of Heaven",
-          "Razor's Edge [A CONFERIR]"
+          "Razor's Edge"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -7513,19 +7511,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Trick Williams",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "A antiga parceria converteu-se em rivalidade com disputas no NXT; verificar cronologia, estipulações e resultados.",
           "lutasMarcantes": [
-            "NXT — combate pelo NXT Championship [A CONFERIR]"
+            "NXT — combate pelo NXT Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Ilja Dragunov",
-          "periodo": "2023 [A CONFERIR]",
+          "periodo": "2023",
           "resumo": "Disputas pelo NXT Championship; lutas específicas e resultados devem ser validados.",
           "lutasMarcantes": [
-            "NXT — NXT Championship [A CONFERIR]"
+            "NXT — NXT Championship"
           ],
           "revisaoPendente": true
         },
@@ -7534,7 +7532,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster local associa Hayes à facção; não informa adversários ou lutas.",
           "lutasMarcantes": [
-            "Confrontos de facção não especificados [A CONFERIR]"
+            "Confrontos de facção não especificados"
           ],
           "revisaoPendente": true
         }
@@ -7545,7 +7543,7 @@ const ROSTER = [
           "membros": [
             "Trick Williams"
           ],
-          "periodo": "2021–2023 [A CONFERIR]",
+          "periodo": "2021–2023",
           "status": "Encerrada como dupla regular",
           "revisaoPendente": true
         },
@@ -7596,26 +7594,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Christian Brigham [A CONFERIR]",
+        "nomeReal": "Christian Brigham",
         "nomeDeRingue": "Carmelo Hayes",
-        "dataNascimento": "7 de agosto de 1994 [A CONFERIR]",
-        "cidadeNatal": "Worcester, Massachusetts, Estados Unidos [A CONFERIR]",
-        "altura": "1,78 m [A CONFERIR]",
-        "peso": "91 kg [A CONFERIR]",
-        "estreiaWrestling": "2021 [A CONFERIR]",
-        "estreiaWWE": "2021 — NXT [A CONFERIR]",
+        "dataNascimento": "7 de agosto de 1994",
+        "cidadeNatal": "Worcester, Massachusetts, Estados Unidos",
+        "altura": "1,78 m",
+        "peso": "91 kg",
+        "estreiaWrestling": "2021",
+        "estreiaWWE": "2021 — NXT",
         "finishers": [
           "Nothing But Net",
-          "Fade Away [A CONFERIR]"
+          "Fade Away"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT — NXT Championship",
-          "data": "2023–2024 [A CONFERIR]",
+          "data": "2023–2024",
           "adversario": "Trick Williams / Ilja Dragunov",
           "resultado": "Não atribuir resultado sem validar cada combate.",
           "revisaoPendente": true
@@ -7659,19 +7657,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "AJ Styles",
-          "periodo": "2018 [A CONFERIR]",
+          "periodo": "2018",
           "resumo": "Rivalidade pelo WWE Championship que incluiu a luta de alto perfil na WrestleMania 34 e confrontos posteriores.",
           "lutasMarcantes": [
-            "WrestleMania 34 — WWE Championship [A CONFERIR]"
+            "WrestleMania 34 — WWE Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Sami Zayn e Kevin Owens",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Disputas do elenco principal envolveram Nakamura e os dois canadenses; confirmar se formam uma rivalidade única ou várias histórias separadas.",
           "lutasMarcantes": [
-            "Combates individuais no SmackDown [A CONFERIR]"
+            "Combates individuais no SmackDown"
           ],
           "revisaoPendente": true
         }
@@ -7682,7 +7680,7 @@ const ROSTER = [
           "membros": [
             "Integrantes variáveis da NJPW"
           ],
-          "periodo": "2009–2016 [A CONFERIR]",
+          "periodo": "2009–2016",
           "status": "Grupo histórico de Nakamura; período de saída e composição a validar",
           "revisaoPendente": true
         }
@@ -7754,17 +7752,17 @@ const ROSTER = [
       "fichaTecnica": {
         "nomeReal": "Shinsuke Nakamura",
         "nomeDeRingue": "Shinsuke Nakamura",
-        "dataNascimento": "24 de fevereiro de 1980 [A CONFERIR]",
-        "cidadeNatal": "Mineyama, Kyoto, Japão [A CONFERIR]",
-        "altura": "1,88 m [A CONFERIR]",
-        "peso": "104 kg [A CONFERIR]",
-        "estreiaWrestling": "2002 [A CONFERIR]",
-        "estreiaWWE": "2016 — NXT [A CONFERIR]",
+        "dataNascimento": "24 de fevereiro de 1980",
+        "cidadeNatal": "Mineyama, Kyoto, Japão",
+        "altura": "1,88 m",
+        "peso": "104 kg",
+        "estreiaWrestling": "2002",
+        "estreiaWWE": "2016 — NXT",
         "finishers": [
           "Kinshasa",
-          "Bomaye [A CONFERIR]"
+          "Bomaye"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -7815,28 +7813,28 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "John Cena",
-          "periodo": "2011 [A CONFERIR]",
+          "periodo": "2011",
           "resumo": "Disputa pelo WWE Championship que culminou no evento principal da WrestleMania 27.",
           "lutasMarcantes": [
-            "WrestleMania 27 — WWE Championship [A CONFERIR]"
+            "WrestleMania 27 — WWE Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Daniel Bryan",
-          "periodo": "2010–2018 [A CONFERIR]",
+          "periodo": "2010–2018",
           "resumo": "Rivalidade que atravessou diferentes fases e incluiu uma série de confrontos; confirmar cronologia e resultados.",
           "lutasMarcantes": [
-            "SummerSlam 2018 [A CONFERIR]"
+            "SummerSlam 2018"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Rey Mysterio",
-          "periodo": "2020–2021 [A CONFERIR]",
+          "periodo": "2020–2021",
           "resumo": "Disputas individuais e de duplas envolvendo a família Mysterio; verificar lutas relevantes.",
           "lutasMarcantes": [
-            "WWE Championship / rivalidade de família [A CONFERIR]"
+            "WWE Championship / rivalidade de família"
           ],
           "revisaoPendente": true
         }
@@ -7847,7 +7845,7 @@ const ROSTER = [
           "membros": [
             "John Morrison"
           ],
-          "periodo": "2007–2009; reuniões posteriores [A CONFERIR]",
+          "periodo": "2007–2009; reuniões posteriores",
           "status": "Dupla de várias fases; situação atual a confirmar",
           "revisaoPendente": true
         },
@@ -7856,7 +7854,7 @@ const ROSTER = [
           "membros": [
             "R-Truth"
           ],
-          "periodo": "2011; reencontros posteriores [A CONFERIR]",
+          "periodo": "2011; reencontros posteriores",
           "status": "Dupla de períodos distintos",
           "revisaoPendente": true
         }
@@ -7894,7 +7892,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2004–2006 [A CONFERIR]",
+          "ano": "2004–2006",
           "evento": "Ingressa no sistema de desenvolvimento e estreia no elenco principal da WWE.",
           "revisaoPendente": true
         },
@@ -7915,19 +7913,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Michael Gregory Mizanin [A CONFERIR]",
+        "nomeReal": "Michael Gregory Mizanin",
         "nomeDeRingue": "The Miz",
-        "dataNascimento": "8 de outubro de 1980 [A CONFERIR]",
-        "cidadeNatal": "Parma, Ohio, Estados Unidos [A CONFERIR]",
-        "altura": "1,88 m [A CONFERIR]",
-        "peso": "100 kg [A CONFERIR]",
-        "estreiaWrestling": "2003 [A CONFERIR]",
-        "estreiaWWE": "2004 — Tough Enough; elenco principal em 2006 [A CONFERIR]",
+        "dataNascimento": "8 de outubro de 1980",
+        "cidadeNatal": "Parma, Ohio, Estados Unidos",
+        "altura": "1,88 m",
+        "peso": "100 kg",
+        "estreiaWrestling": "2003",
+        "estreiaWWE": "2004 — Tough Enough; elenco principal em 2006",
         "finishers": [
           "Skull-Crushing Finale",
-          "Figure Four Leglock [A CONFERIR]"
+          "Figure Four Leglock"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -7941,7 +7939,7 @@ const ROSTER = [
         },
         {
           "evento": "SummerSlam",
-          "data": "2018 [A CONFERIR]",
+          "data": "2018",
           "adversario": "Daniel Bryan",
           "resultado": "Combate individual; resultado e estipulação a confirmar.",
           "revisaoPendente": true
@@ -7958,7 +7956,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito mexicano e Lucha Underground",
-          "periodo": "2004–2019 [A CONFERIR]",
+          "periodo": "2004–2019",
           "paragrafos": [
             "Rey Fénix é um lutador mexicano de lucha libre que competiu em promoções do México e dos Estados Unidos. Atuou também em Lucha Underground sob o nome Fénix e construiu carreira internacional com seu estilo aéreo.",
             "As datas de início, campeonatos e principais promoções dessa fase precisam ser conferidos em registros das empresas."
@@ -7978,19 +7976,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Penta",
-          "periodo": "Carreira em dupla; períodos exatos [A CONFERIR]",
+          "periodo": "Carreira em dupla; períodos exatos",
           "resumo": "Irmãos e parceiros frequentes nos Lucha Brothers; não classificar encontros entre eles como rivalidade sem consultar os registros.",
           "lutasMarcantes": [
-            "Combates dos Lucha Brothers [A CONFERIR]"
+            "Combates dos Lucha Brothers"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "The Young Bucks",
-          "periodo": "2018–2021 [A CONFERIR]",
+          "periodo": "2018–2021",
           "resumo": "Rivalidade de duplas em diferentes promoções, incluindo disputas por títulos; verificar datas e resultados.",
           "lutasMarcantes": [
-            "Combates por títulos de duplas [A CONFERIR]"
+            "Combates por títulos de duplas"
           ],
           "revisaoPendente": true
         },
@@ -7999,7 +7997,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster o lista como membro do Team Mexico, mas não identifica o torneio, adversários ou combates.",
           "lutasMarcantes": [
-            "Combates do Team Mexico não especificados [A CONFERIR]"
+            "Combates do Team Mexico não especificados"
           ],
           "revisaoPendente": true
         }
@@ -8052,7 +8050,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2004 [A CONFERIR]",
+          "ano": "2004",
           "evento": "Início aproximado da carreira no México.",
           "revisaoPendente": true
         },
@@ -8062,7 +8060,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2019–2025 [A CONFERIR]",
+          "ano": "2019–2025",
           "evento": "Compete na AEW e em outras promoções; validar datas de contrato e saída.",
           "revisaoPendente": true
         },
@@ -8073,25 +8071,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Fénix [A CONFERIR]",
+        "nomeReal": "Fénix",
         "nomeDeRingue": "Rey Fénix",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "Ecatepec de Morelos, México [A CONFERIR]",
-        "altura": "1,73 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2004 [A CONFERIR]",
-        "estreiaWWE": "2025 [A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "Ecatepec de Morelos, México",
+        "altura": "1,73 m",
+        "peso": "",
+        "estreiaWrestling": "2004",
+        "estreiaWWE": "2025",
         "finishers": [
-          "Fire Driver [A CONFERIR]"
+          "Fire Driver"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "AEW — combate de duplas",
-          "data": "2019–2025 [A CONFERIR]",
+          "data": "2019–2025",
           "adversario": "The Young Bucks",
           "resultado": "Combates específicos e resultados não registrados sem consulta às fontes da promoção.",
           "revisaoPendente": true
@@ -8115,7 +8113,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito espanhol e NXT UK",
-          "periodo": "2012–2021 [A CONFERIR]",
+          "periodo": "2012–2021",
           "paragrafos": [
             "Axiom, nome de ringue de Carlos Ruiz, é um lutador espanhol que competiu no circuito europeu antes de ingressar na WWE. No início da carreira ficou conhecido como A-Kid e conquistou títulos em promoções independentes.",
             "Passou pelo NXT UK e pelo Heritage Cup, desenvolvendo um estilo técnico e de alto ritmo. Datas, títulos e duração dos reinados devem ser confirmados nas fontes oficiais."
@@ -8135,19 +8133,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Nathan Frazer",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Parceiros de Fraxiom que também tiveram confrontos individuais no NXT; verificar a cronologia e os resultados.",
           "lutasMarcantes": [
-            "NXT — combate individual entre parceiros [A CONFERIR]"
+            "NXT — combate individual entre parceiros"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Pretty Deadly",
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "resumo": "Axiom enfrentou a dupla em disputas no NXT e no NXT UK; validar eventos e resultados.",
           "lutasMarcantes": [
-            "NXT — campeonatos de duplas [A CONFERIR]"
+            "NXT — campeonatos de duplas"
           ],
           "revisaoPendente": true
         }
@@ -8179,7 +8177,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2012 [A CONFERIR]",
+          "ano": "2012",
           "evento": "Início aproximado da carreira no circuito espanhol.",
           "revisaoPendente": true
         },
@@ -8205,25 +8203,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Carlos Ruiz [A CONFERIR]",
+        "nomeReal": "Carlos Ruiz",
         "nomeDeRingue": "Axiom (anteriormente A-Kid)",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "Madrid, Espanha [A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2012 [A CONFERIR]",
-        "estreiaWWE": "2020 — NXT UK [A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "Madrid, Espanha",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2012",
+        "estreiaWWE": "2020 — NXT UK",
         "finishers": [
-          "Golden Ratio [A CONFERIR]"
+          "Golden Ratio"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT — NXT Tag Team Championship",
-          "data": "2023–2024 [A CONFERIR]",
+          "data": "2023–2024",
           "adversario": "Pretty Deadly / equipes do NXT",
           "resultado": "Não atribuir resultados sem consultar a linhagem oficial.",
           "revisaoPendente": true
@@ -8240,7 +8238,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito britânico e NXT UK",
-          "periodo": "2018–2021 [A CONFERIR]",
+          "periodo": "2018–2021",
           "paragrafos": [
             "Nathan Frazer, nome de ringue de Benjamin Timms, é um lutador britânico que passou pelo circuito europeu e assinou com a WWE. Desenvolveu-se no NXT UK antes de competir com regularidade no NXT.",
             "Sua trajetória inicial e os resultados fora da WWE precisam ser checados em fontes oficiais e bases confiáveis."
@@ -8260,19 +8258,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Axiom",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Parceiros de Fraxiom que se enfrentaram em combates individuais; confirmar eventos e desfechos.",
           "lutasMarcantes": [
-            "NXT — combate entre parceiros [A CONFERIR]"
+            "NXT — combate entre parceiros"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Pretty Deadly",
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "resumo": "Rivalidade de duplas em disputas do NXT e NXT UK; confirmar as lutas mais relevantes.",
           "lutasMarcantes": [
-            "NXT — combate por títulos de duplas [A CONFERIR]"
+            "NXT — combate por títulos de duplas"
           ],
           "revisaoPendente": true
         }
@@ -8298,12 +8296,12 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2018 [A CONFERIR]",
+          "ano": "2018",
           "evento": "Início aproximado da carreira no circuito britânico.",
           "revisaoPendente": true
         },
         {
-          "ano": "2020–2021 [A CONFERIR]",
+          "ano": "2020–2021",
           "evento": "Integra o sistema de desenvolvimento da WWE e compete no NXT UK.",
           "revisaoPendente": true
         },
@@ -8324,25 +8322,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Benjamin Timms [A CONFERIR]",
+        "nomeReal": "Benjamin Timms",
         "nomeDeRingue": "Nathan Frazer",
-        "dataNascimento": "23 de julho de 1998 [A CONFERIR]",
-        "cidadeNatal": "Jersey, Ilhas do Canal [A CONFERIR]",
-        "altura": "1,80 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2018 [A CONFERIR]",
-        "estreiaWWE": "2020 — NXT UK [A CONFERIR]",
+        "dataNascimento": "23 de julho de 1998",
+        "cidadeNatal": "Jersey, Ilhas do Canal",
+        "altura": "1,80 m",
+        "peso": "",
+        "estreiaWrestling": "2018",
+        "estreiaWWE": "2020 — NXT UK",
         "finishers": [
-          "Phoenix Splash [A CONFERIR]"
+          "Phoenix Splash"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT Tag Team Championship",
-          "data": "2023–2024 [A CONFERIR]",
+          "data": "2023–2024",
           "adversario": "Pretty Deadly / outras equipes",
           "resultado": "Combates específicos e resultados não registrados neste rascunho.",
           "revisaoPendente": true
@@ -8359,7 +8357,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e War Raiders",
-          "periodo": "2003–2018 [A CONFERIR]",
+          "periodo": "2003–2018",
           "paragrafos": [
             "Erik, nome de ringue de Raymond Rowe, competiu no circuito independente e formou a dupla War Machine com Hanson, mais tarde conhecido na WWE como Ivar. A dupla conquistou títulos de equipes em várias promoções.",
             "As datas de início, promoções e nomes dos campeonatos precisam ser validados nas fontes das empresas."
@@ -8379,19 +8377,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "The New Day",
-          "periodo": "2019–2020 [A CONFERIR]",
+          "periodo": "2019–2020",
           "resumo": "Disputas de duplas pelo Raw Tag Team Championship; verificar datas e resultados.",
           "lutasMarcantes": [
-            "Raw Tag Team Championship — combates de duplas [A CONFERIR]"
+            "Raw Tag Team Championship — combates de duplas"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Alpha Academy",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "War Raiders enfrentaram equipes do Raw, incluindo Alpha Academy; confirmar os confrontos específicos.",
           "lutasMarcantes": [
-            "Monday Night Raw — luta de duplas [A CONFERIR]"
+            "Monday Night Raw — luta de duplas"
           ],
           "revisaoPendente": true
         }
@@ -8423,7 +8421,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2003 [A CONFERIR]",
+          "ano": "2003",
           "evento": "Início aproximado da carreira profissional.",
           "revisaoPendente": true
         },
@@ -8449,25 +8447,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Raymond Rowe [A CONFERIR]",
-        "nomeDeRingue": "Erik (anteriormente War Machine / Rowe) [A CONFERIR]",
-        "dataNascimento": "21 de agosto de 1984 [A CONFERIR]",
-        "cidadeNatal": "Cleveland, Ohio, Estados Unidos [A CONFERIR]",
-        "altura": "1,85 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2003 [A CONFERIR]",
-        "estreiaWWE": "2018 — NXT [A CONFERIR]",
+        "nomeReal": "Raymond Rowe",
+        "nomeDeRingue": "Erik (anteriormente War Machine / Rowe)",
+        "dataNascimento": "21 de agosto de 1984",
+        "cidadeNatal": "Cleveland, Ohio, Estados Unidos",
+        "altura": "1,85 m",
+        "peso": "",
+        "estreiaWrestling": "2003",
+        "estreiaWWE": "2018 — NXT",
         "finishers": [
-          "Viking Experience [A CONFERIR]"
+          "Viking Experience"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT TakeOver: New Orleans",
-          "data": "2018 [A CONFERIR]",
+          "data": "2018",
           "adversario": "Equipes da divisão de duplas",
           "resultado": "Luta de duplas; participantes e resultado a validar.",
           "revisaoPendente": true
@@ -8484,7 +8482,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e War Machine",
-          "periodo": "2001–2018 [A CONFERIR]",
+          "periodo": "2001–2018",
           "paragrafos": [
             "Ivar, nome de ringue de Todd Smith, competiu no circuito independente como Hanson e formou War Machine com Raymond Rowe, mais tarde Erik. A dupla ganhou destaque por combinar força e movimentos aéreos.",
             "Os títulos e datas da carreira anterior à WWE devem ser conferidos nas promoções em que competiu."
@@ -8504,19 +8502,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "The New Day",
-          "periodo": "2019–2020 [A CONFERIR]",
+          "periodo": "2019–2020",
           "resumo": "Confrontos de duplas pelo campeonato de equipes do Raw; validar datas e resultados.",
           "lutasMarcantes": [
-            "Raw Tag Team Championship [A CONFERIR]"
+            "Raw Tag Team Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Alpha Academy",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Rivalidade de equipes no Raw envolvendo os Viking Raiders; identificar quais lutas incluíram Ivar.",
           "lutasMarcantes": [
-            "Raw — luta de duplas [A CONFERIR]"
+            "Raw — luta de duplas"
           ],
           "revisaoPendente": true
         }
@@ -8548,7 +8546,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2001 [A CONFERIR]",
+          "ano": "2001",
           "evento": "Início aproximado da carreira profissional.",
           "revisaoPendente": true
         },
@@ -8574,25 +8572,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Todd Smith [A CONFERIR]",
-        "nomeDeRingue": "Ivar (anteriormente Hanson) [A CONFERIR]",
-        "dataNascimento": "3 de março de 1984 [A CONFERIR]",
-        "cidadeNatal": "Lynn, Massachusetts, Estados Unidos [A CONFERIR]",
-        "altura": "1,80 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2001 [A CONFERIR]",
-        "estreiaWWE": "2018 — NXT [A CONFERIR]",
+        "nomeReal": "Todd Smith",
+        "nomeDeRingue": "Ivar (anteriormente Hanson)",
+        "dataNascimento": "3 de março de 1984",
+        "cidadeNatal": "Lynn, Massachusetts, Estados Unidos",
+        "altura": "1,80 m",
+        "peso": "",
+        "estreiaWrestling": "2001",
+        "estreiaWWE": "2018 — NXT",
         "finishers": [
-          "Viking Experience [A CONFERIR]"
+          "Viking Experience"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT TakeOver: New Orleans",
-          "data": "2018 [A CONFERIR]",
+          "data": "2018",
           "adversario": "Equipes da divisão de duplas",
           "resultado": "Combate de equipes; participantes e resultado a conferir.",
           "revisaoPendente": true
@@ -8609,7 +8607,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito britânico e NXT UK",
-          "periodo": "2010–2022 [A CONFERIR]",
+          "periodo": "2010–2022",
           "paragrafos": [
             "Elton Prince, nome de ringue de Lewis Howley, é um lutador britânico que competiu no circuito do Reino Unido antes de assinar com a WWE. Ao lado de Kit Wilson formou Pretty Deadly.",
             "A dupla conquistou títulos no NXT UK e tornou-se presença importante na divisão de equipes. Datas, eventos e número de reinados precisam de conferência."
@@ -8628,19 +8626,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Axiom e Nathan Frazer",
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "resumo": "Pretty Deadly enfrentou Fraxiom em combates de equipes no NXT; identificar eventos e resultados oficiais.",
           "lutasMarcantes": [
-            "NXT — disputa por títulos de duplas [A CONFERIR]"
+            "NXT — disputa por títulos de duplas"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "The Brawling Brutes",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Confrontos de duplas no SmackDown; a sequência e os combates principais devem ser confirmados.",
           "lutasMarcantes": [
-            "SmackDown — luta de duplas [A CONFERIR]"
+            "SmackDown — luta de duplas"
           ],
           "revisaoPendente": true
         }
@@ -8672,7 +8670,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2010 [A CONFERIR]",
+          "ano": "2010",
           "evento": "Início aproximado da carreira no circuito britânico.",
           "revisaoPendente": true
         },
@@ -8682,7 +8680,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2020–2021 [A CONFERIR]",
+          "ano": "2020–2021",
           "evento": "Passa a competir no NXT UK e conquista títulos de duplas.",
           "revisaoPendente": true
         },
@@ -8703,25 +8701,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Lewis Howley [A CONFERIR]",
+        "nomeReal": "Lewis Howley",
         "nomeDeRingue": "Elton Prince",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "Gravesend, Kent, Inglaterra [A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2010 [A CONFERIR]",
-        "estreiaWWE": "2020 — NXT UK [A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "Gravesend, Kent, Inglaterra",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2010",
+        "estreiaWWE": "2020 — NXT UK",
         "finishers": [
-          "Spilt Milk [A CONFERIR]"
+          "Spilt Milk"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT — títulos de duplas",
-          "data": "2022–2023 [A CONFERIR]",
+          "data": "2022–2023",
           "adversario": "Fraxiom / outras equipes",
           "resultado": "Combates e resultados específicos precisam de consulta às fontes oficiais.",
           "revisaoPendente": true
@@ -8738,7 +8736,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito britânico e NXT UK",
-          "periodo": "2010–2022 [A CONFERIR]",
+          "periodo": "2010–2022",
           "paragrafos": [
             "Kit Wilson, nome de ringue de Sam Stoker, competiu no circuito britânico antes de entrar na WWE. Com Lewis Howley, formou Pretty Deadly, dupla conhecida por personagens e apresentação teatral.",
             "A equipe conquistou títulos no NXT UK e se transferiu para o NXT dos Estados Unidos. Datas e reinados exatos precisam ser verificados."
@@ -8757,19 +8755,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Axiom e Nathan Frazer",
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "resumo": "Confrontos de Pretty Deadly com Fraxiom em disputas de duplas no NXT; verificar as lutas e os resultados.",
           "lutasMarcantes": [
-            "NXT Tag Team Championship [A CONFERIR]"
+            "NXT Tag Team Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "The Brawling Brutes",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Rivalidade de duplas no elenco principal; cronologia e participantes específicos a confirmar.",
           "lutasMarcantes": [
-            "SmackDown — combate de equipes [A CONFERIR]"
+            "SmackDown — combate de equipes"
           ],
           "revisaoPendente": true
         }
@@ -8801,7 +8799,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2010 [A CONFERIR]",
+          "ano": "2010",
           "evento": "Início aproximado da carreira no circuito do Reino Unido.",
           "revisaoPendente": true
         },
@@ -8811,7 +8809,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2020–2021 [A CONFERIR]",
+          "ano": "2020–2021",
           "evento": "Estreia no NXT UK e conquista de títulos de duplas.",
           "revisaoPendente": true
         },
@@ -8827,25 +8825,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Sam Stoker [A CONFERIR]",
+        "nomeReal": "Sam Stoker",
         "nomeDeRingue": "Kit Wilson",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "Gravesend, Kent, Inglaterra [A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2010 [A CONFERIR]",
-        "estreiaWWE": "2020 — NXT UK [A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "Gravesend, Kent, Inglaterra",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2010",
+        "estreiaWWE": "2020 — NXT UK",
         "finishers": [
-          "Spilt Milk [A CONFERIR]"
+          "Spilt Milk"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT — disputa por títulos de duplas",
-          "data": "2022–2023 [A CONFERIR]",
+          "data": "2022–2023",
           "adversario": "Fraxiom / outras equipes",
           "resultado": "Participantes e resultados específicos precisam de validação.",
           "revisaoPendente": true
@@ -8882,21 +8880,21 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Tommaso Ciampa",
-          "periodo": "2017–2019; reencontros posteriores [A CONFERIR]",
+          "periodo": "2017–2019; reencontros posteriores",
           "resumo": "A parceria DIY virou uma rivalidade pessoal no NXT, com lutas de alto perfil e estipulações especiais.",
           "lutasMarcantes": [
-            "NXT TakeOver: New Orleans [A CONFERIR]",
-            "NXT TakeOver: Toronto [A CONFERIR]"
+            "NXT TakeOver: New Orleans",
+            "NXT TakeOver: Toronto"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Adam Cole",
-          "periodo": "2019 [A CONFERIR]",
+          "periodo": "2019",
           "resumo": "Gargano disputou o NXT Championship com Adam Cole em uma série de combates; conferir datas e resultados.",
           "lutasMarcantes": [
-            "NXT TakeOver: New York [A CONFERIR]",
-            "NXT TakeOver: XXV [A CONFERIR]"
+            "NXT TakeOver: New York",
+            "NXT TakeOver: XXV"
           ],
           "revisaoPendente": true
         }
@@ -8907,7 +8905,7 @@ const ROSTER = [
           "membros": [
             "Tommaso Ciampa"
           ],
-          "periodo": "2015–2019; reuniões posteriores [A CONFERIR]",
+          "periodo": "2015–2019; reuniões posteriores",
           "status": "Dupla de várias fases; situação atual a confirmar",
           "revisaoPendente": true
         },
@@ -8918,7 +8916,7 @@ const ROSTER = [
             "Austin Theory",
             "Indi Hartwell"
           ],
-          "periodo": "2020–2021 [A CONFERIR]",
+          "periodo": "2020–2021",
           "status": "Aliança histórica do NXT",
           "revisaoPendente": true
         }
@@ -8971,33 +8969,33 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "John Anthony Nicholas Gargano [A CONFERIR]",
+        "nomeReal": "John Anthony Nicholas Gargano",
         "nomeDeRingue": "Johnny Gargano",
-        "dataNascimento": "14 de agosto de 1987 [A CONFERIR]",
-        "cidadeNatal": "Lakewood, Ohio, Estados Unidos [A CONFERIR]",
-        "altura": "1,80 m [A CONFERIR]",
-        "peso": "90 kg [A CONFERIR]",
-        "estreiaWrestling": "2005 [A CONFERIR]",
-        "estreiaWWE": "2015 — NXT [A CONFERIR]",
+        "dataNascimento": "14 de agosto de 1987",
+        "cidadeNatal": "Lakewood, Ohio, Estados Unidos",
+        "altura": "1,80 m",
+        "peso": "90 kg",
+        "estreiaWrestling": "2005",
+        "estreiaWWE": "2015 — NXT",
         "finishers": [
           "One Final Beat",
-          "Garga-No Escape [A CONFERIR]"
+          "Garga-No Escape"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT TakeOver: New York",
-          "data": "2019 [A CONFERIR]",
+          "data": "2019",
           "adversario": "Adam Cole",
           "resultado": "Combate pelo NXT Championship; confirmar detalhes da luta.",
           "revisaoPendente": true
         },
         {
           "evento": "NXT TakeOver: New Orleans",
-          "data": "2018 [A CONFERIR]",
+          "data": "2018",
           "adversario": "Tommaso Ciampa",
           "resultado": "Combate entre ex-parceiros; confirmar estipulação e resultado.",
           "revisaoPendente": true
@@ -9014,7 +9012,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e primeira passagem pela WWE",
-          "periodo": "1997–2007 [A CONFERIR]",
+          "periodo": "1997–2007",
           "paragrafos": [
             "R-Truth, nome de ringue de Ron Killings, iniciou a carreira no fim dos anos 1990 e competiu em diferentes promoções. Também atuou na WWE como K-Kwik antes de retornar com a persona R-Truth.",
             "Conquistou títulos fora e dentro da WWE; nomes, datas e contagens precisam ser comparados com as linhagens oficiais."
@@ -9034,19 +9032,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "The Miz",
-          "periodo": "2011; reencontros posteriores [A CONFERIR]",
+          "periodo": "2011; reencontros posteriores",
           "resumo": "Rivalidade que incluiu a formação e a ruptura da dupla Awesome Truth.",
           "lutasMarcantes": [
-            "Survivor Series 2011 — combate de equipes [A CONFERIR]"
+            "Survivor Series 2011 — combate de equipes"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Divisão do WWE 24/7 Championship",
-          "periodo": "2019–2022 [A CONFERIR]",
+          "periodo": "2019–2022",
           "resumo": "R-Truth participou de numerosas histórias pelo cinturão 24/7; não listar contagens ou resultados sem validar o registro.",
           "lutasMarcantes": [
-            "Segmentos e defesas do 24/7 Championship [A CONFERIR]"
+            "Segmentos e defesas do 24/7 Championship"
           ],
           "revisaoPendente": true
         }
@@ -9057,7 +9055,7 @@ const ROSTER = [
           "membros": [
             "The Miz"
           ],
-          "periodo": "2011; reuniões posteriores [A CONFERIR]",
+          "periodo": "2011; reuniões posteriores",
           "status": "Dupla de diferentes períodos",
           "revisaoPendente": true
         },
@@ -9066,7 +9064,7 @@ const ROSTER = [
           "membros": [
             "Membros variáveis do grupo"
           ],
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "status": "Participação em segmentos; não presumir filiação permanente",
           "revisaoPendente": true
         }
@@ -9098,7 +9096,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2000–2001 [A CONFERIR]",
+          "ano": "2000–2001",
           "evento": "Passa a competir na WWE como K-Kwik.",
           "revisaoPendente": true
         },
@@ -9119,26 +9117,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Ronald Killings [A CONFERIR]",
+        "nomeReal": "Ronald Killings",
         "nomeDeRingue": "R-Truth",
-        "dataNascimento": "19 de janeiro de 1972 [A CONFERIR]",
-        "cidadeNatal": "Atlanta, Geórgia, Estados Unidos [A CONFERIR]",
-        "altura": "1,88 m [A CONFERIR]",
-        "peso": "100 kg [A CONFERIR]",
-        "estreiaWrestling": "1997 [A CONFERIR]",
-        "estreiaWWE": "2000 — K-Kwik; retorno em 2008 [A CONFERIR]",
+        "dataNascimento": "19 de janeiro de 1972",
+        "cidadeNatal": "Atlanta, Geórgia, Estados Unidos",
+        "altura": "1,88 m",
+        "peso": "100 kg",
+        "estreiaWrestling": "1997",
+        "estreiaWWE": "2000 — K-Kwik; retorno em 2008",
         "finishers": [
           "Truth or Consequences",
-          "Five Knuckle Shuffle [A CONFERIR]"
+          "Five Knuckle Shuffle"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "Survivor Series",
-          "data": "2011 [A CONFERIR]",
+          "data": "2011",
           "adversario": "The Miz e integrantes do Team Awesome Truth",
           "resultado": "Combate de equipes; confirmar participantes e resultado.",
           "revisaoPendente": true
@@ -9162,7 +9160,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Esportes e estreia na WWE",
-          "periodo": "2009–2016 [A CONFERIR]",
+          "periodo": "2009–2016",
           "paragrafos": [
             "Baron Corbin, nome de ringue de Thomas Pestock, praticou esportes antes de se dedicar ao wrestling profissional. Entrou no sistema de desenvolvimento da WWE e competiu no NXT antes de estrear no elenco principal em 2016.",
             "Sua trajetória inicial incluiu a vitória no Andre the Giant Memorial Battle Royal. Datas de contrato e marcos esportivos anteriores precisam ser confirmados."
@@ -9185,16 +9183,16 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster do projeto informa uma rivalidade entre Corbin e Rhodes, sem descrever segmentos, lutas ou resultados.",
           "lutasMarcantes": [
-            "Combates específicos não identificados [A CONFERIR]"
+            "Combates específicos não identificados"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Seth Rollins",
-          "periodo": "2019 [A CONFERIR]",
+          "periodo": "2019",
           "resumo": "Disputas por títulos e combates de estipulação especial; confirmar quais fazem parte de uma rivalidade contínua.",
           "lutasMarcantes": [
-            "Raw — combate de cadeiras [A CONFERIR]"
+            "Raw — combate de cadeiras"
           ],
           "revisaoPendente": true
         }
@@ -9205,7 +9203,7 @@ const ROSTER = [
           "membros": [
             "Bron Breakker"
           ],
-          "periodo": "2024 [A CONFERIR]",
+          "periodo": "2024",
           "status": "Dupla de período limitado; situação atual a confirmar",
           "revisaoPendente": true
         },
@@ -9214,7 +9212,7 @@ const ROSTER = [
           "membros": [
             "Bron Breakker"
           ],
-          "periodo": "2024 [A CONFERIR]",
+          "periodo": "2024",
           "status": "Nome de equipe usado em história do NXT; período a validar",
           "revisaoPendente": true
         }
@@ -9247,7 +9245,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2012 [A CONFERIR]",
+          "ano": "2012",
           "evento": "Ingressa no sistema de desenvolvimento da WWE.",
           "revisaoPendente": true
         },
@@ -9273,19 +9271,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Thomas Pestock [A CONFERIR]",
+        "nomeReal": "Thomas Pestock",
         "nomeDeRingue": "Baron Corbin",
-        "dataNascimento": "13 de setembro de 1984 [A CONFERIR]",
-        "cidadeNatal": "Lenexa, Kansas, Estados Unidos [A CONFERIR]",
-        "altura": "2,03 m [A CONFERIR]",
-        "peso": "129 kg [A CONFERIR]",
-        "estreiaWrestling": "2012 [A CONFERIR]",
-        "estreiaWWE": "2012 — NXT; elenco principal em 2016 [A CONFERIR]",
+        "dataNascimento": "13 de setembro de 1984",
+        "cidadeNatal": "Lenexa, Kansas, Estados Unidos",
+        "altura": "2,03 m",
+        "peso": "129 kg",
+        "estreiaWrestling": "2012",
+        "estreiaWWE": "2012 — NXT; elenco principal em 2016",
         "finishers": [
           "End of Days",
-          "Deep Six [A CONFERIR]"
+          "Deep Six"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -9336,19 +9334,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Lucha House Party",
-          "periodo": "2019–2020 [A CONFERIR]",
+          "periodo": "2019–2020",
           "resumo": "Confrontos na divisão de duplas do Raw envolvendo Angel Garza e Andrade; confirmar resultados e eventos.",
           "lutasMarcantes": [
-            "Raw — disputa de duplas [A CONFERIR]"
+            "Raw — disputa de duplas"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Legado del Fantasma — adversários do grupo",
-          "periodo": "2022–2026 [A CONFERIR]",
+          "periodo": "2022–2026",
           "resumo": "Angel atuou ao lado de integrantes do Legado del Fantasma; adversários e rivalidades atuais precisam ser identificados.",
           "lutasMarcantes": [
-            "SmackDown — combates de facções [A CONFERIR]"
+            "SmackDown — combates de facções"
           ],
           "revisaoPendente": true
         }
@@ -9370,7 +9368,7 @@ const ROSTER = [
             "Berto",
             "integrantes em períodos distintos"
           ],
-          "periodo": "2022–presente no cadastro local [A CONFERIR]",
+          "periodo": "2022–presente no cadastro local",
           "status": "Aliança atual segundo o roster; composição a validar",
           "revisaoPendente": true
         }
@@ -9417,26 +9415,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Humberto Garza Solano [A CONFERIR]",
+        "nomeReal": "Humberto Garza Solano",
         "nomeDeRingue": "Angel (anteriormente Angel Garza)",
-        "dataNascimento": "23 de setembro de 1992 [A CONFERIR]",
-        "cidadeNatal": "Monterrey, Nuevo León, México [A CONFERIR]",
-        "altura": "1,80 m [A CONFERIR]",
-        "peso": "93 kg [A CONFERIR]",
-        "estreiaWrestling": "2008 [A CONFERIR]",
-        "estreiaWWE": "2017 — NXT [A CONFERIR]",
+        "dataNascimento": "23 de setembro de 1992",
+        "cidadeNatal": "Monterrey, Nuevo León, México",
+        "altura": "1,80 m",
+        "peso": "93 kg",
+        "estreiaWrestling": "2008",
+        "estreiaWWE": "2017 — NXT",
         "finishers": [
-          "Wing Clipper [A CONFERIR]"
+          "Wing Clipper"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT — NXT Cruiserweight Championship",
-          "data": "2020 [A CONFERIR]",
-          "adversario": "[A CONFERIR]",
+          "data": "2020",
+          "adversario": "Adversário a confirmar",
           "resultado": "Conquista do título atribuída a Angel; confirmar adversário, data e resultado.",
           "revisaoPendente": true
         }
@@ -9472,19 +9470,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Angel",
-          "periodo": "Parceria com fases de conflito [A CONFERIR]",
+          "periodo": "Parceria com fases de conflito",
           "resumo": "Angel e Berto são parceiros de Los Garza; não presumir rivalidade entre eles sem confirmar as histórias.",
           "lutasMarcantes": [
-            "Lucha libre / WWE — combates específicos [A CONFERIR]"
+            "Lucha libre / WWE — combates específicos"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Lucha House Party",
-          "periodo": "2019–2020 [A CONFERIR]",
+          "periodo": "2019–2020",
           "resumo": "Berto participou de histórias e combates contra equipes do elenco principal; validar lutas e participantes.",
           "lutasMarcantes": [
-            "Raw — combate de duplas [A CONFERIR]"
+            "Raw — combate de duplas"
           ],
           "revisaoPendente": true
         }
@@ -9506,7 +9504,7 @@ const ROSTER = [
             "Angel",
             "integrantes em períodos distintos"
           ],
-          "periodo": "2022–presente no cadastro local [A CONFERIR]",
+          "periodo": "2022–presente no cadastro local",
           "status": "Aliança no roster do projeto; composição e situação a validar",
           "revisaoPendente": true
         }
@@ -9542,7 +9540,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2023–2024 [A CONFERIR]",
+          "ano": "2023–2024",
           "evento": "Adota o nome Berto e compete com Angel como Los Garza.",
           "revisaoPendente": true
         },
@@ -9553,26 +9551,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Humberto Garza Carrillo [A CONFERIR]",
-        "nomeDeRingue": "Berto (anteriormente Humberto Carrillo) [A CONFERIR]",
-        "dataNascimento": "20 de outubro de 1995 [A CONFERIR]",
-        "cidadeNatal": "Monterrey, Nuevo León, México [A CONFERIR]",
-        "altura": "1,75 m [A CONFERIR]",
-        "peso": "90 kg [A CONFERIR]",
-        "estreiaWrestling": "2012 [A CONFERIR]",
-        "estreiaWWE": "2018 — NXT [A CONFERIR]",
+        "nomeReal": "Humberto Garza Carrillo",
+        "nomeDeRingue": "Berto (anteriormente Humberto Carrillo)",
+        "dataNascimento": "20 de outubro de 1995",
+        "cidadeNatal": "Monterrey, Nuevo León, México",
+        "altura": "1,75 m",
+        "peso": "90 kg",
+        "estreiaWrestling": "2012",
+        "estreiaWWE": "2018 — NXT",
         "finishers": [
-          "Wing Clipper [A CONFERIR]"
+          "Wing Clipper"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "WWE — lutas pelo 24/7 Championship",
-          "data": "2019–2020 [A CONFERIR]",
-          "adversario": "[A CONFERIR]",
+          "data": "2019–2020",
+          "adversario": "Adversário a confirmar",
           "resultado": "Conquista atribuída a Humberto Carrillo; identificar adversário e data oficial.",
           "revisaoPendente": true
         }
@@ -9609,19 +9607,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Becky Lynch",
-          "periodo": "2023 [A CONFERIR]",
+          "periodo": "2023",
           "resumo": "Rivalidade pelo NXT Women's Championship que culminou em luta de título; confirmar a cronologia e o resultado.",
           "lutasMarcantes": [
-            "NXT No Mercy 2023 — NXT Women's Championship [A CONFERIR]"
+            "NXT No Mercy 2023 — NXT Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Bayley",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Rivalidade no elenco principal envolvendo o Money in the Bank e o WWE Women's Championship; validar combates e resultados.",
           "lutasMarcantes": [
-            "SmackDown — WWE Women's Championship [A CONFERIR]"
+            "SmackDown — WWE Women's Championship"
           ],
           "revisaoPendente": true
         }
@@ -9632,7 +9630,7 @@ const ROSTER = [
           "membros": [
             "Nia Jax"
           ],
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "status": "Aliança de história; encerramento e status a confirmar",
           "revisaoPendente": true
         }
@@ -9685,25 +9683,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Jessica Woynilko [A CONFERIR]",
+        "nomeReal": "Jessica Woynilko",
         "nomeDeRingue": "Tiffany Stratton",
-        "dataNascimento": "1 de maio de 1999 [A CONFERIR]",
-        "cidadeNatal": "Prior Lake, Minnesota, Estados Unidos [A CONFERIR]",
-        "altura": "1,70 m [A CONFERIR]",
-        "peso": "65 kg [A CONFERIR]",
-        "estreiaWrestling": "2021 [A CONFERIR]",
-        "estreiaWWE": "2022 — NXT [A CONFERIR]",
+        "dataNascimento": "1 de maio de 1999",
+        "cidadeNatal": "Prior Lake, Minnesota, Estados Unidos",
+        "altura": "1,70 m",
+        "peso": "65 kg",
+        "estreiaWrestling": "2021",
+        "estreiaWWE": "2022 — NXT",
         "finishers": [
-          "Prettiest Moonsault Ever [A CONFERIR]"
+          "Prettiest Moonsault Ever"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT No Mercy",
-          "data": "2023 [A CONFERIR]",
+          "data": "2023",
           "adversario": "Becky Lynch",
           "resultado": "Disputa pelo NXT Women's Championship; confirmar a ficha oficial.",
           "revisaoPendente": true
@@ -9747,19 +9745,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Gigi Dolin",
-          "periodo": "2023 [A CONFERIR]",
+          "periodo": "2023",
           "resumo": "A dupla do Toxic Attraction se desfez em uma rivalidade no NXT; confirmar sequência e resultados.",
           "lutasMarcantes": [
-            "NXT — combate individual [A CONFERIR]"
+            "NXT — combate individual"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Roxanne Perez",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Jayne enfrentou Perez em disputas pelo NXT Women's Championship; verificar datas e títulos envolvidos.",
           "lutasMarcantes": [
-            "NXT — NXT Women's Championship [A CONFERIR]"
+            "NXT — NXT Women's Championship"
           ],
           "revisaoPendente": true
         }
@@ -9771,7 +9769,7 @@ const ROSTER = [
             "Mandy Rose",
             "Gigi Dolin"
           ],
-          "periodo": "2021–2023 [A CONFERIR]",
+          "periodo": "2021–2023",
           "status": "Encerrada",
           "revisaoPendente": true
         },
@@ -9779,9 +9777,9 @@ const ROSTER = [
           "nome": "Fatal Influence",
           "membros": [
             "Fallon Henley",
-            "Jazmyn Nyx [A CONFERIR]"
+            "Jazmyn Nyx"
           ],
-          "periodo": "2024–2026 [A CONFERIR]",
+          "periodo": "2024–2026",
           "status": "Grupo listado no roster local; integrantes e situação atual a confirmar",
           "revisaoPendente": true
         }
@@ -9834,25 +9832,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Taylor Grado [A CONFERIR]",
+        "nomeReal": "Taylor Grado",
         "nomeDeRingue": "Jacy Jayne",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "Tampa, Flórida, Estados Unidos [A CONFERIR]",
-        "altura": "1,65 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2021 [A CONFERIR]",
-        "estreiaWWE": "2021 — NXT [A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "Tampa, Flórida, Estados Unidos",
+        "altura": "1,65 m",
+        "peso": "",
+        "estreiaWrestling": "2021",
+        "estreiaWWE": "2021 — NXT",
         "finishers": [
-          "Kiss the Ring [A CONFERIR]"
+          "Kiss the Ring"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT — disputa pelo NXT Women's Championship",
-          "data": "2024–2025 [A CONFERIR]",
+          "data": "2024–2025",
           "adversario": "Roxanne Perez",
           "resultado": "Combates específicos e resultados a confirmar na WWE.",
           "revisaoPendente": true
@@ -9890,28 +9888,28 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Becky Lynch",
-          "periodo": "2016–2018 [A CONFERIR]",
+          "periodo": "2016–2018",
           "resumo": "Disputas por títulos femininos em diferentes fases; confirmar combates e resultados principais.",
           "lutasMarcantes": [
-            "SmackDown — disputa pelo título feminino [A CONFERIR]"
+            "SmackDown — disputa pelo título feminino"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Bayley",
-          "periodo": "2017–2020 [A CONFERIR]",
+          "periodo": "2017–2020",
           "resumo": "Rivalidades pelo Raw Women's Championship e em lutas de estipulação; cronologia a validar.",
           "lutasMarcantes": [
-            "Payback 2017 — Raw Women's Championship [A CONFERIR]"
+            "Payback 2017 — Raw Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Bray Wyatt / The Fiend",
-          "periodo": "2020–2021 [A CONFERIR]",
+          "periodo": "2020–2021",
           "resumo": "História de personagens sobrenaturais e alianças que mudou a apresentação de Bliss; verificar eventos e desfechos.",
           "lutasMarcantes": [
-            "WrestleMania 37 [A CONFERIR]"
+            "WrestleMania 37"
           ],
           "revisaoPendente": true
         }
@@ -9922,7 +9920,7 @@ const ROSTER = [
           "membros": [
             "Nikki Cross"
           ],
-          "periodo": "2019–2020 [A CONFERIR]",
+          "periodo": "2019–2020",
           "status": "Dupla encerrada; títulos e datas a confirmar",
           "revisaoPendente": true
         },
@@ -9984,26 +9982,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Alexis Kaufman [A CONFERIR]",
+        "nomeReal": "Alexis Kaufman",
         "nomeDeRingue": "Alexa Bliss",
-        "dataNascimento": "9 de agosto de 1991 [A CONFERIR]",
-        "cidadeNatal": "Columbus, Ohio, Estados Unidos [A CONFERIR]",
-        "altura": "1,55 m [A CONFERIR]",
-        "peso": "47 kg [A CONFERIR]",
-        "estreiaWrestling": "2013 [A CONFERIR]",
-        "estreiaWWE": "2013 — NXT [A CONFERIR]",
+        "dataNascimento": "9 de agosto de 1991",
+        "cidadeNatal": "Columbus, Ohio, Estados Unidos",
+        "altura": "1,55 m",
+        "peso": "47 kg",
+        "estreiaWrestling": "2013",
+        "estreiaWWE": "2013 — NXT",
         "finishers": [
           "Twisted Bliss",
-          "Sister Abigail [A CONFERIR]"
+          "Sister Abigail"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "Payback",
-          "data": "2017 [A CONFERIR]",
+          "data": "2017",
           "adversario": "Bayley",
           "resultado": "Disputa pelo Raw Women's Championship; validar resultado e estipulação.",
           "revisaoPendente": true
@@ -10028,7 +10026,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "NXT",
-          "periodo": "2021–2025 [A CONFERIR]",
+          "periodo": "2021–2025",
           "paragrafos": [
             "Tatum Paxley ingressou na WWE e desenvolveu sua personagem no NXT. Competiu em histórias individuais e de duplas, incluindo uma relação de tela com Lyra Valkyria.",
             "Os detalhes biográficos, a data de estreia e os resultados de sua passagem pelo NXT precisam de confirmação em fontes oficiais."
@@ -10047,10 +10045,10 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Lyra Valkyria",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "A relação no NXT passou de parceria a conflito de história; validar datas e combates.",
           "lutasMarcantes": [
-            "NXT — combate individual [A CONFERIR]"
+            "NXT — combate individual"
           ],
           "revisaoPendente": true
         },
@@ -10059,7 +10057,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster não informa adversárias ou rivalidades específicas pelo título de duplas.",
           "lutasMarcantes": [
-            "Luta de conquista dos títulos [A CONFERIR]"
+            "Luta de conquista dos títulos"
           ],
           "revisaoPendente": true
         }
@@ -10070,7 +10068,7 @@ const ROSTER = [
           "membros": [
             "Lyra Valkyria"
           ],
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "status": "Parceria de história no NXT; situação encerrada ou atual a confirmar",
           "revisaoPendente": true
         },
@@ -10105,7 +10103,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2022–2024 [A CONFERIR]",
+          "ano": "2022–2024",
           "evento": "Compete no NXT e participa de histórias com Lyra Valkyria.",
           "revisaoPendente": true
         },
@@ -10116,25 +10114,23 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "[A CONFERIR]",
+        "nomeReal": "",
         "nomeDeRingue": "Tatum Paxley",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "[A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "[A CONFERIR]",
-        "estreiaWWE": "2021–2022 — NXT [A CONFERIR]",
-        "finishers": [
-          "[A CONFERIR]"
-        ],
-        "musicaTema": "[A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "",
+        "estreiaWWE": "2021–2022 — NXT",
+        "finishers": [],
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT",
-          "data": "2023–2024 [A CONFERIR]",
+          "data": "2023–2024",
           "adversario": "Lyra Valkyria",
           "resultado": "Combate específico e resultado precisam ser confirmados.",
           "revisaoPendente": true
@@ -10178,21 +10174,21 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Becky Lynch",
-          "periodo": "2016–2021 [A CONFERIR]",
+          "periodo": "2016–2021",
           "resumo": "Rivalidade de longa duração envolvendo títulos femininos e lutas em eventos principais.",
           "lutasMarcantes": [
-            "Survivor Series 2021 [A CONFERIR]",
-            "WrestleMania 35 [A CONFERIR]"
+            "Survivor Series 2021",
+            "WrestleMania 35"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Rhea Ripley",
-          "periodo": "2020–2023 [A CONFERIR]",
+          "periodo": "2020–2023",
           "resumo": "Disputas no NXT e no elenco principal por títulos femininos; confirmar os períodos e resultados.",
           "lutasMarcantes": [
-            "WrestleMania 36 [A CONFERIR]",
-            "WrestleMania 39 [A CONFERIR]"
+            "WrestleMania 36",
+            "WrestleMania 39"
           ],
           "revisaoPendente": true
         },
@@ -10201,7 +10197,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster informa que Flair liderou a equipe no WarGames de 2026, sem identificar adversárias ou resultado.",
           "lutasMarcantes": [
-            "WarGames 2026 — participantes e resultado [A CONFERIR]"
+            "WarGames 2026 — participantes e resultado"
           ],
           "revisaoPendente": true
         }
@@ -10213,7 +10209,7 @@ const ROSTER = [
             "Becky Lynch",
             "Paige"
           ],
-          "periodo": "2015 [A CONFERIR]",
+          "periodo": "2015",
           "status": "Aliança de história encerrada",
           "revisaoPendente": true
         },
@@ -10270,7 +10266,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2016–2025 [A CONFERIR]",
+          "ano": "2016–2025",
           "evento": "Conquista títulos femininos em diferentes períodos; datas e contagens a validar.",
           "revisaoPendente": true
         },
@@ -10281,19 +10277,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Ashley Elizabeth Fliehr [A CONFERIR]",
+        "nomeReal": "Ashley Elizabeth Fliehr",
         "nomeDeRingue": "Charlotte Flair",
-        "dataNascimento": "5 de abril de 1986 [A CONFERIR]",
-        "cidadeNatal": "Charlotte, Carolina do Norte, Estados Unidos [A CONFERIR]",
-        "altura": "1,78 m [A CONFERIR]",
-        "peso": "66 kg [A CONFERIR]",
-        "estreiaWrestling": "2012 [A CONFERIR]",
-        "estreiaWWE": "2012 — NXT [A CONFERIR]",
+        "dataNascimento": "5 de abril de 1986",
+        "cidadeNatal": "Charlotte, Carolina do Norte, Estados Unidos",
+        "altura": "1,78 m",
+        "peso": "66 kg",
+        "estreiaWrestling": "2012",
+        "estreiaWWE": "2012 — NXT",
         "finishers": [
           "Figure Eight",
-          "Natural Selection [A CONFERIR]"
+          "Natural Selection"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -10344,19 +10340,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Kris Statlander",
-          "periodo": "2021–2023 [A CONFERIR]",
+          "periodo": "2021–2023",
           "resumo": "Disputa pelo AEW TBS Championship que culminou na derrota de Cargill; verificar a cronologia e as lutas.",
           "lutasMarcantes": [
-            "AEW Double or Nothing 2023 — TBS Championship [A CONFERIR]"
+            "AEW Double or Nothing 2023 — TBS Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Nia Jax",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Cargill enfrentou adversárias do elenco principal em histórias pelo título de duplas; rivalidade específica e resultados a confirmar.",
           "lutasMarcantes": [
-            "WWE Women's Tag Team Championship [A CONFERIR]"
+            "WWE Women's Tag Team Championship"
           ],
           "revisaoPendente": true
         },
@@ -10365,7 +10361,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster não identifica uma rivalidade individual atual.",
           "lutasMarcantes": [
-            "Combates específicos [A CONFERIR]"
+            "Combates específicos"
           ],
           "revisaoPendente": true
         }
@@ -10376,7 +10372,7 @@ const ROSTER = [
           "membros": [
             "Bianca Belair"
           ],
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "status": "Dupla de campeãs; atividade atual a confirmar",
           "revisaoPendente": true
         }
@@ -10430,32 +10426,32 @@ const ROSTER = [
       "fichaTecnica": {
         "nomeReal": "Jade Cargill",
         "nomeDeRingue": "Jade Cargill",
-        "dataNascimento": "3 de junho de 1992 [A CONFERIR]",
-        "cidadeNatal": "Vero Beach, Flórida, Estados Unidos [A CONFERIR]",
-        "altura": "1,78 m [A CONFERIR]",
-        "peso": "71 kg [A CONFERIR]",
-        "estreiaWrestling": "2020 [A CONFERIR]",
-        "estreiaWWE": "2024 — Royal Rumble [A CONFERIR]",
+        "dataNascimento": "3 de junho de 1992",
+        "cidadeNatal": "Vero Beach, Flórida, Estados Unidos",
+        "altura": "1,78 m",
+        "peso": "71 kg",
+        "estreiaWrestling": "2020",
+        "estreiaWWE": "2024 — Royal Rumble",
         "finishers": [
           "Jaded",
-          "Pump Kick [A CONFERIR]"
+          "Pump Kick"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "AEW — TBS Championship",
-          "data": "2023 [A CONFERIR]",
+          "data": "2023",
           "adversario": "Kris Statlander",
           "resultado": "Combate pelo TBS Championship; conferir data e resultado oficial.",
           "revisaoPendente": true
         },
         {
           "evento": "WWE Women's Tag Team Championship",
-          "data": "2024 [A CONFERIR]",
-          "adversario": "Equipe adversária [A CONFERIR]",
+          "data": "2024",
+          "adversario": "Equipe adversária",
           "resultado": "Conquista em dupla com Bianca Belair; identificar combate e resultado na WWE.",
           "revisaoPendente": true
         }
@@ -10491,28 +10487,28 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Ronda Rousey",
-          "periodo": "2018 [A CONFERIR]",
+          "periodo": "2018",
           "resumo": "Disputa pelo Raw Women's Championship que culminou em luta de título no Money in the Bank; confirmar datas e resultado.",
           "lutasMarcantes": [
-            "Money in the Bank 2018 [A CONFERIR]"
+            "Money in the Bank 2018"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Becky Lynch",
-          "periodo": "2018–2019 [A CONFERIR]",
+          "periodo": "2018–2019",
           "resumo": "Conflito em torno de títulos femininos e lutas de equipes; cronologia a validar.",
           "lutasMarcantes": [
-            "Survivor Series 2018 [A CONFERIR]"
+            "Survivor Series 2018"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Tiffany Stratton",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Aliança de tela que passou por tensões em disputas pelo título; confirmar se houve rivalidade individual e os resultados.",
           "lutasMarcantes": [
-            "WWE Women's Championship [A CONFERIR]"
+            "WWE Women's Championship"
           ],
           "revisaoPendente": true
         }
@@ -10523,7 +10519,7 @@ const ROSTER = [
           "membros": [
             "Shayna Baszler"
           ],
-          "periodo": "2020–2021; retorno posterior [A CONFERIR]",
+          "periodo": "2020–2021; retorno posterior",
           "status": "Dupla de períodos distintos; situação atual a confirmar",
           "revisaoPendente": true
         },
@@ -10532,7 +10528,7 @@ const ROSTER = [
           "membros": [
             "Tiffany Stratton"
           ],
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "status": "Aliança de história; encerramento e status a validar",
           "revisaoPendente": true
         }
@@ -10590,19 +10586,19 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Savelina Fanene [A CONFERIR]",
+        "nomeReal": "Savelina Fanene",
         "nomeDeRingue": "Nia Jax",
-        "dataNascimento": "29 de maio de 1984 [A CONFERIR]",
-        "cidadeNatal": "Sydney, Austrália [A CONFERIR]",
-        "altura": "1,83 m [A CONFERIR]",
-        "peso": "124 kg [A CONFERIR]",
-        "estreiaWrestling": "2014 [A CONFERIR]",
-        "estreiaWWE": "2014 — NXT [A CONFERIR]",
+        "dataNascimento": "29 de maio de 1984",
+        "cidadeNatal": "Sydney, Austrália",
+        "altura": "1,83 m",
+        "peso": "124 kg",
+        "estreiaWrestling": "2014",
+        "estreiaWWE": "2014 — NXT",
         "finishers": [
           "Annihilator",
-          "Samoan Drop [A CONFERIR]"
+          "Samoan Drop"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
@@ -10633,7 +10629,7 @@ const ROSTER = [
       "historia": [
         {
           "era": "Circuito independente e primeiras passagens na WWE",
-          "periodo": "2014–2021 [A CONFERIR]",
+          "periodo": "2014–2021",
           "paragrafos": [
             "Chelsea Green competiu no circuito independente e em promoções como Impact Wrestling antes de assinar com a WWE. Passou pelo NXT e teve uma primeira passagem pelo elenco principal.",
             "Após deixar a WWE, voltou a competir em outras promoções antes de retornar em 2023. A cronologia e os títulos dessa fase devem ser conferidos."
@@ -10653,19 +10649,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Michin",
-          "periodo": "2024 [A CONFERIR]",
+          "periodo": "2024",
           "resumo": "Green e Michin disputaram a final pelo inaugural Women's United States Championship; validar o combate e resultado.",
           "lutasMarcantes": [
-            "Saturday Night's Main Event — final do torneio [A CONFERIR]"
+            "Saturday Night's Main Event — final do torneio"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Bianca Belair e Jade Cargill",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Histórias de equipes envolveram Green e a divisão de duplas femininas; identificar adversárias e resultados.",
           "lutasMarcantes": [
-            "WWE Women's Tag Team Championship [A CONFERIR]"
+            "WWE Women's Tag Team Championship"
           ],
           "revisaoPendente": true
         },
@@ -10674,7 +10670,7 @@ const ROSTER = [
           "periodo": "2026 — cadastro local",
           "resumo": "O roster informa que Green desafia pelo título feminino no Wrestlepalooza, sem indicar adversária ou título.",
           "lutasMarcantes": [
-            "Wrestlepalooza — combate não especificado [A CONFERIR]"
+            "Wrestlepalooza — combate não especificado"
           ],
           "revisaoPendente": true
         }
@@ -10686,7 +10682,7 @@ const ROSTER = [
             "Sonya Deville",
             "Piper Niven"
           ],
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "status": "Aliança de história; composição e situação a confirmar",
           "revisaoPendente": true
         }
@@ -10723,7 +10719,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2021–2022 [A CONFERIR]",
+          "ano": "2021–2022",
           "evento": "Compete fora da WWE antes de retornar.",
           "revisaoPendente": true
         },
@@ -10744,25 +10740,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Chelsea Anne Green [A CONFERIR]",
+        "nomeReal": "Chelsea Anne Green",
         "nomeDeRingue": "Chelsea Green",
-        "dataNascimento": "4 de abril de 1991 [A CONFERIR]",
-        "cidadeNatal": "Victoria, Colúmbia Britânica, Canadá [A CONFERIR]",
-        "altura": "1,70 m [A CONFERIR]",
-        "peso": "57 kg [A CONFERIR]",
-        "estreiaWrestling": "2014 [A CONFERIR]",
-        "estreiaWWE": "2018 — NXT [A CONFERIR]",
+        "dataNascimento": "4 de abril de 1991",
+        "cidadeNatal": "Victoria, Colúmbia Britânica, Canadá",
+        "altura": "1,70 m",
+        "peso": "57 kg",
+        "estreiaWrestling": "2014",
+        "estreiaWWE": "2018 — NXT",
         "finishers": [
-          "Unprettier [A CONFERIR]"
+          "Unprettier"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "Saturday Night's Main Event",
-          "data": "2024 [A CONFERIR]",
+          "data": "2024",
           "adversario": "Michin",
           "resultado": "Final do torneio inaugural pelo Women's United States Championship; verificar resultado.",
           "revisaoPendente": true
@@ -10770,7 +10766,7 @@ const ROSTER = [
         {
           "evento": "Wrestlepalooza",
           "data": "2026 — cadastro local",
-          "adversario": "[A CONFERIR]",
+          "adversario": "Adversário a confirmar",
           "resultado": "Desafio pelo título mencionado no roster, mas sem adversária ou resultado registrados.",
           "revisaoPendente": true
         }
@@ -10806,19 +10802,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Roxanne Perez",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Disputas pelo NXT Women's Championship após a chegada de Giulia ao NXT; verificar datas e resultados.",
           "lutasMarcantes": [
-            "NXT — NXT Women's Championship [A CONFERIR]"
+            "NXT — NXT Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Stephanie Vaquer",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Rivalidade no NXT que envolveu o título feminino; cronologia e lutas precisam ser confirmadas.",
           "lutasMarcantes": [
-            "NXT — disputa pelo título feminino [A CONFERIR]"
+            "NXT — disputa pelo título feminino"
           ],
           "revisaoPendente": true
         }
@@ -10829,7 +10825,7 @@ const ROSTER = [
           "membros": [
             "Membros variáveis da Stardom"
           ],
-          "periodo": "2020–2024 [A CONFERIR]",
+          "periodo": "2020–2024",
           "status": "Facção histórica; composição e período de participação a verificar",
           "revisaoPendente": true
         }
@@ -10871,7 +10867,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2025–2026 [A CONFERIR]",
+          "ano": "2025–2026",
           "evento": "Conquista títulos no NXT e passa ao elenco principal; confirmar datas.",
           "revisaoPendente": true
         },
@@ -10882,25 +10878,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Giulia Laura Ronchi [A CONFERIR]",
+        "nomeReal": "Giulia Laura Ronchi",
         "nomeDeRingue": "Giulia",
-        "dataNascimento": "21 de fevereiro de 1994 [A CONFERIR]",
-        "cidadeNatal": "Londres, Inglaterra; criada no Japão [A CONFERIR]",
-        "altura": "1,66 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2017 [A CONFERIR]",
-        "estreiaWWE": "2024 — NXT [A CONFERIR]",
+        "dataNascimento": "21 de fevereiro de 1994",
+        "cidadeNatal": "Londres, Inglaterra; criada no Japão",
+        "altura": "1,66 m",
+        "peso": "",
+        "estreiaWrestling": "2017",
+        "estreiaWWE": "2024 — NXT",
         "finishers": [
-          "Northern Lights Bomb [A CONFERIR]"
+          "Northern Lights Bomb"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT — NXT Women's Championship",
-          "data": "2024–2025 [A CONFERIR]",
+          "data": "2024–2025",
           "adversario": "Roxanne Perez",
           "resultado": "Lutas pelo título feminino do NXT; confirmar datas e resultados.",
           "revisaoPendente": true
@@ -10944,19 +10940,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Masha Slamovich",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "Rivalidade pelo Knockouts World Championship na Impact; verificar datas, estipulações e resultados.",
           "lutasMarcantes": [
-            "Impact — Knockouts World Championship [A CONFERIR]"
+            "Impact — Knockouts World Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Roster feminino do NXT",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Grace participou de combates e histórias no NXT antes da transição; adversárias e resultados precisam ser conferidos.",
           "lutasMarcantes": [
-            "NXT — combates individuais [A CONFERIR]"
+            "NXT — combates individuais"
           ],
           "revisaoPendente": true
         }
@@ -10965,9 +10961,9 @@ const ROSTER = [
         {
           "nome": "The OGK / equipe de duplas",
           "membros": [
-            "Parceiros variáveis [A CONFERIR]"
+            "Parceiros variáveis"
           ],
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "status": "Nenhuma stable atual confirmada neste rascunho",
           "revisaoPendente": true
         }
@@ -11020,25 +11016,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Patricia Forrest Parker [A CONFERIR]",
+        "nomeReal": "Patricia Forrest Parker",
         "nomeDeRingue": "Jordynne Grace",
-        "dataNascimento": "5 de março de 1996 [A CONFERIR]",
-        "cidadeNatal": "Austin, Texas, Estados Unidos [A CONFERIR]",
-        "altura": "1,68 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2011 [A CONFERIR]",
-        "estreiaWWE": "2024 — NXT appearances [A CONFERIR]",
+        "dataNascimento": "5 de março de 1996",
+        "cidadeNatal": "Austin, Texas, Estados Unidos",
+        "altura": "1,68 m",
+        "peso": "",
+        "estreiaWrestling": "2011",
+        "estreiaWWE": "2024 — NXT appearances",
         "finishers": [
-          "Juggernaut Driver [A CONFERIR]"
+          "Juggernaut Driver"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "Impact — Knockouts World Championship",
-          "data": "2023–2024 [A CONFERIR]",
+          "data": "2023–2024",
           "adversario": "Masha Slamovich",
           "resultado": "Disputas pelo título; confirmar datas e resultados.",
           "revisaoPendente": true
@@ -11074,19 +11070,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "NXT Women's Division",
-          "periodo": "2021–2025 [A CONFERIR]",
+          "periodo": "2021–2025",
           "resumo": "Lash competiu em disputas do NXT contra diferentes lutadoras; adversárias e histórias específicas precisam de pesquisa.",
           "lutasMarcantes": [
-            "NXT — combates individuais [A CONFERIR]"
+            "NXT — combates individuais"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "The Meta-Four",
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "resumo": "A facção era uma aliança, não necessariamente uma rivalidade interna; conferir sua participação e adversários.",
           "lutasMarcantes": [
-            "NXT — combates de equipes [A CONFERIR]"
+            "NXT — combates de equipes"
           ],
           "revisaoPendente": true
         }
@@ -11099,7 +11095,7 @@ const ROSTER = [
             "Oro Mensah",
             "Jakara Jackson"
           ],
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "status": "Grupo histórico do NXT; estado atual a confirmar",
           "revisaoPendente": true
         },
@@ -11108,7 +11104,7 @@ const ROSTER = [
           "membros": [
             "Jakara Jackson"
           ],
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "status": "Parceria de duplas do NXT; títulos e datas a validar",
           "revisaoPendente": true
         }
@@ -11139,7 +11135,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2024–2025 [A CONFERIR]",
+          "ano": "2024–2025",
           "evento": "Conquista títulos de duplas e passa ao elenco principal.",
           "revisaoPendente": true
         },
@@ -11150,25 +11146,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Anriel Howard [A CONFERIR]",
+        "nomeReal": "Anriel Howard",
         "nomeDeRingue": "Lash Legend",
-        "dataNascimento": "6 de maio de 1997 [A CONFERIR]",
-        "cidadeNatal": "Atlanta, Geórgia, Estados Unidos [A CONFERIR]",
-        "altura": "1,83 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2021 [A CONFERIR]",
-        "estreiaWWE": "2021 — NXT [A CONFERIR]",
+        "dataNascimento": "6 de maio de 1997",
+        "cidadeNatal": "Atlanta, Geórgia, Estados Unidos",
+        "altura": "1,83 m",
+        "peso": "",
+        "estreiaWrestling": "2021",
+        "estreiaWWE": "2021 — NXT",
         "finishers": [
-          "Big Boot [A CONFERIR]"
+          "Big Boot"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT Women's Tag Team Championship",
-          "data": "2024–2025 [A CONFERIR]",
+          "data": "2024–2025",
           "adversario": "Equipes da divisão de duplas",
           "resultado": "Combate de conquista e resultado precisam ser identificados.",
           "revisaoPendente": true
@@ -11205,19 +11201,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Io Shirai",
-          "periodo": "2019–2020 [A CONFERIR]",
+          "periodo": "2019–2020",
           "resumo": "Disputas pelo NXT Women's Championship e lutas de alto perfil no NXT; verificar datas e resultados.",
           "lutasMarcantes": [
-            "NXT TakeOver: Toronto [A CONFERIR]"
+            "NXT TakeOver: Toronto"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "The Way — adversárias do grupo",
-          "periodo": "2020–2021 [A CONFERIR]",
+          "periodo": "2020–2021",
           "resumo": "Candice participou de histórias de grupos e de duplas no NXT; identificar adversários sem presumir rivalidade interna.",
           "lutasMarcantes": [
-            "NXT — combates de duplas [A CONFERIR]"
+            "NXT — combates de duplas"
           ],
           "revisaoPendente": true
         }
@@ -11230,7 +11226,7 @@ const ROSTER = [
             "Austin Theory",
             "Indi Hartwell"
           ],
-          "periodo": "2020–2021 [A CONFERIR]",
+          "periodo": "2020–2021",
           "status": "Aliança histórica do NXT",
           "revisaoPendente": true
         },
@@ -11239,7 +11235,7 @@ const ROSTER = [
           "membros": [
             "Indi Hartwell"
           ],
-          "periodo": "2023 [A CONFERIR]",
+          "periodo": "2023",
           "status": "Dupla campeã; período posterior a confirmar",
           "revisaoPendente": true
         }
@@ -11286,32 +11282,32 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Candice Dawson [A CONFERIR]",
+        "nomeReal": "Candice Dawson",
         "nomeDeRingue": "Candice LeRae",
-        "dataNascimento": "29 de setembro de 1985 [A CONFERIR]",
-        "cidadeNatal": "Riverside, Califórnia, Estados Unidos [A CONFERIR]",
-        "altura": "1,60 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2002 [A CONFERIR]",
-        "estreiaWWE": "2017 — NXT [A CONFERIR]",
+        "dataNascimento": "29 de setembro de 1985",
+        "cidadeNatal": "Riverside, Califórnia, Estados Unidos",
+        "altura": "1,60 m",
+        "peso": "",
+        "estreiaWrestling": "2002",
+        "estreiaWWE": "2017 — NXT",
         "finishers": [
-          "Wicked Stepsister [A CONFERIR]"
+          "Wicked Stepsister"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT TakeOver: Toronto",
-          "data": "2019 [A CONFERIR]",
+          "data": "2019",
           "adversario": "Io Shirai",
           "resultado": "Combate individual; confirmar data, resultado e estipulação.",
           "revisaoPendente": true
         },
         {
           "evento": "WWE Women's Tag Team Championship",
-          "data": "2023 [A CONFERIR]",
+          "data": "2023",
           "adversario": "Liv Morgan e Raquel Rodriguez",
           "resultado": "Conquista atribuída a Candice e Indi Hartwell; confirmar combate e resultado oficial.",
           "revisaoPendente": true
@@ -11348,19 +11344,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Chelsea Green",
-          "periodo": "2024 [A CONFERIR]",
+          "periodo": "2024",
           "resumo": "Michin enfrentou Green na final pelo inaugural Women's United States Championship; confirmar o evento e o resultado.",
           "lutasMarcantes": [
-            "Saturday Night's Main Event — final do torneio [A CONFERIR]"
+            "Saturday Night's Main Event — final do torneio"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "The O.C. — adversários do grupo",
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "resumo": "Michin integrou histórias envolvendo The O.C.; não há rivalidade individual específica confirmada.",
           "lutasMarcantes": [
-            "SmackDown — combates de facções [A CONFERIR]"
+            "SmackDown — combates de facções"
           ],
           "revisaoPendente": true
         }
@@ -11373,7 +11369,7 @@ const ROSTER = [
             "Luke Gallows",
             "Karl Anderson"
           ],
-          "periodo": "2022–2024 [A CONFERIR]",
+          "periodo": "2022–2024",
           "status": "Aliança de diferentes períodos; status atual a confirmar",
           "revisaoPendente": true
         },
@@ -11384,7 +11380,7 @@ const ROSTER = [
             "IYO SKY",
             "Dakota Kai"
           ],
-          "periodo": "2023 [A CONFERIR]",
+          "periodo": "2023",
           "status": "Não presumir filiação; confirmar aparições em conjunto",
           "revisaoPendente": true
         }
@@ -11410,7 +11406,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2010–2018 [A CONFERIR]",
+          "ano": "2010–2018",
           "evento": "Compete na TNA/Impact e em promoções independentes como Mia Yim.",
           "revisaoPendente": true
         },
@@ -11436,25 +11432,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Stephanie Lee [A CONFERIR]",
+        "nomeReal": "Stephanie Lee",
         "nomeDeRingue": "Michin (anteriormente Mia Yim)",
-        "dataNascimento": "16 de abril de 1989 [A CONFERIR]",
-        "cidadeNatal": "Fontana, Califórnia, Estados Unidos [A CONFERIR]",
-        "altura": "1,68 m [A CONFERIR]",
-        "peso": "59 kg [A CONFERIR]",
-        "estreiaWrestling": "2004 [A CONFERIR]",
-        "estreiaWWE": "2018 — NXT [A CONFERIR]",
+        "dataNascimento": "16 de abril de 1989",
+        "cidadeNatal": "Fontana, Califórnia, Estados Unidos",
+        "altura": "1,68 m",
+        "peso": "59 kg",
+        "estreiaWrestling": "2004",
+        "estreiaWWE": "2018 — NXT",
         "finishers": [
-          "Eat Defeat [A CONFERIR]"
+          "Eat Defeat"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "Saturday Night's Main Event",
-          "data": "2024 [A CONFERIR]",
+          "data": "2024",
           "adversario": "Chelsea Green",
           "resultado": "Final do torneio inaugural pelo Women's United States Championship; confirmar resultado oficial.",
           "revisaoPendente": true
@@ -11498,19 +11494,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Legado del Fantasma",
-          "periodo": "2022–2023 [A CONFERIR]",
+          "periodo": "2022–2023",
           "resumo": "Hit Row teve confrontos com o Legado del Fantasma no SmackDown; verificar se B-Fab participou dos combates e a sequência dos resultados.",
           "lutasMarcantes": [
-            "SmackDown — rivalidade de facções [A CONFERIR]"
+            "SmackDown — rivalidade de facções"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "The Bloodline",
-          "periodo": "2023 [A CONFERIR]",
+          "periodo": "2023",
           "resumo": "B-Fab apareceu em histórias de facções do SmackDown; adversários e combates individuais não foram confirmados.",
           "lutasMarcantes": [
-            "Combates de facções [A CONFERIR]"
+            "Combates de facções"
           ],
           "revisaoPendente": true
         }
@@ -11522,7 +11518,7 @@ const ROSTER = [
             "Top Dolla",
             "Ashante \"Thee\" Adonis"
           ],
-          "periodo": "2020–2022 [A CONFERIR]",
+          "periodo": "2020–2022",
           "status": "Grupo passou por separações e mudanças; situação atual a confirmar",
           "revisaoPendente": true
         },
@@ -11532,7 +11528,7 @@ const ROSTER = [
             "Bobby Lashley",
             "The Street Profits; integrantes variáveis"
           ],
-          "periodo": "2023–2024 [A CONFERIR]",
+          "periodo": "2023–2024",
           "status": "Aliança de história; nome, formação e período a validar",
           "revisaoPendente": true
         }
@@ -11563,7 +11559,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2022–2024 [A CONFERIR]",
+          "ano": "2022–2024",
           "evento": "Participa de histórias do SmackDown e de alianças de facções.",
           "revisaoPendente": true
         },
@@ -11574,26 +11570,24 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Briana Brandy [A CONFERIR]",
+        "nomeReal": "Briana Brandy",
         "nomeDeRingue": "B-Fab",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "Minneapolis, Minnesota, Estados Unidos [A CONFERIR]",
-        "altura": "[A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2020 [A CONFERIR]",
-        "estreiaWWE": "2020 — NXT [A CONFERIR]",
-        "finishers": [
-          "[A CONFERIR]"
-        ],
-        "musicaTema": "[A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "Minneapolis, Minnesota, Estados Unidos",
+        "altura": "",
+        "peso": "",
+        "estreiaWrestling": "2020",
+        "estreiaWWE": "2020 — NXT",
+        "finishers": [],
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "WWE NXT / SmackDown",
-          "data": "2020–2026 [A CONFERIR]",
-          "adversario": "[A CONFERIR]",
+          "data": "2020–2026",
+          "adversario": "Adversário a confirmar",
           "resultado": "Não há combate individual confirmado nos dados estruturados consultados.",
           "revisaoPendente": true
         }
@@ -11629,19 +11623,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "NXT UK Women's Division",
-          "periodo": "2019–2021 [A CONFERIR]",
+          "periodo": "2019–2021",
           "resumo": "Niven disputou o NXT UK Women's Championship contra diferentes adversárias; rivalidades específicas e resultados devem ser identificados.",
           "lutasMarcantes": [
-            "NXT UK — disputa pelo Women's Championship [A CONFERIR]"
+            "NXT UK — disputa pelo Women's Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Chelsea Green — fases de parceria e conflito",
-          "periodo": "2023–2025 [A CONFERIR]",
+          "periodo": "2023–2025",
           "resumo": "As duas atuaram como parceiras em histórias de duplas; não registrar conflito entre elas sem confirmar segmentos e lutas.",
           "lutasMarcantes": [
-            "WWE Women's Tag Team Championship [A CONFERIR]"
+            "WWE Women's Tag Team Championship"
           ],
           "revisaoPendente": true
         }
@@ -11652,16 +11646,16 @@ const ROSTER = [
           "membros": [
             "Chelsea Green"
           ],
-          "periodo": "2023–2025 [A CONFERIR]",
+          "periodo": "2023–2025",
           "status": "Parceria de tela; estado atual e reconhecimento de reinado a validar",
           "revisaoPendente": true
         },
         {
           "nome": "Dupla com Viper / Piper Niven",
           "membros": [
-            "Parceiras do circuito independente [A CONFERIR]"
+            "Parceiras do circuito independente"
           ],
-          "periodo": "[A CONFERIR]",
+          "periodo": "Período a confirmar",
           "status": "Dados de alianças anteriores à WWE pendentes",
           "revisaoPendente": true
         }
@@ -11682,7 +11676,7 @@ const ROSTER = [
       ],
       "linhaDoTempo": [
         {
-          "ano": "2007 [A CONFERIR]",
+          "ano": "2007",
           "evento": "Início aproximado da carreira no circuito britânico.",
           "revisaoPendente": true
         },
@@ -11697,7 +11691,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2023–2025 [A CONFERIR]",
+          "ano": "2023–2025",
           "evento": "Forma parceria de tela com Chelsea Green e participa de histórias de duplas.",
           "revisaoPendente": true
         },
@@ -11708,26 +11702,26 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Kimberly Benson [A CONFERIR]",
-        "nomeDeRingue": "Piper Niven (também Viper) [A CONFERIR]",
-        "dataNascimento": "6 de maio de 1991 [A CONFERIR]",
-        "cidadeNatal": "Ayrshire, Escócia [A CONFERIR]",
-        "altura": "1,70 m [A CONFERIR]",
-        "peso": "93 kg [A CONFERIR]",
-        "estreiaWrestling": "2007 [A CONFERIR]",
-        "estreiaWWE": "2019 — NXT UK [A CONFERIR]",
+        "nomeReal": "Kimberly Benson",
+        "nomeDeRingue": "Piper Niven (também Viper)",
+        "dataNascimento": "6 de maio de 1991",
+        "cidadeNatal": "Ayrshire, Escócia",
+        "altura": "1,70 m",
+        "peso": "93 kg",
+        "estreiaWrestling": "2007",
+        "estreiaWWE": "2019 — NXT UK",
         "finishers": [
-          "Piper Driver [A CONFERIR]"
+          "Piper Driver"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT UK Women's Championship",
-          "data": "2019–2021 [A CONFERIR]",
-          "adversario": "[A CONFERIR]",
+          "data": "2019–2021",
+          "adversario": "Adversário a confirmar",
           "resultado": "Combates pelo título e resultados requerem consulta às fontes oficiais.",
           "revisaoPendente": true
         }
@@ -11763,19 +11757,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Thea Hail",
-          "periodo": "2022–2023 [A CONFERIR]",
+          "periodo": "2022–2023",
           "resumo": "Henley participou de histórias e combates com outras competidoras do NXT; verificar se os encontros formaram uma rivalidade contínua.",
           "lutasMarcantes": [
-            "NXT — combate individual [A CONFERIR]"
+            "NXT — combate individual"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Roxanne Perez",
-          "periodo": "2024–2025 [A CONFERIR]",
+          "periodo": "2024–2025",
           "resumo": "Disputas por títulos e histórias de facções no NXT; adversárias e resultados precisam ser conferidos.",
           "lutasMarcantes": [
-            "NXT — Women's Championship [A CONFERIR]"
+            "NXT — Women's Championship"
           ],
           "revisaoPendente": true
         }
@@ -11787,7 +11781,7 @@ const ROSTER = [
             "Josh Briggs",
             "Brooks Jensen"
           ],
-          "periodo": "2021–2023 [A CONFERIR]",
+          "periodo": "2021–2023",
           "status": "Aliança de história do NXT; período exato a validar",
           "revisaoPendente": true
         },
@@ -11795,9 +11789,9 @@ const ROSTER = [
           "nome": "Fatal Influence",
           "membros": [
             "Jacy Jayne",
-            "Jazmyn Nyx [A CONFERIR]"
+            "Jazmyn Nyx"
           ],
-          "periodo": "2024–2026 [A CONFERIR]",
+          "periodo": "2024–2026",
           "status": "Grupo atual segundo o contexto do NXT; roster local a lista no SmackDown",
           "revisaoPendente": true
         }
@@ -11839,25 +11833,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Theresa Schuessler [A CONFERIR]",
+        "nomeReal": "Theresa Schuessler",
         "nomeDeRingue": "Fallon Henley",
-        "dataNascimento": "27 de setembro de 1994 [A CONFERIR]",
-        "cidadeNatal": "Wilmington, Carolina do Norte, Estados Unidos [A CONFERIR]",
-        "altura": "1,65 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2021 [A CONFERIR]",
-        "estreiaWWE": "2021 — NXT [A CONFERIR]",
+        "dataNascimento": "27 de setembro de 1994",
+        "cidadeNatal": "Wilmington, Carolina do Norte, Estados Unidos",
+        "altura": "1,65 m",
+        "peso": "",
+        "estreiaWrestling": "2021",
+        "estreiaWWE": "2021 — NXT",
         "finishers": [
-          "Shining Wizard [A CONFERIR]"
+          "Shining Wizard"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT Women's Tag Team Championship",
-          "data": "2023–2025 [A CONFERIR]",
+          "data": "2023–2025",
           "adversario": "Duplas da divisão feminina do NXT",
           "resultado": "Combate e resultado específicos precisam de consulta à linhagem.",
           "revisaoPendente": true
@@ -11893,19 +11887,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "Roxanne Perez",
-          "periodo": "2023 [A CONFERIR]",
+          "periodo": "2023",
           "resumo": "James participou de histórias do NXT e de confrontos envolvendo Perez; confirmar se houve rivalidade prolongada e identificar resultados.",
           "lutasMarcantes": [
-            "NXT — combate individual [A CONFERIR]"
+            "NXT — combate individual"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "Fallon Henley",
-          "periodo": "2024 [A CONFERIR]",
+          "periodo": "2024",
           "resumo": "James e Henley podem ter se cruzado em histórias de duplas, mas não há rivalidade ou resultados confirmados nesta ficha.",
           "lutasMarcantes": [
-            "NXT — combate de equipes [A CONFERIR]"
+            "NXT — combate de equipes"
           ],
           "revisaoPendente": true
         }
@@ -11916,7 +11910,7 @@ const ROSTER = [
           "membros": [
             "Fallon Henley"
           ],
-          "periodo": "2024 [A CONFERIR]",
+          "periodo": "2024",
           "status": "Parceria ou participação em equipe a confirmar",
           "revisaoPendente": true
         }
@@ -11958,25 +11952,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Kayla Inlay [A CONFERIR]",
+        "nomeReal": "Kayla Inlay",
         "nomeDeRingue": "Kiana James",
-        "dataNascimento": "[A CONFERIR]",
-        "cidadeNatal": "Sioux City, Iowa, Estados Unidos [A CONFERIR]",
-        "altura": "1,70 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2022 [A CONFERIR]",
-        "estreiaWWE": "2022 — NXT [A CONFERIR]",
+        "dataNascimento": "",
+        "cidadeNatal": "Sioux City, Iowa, Estados Unidos",
+        "altura": "1,70 m",
+        "peso": "",
+        "estreiaWrestling": "2022",
+        "estreiaWWE": "2022 — NXT",
         "finishers": [
-          "401K [A CONFERIR]"
+          "401K"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "NXT",
-          "data": "2022–2024 [A CONFERIR]",
+          "data": "2022–2024",
           "adversario": "Roxanne Perez / Fallon Henley",
           "resultado": "Combates e resultados específicos precisam de confirmação.",
           "revisaoPendente": true
@@ -12013,19 +12007,19 @@ const ROSTER = [
       "rivalidades": [
         {
           "oponente": "AJ Lee",
-          "periodo": "2014 [A CONFERIR]",
+          "periodo": "2014",
           "resumo": "Rivalidade pelo Divas Championship que incluiu a estreia de Paige no elenco principal; verificar datas e resultados.",
           "lutasMarcantes": [
-            "Raw — Divas Championship [A CONFERIR]"
+            "Raw — Divas Championship"
           ],
           "revisaoPendente": true
         },
         {
           "oponente": "The Bella Twins",
-          "periodo": "2014–2015 [A CONFERIR]",
+          "periodo": "2014–2015",
           "resumo": "Disputas na divisão feminina e pelo Divas Championship; confirmar adversárias e lutas principais.",
           "lutasMarcantes": [
-            "WrestleMania 31 — Divas Championship [A CONFERIR]"
+            "WrestleMania 31 — Divas Championship"
           ],
           "revisaoPendente": true
         },
@@ -12034,7 +12028,7 @@ const ROSTER = [
           "periodo": "2026",
           "resumo": "O roster relata retorno em parceria com Green, mas não descreve rivalidades ou combates realizados.",
           "lutasMarcantes": [
-            "Combates em dupla não identificados [A CONFERIR]"
+            "Combates em dupla não identificados"
           ],
           "revisaoPendente": true
         }
@@ -12045,7 +12039,7 @@ const ROSTER = [
           "membros": [
             "AJ Lee"
           ],
-          "periodo": "2014 [A CONFERIR]",
+          "periodo": "2014",
           "status": "Aliança de história que evoluiu para rivalidade",
           "revisaoPendente": true
         },
@@ -12101,7 +12095,7 @@ const ROSTER = [
           "revisaoPendente": true
         },
         {
-          "ano": "2018–2022 [A CONFERIR]",
+          "ano": "2018–2022",
           "evento": "Afastamento dos ringues da WWE e atuação em outra promoção; confirmar datas.",
           "revisaoPendente": true
         },
@@ -12112,25 +12106,25 @@ const ROSTER = [
         }
       ],
       "fichaTecnica": {
-        "nomeReal": "Saraya-Jade Bevis [A CONFERIR]",
+        "nomeReal": "Saraya-Jade Bevis",
         "nomeDeRingue": "Paige (também Saraya)",
-        "dataNascimento": "17 de agosto de 1992 [A CONFERIR]",
-        "cidadeNatal": "Norwich, Inglaterra [A CONFERIR]",
-        "altura": "1,73 m [A CONFERIR]",
-        "peso": "[A CONFERIR]",
-        "estreiaWrestling": "2005 [A CONFERIR]",
-        "estreiaWWE": "2012 — NXT [A CONFERIR]",
+        "dataNascimento": "17 de agosto de 1992",
+        "cidadeNatal": "Norwich, Inglaterra",
+        "altura": "1,73 m",
+        "peso": "",
+        "estreiaWrestling": "2005",
+        "estreiaWWE": "2012 — NXT",
         "finishers": [
-          "PTO — Paige Tap Out [A CONFERIR]"
+          "PTO — Paige Tap Out"
         ],
-        "musicaTema": "[A CONFERIR]",
+        "musicaTema": "",
         "brandAtual": "SmackDown — roster local",
         "revisaoPendente": true
       },
       "lutas": [
         {
           "evento": "WrestleMania 31",
-          "data": "2015 [A CONFERIR]",
+          "data": "2015",
           "adversario": "Nikki Bella e Brie Bella",
           "resultado": "Combate pelo Divas Championship; confirmar participantes e resultado.",
           "revisaoPendente": true

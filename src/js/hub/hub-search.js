@@ -1,17 +1,27 @@
 ((app) => {
   function buildHubSearchIndex(query) {
-    const q = String(query || "").trim().toLowerCase();
+    const normalize = typeof app.normalizeSearch === "function"
+      ? app.normalizeSearch
+      : (v) => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const q = normalize(String(query || "").trim());
     if (!q) return [];
 
     const data = app.data || {};
     const store = app.store || {};
     const guideData = app.guideData || {};
-    const index = [
-      ...(data.roster || []).map((item) => ({
+    const matchesRoster = typeof app.matchesRosterQuery === "function"
+      ? (item) => app.matchesRosterQuery(item, q)
+      : (item) => normalize(item.name).includes(q);
+
+    const rosterResults = (data.roster || [])
+      .filter(matchesRoster)
+      .map((item) => ({
         label: item.name,
         kind: "Lutador",
         href: `lutador.html?id=${app.wrestlerSlug(item.name)}`
-      })),
+      }));
+
+    const otherIndex = [
       ...(data.champions || []).flatMap((item) =>
         (item.holders || []).map((name) => ({
           label: `${item.title} • ${name}`,
@@ -54,11 +64,9 @@
         kind: "Termo",
         href: "guia.html"
       }))
-    ];
+    ].filter((item) => item.label && normalize(item.label).includes(q));
 
-    return index
-      .filter((item) => item.label && String(item.label).toLowerCase().includes(q))
-      .slice(0, 12);
+    return [...rosterResults, ...otherIndex].slice(0, 12);
   }
 
   app.buildHubSearchIndex = buildHubSearchIndex;

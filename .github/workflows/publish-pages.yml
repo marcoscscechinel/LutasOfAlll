@@ -40,24 +40,34 @@ jobs:
     if: needs.check-pages-source.outputs.enabled == 'true'
     permissions:
       contents: read
-      pages: read
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Executar testes
+        run: npm test
+
+      - name: Validar integridade dos dados
+        run: npm run validate
+
+      - name: Verificar integridade dos templates e HTMLs
+        run: npm run check
+
+      - name: Gerar páginas estáticas e dados de fallback
+        run: npm run build
 
       - name: Configurar GitHub Pages
-        uses: actions/configure-pages@v6
-
-      - name: Gerar site estático
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
+        uses: actions/configure-pages@v5
 
       - name: Enviar artefato do Pages
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: ./_site
+          path: .
 
   deploy:
     environment:
@@ -72,4 +82,4 @@ jobs:
     steps:
       - name: Publicar no GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4

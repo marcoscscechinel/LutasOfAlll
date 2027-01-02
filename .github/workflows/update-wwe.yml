@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Configurar Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: "24"
 
@@ -43,6 +43,9 @@ jobs:
 
       - name: Validar dados coletados
         run: node scripts/validate-data.mjs
+
+      - name: Sincronizar páginas geradas e dados de fallback
+        run: node scripts/build-pages.mjs
 
       - name: Publicar alterações dos dados
         run: |

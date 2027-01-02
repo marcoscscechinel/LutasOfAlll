@@ -44,7 +44,30 @@
         "smackdown": { "type": "string", "minLength": 1 }
       }
     },
-    "champions": { "type": "array", "items": { "type": "object" } },
+    "champions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "brand", "holders"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "brand": { "type": "string", "enum": ["raw", "smackdown", "interbrand", "cross"] },
+          "holders": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "wonDate": { "type": "string" },
+          "wonDatePt": { "type": "string" },
+          "wonEvent": { "type": "string" },
+          "howWon": { "type": "string" },
+          "titleHistory": { "type": "string" },
+          "daysAsChampion": { "type": "integer", "minimum": 0 },
+          "beltImage": { "type": "string" },
+          "revisaoPendente": { "type": "boolean" }
+        }
+      }
+    },
     "roster": {
       "type": "array",
       "minItems": 1,
@@ -209,15 +232,94 @@
         }
       }
     },
-    "weeklyMatches": { "type": "array", "items": { "type": "object" } },
-    "matchHistory": { "type": "array", "items": { "type": "object" } },
-    "upcomingMatches": { "type": "array", "items": { "type": "object" } },
+    "weeklyMatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "show",
+          "showName",
+          "date",
+          "stipulation",
+          "winners",
+          "losers",
+          "winnerLabel",
+          "loserLabel"
+        ],
+        "properties": {
+          "show": { "type": "string", "enum": ["raw", "smackdown"] },
+          "showName": { "type": "string", "minLength": 1 },
+          "date": { "type": "string", "minLength": 1 },
+          "stipulation": { "type": "string", "minLength": 1 },
+          "winners": { "type": "array", "items": { "type": "string" } },
+          "losers": { "type": "array", "items": { "type": "string" } },
+          "winnerLabel": { "type": "string", "minLength": 1 },
+          "loserLabel": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "matchHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "show",
+          "showName",
+          "date",
+          "stipulation",
+          "winners",
+          "losers",
+          "winnerLabel",
+          "loserLabel"
+        ],
+        "properties": {
+          "show": { "type": "string", "enum": ["raw", "smackdown"] },
+          "showName": { "type": "string", "minLength": 1 },
+          "date": { "type": "string", "minLength": 1 },
+          "stipulation": { "type": "string", "minLength": 1 },
+          "winners": { "type": "array", "items": { "type": "string" } },
+          "losers": { "type": "array", "items": { "type": "string" } },
+          "winnerLabel": { "type": "string", "minLength": 1 },
+          "loserLabel": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "upcomingMatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date"],
+        "properties": {
+          "show": { "type": "string" },
+          "showName": { "type": "string" },
+          "date": { "type": "string", "minLength": 1 },
+          "dateIso": { "type": "string", "format": "date" },
+          "stipulation": { "type": "string" },
+          "sideA": { "type": "array", "items": { "type": "string" } },
+          "sideB": { "type": "array", "items": { "type": "string" } },
+          "labelA": { "type": "string" },
+          "labelB": { "type": "string" },
+          "summary": { "type": "string" },
+          "revisaoPendente": { "type": "boolean" }
+        }
+      }
+    },
     "ples": {
       "type": "array",
       "items": {
         "type": "object",
+        "required": ["id", "name", "status", "date", "location"],
         "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["upcoming", "past"] },
+          "date": { "type": "string", "minLength": 1 },
           "dateIso": { "type": "string", "format": "date" },
+          "location": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "matches": { "type": "array", "items": { "type": "object" } },
           "image": { "type": "string", "minLength": 1 },
           "year": { "type": "integer", "minimum": 2020 },
           "timeBrt": { "type": "string", "minLength": 1 },
@@ -227,8 +329,51 @@
         }
       }
     },
-    "feuds": { "type": "array", "items": { "type": "object" } },
-    "tagTeams": { "type": "array", "items": { "type": "object" } },
-    "groups": { "type": "array", "items": { "type": "object" } }
+    "feuds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "brand", "intensity", "sideA", "sideB", "summary"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "brand": { "type": "string", "enum": ["raw", "smackdown", "interbrand"] },
+          "intensity": { "type": "string", "minLength": 1 },
+          "sideA": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "sideB": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "summary": { "type": "string", "minLength": 1 },
+          "origin": { "type": "string" },
+          "current": { "type": "string" },
+          "nextChapter": { "type": "string" }
+        }
+      }
+    },
+    "tagTeams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "brand", "members"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "brand": { "type": "string", "enum": ["raw", "smackdown", "interbrand", "cross"] },
+          "members": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+          "title": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "brand", "members"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "brand": { "type": "string", "enum": ["raw", "smackdown", "interbrand", "cross"] },
+          "leader": { "type": "string" },
+          "members": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "description": { "type": "string" }
+        }
+      }
+    }
   }
 }
